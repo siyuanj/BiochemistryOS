@@ -48,9 +48,9 @@ python3 tools/serve.py
 
 - `model`：反应的化学计量、名称、分子式从这个模型里取。`recon1` 是人的模型，首次使用会自动下载。植物（叶绿体）用 `iRC1080`，乙醛酸循环用 `e_coli_core`。
 - `reactions` 里写 BiGG 反应编号，按通路顺序排。编号可以在 <http://bigg.ucsd.edu> 搜，任务清单里已经列出核对过的编号。
-- `layout`：`line` 是直线（`start`、`start_at` 或 `end_at` 三选一定位置，`direction` 取 right / left / up / down）；`cycle` 是环（给 `center`、`radius`）。拐弯就写两条 `line`，第二条用 `start_at` 接在第一条的末端代谢物上。
+- `layout`：`line` 是直线（`start`、`start_at` 或 `end_at` 三选一定位置，`direction` 取 right / left / up / down）；`cycle` 是环（给 `center`、`radius`，至少 3 条反应）。拐弯就写两条 `line`，第二条用 `start_at` 接在第一条的末端代谢物上。
 - `main`：脚本会自动判断每个反应的主反应物和主产物。判断不了时它会报错并告诉你要补哪一个反应，按提示补 `"反应编号": ["主反应物", "主产物"]`。
-- 模型里没有的反应（例如模型把多步合并成一步，而教材分开讲），在 spec 的 `reactions` 和 `metabolites` 里自己定义，写法见 [tools/new_map.py](tools/new_map.py) 开头的说明。自己定义的反应同样要过配平检查。
+- 模型里没有的反应（例如模型把多步合并成一步，而教材分开讲），在 spec 的 `reactions` 和 `metabolites` 里自己定义，写法见 [tools/new_map.py](tools/new_map.py) 开头的说明和 [data/specs/starters/](data/specs/starters/) 里两个试过的例子（呼吸链、糖原）。自己定义的反应同样要过配平检查。
 - `dx`、`dy`：模块在大图上的位置，用任务清单分配的值。模块内坐标保持在 x 0–2100、y 0–2400 之内。
 
 ### 第 2 步：生成地图
@@ -105,6 +105,8 @@ python3 tools/build.py --require-complete urea_cycle
 ### 第 5 步：看一眼，然后提交
 
 运行 `python3 tools/serve.py`，在浏览器里切到“全图”，确认新模块出现、名称和箭头方向正常。然后新建分支、提交、发 Pull Request。GitHub 会自动再跑一次同样的校验，绿了就可以合并。
+
+同一条反应只在一个模块里画和注释；如果两个人都注释了同一条反应，校验会报 `already annotated in ...`，后合并的一方删掉自己那条即可。
 
 每个模块只改这几个文件，互不冲突：`data/specs/模块名.json`、`data/maps/模块名.escher.json`、`data/reactions/模块名.json`，以及 `data/metabolites.json`、`data/meta.json` 里属于自己模块的条目。
 

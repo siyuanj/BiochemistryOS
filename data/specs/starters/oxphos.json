@@ -1,0 +1,31 @@
+{
+ "module": "oxphos",
+ "name": "Oxidative phosphorylation",
+ "model": "recon1",
+ "dx": 6600,
+ "dy": 0,
+ "paths": [
+  {"layout": "line", "start": [300, 400], "direction": "right", "reactions": ["NADH2_u10m", "CYOR_u10m", "CYOOm"]},
+  {"layout": "line", "start": [300, 1200], "direction": "right", "reactions": ["ATPS4m"]},
+  {"layout": "line", "start_at": "atp_m", "direction": "down", "reactions": ["ATPtm"]},
+  {"layout": "line", "start": [1500, 1200], "direction": "down", "reactions": ["PIt2m"]},
+  {"layout": "line", "start": [300, 2000], "direction": "right", "reactions": ["G3PD1", "G3PD2m"]}
+ ],
+ "main": {
+  "NADH2_u10m": ["nadh_m", "q10h2_m"],
+  "CYOR_u10m": ["q10h2_m", "focytC_m"],
+  "CYOOm": ["focytC_m", "h2o_m"],
+  "ATPS4m": ["adp_m", "atp_m"],
+  "ATPtm": ["atp_m", "atp_c"],
+  "PIt2m": ["pi_c", "pi_m"],
+  "G3PD1": ["dhap_c", "glyc3p_c"],
+  "G3PD2m": ["glyc3p_c", "dhap_c"]
+ },
+ "reactions": {
+  "CYOOm": {
+   "name": "Cytochrome c oxidase (Complex IV)",
+   "reversible": false,
+   "metabolites": {"focytC_m": -4, "o2_m": -1, "h_m": -8, "ficytC_m": 4, "h2o_m": 2, "h_c": 4}
+  }
+ }
+}
