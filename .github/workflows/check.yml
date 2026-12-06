@@ -1,0 +1,24 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Same command contributors run locally: every module must be complete,
+      # balanced, referenced to existing textbook figures, and must not overlap.
+      - name: Validate data
+        run: python3 tools/build.py --check --require-complete all
+      - name: Build the single-file page
+        run: python3 tools/build.py --single --quiet
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metabolic-network-html
+          path: dist/metabolic-network.html

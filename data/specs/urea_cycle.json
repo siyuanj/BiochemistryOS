@@ -1,0 +1,26 @@
+{
+ "module": "urea_cycle",
+ "name": "Urea cycle",
+ "model": "recon1",
+ "dx": 4400,
+ "dy": 3300,
+ "paths": [
+  {
+   "layout": "cycle",
+   "center": [1100, 900],
+   "radius": 450,
+   "start_angle": 180,
+   "clockwise": true,
+   "reactions": ["OCBTm", "CITRtm", "ARGSS", "ARGSL", "ARGN", "ORNt3m"]
+  },
+  {
+   "layout": "line",
+   "end_at": "cbp_m",
+   "direction": "right",
+   "reactions": ["CBPSam"]
+  }
+ ],
+ "main": {
+  "CBPSam": ["nh4_m", "cbp_m"]
+ }
+}

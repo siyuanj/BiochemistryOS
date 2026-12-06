@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metabolic Network</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="title" class="brand"></div>
+  <nav id="modes" aria-label="Modes">
+    <button type="button" data-mode="build"></button>
+    <button type="button" data-mode="atlas"></button>
+    <button type="button" data-mode="case"></button>
+  </nav>
+  <div class="tools">
+    <input id="search" type="search" autocomplete="off" spellcheck="false">
+    <label class="toggle"><input type="checkbox" id="toggle-cofactors" checked><span data-i18n="cofactors"></span></label>
+    <label class="toggle"><input type="checkbox" id="toggle-regulation" checked><span data-i18n="regulation"></span></label>
+    <button type="button" id="fit" class="ghost" data-i18n="fit"></button>
+    <button type="button" id="lang" class="ghost"></button>
+  </div>
+</header>
+<main>
+  <section id="stage">
+    <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+      <g id="viewport">
+        <g id="layer-regions"></g>
+        <g id="layer-titles"></g>
+        <g id="layer-reactions"></g>
+        <g id="layer-nodes"></g>
+        <g id="layer-labels"></g>
+        <g id="layer-overlay"></g>
+      </g>
+    </svg>
+    <div id="intro" hidden></div>
+    <div id="legend"></div>
+    <div id="stepper" hidden></div>
+  </section>
+  <aside id="panel"></aside>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

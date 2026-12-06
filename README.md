@@ -16,3 +16,65 @@
 ## 当前做法
 
 代谢网络为本手，覆盖 Part II（Ch13–Ch23）；其上做“生长”（按需求分 13 步长出网络）和“扰动”（用病例检验网络）。详见 `docs/12-06 整体规划 网络+生长+扰动.md`。进展见 `docs/STATUS.md`。
+
+成品是一个离线网页，同一份数据有三种看法：
+
+- **生长**：从空白开始，每一步因为一个需求加入一条通路，并说明它怎样接入已有网络、带来什么冲突、调控怎样解决。
+- **全图**：整张网络，可搜索、按通路筛选，点代谢物或酶看详情。
+- **检验**：选一个病例或药物，看网络里哪些反应加快、减慢或受阻。
+
+## 怎样运行
+
+只需要 Python 3.9 以上，不用安装任何包。
+
+```bash
+python3 tools/build.py
+```
+
+```bash
+python3 tools/serve.py
+```
+
+然后打开 <http://127.0.0.1:8765>。要一个可以直接双击打开、发给别人的单文件：
+
+```bash
+python3 tools/build.py --single
+```
+
+结果在 `dist/metabolic-network.html`。
+
+## 仓库结构
+
+| 路径 | 内容 |
+|---|---|
+| `data/maps/*.escher.json` | 各模块的地图，[Escher](https://escher.github.io) 格式，可在 Escher Builder 里打开修改 |
+| `data/specs/*.json` | 用脚本生成地图时的输入（反应列表和排布方式） |
+| `data/reactions/*.json` | 每个反应的注释：酶名、EC、通路、生长步骤、调控、教材出处 |
+| `data/metabolites.json` | 代谢物的短名、中英文名、分子式 |
+| `data/stages.json` | “生长”模式的 13 步 |
+| `data/cases.json` | “检验”模式的案例 |
+| `data/coverage.json` | 课件关键词清单，用来自动统计覆盖度 |
+| `data/textbook_figures.json` | 教材图表编号到页码的索引，用来核对出处 |
+| `data/meta.json` | 标题、通路和颜色、区室、模块位置 |
+| `tools/build.py` | 校验全部数据并打包给网页 |
+| `tools/new_map.py` | 按 spec 生成一个模块的地图 |
+| `tools/import_escher.py` | 导入手工画好的 Escher 地图 |
+| `tools/models.py` | 下载并缓存代谢模型（化学计量和分子式的来源） |
+| `tools/serve.py` | 本机预览 |
+| `web/` | 网页本体（原生 JavaScript，无依赖）；`web/data.js` 由 `build.py` 生成 |
+
+## 怎样加内容
+
+见 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [docs/12-06 同学任务清单.md](docs/12-06%20同学任务清单.md)。提交前运行：
+
+```bash
+python3 tools/build.py --check --require-complete all
+```
+
+最后一行是 `OK` 才能合并；GitHub Actions 会对每次推送和 Pull Request 跑同一条命令。
+
+## 数据来源
+
+- 主图的排布来自 Escher 的 `RECON1.Glycolysis TCA PPP` 地图（MIT 许可）；化学计量、名称和分子式来自 RECON1 模型。
+- 其余模块用 `tools/new_map.py` 按 RECON1（或 BiGG 的其他模型）生成。
+- 酶名、调控和出处以 Lehninger 第 6 版和课件为准。

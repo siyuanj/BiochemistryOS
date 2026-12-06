@@ -1,0 +1,911 @@
+{
+ "GLCt1": {
+  "enzyme": {
+   "short": "GLUT",
+   "en": "Glucose transporter (GLUT, facilitated diffusion)",
+   "zh": "葡萄糖转运蛋白（GLUT，易化扩散）"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 1,
+  "kind": "transport",
+  "ref": [
+   "Table 11-3"
+  ]
+ },
+ "HEX1": {
+  "enzyme": {
+   "short": "Hexokinase",
+   "en": "Hexokinase",
+   "zh": "己糖激酶"
+  },
+  "ec": "2.7.1.1",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "G6P",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "Product inhibition of hexokinases I-III (muscle).",
+     "zh": "产物抑制，见于己糖激酶 I–III（肌肉）。"
+    }
+   },
+   {
+    "effector": "Regulatory protein (liver, hexokinase IV)",
+    "effect": "inhibit",
+    "mode": "sequestration",
+    "note": {
+     "en": "Hexokinase IV (glucokinase) is not inhibited by G6P; a nuclear regulatory protein sequesters it when fructose 6-phosphate is high.",
+     "zh": "己糖激酶 IV（葡萄糖激酶）不受 G6P 抑制；F6P 高时被调节蛋白扣留在细胞核。"
+    }
+   }
+  ],
+  "note": {
+   "en": "First irreversible step of glycolysis.",
+   "zh": "糖酵解第一个不可逆步骤。"
+  },
+  "ref": [
+   "Fig. 14-2",
+   "Fig. 15-14",
+   "Fig. 15-15",
+   "p. 602-603"
+  ]
+ },
+ "PGI": {
+  "enzyme": {
+   "short": "PGI",
+   "en": "Phosphohexose isomerase (phosphoglucose isomerase)",
+   "zh": "磷酸己糖异构酶"
+  },
+  "ec": "5.3.1.9",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "ref": [
+   "Fig. 14-2"
+  ]
+ },
+ "PFK": {
+  "enzyme": {
+   "short": "PFK-1",
+   "en": "Phosphofructokinase-1",
+   "zh": "磷酸果糖激酶-1"
+  },
+  "ec": "2.7.1.11",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "ATP",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "High ATP lowers the affinity for fructose 6-phosphate.",
+     "zh": "ATP 高时降低对 F6P 的亲和力。"
+    }
+   },
+   {
+    "effector": "Citrate",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "Signals that the citric acid cycle is well supplied.",
+     "zh": "提示三羧酸循环底物充足。"
+    }
+   },
+   {
+    "effector": "AMP",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "Relieves the inhibition by ATP.",
+     "zh": "解除 ATP 的抑制。"
+    }
+   },
+   {
+    "effector": "ADP",
+    "effect": "activate",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "Fructose 2,6-bisphosphate",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "Most potent activator in liver; its level is set by insulin and glucagon through PFK-2/FBPase-2.",
+     "zh": "肝中最强的激活剂；其水平由胰岛素和胰高血糖素经 PFK-2/FBPase-2 控制。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Commitment step of glycolysis; the second irreversible step.",
+   "zh": "糖酵解的限速步骤，第二个不可逆步骤。"
+  },
+  "ref": [
+   "Fig. 14-2",
+   "Fig. 15-16",
+   "Fig. 15-18",
+   "p. 604-606"
+  ]
+ },
+ "FBA": {
+  "enzyme": {
+   "short": "Aldolase",
+   "en": "Aldolase (fructose 1,6-bisphosphate aldolase)",
+   "zh": "醛缩酶"
+  },
+  "ec": "4.1.2.13",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "ref": [
+   "Fig. 14-2"
+  ]
+ },
+ "TPI": {
+  "enzyme": {
+   "short": "TPI",
+   "en": "Triose phosphate isomerase",
+   "zh": "磷酸丙糖异构酶"
+  },
+  "ec": "5.3.1.1",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "ref": [
+   "Fig. 14-2"
+  ]
+ },
+ "GAPD": {
+  "enzyme": {
+   "short": "GAPDH",
+   "en": "Glyceraldehyde 3-phosphate dehydrogenase",
+   "zh": "甘油醛-3-磷酸脱氢酶"
+  },
+  "ec": "1.2.1.12",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "note": {
+   "en": "The only oxidation step of glycolysis; it consumes NAD⁺, which must be regenerated.",
+   "zh": "糖酵解唯一的氧化步骤；消耗的 NAD⁺ 必须再生。"
+  },
+  "ref": [
+   "Fig. 14-2"
+  ]
+ },
+ "PGK": {
+  "enzyme": {
+   "short": "PGK",
+   "en": "Phosphoglycerate kinase",
+   "zh": "磷酸甘油酸激酶"
+  },
+  "ec": "2.7.2.3",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "flip": true,
+  "note": {
+   "en": "First substrate-level phosphorylation.",
+   "zh": "第一次底物水平磷酸化。"
+  },
+  "ref": [
+   "Fig. 14-2"
+  ]
+ },
+ "PGM": {
+  "enzyme": {
+   "short": "PGM",
+   "en": "Phosphoglycerate mutase",
+   "zh": "磷酸甘油酸变位酶"
+  },
+  "ec": "5.4.2.11",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "flip": true,
+  "ref": [
+   "Fig. 14-2"
+  ]
+ },
+ "ENO": {
+  "enzyme": {
+   "short": "Enolase",
+   "en": "Enolase",
+   "zh": "烯醇化酶"
+  },
+  "ec": "4.2.1.11",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "ref": [
+   "Fig. 14-2"
+  ]
+ },
+ "PYK": {
+  "enzyme": {
+   "short": "Pyruvate kinase",
+   "en": "Pyruvate kinase",
+   "zh": "丙酮酸激酶"
+  },
+  "ec": "2.7.1.40",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "ATP",
+    "effect": "inhibit",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "Acetyl-CoA",
+    "effect": "inhibit",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "Long-chain fatty acids",
+    "effect": "inhibit",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "Alanine",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "Alanine is made from pyruvate in one step.",
+     "zh": "丙氨酸可由丙酮酸一步生成。"
+    }
+   },
+   {
+    "effector": "Fructose 1,6-bisphosphate",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "Feed-forward activation.",
+     "zh": "前馈激活。"
+    }
+   },
+   {
+    "effector": "Glucagon (PKA phosphorylation, liver L isozyme)",
+    "effect": "inhibit",
+    "mode": "covalent",
+    "note": {
+     "en": "Stops the liver from consuming glucose when blood glucose is low.",
+     "zh": "血糖低时阻止肝消耗葡萄糖。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Third irreversible step; second substrate-level phosphorylation.",
+   "zh": "第三个不可逆步骤；第二次底物水平磷酸化。"
+  },
+  "ref": [
+   "Fig. 14-2",
+   "Fig. 15-21"
+  ]
+ },
+ "LDH_L": {
+  "enzyme": {
+   "short": "LDH",
+   "en": "Lactate dehydrogenase",
+   "zh": "乳酸脱氢酶"
+  },
+  "ec": "1.1.1.27",
+  "pathway": "fermentation",
+  "stage": 1,
+  "flip": true,
+  "note": {
+   "en": "Regenerates NAD⁺ so that glycolysis can continue without oxygen.",
+   "zh": "再生 NAD⁺，使糖酵解在无氧时得以继续。"
+  },
+  "ref": [
+   "p. 563",
+   "Box 14-2"
+  ]
+ },
+ "L_LACt2r": {
+  "enzyme": {
+   "short": "MCT",
+   "en": "Monocarboxylate transporter (lactate/H⁺ symport)",
+   "zh": "单羧酸转运蛋白（乳酸/H⁺ 同向转运）"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 1,
+  "kind": "transport",
+  "flip": true,
+  "ref": [
+   "Box 14-2"
+  ]
+ },
+ "EX_lac__L_e": {
+  "enzyme": {
+   "short": "",
+   "en": "Lactate exchange (model boundary)",
+   "zh": "乳酸交换（模型边界）"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 1,
+  "kind": "exchange",
+  "hidden": true,
+  "ref": []
+ },
+ "G6PDH2r": {
+  "enzyme": {
+   "short": "G6PD",
+   "en": "Glucose 6-phosphate dehydrogenase",
+   "zh": "葡萄糖-6-磷酸脱氢酶"
+  },
+  "ec": "1.1.1.49",
+  "pathway": "ppp",
+  "stage": 2,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "NADPH",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "When NADPH accumulates, more glucose 6-phosphate is left for glycolysis.",
+     "zh": "NADPH 积累时，更多 G6P 留给糖酵解。"
+    }
+   }
+  ],
+  "note": {
+   "en": "First and regulated step of the pentose phosphate pathway.",
+   "zh": "磷酸戊糖途径的第一步，也是调控点。"
+  },
+  "ref": [
+   "Fig. 14-22",
+   "Fig. 14-28",
+   "Box 14-4"
+  ]
+ },
+ "PGL": {
+  "enzyme": {
+   "short": "Lactonase",
+   "en": "6-Phosphogluconolactonase (lactonase)",
+   "zh": "6-磷酸葡萄糖酸内酯酶"
+  },
+  "ec": "3.1.1.31",
+  "pathway": "ppp",
+  "stage": 2,
+  "ref": [
+   "Fig. 14-22"
+  ]
+ },
+ "GND": {
+  "enzyme": {
+   "short": "6PGDH",
+   "en": "6-Phosphogluconate dehydrogenase",
+   "zh": "6-磷酸葡萄糖酸脱氢酶"
+  },
+  "ec": "1.1.1.44",
+  "pathway": "ppp",
+  "stage": 2,
+  "ref": [
+   "Fig. 14-22"
+  ]
+ },
+ "RPI": {
+  "enzyme": {
+   "short": "Isomerase",
+   "en": "Phosphopentose isomerase",
+   "zh": "磷酸戊糖异构酶"
+  },
+  "ec": "5.3.1.6",
+  "pathway": "ppp",
+  "stage": 2,
+  "flip": true,
+  "ref": [
+   "Fig. 14-22"
+  ]
+ },
+ "RPE": {
+  "enzyme": {
+   "short": "Epimerase",
+   "en": "Ribulose 5-phosphate 3-epimerase",
+   "zh": "核酮糖-5-磷酸差向异构酶"
+  },
+  "ec": "5.1.3.1",
+  "pathway": "ppp",
+  "stage": 2,
+  "ref": [
+   "Fig. 14-23"
+  ]
+ },
+ "TKT1": {
+  "enzyme": {
+   "short": "Transketolase",
+   "en": "Transketolase (first reaction)",
+   "zh": "转酮酶（第一次反应）"
+  },
+  "ec": "2.2.1.1",
+  "pathway": "ppp",
+  "stage": 2,
+  "note": {
+   "en": "Transfers a two-carbon unit; requires thiamine pyrophosphate.",
+   "zh": "转移二碳单位；需要硫胺素焦磷酸（TPP）。"
+  },
+  "ref": [
+   "Fig. 14-23",
+   "Fig. 14-24"
+  ]
+ },
+ "TALA": {
+  "enzyme": {
+   "short": "Transaldolase",
+   "en": "Transaldolase",
+   "zh": "转醛酶"
+  },
+  "ec": "2.2.1.2",
+  "pathway": "ppp",
+  "stage": 2,
+  "note": {
+   "en": "Transfers a three-carbon unit.",
+   "zh": "转移三碳单位。"
+  },
+  "ref": [
+   "Fig. 14-23",
+   "Fig. 14-25"
+  ]
+ },
+ "TKT2": {
+  "enzyme": {
+   "short": "Transketolase",
+   "en": "Transketolase (second reaction)",
+   "zh": "转酮酶（第二次反应）"
+  },
+  "ec": "2.2.1.1",
+  "pathway": "ppp",
+  "stage": 2,
+  "ref": [
+   "Fig. 14-23",
+   "Fig. 14-26"
+  ]
+ },
+ "PYRt2m": {
+  "enzyme": {
+   "short": "MPC",
+   "en": "Mitochondrial pyruvate carrier",
+   "zh": "线粒体丙酮酸载体"
+  },
+  "ec": "",
+  "pathway": "shuttle",
+  "stage": 3,
+  "kind": "transport",
+  "ref": [
+   "Fig. 16-1"
+  ]
+ },
+ "PDHm": {
+  "enzyme": {
+   "short": "PDH complex",
+   "en": "Pyruvate dehydrogenase complex",
+   "zh": "丙酮酸脱氢酶复合体"
+  },
+  "ec": "1.2.4.1",
+  "pathway": "pdh_tca",
+  "stage": 3,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "ATP",
+    "effect": "inhibit",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "Acetyl-CoA",
+    "effect": "inhibit",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "NADH",
+    "effect": "inhibit",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "Fatty acids",
+    "effect": "inhibit",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "AMP",
+    "effect": "activate",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "CoA",
+    "effect": "activate",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "NAD⁺",
+    "effect": "activate",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "Ca²⁺",
+    "effect": "activate",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "PDH kinase (phosphorylation of E1)",
+    "effect": "inhibit",
+    "mode": "covalent",
+    "note": {
+     "en": "In mammals the complex is switched off by phosphorylation; the kinase is activated by ATP.",
+     "zh": "哺乳动物中复合体被磷酸化而失活；该激酶受 ATP 激活。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Irreversible link between glycolysis and the citric acid cycle; five coenzymes (TPP, lipoate, CoA, FAD, NAD⁺).",
+   "zh": "连接糖酵解与三羧酸循环的不可逆步骤；需要五种辅酶（TPP、硫辛酸、CoA、FAD、NAD⁺）。"
+  },
+  "ref": [
+   "Fig. 16-2",
+   "Fig. 16-6",
+   "Fig. 16-19",
+   "p. 654"
+  ]
+ },
+ "CSm": {
+  "enzyme": {
+   "short": "Citrate synthase",
+   "en": "Citrate synthase",
+   "zh": "柠檬酸合酶"
+  },
+  "ec": "2.3.3.1",
+  "pathway": "pdh_tca",
+  "stage": 3,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "NADH",
+    "effect": "inhibit",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "Succinyl-CoA",
+    "effect": "inhibit",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "Citrate",
+    "effect": "inhibit",
+    "mode": "product"
+   },
+   {
+    "effector": "ATP",
+    "effect": "inhibit",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "ADP",
+    "effect": "activate",
+    "mode": "allosteric"
+   }
+  ],
+  "ref": [
+   "Fig. 16-7",
+   "Fig. 16-19",
+   "p. 655"
+  ]
+ },
+ "ACONTm": {
+  "enzyme": {
+   "short": "Aconitase",
+   "en": "Aconitase",
+   "zh": "顺乌头酸酶"
+  },
+  "ec": "4.2.1.3",
+  "pathway": "pdh_tca",
+  "stage": 3,
+  "note": {
+   "en": "Proceeds through cis-aconitate.",
+   "zh": "经顺乌头酸中间体。"
+  },
+  "ref": [
+   "Fig. 16-7"
+  ]
+ },
+ "ICDHxm": {
+  "enzyme": {
+   "short": "Isocitrate DH",
+   "en": "Isocitrate dehydrogenase",
+   "zh": "异柠檬酸脱氢酶"
+  },
+  "ec": "1.1.1.41",
+  "pathway": "pdh_tca",
+  "stage": 3,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "ATP",
+    "effect": "inhibit",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "Ca²⁺",
+    "effect": "activate",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "ADP",
+    "effect": "activate",
+    "mode": "allosteric"
+   }
+  ],
+  "ref": [
+   "Fig. 16-7",
+   "Fig. 16-19",
+   "p. 655"
+  ]
+ },
+ "AKGDm": {
+  "enzyme": {
+   "short": "α-KGDH complex",
+   "en": "α-Ketoglutarate dehydrogenase complex",
+   "zh": "α-酮戊二酸脱氢酶复合体"
+  },
+  "ec": "1.2.4.2",
+  "pathway": "pdh_tca",
+  "stage": 3,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Succinyl-CoA",
+    "effect": "inhibit",
+    "mode": "product"
+   },
+   {
+    "effector": "NADH",
+    "effect": "inhibit",
+    "mode": "product"
+   },
+   {
+    "effector": "Ca²⁺",
+    "effect": "activate",
+    "mode": "allosteric"
+   }
+  ],
+  "ref": [
+   "Fig. 16-7",
+   "Fig. 16-12",
+   "Fig. 16-19",
+   "p. 655"
+  ]
+ },
+ "SUCOAS1m": {
+  "enzyme": {
+   "short": "Succinyl-CoA synthetase",
+   "en": "Succinyl-CoA synthetase",
+   "zh": "琥珀酰辅酶 A 合成酶"
+  },
+  "ec": "6.2.1.4",
+  "pathway": "pdh_tca",
+  "stage": 3,
+  "flip": true,
+  "note": {
+   "en": "Substrate-level phosphorylation in the cycle (GTP or ATP).",
+   "zh": "循环中的底物水平磷酸化（生成 GTP 或 ATP）。"
+  },
+  "ref": [
+   "Fig. 16-7",
+   "Fig. 16-13"
+  ]
+ },
+ "NDPK1m": {
+  "enzyme": {
+   "short": "NDK",
+   "en": "Nucleoside diphosphate kinase",
+   "zh": "核苷二磷酸激酶"
+  },
+  "ec": "2.7.4.6",
+  "pathway": "pdh_tca",
+  "stage": 3,
+  "flip": true,
+  "ref": [
+   "p. 646"
+  ]
+ },
+ "SUCD1m": {
+  "enzyme": {
+   "short": "Succinate DH",
+   "en": "Succinate dehydrogenase (Complex II)",
+   "zh": "琥珀酸脱氢酶（复合体 II）"
+  },
+  "ec": "1.3.5.1",
+  "pathway": "pdh_tca",
+  "stage": 3,
+  "note": {
+   "en": "Membrane-bound; also Complex II of the respiratory chain.",
+   "zh": "结合在线粒体内膜上；同时是呼吸链复合体 II。"
+  },
+  "ref": [
+   "Fig. 16-7"
+  ]
+ },
+ "FUMm": {
+  "enzyme": {
+   "short": "Fumarase",
+   "en": "Fumarase",
+   "zh": "延胡索酸酶"
+  },
+  "ec": "4.2.1.2",
+  "pathway": "pdh_tca",
+  "stage": 3,
+  "ref": [
+   "Fig. 16-7"
+  ]
+ },
+ "MDHm": {
+  "enzyme": {
+   "short": "Malate DH",
+   "en": "Malate dehydrogenase (mitochondrial)",
+   "zh": "苹果酸脱氢酶（线粒体）"
+  },
+  "ec": "1.1.1.37",
+  "pathway": "pdh_tca",
+  "stage": 3,
+  "ref": [
+   "Fig. 16-7"
+  ]
+ },
+ "CO2tm": {
+  "enzyme": {
+   "short": "Diffusion",
+   "en": "CO₂ diffusion across the mitochondrial membranes",
+   "zh": "CO₂ 跨线粒体膜扩散"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 3,
+  "kind": "transport",
+  "ref": []
+ },
+ "CO2t": {
+  "enzyme": {
+   "short": "Diffusion",
+   "en": "CO₂ diffusion across the plasma membrane",
+   "zh": "CO₂ 跨质膜扩散"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 3,
+  "kind": "transport",
+  "ref": []
+ },
+ "EX_co2_e": {
+  "enzyme": {
+   "short": "",
+   "en": "CO₂ exchange (model boundary)",
+   "zh": "CO₂ 交换（模型边界）"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 3,
+  "kind": "exchange",
+  "hidden": true,
+  "ref": []
+ },
+ "MDH": {
+  "enzyme": {
+   "short": "Malate DH (cyt)",
+   "en": "Malate dehydrogenase (cytosolic)",
+   "zh": "苹果酸脱氢酶（胞质）"
+  },
+  "ec": "1.1.1.37",
+  "pathway": "shuttle",
+  "stage": 4,
+  "flip": true,
+  "note": {
+   "en": "Cytosolic NADH reduces oxaloacetate to malate, which can cross the inner membrane.",
+   "zh": "胞质 NADH 把草酰乙酸还原为苹果酸，苹果酸可穿过内膜。"
+  },
+  "ref": [
+   "Fig. 19-31"
+  ]
+ },
+ "AKGMALtm": {
+  "enzyme": {
+   "short": "Malate–α-KG transporter",
+   "en": "Malate–α-ketoglutarate transporter",
+   "zh": "苹果酸–α-酮戊二酸转运蛋白"
+  },
+  "ec": "",
+  "pathway": "shuttle",
+  "stage": 4,
+  "kind": "transport",
+  "ref": [
+   "Fig. 19-31"
+  ]
+ },
+ "ASPTAm": {
+  "enzyme": {
+   "short": "AST (mito)",
+   "en": "Aspartate aminotransferase (mitochondrial)",
+   "zh": "天冬氨酸转氨酶（线粒体）"
+  },
+  "ec": "2.6.1.1",
+  "pathway": "shuttle",
+  "stage": 4,
+  "flip": true,
+  "ref": [
+   "Fig. 19-31"
+  ]
+ },
+ "ASPGLUm": {
+  "enzyme": {
+   "short": "Glu–Asp transporter",
+   "en": "Glutamate–aspartate transporter",
+   "zh": "谷氨酸–天冬氨酸转运蛋白"
+  },
+  "ec": "",
+  "pathway": "shuttle",
+  "stage": 4,
+  "kind": "transport",
+  "ref": [
+   "Fig. 19-31"
+  ]
+ },
+ "ASPTA": {
+  "enzyme": {
+   "short": "AST (cyt)",
+   "en": "Aspartate aminotransferase (cytosolic)",
+   "zh": "天冬氨酸转氨酶（胞质）"
+  },
+  "ec": "2.6.1.1",
+  "pathway": "shuttle",
+  "stage": 4,
+  "ref": [
+   "Fig. 19-31"
+  ]
+ },
+ "PPM": {
+  "enzyme": {
+   "short": "Phosphopentomutase",
+   "en": "Phosphopentomutase",
+   "zh": "磷酸戊糖变位酶"
+  },
+  "ec": "5.4.2.7",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "ref": [],
+  "hidden": true,
+  "note": {
+   "en": "On the base map but not covered in the textbook chapters; hidden.",
+   "zh": "底图自带，但课程教材相关章节未涉及；不显示。"
+  }
+ },
+ "PRPPS": {
+  "enzyme": {
+   "short": "PRPP synthetase",
+   "en": "PRPP synthetase (ribose phosphate pyrophosphokinase)",
+   "zh": "PRPP 合成酶（磷酸核糖焦磷酸激酶）"
+  },
+  "ec": "2.7.6.1",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "PRPP is the activated ribose donor for nucleotide synthesis.",
+   "zh": "PRPP 是核苷酸合成中活化的核糖供体。"
+  },
+  "ref": [
+   "p. 892",
+   "p. 915"
+  ],
+  "regulation": [
+   {
+    "effector": "ADP",
+    "effect": "inhibit",
+    "mode": "allosteric"
+   },
+   {
+    "effector": "GDP",
+    "effect": "inhibit",
+    "mode": "allosteric"
+   }
+  ]
+ }
+}

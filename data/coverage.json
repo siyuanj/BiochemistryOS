@@ -1,0 +1,486 @@
+{
+ "note": "Keywords from the last slides of each chapter deck. Reaction ids are BiGG ids; ids for pathways not yet on the map are provisional and may be corrected when the module is built. Items with empty needs are narrative-only and are checked by hand.",
+ "items": [
+  {
+   "chapter": "Ch13",
+   "keyword": {
+    "zh": "ATP、NAD/NADP、FAD 等能量与电子载体",
+    "en": "ATP, NAD/NADP, FMN/FAD"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [
+     "atp",
+     "nad",
+     "nadp",
+     "fad"
+    ],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "糖酵解：3 个不可逆反应",
+    "en": "Glycolysis: 3 irreversible reactions"
+   },
+   "needs": {
+    "reactions": [
+     "HEX1",
+     "PFK",
+     "PYK"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "磷酸戊糖途径：产物",
+    "en": "Pentose phosphate pathway: products"
+   },
+   "needs": {
+    "reactions": [
+     "G6PDH2r",
+     "GND"
+    ],
+    "metabolites": [
+     "nadph",
+     "r5p"
+    ],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "PFK-1：限速步骤与调控",
+    "en": "PFK-1: commitment step, regulation"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": [
+     "PFK"
+    ]
+   }
+  },
+  {
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "糖原磷酸化酶：调控",
+    "en": "Glycogen phosphorylase: regulation"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": [
+     "GLCP"
+    ]
+   }
+  },
+  {
+   "chapter": "Ch16",
+   "keyword": {
+    "zh": "丙酮酸脱氢酶复合体：反应与调控",
+    "en": "Pyruvate dehydrogenase complex: reaction, regulation"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": [
+     "PDHm"
+    ]
+   }
+  },
+  {
+   "chapter": "Ch16",
+   "keyword": {
+    "zh": "三羧酸循环：反应与调控",
+    "en": "Citric acid cycle: reaction, regulation"
+   },
+   "needs": {
+    "reactions": [
+     "CSm",
+     "ACONTm",
+     "ICDHxm",
+     "AKGDm",
+     "SUCOAS1m",
+     "SUCD1m",
+     "FUMm",
+     "MDHm"
+    ],
+    "metabolites": [],
+    "regulated": [
+     "CSm",
+     "ICDHxm",
+     "AKGDm"
+    ]
+   }
+  },
+  {
+   "chapter": "Ch16",
+   "keyword": {
+    "zh": "乙醛酸循环：产物",
+    "en": "Glyoxylate cycle: products"
+   },
+   "needs": {
+    "reactions": [
+     "ICL",
+     "MALS"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch17",
+   "keyword": {
+    "zh": "脂肪酸的活化与转运",
+    "en": "Activation and transport of fatty acids"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": [
+     "C160CPT1"
+    ]
+   }
+  },
+  {
+   "chapter": "Ch17",
+   "keyword": {
+    "zh": "β-氧化：反应与调控",
+    "en": "β-Oxidation: reaction and regulation"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [
+     "pmtcoa"
+    ],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch17",
+   "keyword": {
+    "zh": "酮体",
+    "en": "Ketone bodies"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [
+     "acac",
+     "bhb"
+    ],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch18",
+   "keyword": {
+    "zh": "NH₄⁺ 的收集与转运：Glu、Ala、Gln",
+    "en": "Collection and transport of NH₄⁺: Glu, Ala, Gln"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [
+     "glu__L",
+     "ala__L",
+     "gln__L",
+     "nh4"
+    ],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch18",
+   "keyword": {
+    "zh": "尿素循环：反应与调控",
+    "en": "Urea cycle: reaction and regulation"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [
+     "urea",
+     "citr__L",
+     "orn",
+     "argsuc",
+     "arg__L"
+    ],
+    "regulated": [
+     "CBPSam"
+    ]
+   }
+  },
+  {
+   "chapter": "Ch18",
+   "keyword": {
+    "zh": "氨基酸降解：分组进入三羧酸循环",
+    "en": "Amino acid degradation: entry into the citric acid cycle as groups"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [
+     "ala__L",
+     "asp__L",
+     "glu__L"
+    ],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch19",
+   "keyword": {
+    "zh": "呼吸链：复合体 I、II、III、IV",
+    "en": "Respiratory chain: Complexes I, II, III and IV"
+   },
+   "needs": {
+    "reactions": [
+     "NADH2_u10m",
+     "SUCD1m",
+     "CYOR_u10m",
+     "CYOOm2"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch19",
+   "keyword": {
+    "zh": "质子梯度与 ATP 合酶",
+    "en": "Proton gradient and ATP synthase"
+   },
+   "needs": {
+    "reactions": [
+     "ATPS4m"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch19",
+   "keyword": {
+    "zh": "光合磷酸化：同时产生 ATP 与 NADPH",
+    "en": "Photophosphorylation: generates both ATP and NADPH"
+   },
+   "needs": {
+    "reactions": [
+     "PSII",
+     "PSI"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch20",
+   "keyword": {
+    "zh": "糖异生：反应与调控",
+    "en": "Gluconeogenesis: reaction and regulation"
+   },
+   "needs": {
+    "reactions": [
+     "PCm",
+     "PEPCK",
+     "FBP",
+     "G6PPer"
+    ],
+    "metabolites": [],
+    "regulated": [
+     "FBP"
+    ]
+   }
+  },
+  {
+   "chapter": "Ch20",
+   "keyword": {
+    "zh": "果糖-2,6-二磷酸对糖酵解与糖异生的互逆调控",
+    "en": "Reciprocal regulation of glycolysis and gluconeogenesis by fructose 2,6-bisphosphate"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": [
+     "PFK",
+     "FBP"
+    ]
+   }
+  },
+  {
+   "chapter": "Ch20",
+   "keyword": {
+    "zh": "胰岛素与胰高血糖素对糖原合酶和磷酸化酶的互逆调控",
+    "en": "Reciprocal regulation of glycogen synthase and phosphorylase by insulin and glucagon"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": [
+     "GLGNS1",
+     "GLCP"
+    ]
+   }
+  },
+  {
+   "chapter": "Ch20",
+   "keyword": {
+    "zh": "Calvin 循环：反应",
+    "en": "Calvin cycle: reaction"
+   },
+   "needs": {
+    "reactions": [
+     "RBPC"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch21",
+   "keyword": {
+    "zh": "脂肪酸合成：反应与调控（乙酰辅酶 A 羧化酶）",
+    "en": "Fatty acid biosynthesis: reaction, regulation (acetyl-CoA carboxylase)"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [
+     "malcoa"
+    ],
+    "regulated": [
+     "ACCOAC"
+    ]
+   }
+  },
+  {
+   "chapter": "Ch21",
+   "keyword": {
+    "zh": "胆固醇合成：调控（HMG-CoA 还原酶）",
+    "en": "Biosynthesis of cholesterol: regulation (HMG-CoA reductase)"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": [
+     "HMGCOARx"
+    ]
+   }
+  },
+  {
+   "chapter": "Ch21",
+   "keyword": {
+    "zh": "脂蛋白转运",
+    "en": "Lipid transport: lipoprotein particles"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch22",
+   "keyword": {
+    "zh": "固氮",
+    "en": "N₂ fixation"
+   },
+   "needs": {
+    "reactions": [
+     "NIT"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch22",
+   "keyword": {
+    "zh": "氨基酸合成：反馈调控",
+    "en": "Amino acid biosynthesis: feedback regulation"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": [
+     "GLNS"
+    ]
+   }
+  },
+  {
+   "chapter": "Ch22",
+   "keyword": {
+    "zh": "核苷酸从头合成：原子来源",
+    "en": "De novo synthesis of nucleotides: origin of atoms"
+   },
+   "needs": {
+    "reactions": [
+     "PRPPS",
+     "GLUPRT"
+    ],
+    "metabolites": [
+     "prpp",
+     "imp"
+    ],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch22",
+   "keyword": {
+    "zh": "核糖核苷酸还原酶：反应与调控",
+    "en": "Ribonucleotide reductase: reaction and regulation"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": [
+     "RNDR1"
+    ]
+   }
+  },
+  {
+   "chapter": "Ch22",
+   "keyword": {
+    "zh": "dTMP 合成",
+    "en": "Synthesis of dTMP"
+   },
+   "needs": {
+    "reactions": [
+     "TMDS"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch23",
+   "keyword": {
+    "zh": "代谢整合：肝与脂肪组织的功能",
+    "en": "Integration of metabolism: functions of liver and adipose tissue"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "chapter": "Ch23",
+   "keyword": {
+    "zh": "激素调控：肾上腺素、胰高血糖素、胰岛素",
+    "en": "Hormonal regulation: epinephrine, glucagon and insulin"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": [
+     "PYK",
+     "GLCP"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "ARGN": {
+  "enzyme": {
+   "short": "Arginase",
+   "en": "Arginase",
+   "zh": "精氨酸酶"
+  },
+  "ec": "3.5.3.1",
+  "pathway": "aa_catabolism",
+  "stage": 6,
+  "regulation": [],
+  "note": {
+   "en": "Releases urea and regenerates ornithine.",
+   "zh": "放出尿素，再生鸟氨酸。"
+  },
+  "ref": [
+   "Fig. 18-10"
+  ]
+ },
+ "ARGSL": {
+  "enzyme": {
+   "short": "Argininosuccinase",
+   "en": "Argininosuccinase",
+   "zh": "精氨琥珀酸裂解酶"
+  },
+  "ec": "4.3.2.1",
+  "pathway": "aa_catabolism",
+  "stage": 6,
+  "regulation": [],
+  "note": {
+   "en": "Releases fumarate, which links the urea cycle to the citric acid cycle.",
+   "zh": "放出延胡索酸，把尿素循环与三羧酸循环连起来。"
+  },
+  "ref": [
+   "Fig. 18-10",
+   "Fig. 18-12"
+  ]
+ },
+ "ARGSS": {
+  "enzyme": {
+   "short": "Argininosuccinate synthetase",
+   "en": "Argininosuccinate synthetase",
+   "zh": "精氨琥珀酸合成酶"
+  },
+  "ec": "6.3.4.5",
+  "pathway": "aa_catabolism",
+  "stage": 6,
+  "regulation": [],
+  "note": {
+   "en": "Aspartate brings in the second nitrogen; ATP is cleaved to AMP and PPi.",
+   "zh": "天冬氨酸带入第二个氮原子；ATP 裂解为 AMP 和 PPi。"
+  },
+  "ref": [
+   "Fig. 18-10",
+   "Fig. 18-11"
+  ]
+ },
+ "CBPSam": {
+  "enzyme": {
+   "short": "CPS I",
+   "en": "Carbamoyl phosphate synthetase I",
+   "zh": "氨甲酰磷酸合成酶 I"
+  },
+  "ec": "6.3.4.16",
+  "pathway": "aa_catabolism",
+  "stage": 6,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "N-Acetylglutamate",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "Made from acetyl-CoA and glutamate by N-acetylglutamate synthase, which arginine activates.",
+     "zh": "由 N-乙酰谷氨酸合酶用乙酰辅酶 A 和谷氨酸合成；精氨酸激活该合酶。"
+    }
+   }
+  ],
+  "note": {
+   "en": "First nitrogen enters here, in the mitochondrial matrix; 2 ATP are used. Regulatory step of the cycle.",
+   "zh": "第一个氮原子在线粒体基质中进入循环，消耗 2 ATP；是尿素循环的调控步骤。"
+  },
+  "ref": [
+   "Fig. 18-10",
+   "Fig. 18-11",
+   "Fig. 18-13"
+  ]
+ },
+ "CITRtm": {
+  "enzyme": {
+   "short": "Citrulline out",
+   "en": "Citrulline transport out of the mitochondrion",
+   "zh": "瓜氨酸转运出线粒体"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 6,
+  "kind": "transport",
+  "ref": [
+   "Fig. 18-10"
+  ]
+ },
+ "OCBTm": {
+  "enzyme": {
+   "short": "OTC",
+   "en": "Ornithine transcarbamoylase",
+   "zh": "鸟氨酸氨甲酰基转移酶"
+  },
+  "ec": "2.1.3.3",
+  "pathway": "aa_catabolism",
+  "stage": 6,
+  "regulation": [],
+  "ref": [
+   "Fig. 18-10"
+  ]
+ },
+ "ORNt3m": {
+  "enzyme": {
+   "short": "Ornithine in",
+   "en": "Ornithine transport into the mitochondrion",
+   "zh": "鸟氨酸转运进线粒体"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 6,
+  "kind": "transport",
+  "flip": true,
+  "ref": [
+   "Fig. 18-10"
+  ]
+ }
+}

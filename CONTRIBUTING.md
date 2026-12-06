@@ -1,0 +1,149 @@
+# 怎样往代谢网络里加内容
+
+这份说明给组员和组员的 agent 用。原则只有一条：**校验脚本说 OK 才算做完**。脚本会检查化学计量是否配平、教材图号是否存在、字段是否齐全、模块是否重叠，所以不需要别人再验收格式和配平。
+
+任务清单见 [docs/12-06 同学任务清单.md](docs/12-06%20同学任务清单.md)。
+
+## 1. 准备
+
+只需要 Python 3.9 以上，不用装任何包。
+
+```bash
+git clone https://github.com/siyuanj/biochem-metabolic-network.git
+```
+
+```bash
+python3 tools/build.py
+```
+
+```bash
+python3 tools/serve.py
+```
+
+然后用浏览器打开 <http://127.0.0.1:8765>。改完数据后重新运行 `python3 tools/build.py`，再刷新页面。
+
+## 2. 加一个通路模块（五步）
+
+仓库里的尿素循环是完整示范：[data/specs/urea_cycle.json](data/specs/urea_cycle.json)、[data/reactions/urea_cycle.json](data/reactions/urea_cycle.json)。照着做即可。
+
+### 第 1 步：写 spec
+
+在 `data/specs/` 下新建 `模块名.json`，写清楚有哪些反应、排成直线还是环。
+
+```json
+{
+ "module": "urea_cycle",
+ "name": "Urea cycle",
+ "model": "recon1",
+ "dx": 4400,
+ "dy": 3300,
+ "paths": [
+  {"layout": "cycle", "center": [1100, 900], "radius": 450, "start_angle": 180, "clockwise": true,
+   "reactions": ["OCBTm", "CITRtm", "ARGSS", "ARGSL", "ARGN", "ORNt3m"]},
+  {"layout": "line", "end_at": "cbp_m", "direction": "right", "reactions": ["CBPSam"]}
+ ],
+ "main": {"CBPSam": ["nh4_m", "cbp_m"]}
+}
+```
+
+- `model`：反应的化学计量、名称、分子式从这个模型里取。`recon1` 是人的模型，首次使用会自动下载。植物（叶绿体）用 `iRC1080`，乙醛酸循环用 `e_coli_core`。
+- `reactions` 里写 BiGG 反应编号，按通路顺序排。编号可以在 <http://bigg.ucsd.edu> 搜，任务清单里已经列出核对过的编号。
+- `layout`：`line` 是直线（`start`、`start_at` 或 `end_at` 三选一定位置，`direction` 取 right / left / up / down）；`cycle` 是环（给 `center`、`radius`）。拐弯就写两条 `line`，第二条用 `start_at` 接在第一条的末端代谢物上。
+- `main`：脚本会自动判断每个反应的主反应物和主产物。判断不了时它会报错并告诉你要补哪一个反应，按提示补 `"反应编号": ["主反应物", "主产物"]`。
+- 模型里没有的反应（例如模型把多步合并成一步，而教材分开讲），在 spec 的 `reactions` 和 `metabolites` 里自己定义，写法见 [tools/new_map.py](tools/new_map.py) 开头的说明。自己定义的反应同样要过配平检查。
+- `dx`、`dy`：模块在大图上的位置，用任务清单分配的值。模块内坐标保持在 x 0–2100、y 0–2400 之内。
+
+### 第 2 步：生成地图
+
+```bash
+python3 tools/new_map.py data/specs/urea_cycle.json --stage 6 --pathway aa_catabolism
+```
+
+`--stage` 是生长步骤编号（见 [data/stages.json](data/stages.json)），`--pathway` 是通路编号（见 [data/meta.json](data/meta.json) 的 `pathways`）。命令可以反复运行：地图会重新生成，已经填好的注释不会被覆盖。
+
+如果更想手工画图：在 [Escher Builder](https://escher.github.io) 里载入模型画好、导出 JSON，然后用 `python3 tools/import_escher.py 地图.json --module 模块名 --model .cache/models/recon1.json --stage N --pathway ID --dx X --dy Y` 导入，后面的步骤相同。
+
+### 第 3 步：填注释
+
+第 2 步会在 `data/reactions/模块名.json` 里为每个反应生成一条带 `"todo": true` 的空注释，在 `data/metabolites.json` 里为新代谢物生成空条目。把它们填好，并删掉 `"todo": true`。
+
+反应注释的字段：
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `enzyme.en` / `enzyme.zh` | 是 | 酶的英文名和中文名，用教材的叫法 |
+| `enzyme.short` | 否 | 图上显示的短名，例如 `PFK-1`；不填则显示英文全名 |
+| `ec` | 酶促反应必填 | EC 编号，例如 `2.7.1.11` |
+| `pathway` | 是 | 通路编号，决定颜色 |
+| `stage` | 是 | 在第几步“长出来” |
+| `key` | 否 | `true` 表示关键酶或调控点，图上带 ★ |
+| `kind` | 否 | 转运写 `"transport"`；写了之后不要求 `ec` 和 `ref` |
+| `flip` | 否 | `true` 表示反应式按反方向显示（模型写的方向和通路走向相反时用） |
+| `regulation` | 否 | 调控列表，每条有 `effector`、`effect`（`activate` / `inhibit`）、`mode`，可加双语 `note` |
+| `note` | 否 | 一两句双语说明：`{"en": "...", "zh": "..."}` |
+| `ref` | 酶促反应必填 | 教材出处，见下 |
+
+`mode` 只能取：`allosteric`（变构）、`covalent`（共价修饰）、`hormonal`（激素）、`transcriptional`（转录）、`product`（产物抑制）、`substrate`（底物）、`sequestration`（隔离）。
+
+`ref` 的写法只有这几种，脚本会核对图号在教材里是否存在：
+
+- `"Fig. 18-10"`、`"Table 14-2"`、`"Box 14-1"`：Lehninger 第 6 版的图、表、框
+- `"p. 892"` 或 `"p. 602-606"`：教材印刷页码
+- `"Slides: Ch18 第 12 页"`：课件
+- `"Reading: Fendt 2024"`：课程指定阅读材料
+
+代谢物条目的字段：`label`（图上的短名，如 `G6P`）、`en`、`zh`、`formula`（已自动填好，不要改）。ATP、NADH 这类到处出现的辅因子加 `"currency": true`。
+
+### 第 4 步：校验
+
+```bash
+python3 tools/build.py --require-complete urea_cycle
+```
+
+把模块名换成你自己的。最后一行是 `OK` 才算完成；有错误时每一行都会说明是哪个反应、哪个字段、怎么改。
+
+### 第 5 步：看一眼，然后提交
+
+运行 `python3 tools/serve.py`，在浏览器里切到“全图”，确认新模块出现、名称和箭头方向正常。然后新建分支、提交、发 Pull Request。GitHub 会自动再跑一次同样的校验，绿了就可以合并。
+
+每个模块只改这几个文件，互不冲突：`data/specs/模块名.json`、`data/maps/模块名.escher.json`、`data/reactions/模块名.json`，以及 `data/metabolites.json`、`data/meta.json` 里属于自己模块的条目。
+
+## 3. 补一个案例
+
+案例在 [data/cases.json](data/cases.json) 里，`warburg` 和 `g6pd_deficiency` 是写好的示范。把一条 `"status": "todo"` 的案例补全后改成 `"ready"`：
+
+- `effects.reactions`：受影响的反应，值为 `up`（加快）、`down`（减慢）或 `block`（受阻）
+- `effects.metabolites`：受影响的代谢物，值为 `up` 或 `down`
+- `steps`：一步步的解释，每步有双语 `text`、`focus`（这一步要看的反应和代谢物）和 `ref`
+- 案例用到的反应必须已经在图上；缺哪个通路，先等那个模块合并
+
+校验命令同上：`python3 tools/build.py`。
+
+## 4. 内容上的规矩
+
+脚本查不了内容对不对，所以请守住这几条：
+
+1. 反应、酶名、调控以 Lehninger 第 6 版和课件为准。教材没讲的调控不要写。
+2. 每条调控都要能在 `ref` 给出的图或页里找到。AI 起草的内容，请打开教材那一页核对后再提交。
+3. `ref` 里的页码是教材的印刷页码，等于 PDF 页码减 31（例如 PDF 第 619 页是印刷第 588 页）。图号是否存在可以在 [data/textbook_figures.json](data/textbook_figures.json) 里查。教材本身不进仓库。
+4. 自己推断出来、教材没有直接写的结论，在 `note` 里写明“推断”。
+
+## 5. AI 使用记录
+
+作业要求详细说明 AI 的使用情况。每位组员在 `docs/ai-log/` 下维护一个自己的文件（例如 `docs/ai-log/zhangsan.md`），每完成一个任务追加一段：用了什么工具和模型、关键提示词、AI 做了什么、自己核对和修改了什么。格式见 [docs/ai-log/README.md](docs/ai-log/README.md)。
+
+## 6. 交给 agent 的提示词
+
+把下面这段连同任务清单里对应的任务一起发给 agent：
+
+```text
+请阅读仓库根目录的 CONTRIBUTING.md 和 docs/12-06 同学任务清单.md，完成其中的任务「<任务名>」。
+要求：
+1. 仿照 data/specs/urea_cycle.json 写 spec，用 tools/new_map.py 生成模块，位置和编号用任务清单给定的值。
+2. 填写 data/reactions/<模块>.json 和 data/metabolites.json 中新增的条目。酶名、调控和出处以 Lehninger 第 6 版为准，
+   每条调控都要有教材图号或页码；教材没有讲的不要写。
+3. 反复运行 python3 tools/build.py --require-complete <模块>，直到最后一行是 OK。
+4. 不要修改其他模块的文件，不要修改 tools/ 和 web/。
+5. 把本次用到的提示词和你做的事情，追加到 docs/ai-log/<我的名字>.md。
+完成后告诉我：新增了哪些反应、哪些调控分别出自教材哪张图、还有哪些地方你不确定。
+```

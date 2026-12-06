@@ -1,0 +1,428 @@
+[
+ {
+  "id": "warburg",
+  "status": "ready",
+  "kind": "disease",
+  "title": {
+   "zh": "Warburg 效应：肿瘤的有氧糖酵解",
+   "en": "The Warburg effect: aerobic glycolysis in tumors"
+  },
+  "summary": {
+   "zh": "许多肿瘤摄取葡萄糖和进行糖酵解的速度约为正常组织的 10 倍，丙酮酸主要变成乳酸排出，而不是进入线粒体氧化。",
+   "en": "In many tumors glucose uptake and glycolysis run about 10 times faster than in normal tissue; pyruvate is mostly converted to lactate and exported instead of being oxidized in mitochondria."
+  },
+  "effects": {
+   "reactions": {
+    "GLCt1": "up",
+    "HEX1": "up",
+    "PGI": "up",
+    "PFK": "up",
+    "FBA": "up",
+    "TPI": "up",
+    "GAPD": "up",
+    "PGK": "up",
+    "PGM": "up",
+    "ENO": "up",
+    "LDH_L": "up",
+    "L_LACt2r": "up",
+    "PYK": "down",
+    "PDHm": "down",
+    "PYRt2m": "down",
+    "G6PDH2r": "up",
+    "PGL": "up",
+    "GND": "up"
+   },
+   "metabolites": {
+    "lac__L": "up",
+    "r5p": "up",
+    "accoa": "down"
+   }
+  },
+  "steps": [
+   {
+    "text": {
+     "zh": "肿瘤细胞大量合成 GLUT1、GLUT3 和糖酵解酶（受 HIF-1 诱导），葡萄糖摄取与糖酵解大幅加快。",
+     "en": "Tumor cells make much more GLUT1, GLUT3 and glycolytic enzymes (induced by HIF-1), so glucose uptake and glycolysis speed up greatly."
+    },
+    "focus": {
+     "reactions": [
+      "GLCt1",
+      "HEX1",
+      "PFK"
+     ],
+     "metabolites": [
+      "glc__D"
+     ]
+    },
+    "ref": [
+     "Box 14-1"
+    ]
+   },
+   {
+    "text": {
+     "zh": "丙酮酸被乳酸脱氢酶还原成乳酸并排出细胞，同时再生 NAD⁺；每个葡萄糖只得到 2 ATP，所以必须消耗更多葡萄糖。",
+     "en": "Pyruvate is reduced to lactate by lactate dehydrogenase and exported, regenerating NAD⁺; only 2 ATP are gained per glucose, so far more glucose must be consumed."
+    },
+    "focus": {
+     "reactions": [
+      "LDH_L",
+      "L_LACt2r"
+     ],
+     "metabolites": [
+      "pyr",
+      "lac__L"
+     ]
+    },
+    "ref": [
+     "Box 14-1"
+    ]
+   },
+   {
+    "text": {
+     "zh": "低氧时 HIF-1 诱导 PDH 激酶，使丙酮酸脱氢酶复合体磷酸化失活，进入三羧酸循环的丙酮酸减少。",
+     "en": "Under hypoxia HIF-1 induces PDH kinase, which phosphorylates and inactivates the pyruvate dehydrogenase complex, so less pyruvate enters the citric acid cycle."
+    },
+    "focus": {
+     "reactions": [
+      "PDHm",
+      "PYRt2m"
+     ],
+     "metabolites": [
+      "accoa"
+     ]
+    },
+    "ref": [
+     "p. 761"
+    ]
+   },
+   {
+    "text": {
+     "zh": "肿瘤表达低活性的丙酮酸激酶 M2（PKM2），糖酵解中间物得以分流到磷酸戊糖途径等合成通路，提供 NADPH 和核糖-5-磷酸。",
+     "en": "Tumors express the low-activity pyruvate kinase M2 (PKM2), which lets glycolytic intermediates flow into biosynthetic branches such as the pentose phosphate pathway, supplying NADPH and ribose 5-phosphate."
+    },
+    "focus": {
+     "reactions": [
+      "PYK",
+      "G6PDH2r",
+      "GND"
+     ],
+     "metabolites": [
+      "r5p"
+     ]
+    },
+    "ref": [
+     "Reading: Anastasiou et al. 2012, Nat Chem Biol (PKM2 and cancer)"
+    ]
+   },
+   {
+    "text": {
+     "zh": "应用：己糖激酶抑制剂（2-脱氧葡萄糖、氯尼达明、3-溴丙酮酸）可作为化疗思路；FDG-PET 利用肿瘤高摄取葡萄糖来成像。",
+     "en": "Applications: hexokinase inhibitors (2-deoxyglucose, lonidamine, 3-bromopyruvate) are candidate chemotherapies; FDG-PET images tumors through their high glucose uptake."
+    },
+    "focus": {
+     "reactions": [
+      "HEX1"
+     ],
+     "metabolites": []
+    },
+    "ref": [
+     "Box 14-1"
+    ]
+   }
+  ],
+  "ref": [
+   "Box 14-1",
+   "p. 761",
+   "Reading: Fendt 2024, Cell (100 years of the Warburg effect)",
+   "Reading: Anastasiou et al. 2012, Nat Chem Biol (PKM2 and cancer)"
+  ]
+ },
+ {
+  "id": "g6pd_deficiency",
+  "status": "ready",
+  "kind": "enzyme_deficiency",
+  "title": {
+   "zh": "蚕豆病：葡萄糖-6-磷酸脱氢酶缺陷",
+   "en": "Favism: glucose 6-phosphate dehydrogenase deficiency"
+  },
+  "summary": {
+   "zh": "G6PD 缺陷使磷酸戊糖途径的氧化阶段受阻，NADPH 不足，红细胞抵抗氧化损伤的能力下降。",
+   "en": "G6PD deficiency blocks the oxidative phase of the pentose phosphate pathway; NADPH falls short and red blood cells lose protection against oxidative damage."
+  },
+  "effects": {
+   "reactions": {
+    "G6PDH2r": "block",
+    "PGL": "down",
+    "GND": "down",
+    "TKT1": "up",
+    "TALA": "up",
+    "TKT2": "up"
+   },
+   "metabolites": {
+    "nadph": "down",
+    "6pgl": "down",
+    "6pgc": "down",
+    "g6p": "up"
+   }
+  },
+  "steps": [
+   {
+    "text": {
+     "zh": "葡萄糖-6-磷酸脱氢酶催化磷酸戊糖途径第一步，缺陷时氧化阶段受阻。",
+     "en": "Glucose 6-phosphate dehydrogenase catalyzes the first step of the pentose phosphate pathway; when it is deficient the oxidative phase is blocked."
+    },
+    "focus": {
+     "reactions": [
+      "G6PDH2r",
+      "PGL",
+      "GND"
+     ],
+     "metabolites": [
+      "g6p"
+     ]
+    },
+    "ref": [
+     "Box 14-4",
+     "Fig. 14-22"
+    ]
+   },
+   {
+    "text": {
+     "zh": "NADPH 生成减少。红细胞靠 NADPH 维持谷胱甘肽的还原态来清除 H₂O₂，NADPH 不足时容易受氧化损伤。",
+     "en": "Less NADPH is made. Red blood cells need NADPH to keep glutathione reduced and remove H₂O₂, so they become vulnerable to oxidative damage."
+    },
+    "focus": {
+     "reactions": [
+      "G6PDH2r",
+      "GND"
+     ],
+     "metabolites": [
+      "nadph"
+     ]
+    },
+    "ref": [
+     "Box 14-4"
+    ]
+   },
+   {
+    "text": {
+     "zh": "多数患者平时无症状；吃蚕豆（含蚕豆嘧啶）、服伯氨喹或磺胺类药物造成强氧化压力时，红细胞裂解。这种缺陷同时带来对疟疾的抵抗力。",
+     "en": "Most carriers have no symptoms; strong oxidative stress from fava beans (divicine), primaquine or sulfa drugs causes red cells to lyse. The deficiency also confers resistance to malaria."
+    },
+    "focus": {
+     "reactions": [
+      "G6PDH2r"
+     ],
+     "metabolites": []
+    },
+    "ref": [
+     "Box 14-4"
+    ]
+   },
+   {
+    "text": {
+     "zh": "非氧化阶段的反应是可逆的，因此核糖-5-磷酸仍可由 F6P 和甘油醛-3-磷酸生成：缺的是 NADPH，不是核糖。（由反应可逆性推出，非教材原文。）",
+     "en": "The nonoxidative reactions are reversible, so ribose 5-phosphate can still be formed from F6P and glyceraldehyde 3-phosphate: what is missing is NADPH, not ribose. (Inferred from reversibility, not a statement in the textbook.)"
+    },
+    "focus": {
+     "reactions": [
+      "TKT1",
+      "TALA",
+      "TKT2"
+     ],
+     "metabolites": [
+      "r5p",
+      "f6p",
+      "g3p"
+     ]
+    },
+    "ref": [
+     "Fig. 14-23"
+    ]
+   }
+  ],
+  "ref": [
+   "Box 14-4",
+   "Fig. 14-22",
+   "Fig. 14-23"
+  ]
+ },
+ {
+  "id": "fed_fasting",
+  "status": "todo",
+  "kind": "physiology",
+  "title": {
+   "zh": "饱食 → 空腹 → 长期饥饿",
+   "en": "Fed → fasting → prolonged starvation"
+  },
+  "summary": {
+   "zh": "待补充。",
+   "en": "To be written."
+  },
+  "effects": {
+   "reactions": {},
+   "metabolites": {}
+  },
+  "steps": [],
+  "ref": [
+   "Fig. 23-25",
+   "Fig. 23-29",
+   "Fig. 23-30",
+   "Slides: Ch23 p.38-46"
+  ]
+ },
+ {
+  "id": "diabetes",
+  "status": "todo",
+  "kind": "disease",
+  "title": {
+   "zh": "未控制的糖尿病与酮症酸中毒",
+   "en": "Uncontrolled diabetes and ketoacidosis"
+  },
+  "summary": {
+   "zh": "待补充。",
+   "en": "To be written."
+  },
+  "effects": {
+   "reactions": {},
+   "metabolites": {}
+  },
+  "steps": [],
+  "ref": [
+   "Fig. 23-30",
+   "Slides: Ch23 p.45-54"
+  ]
+ },
+ {
+  "id": "statins",
+  "status": "todo",
+  "kind": "drug",
+  "title": {
+   "zh": "他汀：抑制 HMG-CoA 还原酶",
+   "en": "Statins: inhibition of HMG-CoA reductase"
+  },
+  "summary": {
+   "zh": "待补充。",
+   "en": "To be written."
+  },
+  "effects": {
+   "reactions": {},
+   "metabolites": {}
+  },
+  "steps": [],
+  "ref": [
+   "Box 21-3",
+   "Fig. 21-43",
+   "Reading: The origin of the statins"
+  ]
+ },
+ {
+  "id": "ampk",
+  "status": "todo",
+  "kind": "signal",
+  "title": {
+   "zh": "AMPK 与脂联素",
+   "en": "AMPK and adiponectin"
+  },
+  "summary": {
+   "zh": "待补充。",
+   "en": "To be written."
+  },
+  "effects": {
+   "reactions": {},
+   "metabolites": {}
+  },
+  "steps": [],
+  "ref": [
+   "Fig. 23-38",
+   "Slides: Ch23 p.17-22"
+  ]
+ },
+ {
+  "id": "etc_inhibitors",
+  "status": "todo",
+  "kind": "drug",
+  "title": {
+   "zh": "呼吸链抑制剂与解偶联",
+   "en": "Respiratory chain inhibitors and uncoupling"
+  },
+  "summary": {
+   "zh": "待补充。",
+   "en": "To be written."
+  },
+  "effects": {
+   "reactions": {},
+   "metabolites": {}
+  },
+  "steps": [],
+  "ref": [
+   "Fig. 19-16",
+   "Slides: Summary-I p.38",
+   "Slides: Ch23 p.23"
+  ]
+ },
+ {
+  "id": "fructose",
+  "status": "todo",
+  "kind": "diet",
+  "title": {
+   "zh": "高果糖：绕过 PFK-1",
+   "en": "High fructose intake: bypassing PFK-1"
+  },
+  "summary": {
+   "zh": "待补充。",
+   "en": "To be written."
+  },
+  "effects": {
+   "reactions": {},
+   "metabolites": {}
+  },
+  "steps": [],
+  "ref": [
+   "Reading: High-fructose corn syrup enhances intestinal tumor growth in mice"
+  ]
+ },
+ {
+  "id": "inborn_errors",
+  "status": "todo",
+  "kind": "enzyme_deficiency",
+  "title": {
+   "zh": "遗传病一组：单个酶缺陷",
+   "en": "Inborn errors: single enzyme defects"
+  },
+  "summary": {
+   "zh": "待补充。",
+   "en": "To be written."
+  },
+  "effects": {
+   "reactions": {},
+   "metabolites": {}
+  },
+  "steps": [],
+  "ref": [
+   "Table 18-2"
+  ]
+ },
+ {
+  "id": "chemotherapy",
+  "status": "todo",
+  "kind": "drug",
+  "title": {
+   "zh": "化疗药靶点：dTMP 合成",
+   "en": "Chemotherapy targets: dTMP synthesis"
+  },
+  "summary": {
+   "zh": "待补充。",
+   "en": "To be written."
+  },
+  "effects": {
+   "reactions": {},
+   "metabolites": {}
+  },
+  "steps": [],
+  "ref": [
+   "Fig. 22-46",
+   "Fig. 22-52"
+  ]
+ }
+]

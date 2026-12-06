@@ -1,0 +1,543 @@
+[
+ {
+  "id": 0,
+  "act": "prologue",
+  "chapters": [
+   "Ch13"
+  ],
+  "title": {
+   "zh": "先立规矩：能量与电子的货币",
+   "en": "Ground rules: the currencies of energy and electrons"
+  },
+  "need": {
+   "zh": "细胞里的反应靠什么驱动，又靠什么记账？",
+   "en": "What drives reactions in the cell, and how is the bookkeeping done?"
+  },
+  "adds": {
+   "zh": "ATP 是能量货币；NADH 和 FADH₂ 把电子送去产能；NADPH 为合成提供还原力；辅酶 A 携带酰基。",
+   "en": "ATP is the energy currency; NADH and FADH₂ deliver electrons for energy production; NADPH supplies reducing power for biosynthesis; coenzyme A carries acyl groups."
+  },
+  "connects": {
+   "zh": "这些分子几乎出现在后面每一步，图上画成反应旁的小圆点。",
+   "en": "These molecules appear in almost every later step; on the map they are the small circles beside reactions."
+  },
+  "conflict": {
+   "zh": "ΔG 为正的反应不会自发进行。",
+   "en": "Reactions with a positive ΔG do not proceed on their own."
+  },
+  "resolution": {
+   "zh": "把它们与 ATP 水解等放能反应偶联。",
+   "en": "Couple them to exergonic reactions such as ATP hydrolysis."
+  },
+  "hubs": [],
+  "ref": [
+   "Fig. 13-8",
+   "Fig. 13-24",
+   "p. 532-537"
+  ]
+ },
+ {
+  "id": 1,
+  "act": "catabolism",
+  "chapters": [
+   "Ch14"
+  ],
+  "title": {
+   "zh": "没有氧气也要 ATP：糖酵解与发酵",
+   "en": "ATP without oxygen: glycolysis and fermentation"
+  },
+  "need": {
+   "zh": "没有氧气，也要从葡萄糖拿到 ATP。",
+   "en": "Get ATP from glucose even when there is no oxygen."
+  },
+  "adds": {
+   "zh": "糖酵解 10 步：1 葡萄糖 → 2 丙酮酸，净得 2 ATP 和 2 NADH；乳酸发酵。",
+   "en": "Ten steps of glycolysis: 1 glucose → 2 pyruvate, with a net gain of 2 ATP and 2 NADH; lactate fermentation."
+  },
+  "connects": {
+   "zh": "起点是葡萄糖；终点丙酮酸是后面多条通路的岔口。",
+   "en": "It starts from glucose; its end product pyruvate is a branch point for many later pathways."
+  },
+  "conflict": {
+   "zh": "甘油醛-3-磷酸脱氢酶不断消耗 NAD⁺，NAD⁺ 用完糖酵解就停。",
+   "en": "Glyceraldehyde 3-phosphate dehydrogenase keeps consuming NAD⁺; once NAD⁺ runs out, glycolysis stops."
+  },
+  "resolution": {
+   "zh": "乳酸脱氢酶让丙酮酸接收电子，再生 NAD⁺。三个不可逆步骤（己糖激酶、PFK-1、丙酮酸激酶）是调控点，其中 PFK-1 最关键。",
+   "en": "Lactate dehydrogenase passes the electrons to pyruvate and regenerates NAD⁺. The three irreversible steps (hexokinase, PFK-1, pyruvate kinase) are the control points, PFK-1 being the most important."
+  },
+  "hubs": [
+   "glc__D",
+   "pyr"
+  ],
+  "ref": [
+   "Fig. 14-2",
+   "Fig. 15-16",
+   "Fig. 15-21"
+  ]
+ },
+ {
+  "id": 2,
+  "act": "catabolism",
+  "chapters": [
+   "Ch14"
+  ],
+  "title": {
+   "zh": "要还原力和核糖：磷酸戊糖途径",
+   "en": "Reducing power and ribose: the pentose phosphate pathway"
+  },
+  "need": {
+   "zh": "合成需要还原力（NADPH），造核苷酸需要核糖。",
+   "en": "Biosynthesis needs reducing power (NADPH), and nucleotides need ribose."
+  },
+  "adds": {
+   "zh": "氧化阶段：G6P → 核酮糖-5-磷酸，产生 2 NADPH 并放出 CO₂；非氧化阶段：转酮酶与转醛酶重排碳骨架。",
+   "en": "Oxidative phase: G6P → ribulose 5-phosphate, giving 2 NADPH and releasing CO₂; nonoxidative phase: transketolase and transaldolase rearrange the carbon skeletons."
+  },
+  "connects": {
+   "zh": "从 G6P 分出，经 F6P 和甘油醛-3-磷酸回到糖酵解。",
+   "en": "It branches from G6P and returns to glycolysis through F6P and glyceraldehyde 3-phosphate."
+  },
+  "conflict": {
+   "zh": "G6P 该走糖酵解，还是走磷酸戊糖途径？",
+   "en": "Should G6P go into glycolysis or into the pentose phosphate pathway?"
+  },
+  "resolution": {
+   "zh": "NADPH 抑制葡萄糖-6-磷酸脱氢酶：还原力够用时，G6P 留给糖酵解。",
+   "en": "NADPH inhibits glucose 6-phosphate dehydrogenase: when reducing power is sufficient, G6P is left for glycolysis."
+  },
+  "hubs": [
+   "g6p",
+   "f6p",
+   "g3p"
+  ],
+  "ref": [
+   "Fig. 14-21",
+   "Fig. 14-22",
+   "Fig. 14-23",
+   "Fig. 14-28"
+  ]
+ },
+ {
+  "id": 3,
+  "act": "catabolism",
+  "chapters": [
+   "Ch16"
+  ],
+  "title": {
+   "zh": "把丙酮酸烧尽：丙酮酸脱氢酶与三羧酸循环",
+   "en": "Burning pyruvate completely: PDH and the citric acid cycle"
+  },
+  "need": {
+   "zh": "糖酵解只取出葡萄糖的一小部分能量，要把丙酮酸彻底氧化。",
+   "en": "Glycolysis releases only a small part of the energy of glucose; pyruvate must be oxidized completely."
+  },
+  "adds": {
+   "zh": "丙酮酸进入线粒体；PDH 复合体生成乙酰辅酶 A；三羧酸循环每转一圈放出 2 CO₂，得到 3 NADH、1 FADH₂ 和 1 GTP。",
+   "en": "Pyruvate enters the mitochondrion; the PDH complex makes acetyl-CoA; each turn of the citric acid cycle releases 2 CO₂ and yields 3 NADH, 1 FADH₂ and 1 GTP."
+  },
+  "connects": {
+   "zh": "丙酮酸 → 乙酰辅酶 A → 与草酰乙酸缩合成柠檬酸。循环的中间物同时是合成的前体。",
+   "en": "Pyruvate → acetyl-CoA → condensation with oxaloacetate to citrate. The cycle intermediates are also precursors for biosynthesis."
+  },
+  "conflict": {
+   "zh": "中间物被抽去做合成，循环就转不动；能量已经够了还继续烧，则是浪费。",
+   "en": "If intermediates are drawn off for biosynthesis the cycle stalls; and burning fuel when energy is already sufficient is wasteful."
+  },
+  "resolution": {
+   "zh": "回补反应补充草酰乙酸。PDH、柠檬酸合酶、异柠檬酸脱氢酶、α-酮戊二酸脱氢酶受 ATP、NADH、乙酰辅酶 A 等抑制，受 ADP、Ca²⁺ 激活。",
+   "en": "Anaplerotic reactions replenish oxaloacetate. PDH, citrate synthase, isocitrate dehydrogenase and α-ketoglutarate dehydrogenase are inhibited by ATP, NADH, acetyl-CoA and related signals, and activated by ADP and Ca²⁺."
+  },
+  "hubs": [
+   "pyr",
+   "accoa",
+   "oaa"
+  ],
+  "ref": [
+   "Fig. 16-2",
+   "Fig. 16-7",
+   "Fig. 16-19",
+   "Table 16-2"
+  ]
+ },
+ {
+  "id": 4,
+  "act": "catabolism",
+  "chapters": [
+   "Ch19"
+  ],
+  "title": {
+   "zh": "把电子换成 ATP：呼吸链与 ATP 合酶",
+   "en": "Turning electrons into ATP: the respiratory chain and ATP synthase"
+  },
+  "need": {
+   "zh": "NADH 和 FADH₂ 携带的电子要换成 ATP。",
+   "en": "The electrons carried by NADH and FADH₂ must be converted into ATP."
+  },
+  "adds": {
+   "zh": "呼吸链复合体 I–IV 把电子传给 O₂ 并泵出质子；ATP 合酶利用质子梯度合成 ATP。目前图上已有苹果酸–天冬氨酸穿梭，呼吸链本身待补充。",
+   "en": "Complexes I–IV pass electrons to O₂ and pump protons; ATP synthase uses the proton gradient to make ATP. The malate–aspartate shuttle is already on the map; the respiratory chain itself is still to be added."
+  },
+  "connects": {
+   "zh": "线粒体基质中的 NADH 直接进入呼吸链；琥珀酸脱氢酶本身就是复合体 II。",
+   "en": "Matrix NADH feeds the chain directly; succinate dehydrogenase is itself Complex II."
+  },
+  "conflict": {
+   "zh": "糖酵解产生的胞质 NADH 穿不过线粒体内膜。",
+   "en": "Cytosolic NADH from glycolysis cannot cross the inner mitochondrial membrane."
+  },
+  "resolution": {
+   "zh": "苹果酸–天冬氨酸穿梭和甘油-3-磷酸穿梭把电子带进线粒体。呼吸速率由 ADP 的供应控制。",
+   "en": "The malate–aspartate and glycerol 3-phosphate shuttles carry the electrons in. The rate of respiration is controlled by the supply of ADP."
+  },
+  "hubs": [
+   "mal__L",
+   "oaa",
+   "asp__L"
+  ],
+  "ref": [
+   "Fig. 19-16",
+   "Fig. 19-19",
+   "Fig. 19-31",
+   "Fig. 19-32",
+   "Fig. 19-35"
+  ]
+ },
+ {
+  "id": 5,
+  "act": "catabolism",
+  "chapters": [
+   "Ch17"
+  ],
+  "title": {
+   "zh": "换一种燃料：脂肪酸氧化与酮体",
+   "en": "Another fuel: fatty acid oxidation and ketone bodies"
+  },
+  "need": {
+   "zh": "脂肪储能比糖密得多，细胞要能烧脂肪。",
+   "en": "Fat stores far more energy per gram than carbohydrate; cells must be able to burn it."
+  },
+  "adds": {
+   "zh": "脂肪酸活化成脂酰辅酶 A，经肉碱转运进线粒体；β-氧化每一轮切下一个乙酰辅酶 A；肝生成酮体。",
+   "en": "Fatty acids are activated to acyl-CoA and carried into mitochondria by carnitine; each round of β-oxidation removes one acetyl-CoA; the liver makes ketone bodies."
+  },
+  "connects": {
+   "zh": "产物乙酰辅酶 A、NADH、FADH₂ 直接接入三羧酸循环和呼吸链。",
+   "en": "The products acetyl-CoA, NADH and FADH₂ feed straight into the citric acid cycle and the respiratory chain."
+  },
+  "conflict": {
+   "zh": "饥饿时草酰乙酸被抽去糖异生，乙酰辅酶 A 进不了循环。",
+   "en": "During fasting oxaloacetate is drawn off for gluconeogenesis, so acetyl-CoA cannot enter the cycle."
+  },
+  "resolution": {
+   "zh": "肝把多余的乙酰辅酶 A 转成酮体输出给其他组织。入口处的肉碱酰基转移酶 I 是调控点。",
+   "en": "The liver converts the excess acetyl-CoA into ketone bodies for export. Carnitine acyltransferase I at the entry is the control point."
+  },
+  "hubs": [
+   "accoa"
+  ],
+  "ref": [
+   "Fig. 17-6",
+   "Fig. 17-8",
+   "Fig. 17-13",
+   "Fig. 17-21"
+  ]
+ },
+ {
+  "id": 6,
+  "act": "catabolism",
+  "chapters": [
+   "Ch18"
+  ],
+  "title": {
+   "zh": "蛋白质也能烧，但氮有毒：氨基酸分解与尿素循环",
+   "en": "Protein can be burned too, but nitrogen is toxic: amino acid catabolism and the urea cycle"
+  },
+  "need": {
+   "zh": "氨基酸也是燃料，但脱下来的氨对动物有毒。",
+   "en": "Amino acids are also fuel, but the ammonia removed from them is toxic to animals."
+  },
+  "adds": {
+   "zh": "转氨把氨基集中到谷氨酸；谷氨酰胺和丙氨酸把氨运到肝；尿素循环把氨变成尿素；碳骨架进入三羧酸循环或生成乙酰辅酶 A。",
+   "en": "Transamination collects amino groups in glutamate; glutamine and alanine carry ammonia to the liver; the urea cycle converts it to urea; the carbon skeletons enter the citric acid cycle or give acetyl-CoA."
+  },
+  "connects": {
+   "zh": "经谷氨酸/α-酮戊二酸、天冬氨酸/草酰乙酸和延胡索酸与三羧酸循环相连。",
+   "en": "Linked to the citric acid cycle through glutamate/α-ketoglutarate, aspartate/oxaloacetate and fumarate."
+  },
+  "conflict": {
+   "zh": "氨必须及时清除，而尿素循环消耗 ATP。",
+   "en": "Ammonia must be removed promptly, yet the urea cycle consumes ATP."
+  },
+  "resolution": {
+   "zh": "N-乙酰谷氨酸激活氨甲酰磷酸合成酶 I；长期调节靠酶量的变化。",
+   "en": "N-acetylglutamate activates carbamoyl phosphate synthetase I; long-term control is through enzyme amounts."
+  },
+  "hubs": [
+   "glu__L",
+   "akg",
+   "asp__L",
+   "oaa",
+   "fum"
+  ],
+  "ref": [
+   "Fig. 18-2",
+   "Fig. 18-10",
+   "Fig. 18-12",
+   "Fig. 18-13",
+   "Fig. 18-15"
+  ]
+ },
+ {
+  "id": 7,
+  "act": "anabolism",
+  "chapters": [
+   "Ch19",
+   "Ch20"
+  ],
+  "title": {
+   "zh": "碳和能量最初从哪来：光合磷酸化与 Calvin 循环",
+   "en": "Where carbon and energy first come from: photophosphorylation and the Calvin cycle"
+  },
+  "need": {
+   "zh": "前面烧掉的糖，最初是谁造出来的？",
+   "en": "Who made the sugar that the earlier steps burned?"
+  },
+  "adds": {
+   "zh": "光反应同时产生 ATP 和 NADPH；Calvin 循环用它们把 CO₂ 固定成丙糖磷酸。",
+   "en": "The light reactions produce both ATP and NADPH; the Calvin cycle uses them to fix CO₂ into triose phosphates."
+  },
+  "connects": {
+   "zh": "丙糖磷酸与糖酵解、糖异生共用中间物。",
+   "en": "The triose phosphates are shared with glycolysis and gluconeogenesis."
+  },
+  "conflict": {
+   "zh": "Calvin 循环与磷酸戊糖途径、糖酵解共用酶和中间物，同时开会空转。",
+   "en": "The Calvin cycle shares enzymes and intermediates with the pentose phosphate pathway and glycolysis; running both would be futile."
+  },
+  "resolution": {
+   "zh": "光通过还原酶上的二硫键等方式激活 Calvin 循环的酶，暗处则关闭。",
+   "en": "Light activates Calvin cycle enzymes, for example by reducing disulfide bonds; in the dark they are switched off."
+  },
+  "hubs": [
+   "g3p",
+   "dhap"
+  ],
+  "ref": [
+   "Fig. 20-4",
+   "Fig. 20-19",
+   "Fig. 19-66"
+  ]
+ },
+ {
+  "id": 8,
+  "act": "anabolism",
+  "chapters": [
+   "Ch14",
+   "Ch15"
+  ],
+  "title": {
+   "zh": "饿了要造糖：糖异生",
+   "en": "Making glucose when fasting: gluconeogenesis"
+  },
+  "need": {
+   "zh": "脑和红细胞依赖葡萄糖，饥饿时必须自己造。",
+   "en": "The brain and red blood cells depend on glucose; during fasting it must be made."
+  },
+  "adds": {
+   "zh": "从丙酮酸、乳酸、甘油和生糖氨基酸合成葡萄糖；用四个旁路酶绕过糖酵解的三个不可逆步骤。",
+   "en": "Glucose is made from pyruvate, lactate, glycerol and glucogenic amino acids; four bypass enzymes get around the three irreversible steps of glycolysis."
+  },
+  "connects": {
+   "zh": "与糖酵解共用七个可逆步骤；经草酰乙酸与三羧酸循环相连。",
+   "en": "It shares seven reversible steps with glycolysis and is linked to the citric acid cycle through oxaloacetate."
+  },
+  "conflict": {
+   "zh": "糖酵解和糖异生同时进行，只会白白消耗 ATP（无效循环）。",
+   "en": "If glycolysis and gluconeogenesis ran together they would only waste ATP (a futile cycle)."
+  },
+  "resolution": {
+   "zh": "果糖-2,6-二磷酸激活 PFK-1、抑制 FBPase-1，使两条通路互逆调控；胰高血糖素降低它的水平。动物不能由乙酰辅酶 A 净合成葡萄糖。",
+   "en": "Fructose 2,6-bisphosphate activates PFK-1 and inhibits FBPase-1, so the two pathways are regulated reciprocally; glucagon lowers its level. Animals cannot make net glucose from acetyl-CoA."
+  },
+  "hubs": [
+   "pyr",
+   "oaa",
+   "pep",
+   "g6p"
+  ],
+  "ref": [
+   "Fig. 14-17",
+   "Table 14-3",
+   "Fig. 15-18",
+   "Fig. 15-19"
+  ]
+ },
+ {
+  "id": 9,
+  "act": "anabolism",
+  "chapters": [
+   "Ch15"
+  ],
+  "title": {
+   "zh": "存糖与取糖：糖原",
+   "en": "Storing and retrieving glucose: glycogen"
+  },
+  "need": {
+   "zh": "吃饱时把葡萄糖存起来，需要时再取出来。",
+   "en": "Store glucose after a meal and release it when needed."
+  },
+  "adds": {
+   "zh": "糖原合酶延长糖原链；糖原磷酸化酶把它分解成葡萄糖-1-磷酸。",
+   "en": "Glycogen synthase extends the glycogen chain; glycogen phosphorylase breaks it down to glucose 1-phosphate."
+  },
+  "connects": {
+   "zh": "两个方向都经过 G6P。",
+   "en": "Both directions pass through G6P."
+  },
+  "conflict": {
+   "zh": "合成和分解同时进行就是空转。",
+   "en": "Synthesis and breakdown at the same time would be futile."
+  },
+  "resolution": {
+   "zh": "胰高血糖素和肾上腺素经磷酸化激活磷酸化酶、抑制合酶；胰岛素作用相反。",
+   "en": "Glucagon and epinephrine activate phosphorylase and inhibit synthase through phosphorylation; insulin does the opposite."
+  },
+  "hubs": [
+   "g6p"
+  ],
+  "ref": [
+   "Fig. 15-32",
+   "Fig. 15-36",
+   "Fig. 15-39",
+   "Fig. 15-44"
+  ]
+ },
+ {
+  "id": 10,
+  "act": "anabolism",
+  "chapters": [
+   "Ch21"
+  ],
+  "title": {
+   "zh": "存得更密：脂质合成",
+   "en": "Denser storage: lipid biosynthesis"
+  },
+  "need": {
+   "zh": "糖原存不了多少，多余的碳要转成脂肪。",
+   "en": "Glycogen stores are limited; surplus carbon is converted to fat."
+  },
+  "adds": {
+   "zh": "乙酰辅酶 A 羧化酶生成丙二酸单酰辅酶 A；脂肪酸合酶合成软脂酸；另有三酰甘油、胆固醇合成与脂蛋白转运。",
+   "en": "Acetyl-CoA carboxylase makes malonyl-CoA; fatty acid synthase builds palmitate; plus triacylglycerol and cholesterol synthesis and lipoprotein transport."
+  },
+  "connects": {
+   "zh": "柠檬酸把乙酰辅酶 A 从线粒体运到胞质；NADPH 来自磷酸戊糖途径和苹果酸酶。",
+   "en": "Citrate carries acetyl-CoA from the mitochondrion to the cytosol; NADPH comes from the pentose phosphate pathway and malic enzyme."
+  },
+  "conflict": {
+   "zh": "一边合成脂肪酸、一边氧化脂肪酸，就是空转。",
+   "en": "Making fatty acids while oxidizing them would be futile."
+  },
+  "resolution": {
+   "zh": "两条通路分处胞质和线粒体；丙二酸单酰辅酶 A 抑制肉碱酰基转移酶 I；乙酰辅酶 A 羧化酶受柠檬酸激活、受软脂酰辅酶 A 和磷酸化抑制。胆固醇合成的调控点是 HMG-CoA 还原酶。",
+   "en": "The two pathways are in different compartments; malonyl-CoA inhibits carnitine acyltransferase I; acetyl-CoA carboxylase is activated by citrate and inhibited by palmitoyl-CoA and by phosphorylation. Cholesterol synthesis is controlled at HMG-CoA reductase."
+  },
+  "hubs": [
+   "accoa",
+   "cit"
+  ],
+  "ref": [
+   "Fig. 21-4",
+   "Fig. 21-10",
+   "Fig. 21-11",
+   "Fig. 17-13",
+   "Fig. 21-43"
+  ]
+ },
+ {
+  "id": 11,
+  "act": "anabolism",
+  "chapters": [
+   "Ch22"
+  ],
+  "title": {
+   "zh": "要生长和复制：氨基酸与核苷酸合成",
+   "en": "Growth and replication: amino acid and nucleotide biosynthesis"
+  },
+  "need": {
+   "zh": "细胞要造蛋白质和核酸，需要氨基酸和核苷酸。",
+   "en": "To make proteins and nucleic acids the cell needs amino acids and nucleotides."
+  },
+  "adds": {
+   "zh": "固氮与氨的同化；氨基酸合成；嘌呤和嘧啶的从头合成；核糖核苷酸还原酶生成脱氧核苷酸；dTMP 合成。",
+   "en": "Nitrogen fixation and ammonia assimilation; amino acid biosynthesis; de novo synthesis of purines and pyrimidines; ribonucleotide reductase makes deoxyribonucleotides; dTMP synthesis."
+  },
+  "connects": {
+   "zh": "碳骨架来自糖酵解、三羧酸循环和磷酸戊糖途径；PRPP 由核糖-5-磷酸生成。",
+   "en": "Carbon skeletons come from glycolysis, the citric acid cycle and the pentose phosphate pathway; PRPP is made from ribose 5-phosphate."
+  },
+  "conflict": {
+   "zh": "合成很耗能，各种产物的量还要彼此平衡。",
+   "en": "Biosynthesis is costly, and the amounts of the products must be balanced."
+  },
+  "resolution": {
+   "zh": "终产物反馈抑制第一步；核糖核苷酸还原酶的变构调控保证四种 dNTP 的平衡。",
+   "en": "End products feedback-inhibit the first step; allosteric control of ribonucleotide reductase keeps the four dNTPs in balance."
+  },
+  "hubs": [
+   "r5p",
+   "prpp"
+  ],
+  "ref": [
+   "Fig. 22-11",
+   "Fig. 22-24",
+   "Fig. 22-34",
+   "Fig. 22-44",
+   "Fig. 22-46"
+  ]
+ },
+ {
+  "id": 12,
+  "act": "integration",
+  "chapters": [
+   "Ch23"
+  ],
+  "title": {
+   "zh": "多细胞分工：器官与激素",
+   "en": "Division of labor: organs and hormones"
+  },
+  "need": {
+   "zh": "不同器官任务不同，全身的代谢要统一调度。",
+   "en": "Different organs have different jobs; metabolism of the whole body must be coordinated."
+  },
+  "adds": {
+   "zh": "肝、脂肪组织、肌肉、脑的分工；胰岛素、胰高血糖素、肾上腺素；饱食、空腹与长期饥饿；AMPK。",
+   "en": "The roles of liver, adipose tissue, muscle and brain; insulin, glucagon and epinephrine; the fed, fasting and starved states; AMPK."
+  },
+  "connects": {
+   "zh": "血液在器官之间运送葡萄糖、乳酸、丙氨酸、脂肪酸和酮体。",
+   "en": "Blood carries glucose, lactate, alanine, fatty acids and ketone bodies between organs."
+  },
+  "conflict": {
+   "zh": "氧化与合成如何在全身范围内不打架？",
+   "en": "How do oxidation and biosynthesis avoid working against each other across the whole body?"
+  },
+  "resolution": {
+   "zh": "四种办法：不可逆步骤用不同的酶并互逆调控；分隔在不同区室；NADH 与 NADPH 两套电子货币；能量状态与激素信号统一开关。",
+   "en": "Four strategies: different enzymes at the irreversible steps, regulated reciprocally; separate compartments; two electron currencies, NADH and NADPH; and common switches set by energy status and hormones."
+  },
+  "hubs": [
+   "g6p",
+   "accoa",
+   "pyr"
+  ],
+  "ref": [
+   "Fig. 23-12",
+   "Fig. 23-25",
+   "Fig. 23-29",
+   "Fig. 23-30",
+   "Fig. 23-38"
+  ]
+ }
+]

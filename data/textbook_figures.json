@@ -1,0 +1,5053 @@
+{
+ "source": "Lehninger Principles of Biochemistry, 6th edition (course textbook)",
+ "chapters": [
+  1,
+  28
+ ],
+ "entries": {
+  "Box 1-1": {
+   "page": 14,
+   "title": "Molecular Weight, Molecular Mass, and Their Correct Units"
+  },
+  "Box 1-2": {
+   "page": 18,
+   "title": "Louis Pasteur and Optical Activity: In Vino, Veritas"
+  },
+  "Box 1-3": {
+   "page": 22,
+   "title": "Entropy: Things Fall Apart"
+  },
+  "Fig. 1-1": {
+   "page": 2,
+   "title": "Some characteristics of living matter. (a) Microscopic"
+  },
+  "Fig. 1-2": {
+   "page": 2,
+   "title": "Diverse living organisms share common chemical fea-"
+  },
+  "Fig. 1-3": {
+   "page": 3,
+   "title": "The universal features of living cells. All cells have a nuc"
+  },
+  "Fig. 1-4": {
+   "page": 4,
+   "title": "Phylogeny of the three domains of life. Phylogenetic rela-"
+  },
+  "Fig. 1-5": {
+   "page": 5,
+   "title": "All organisms can be classified according to their source of"
+  },
+  "Fig. 1-6": {
+   "page": 6,
+   "title": "Some common structural features of bacterial and archaeal"
+  },
+  "Fig. 1-7": {
+   "page": 7,
+   "title": "Eukaryotic cell structure. Schematic illustrations of two"
+  },
+  "Fig. 1-8": {
+   "page": 8,
+   "title": "Subcellular fractionation of tissue. A tissue such as liver "
+  },
+  "Fig. 1-9": {
+   "page": 9,
+   "title": "The three types of cytoskeletal filaments: actin filaments,"
+  },
+  "Fig. 1-10": {
+   "page": 10,
+   "title": "The organic compounds from which most cellular materi-"
+  },
+  "Fig. 1-11": {
+   "page": 11,
+   "title": "Structural hierarchy in the molecular organization of"
+  },
+  "Fig. 1-12": {
+   "page": 11,
+   "title": "The crowded cell. This drawing by David Goodsell is an"
+  },
+  "Fig. 1-13": {
+   "page": 12,
+   "title": "Elements essential to animal life"
+  },
+  "Fig. 1-14": {
+   "page": 12,
+   "title": "Versatility of carbon"
+  },
+  "Fig. 1-15": {
+   "page": 13,
+   "title": "Geometry of carbon bonding. (a) Carbon atoms have a"
+  },
+  "Fig. 1-16": {
+   "page": 13,
+   "title": "Some common functional groups of biomolecules. Func-"
+  },
+  "Fig. 1-17": {
+   "page": 14,
+   "title": "Several common functional groups in a single biomole-"
+  },
+  "Fig. 1-18": {
+   "page": 16,
+   "title": "Representations of molecules. Three ways to represent"
+  },
+  "Fig. 1-19": {
+   "page": 16,
+   "title": "Configurations of geometric isomers. (a) Isomers such as"
+  },
+  "Fig. 1-20": {
+   "page": 17,
+   "title": "Molecular asymmetry: chiral and achiral molecules. (a)"
+  },
+  "Fig. 1-21": {
+   "page": 17,
+   "title": "Enantiomers and diastereomers. There are four different"
+  },
+  "Fig. 1-22": {
+   "page": 19,
+   "title": "Conformations. Many conformations of ethane are possible"
+  },
+  "Fig. 1-23": {
+   "page": 19,
+   "title": "Complementary fit between a macromolecule and a"
+  },
+  "Fig. 1-24": {
+   "page": 20,
+   "title": "Stereoisomers have different"
+  },
+  "Fig. 1-25": {
+   "page": 21,
+   "title": "Some energy transformations in living organisms. As met-"
+  },
+  "Fig. 1-26": {
+   "page": 24,
+   "title": "Adenosine triphosphate (ATP) provides"
+  },
+  "Fig. 1-27": {
+   "page": 24,
+   "title": "Energy coupling in mechanical and chemical processes."
+  },
+  "Fig. 1-28": {
+   "page": 27,
+   "title": "Energy changes during a chemical reaction. An activation"
+  },
+  "Fig. 1-29": {
+   "page": 28,
+   "title": "The central roles of ATP and NAD(P)H in metabolism."
+  },
+  "Fig. 1-30": {
+   "page": 30,
+   "title": "Two ancient scripts. (a) The Prism of Sennacherib,"
+  },
+  "Fig. 1-31": {
+   "page": 31,
+   "title": "Complementarity between the two strands of DNA. DNA"
+  },
+  "Fig. 1-32": {
+   "page": 31,
+   "title": "DNA to RNA to protein to enzyme (hexokinase). The lin-"
+  },
+  "Fig. 1-33": {
+   "page": 32,
+   "title": "Gene duplication and mutation: one path to"
+  },
+  "Fig. 1-34": {
+   "page": 33,
+   "title": "Abiotic production of biomolecules. (a) Spark-discharge"
+  },
+  "Fig. 1-35": {
+   "page": 34,
+   "title": "Black smokers. Hydrothermal vents in the sea floor emit"
+  },
+  "Fig. 1-36": {
+   "page": 34,
+   "title": "A possible “RNA world” scenario."
+  },
+  "Fig. 1-37": {
+   "page": 36,
+   "title": "Landmarks in the evolution of life on Earth."
+  },
+  "Fig. 1-38": {
+   "page": 37,
+   "title": "Evolution of eukaryotes through endosymbiosis. The ear-"
+  },
+  "Table 1-1": {
+   "page": 15,
+   "title": "Molecular Components of an E. coli Cell"
+  },
+  "Table 1-2": {
+   "page": 38,
+   "title": "A Few of the Many Organisms Whose Genomes Have Been Complete"
+  },
+  "Box 2-1": {
+   "page": 68,
+   "title": "On Being One's Own Rabbit (Don't Try This at Home!)"
+  },
+  "Fig. 2-1": {
+   "page": 48,
+   "title": "Structure of the water molecule. (a) The dipolar nature of"
+  },
+  "Fig. 2-2": {
+   "page": 49,
+   "title": "Hydrogen bonding in ice. In ice, each water molecule forms"
+  },
+  "Fig. 2-3": {
+   "page": 49,
+   "title": "Common hydrogen bonds in biological systems. The"
+  },
+  "Fig. 2-4": {
+   "page": 49,
+   "title": "Some biologically important hydrogen bonds."
+  },
+  "Fig. 2-5": {
+   "page": 50,
+   "title": "Directionality of the hydrogen bond. The attraction between"
+  },
+  "Fig. 2-6": {
+   "page": 51,
+   "title": "Water as solvent. Water dissolves many"
+  },
+  "Fig. 2-7": {
+   "page": 52,
+   "title": "Amphipathic compounds in aqueous solution. (a) Long-"
+  },
+  "Fig. 2-8": {
+   "page": 53,
+   "title": "Release of ordered water favors formation of an enzyme-"
+  },
+  "Fig. 2-9": {
+   "page": 55,
+   "title": "Water binding in hemoglobin. (PDB ID 1A3N) The crystal"
+  },
+  "Fig. 2-10": {
+   "page": 55,
+   "title": "Water chain in cytochrome f. Water is bound in a proton"
+  },
+  "Fig. 2-11": {
+   "page": 55,
+   "title": "Hydrogen-bonded water as part of a protein's sugar-"
+  },
+  "Fig. 2-12": {
+   "page": 56,
+   "title": "Osmosis and the measurement of osmotic pressure."
+  },
+  "Fig. 2-13": {
+   "page": 56,
+   "title": "Effect of extracellular osmolarity on water movement"
+  },
+  "Fig. 2-14": {
+   "page": 58,
+   "title": "Proton hopping. Short “hops” of protons between a series"
+  },
+  "Fig. 2-15": {
+   "page": 60,
+   "title": "The pH of some aqueous fluids."
+  },
+  "Fig. 2-16": {
+   "page": 61,
+   "title": "Conjugate acid-base pairs consist of a proton donor and"
+  },
+  "Fig. 2-17": {
+   "page": 62,
+   "title": "The titration curve of acetic acid. After addition of each"
+  },
+  "Fig. 2-18": {
+   "page": 63,
+   "title": "Comparison of the titration curves of three weak acids."
+  },
+  "Fig. 2-19": {
+   "page": 64,
+   "title": "The acetic acid–acetate pair as a buffer system. The sys-"
+  },
+  "Fig. 2-20": {
+   "page": 65,
+   "title": "Ionization of histidine. The amino acid histidine, a compo-"
+  },
+  "Fig. 2-21": {
+   "page": 66,
+   "title": "The bicarbonate buffer system. CO2 in the air space of"
+  },
+  "Fig. 2-22": {
+   "page": 67,
+   "title": "The pH optima of some enzymes. Pepsin is a digestive"
+  },
+  "Fig. 2-23": {
+   "page": 69,
+   "title": "Participation of water in biological reactions. ATP is a"
+  },
+  "Table 2-1": {
+   "page": 48,
+   "title": "Melting Point, Boiling Point, and Heat of Vaporization of So"
+  },
+  "Table 2-2": {
+   "page": 50,
+   "title": "Some Examples of Polar, Nonpolar, and Amphipathic Biomolecul"
+  },
+  "Table 2-3": {
+   "page": 51,
+   "title": "Solubilities of Some Gases in Water"
+  },
+  "Table 2-4": {
+   "page": 53,
+   "title": "van der Waals Radii and Covalent"
+  },
+  "Table 2-5": {
+   "page": 54,
+   "title": "Four Types of Noncovalent (“Weak”)"
+  },
+  "Table 2-6": {
+   "page": 60,
+   "title": "The pH Scale"
+  },
+  "Box 3-1": {
+   "page": 80,
+   "title": "METHODS Absorption of Light by Molecules: The Lambert-Beer L"
+  },
+  "Box 3-2": {
+   "page": 105,
+   "title": "Consensus Sequences and Sequence Logos"
+  },
+  "Fig. 3-1": {
+   "page": 75,
+   "title": "Some functions of proteins. (a) The light produced by fire-"
+  },
+  "Fig. 3-2": {
+   "page": 76,
+   "title": "General structure of an"
+  },
+  "Fig. 3-3": {
+   "page": 76,
+   "title": "Stereoisomerism in ␣-amino acids. (a) The two stereoiso-"
+  },
+  "Fig. 3-4": {
+   "page": 78,
+   "title": "Steric relationship of the stereoisomers of alanine to the"
+  },
+  "Fig. 3-5": {
+   "page": 79,
+   "title": "The 20 common amino acids of proteins. The structural"
+  },
+  "Fig. 3-6": {
+   "page": 80,
+   "title": "Absorption of ultraviolet light by aromatic amino acids."
+  },
+  "Fig. 3-7": {
+   "page": 81,
+   "title": "Reversible formation of a disulfide bond by the oxidation"
+  },
+  "Fig. 3-8": {
+   "page": 82,
+   "title": "Uncommon amino acids. (a) Some uncommon amino"
+  },
+  "Fig. 3-9": {
+   "page": 83,
+   "title": "Nonionic and zwitterionic forms of amino acids. The non-"
+  },
+  "Fig. 3-10": {
+   "page": 83,
+   "title": "Titration of an amino acid. Shown here is the titration"
+  },
+  "Fig. 3-11": {
+   "page": 84,
+   "title": "Effect of the chemical environment on pKa. The pKa values"
+  },
+  "Fig. 3-12": {
+   "page": 85,
+   "title": "Titration curves for (a) glutamate and (b) histidine. The pK"
+  },
+  "Fig. 3-13": {
+   "page": 86,
+   "title": "Formation of a peptide bond by condensation. The ␣-amino"
+  },
+  "Fig. 3-14": {
+   "page": 86,
+   "title": "The pentapeptide serylglycyltyrosylalanylleucine, Ser–Gly–"
+  },
+  "Fig. 3-15": {
+   "page": 86,
+   "title": "Alanylglutamylglycyllysine. This tetrapeptide has one free"
+  },
+  "Fig. 3-16": {
+   "page": 90,
+   "title": "Column chromatography. The standard elements of a chro-"
+  },
+  "Fig. 3-17": {
+   "page": 91,
+   "title": "Three chromatographic methods used in"
+  },
+  "Fig. 3-18": {
+   "page": 93,
+   "title": "Electrophoresis. (a) Different samples are loaded in wells"
+  },
+  "Fig. 3-19": {
+   "page": 94,
+   "title": "Estimating the molecular weight of a protein. The elec-"
+  },
+  "Fig. 3-20": {
+   "page": 95,
+   "title": "Isoelectric focusing. This technique separates proteins"
+  },
+  "Fig. 3-21": {
+   "page": 95,
+   "title": "Two-dimensional electrophoresis. Proteins are first sepa-"
+  },
+  "Fig. 3-22": {
+   "page": 96,
+   "title": "Activity versus specific activity. The difference between"
+  },
+  "Fig. 3-23": {
+   "page": 96,
+   "title": "Levels of structure in proteins."
+  },
+  "Fig. 3-24": {
+   "page": 97,
+   "title": "Amino acid sequence of bovine insulin. The two polypep-"
+  },
+  "Fig. 3-25": {
+   "page": 98,
+   "title": "Direct protein sequencing. The procedures shown here are"
+  },
+  "Fig. 3-26": {
+   "page": 98,
+   "title": "Reagents used to modify the ␣-amino group at the amino termi"
+  },
+  "Fig. 3-27": {
+   "page": 99,
+   "title": "The protein sequencing chemistry devised by Pehr"
+  },
+  "Fig. 3-28": {
+   "page": 99,
+   "title": "Breaking disulfide bonds in proteins. Two common meth-"
+  },
+  "Fig. 3-29": {
+   "page": 100,
+   "title": "Reagents used to modify the sulfhydryl groups of Cys resi-"
+  },
+  "Fig. 3-30": {
+   "page": 101,
+   "title": "Electrospray ionization mass spectrometry of a protein."
+  },
+  "Fig. 3-31": {
+   "page": 102,
+   "title": "Obtaining protein sequence information with tandem"
+  },
+  "Fig. 3-32": {
+   "page": 103,
+   "title": "Chemical synthesis of a peptide on an insoluble polymer supp"
+  },
+  "Fig. 3-33": {
+   "page": 106,
+   "title": "Aligning protein sequences with the use of gaps. Shown"
+  },
+  "Fig. 3-34": {
+   "page": 107,
+   "title": "A signature sequence in the EF-1␣/EF-Tu protein family."
+  },
+  "Fig. 3-35": {
+   "page": 108,
+   "title": "Evolutionary tree derived from amino acid sequence com-"
+  },
+  "Fig. 3-36": {
+   "page": 108,
+   "title": "A consensus tree of life. The tree shown here is based on"
+  },
+  "Table 3-1": {
+   "page": 77,
+   "title": "Properties and Conventions Associated with the Common Amino "
+  },
+  "Table 3-2": {
+   "page": 87,
+   "title": "Molecular Data on Some Proteins"
+  },
+  "Table 3-3": {
+   "page": 88,
+   "title": "Amino Acid Composition of Two Proteins"
+  },
+  "Table 3-4": {
+   "page": 89,
+   "title": "Conjugated Proteins"
+  },
+  "Table 3-5": {
+   "page": 93,
+   "title": "A Purification Table for a Hypothetical Enzyme"
+  },
+  "Table 3-6": {
+   "page": 100,
+   "title": "The Specificity of Some Common Methods for Fragmenting Polyp"
+  },
+  "Table 3-7": {
+   "page": 104,
+   "title": "Effect of Stepwise Yield on Overall Yield in"
+  },
+  "Box 4-1": {
+   "page": 121,
+   "title": "METHODS Knowing the Right Hand from the Left"
+  },
+  "Box 4-2": {
+   "page": 127,
+   "title": "Permanent Waving Is Biochemical Engineering"
+  },
+  "Box 4-3": {
+   "page": 128,
+   "title": ""
+  },
+  "Box 4-4": {
+   "page": 132,
+   "title": "The Protein Data Bank"
+  },
+  "Box 4-5": {
+   "page": 134,
+   "title": "METHODS"
+  },
+  "Box 4-6": {
+   "page": 150,
+   "title": "Death by Misfolding: The Prion Diseases"
+  },
+  "Fig. 4-1": {
+   "page": 115,
+   "title": "Structure of the enzyme chymotrypsin, a globular protein."
+  },
+  "Fig. 4-2": {
+   "page": 118,
+   "title": "The planar peptide group. (a) Each peptide bond has some"
+  },
+  "Fig. 4-3": {
+   "page": 119,
+   "title": "Ramachandran plot for L-Ala residues. Peptide conforma-"
+  },
+  "Fig. 4-4": {
+   "page": 120,
+   "title": "Models of the \u0002 helix, showing different aspects of its"
+  },
+  "Fig. 4-5": {
+   "page": 122,
+   "title": "Helix dipole. The electric dipole"
+  },
+  "Fig. 4-6": {
+   "page": 123,
+   "title": "The ␤ conformation of polypeptide chains. These (a) side"
+  },
+  "Fig. 4-7": {
+   "page": 124,
+   "title": "Structures of \u0003 turns. Type I and type II \u0006 turns are most"
+  },
+  "Fig. 4-8": {
+   "page": 124,
+   "title": "Trans and cis isomers of a peptide bond involving the imino"
+  },
+  "Fig. 4-9": {
+   "page": 124,
+   "title": "Ramachandran plots showing a variety of structures."
+  },
+  "Fig. 4-10": {
+   "page": 125,
+   "title": "Circular dichroism spectroscopy. These spectra show"
+  },
+  "Fig. 4-11": {
+   "page": 126,
+   "title": "Structure of hair. (a) Hair \u0005-keratin is an elongated \u0005 heli"
+  },
+  "Fig. 4-12": {
+   "page": 127,
+   "title": "Structure of collagen. (Derived from PDB ID 1CGD) (a) The"
+  },
+  "Fig. 4-13": {
+   "page": 130,
+   "title": "Structure of collagen fibrils. Collagen (Mr 300,000) is a"
+  },
+  "Fig. 4-14": {
+   "page": 131,
+   "title": "Structure of silk. The fibers in silk cloth and in a spiderw"
+  },
+  "Fig. 4-15": {
+   "page": 131,
+   "title": "Globular protein structures are compact and varied."
+  },
+  "Fig. 4-16": {
+   "page": 132,
+   "title": "Tertiary structure of sperm whale myoglobin. (PDB ID"
+  },
+  "Fig. 4-17": {
+   "page": 133,
+   "title": "The heme group. This group is present in myoglobin,"
+  },
+  "Fig. 4-18": {
+   "page": 137,
+   "title": "Motifs. (a) A simple motif, the \u0006-\u0005-\u0006 loop. (b) A more"
+  },
+  "Fig. 4-19": {
+   "page": 137,
+   "title": "Structural domains in the polypeptide troponin C. (PDB"
+  },
+  "Fig. 4-20": {
+   "page": 138,
+   "title": "Stable folding patterns in proteins. (a) Connections"
+  },
+  "Fig. 4-21": {
+   "page": 138,
+   "title": "Constructing large motifs from smaller ones. The \u0005/\u0006"
+  },
+  "Fig. 4-22": {
+   "page": 139,
+   "title": "Organization of proteins based on motifs. Shown here are a"
+  },
+  "Fig. 4-23": {
+   "page": 141,
+   "title": "Quaternary structure of"
+  },
+  "Fig. 4-24": {
+   "page": 142,
+   "title": "Binding of the intrinsically disordered carboxyl termi-"
+  },
+  "Fig. 4-25": {
+   "page": 143,
+   "title": "Pathways that contribute to proteostasis. Three kinds of pro"
+  },
+  "Fig. 4-26": {
+   "page": 144,
+   "title": "Protein denaturation. Results are shown for proteins"
+  },
+  "Fig. 4-27": {
+   "page": 145,
+   "title": "Renaturation of unfolded, denatured ribonuclease."
+  },
+  "Fig. 4-28": {
+   "page": 145,
+   "title": "A protein-folding pathway as defined for a small protein. A"
+  },
+  "Fig. 4-29": {
+   "page": 146,
+   "title": "The thermodynamics of protein folding depicted as free-"
+  },
+  "Fig. 4-30": {
+   "page": 147,
+   "title": "Chaperones in protein folding. The pathway by which"
+  },
+  "Fig. 4-31": {
+   "page": 148,
+   "title": "Chaperonins in protein folding. (a) A proposed pathway for"
+  },
+  "Fig. 4-32": {
+   "page": 149,
+   "title": "Formation of disease-causing amyloid fibrils. (a) Protein"
+  },
+  "Table 4-1": {
+   "page": 121,
+   "title": "Idealized ␾ and ␺ Angles for Common"
+  },
+  "Table 4-2": {
+   "page": 122,
+   "title": "Propensity of Amino Acid Residues to Take"
+  },
+  "Table 4-3": {
+   "page": 126,
+   "title": "Secondary Structures and Properties of Some Fibrous Proteins"
+  },
+  "Table 4-4": {
+   "page": 133,
+   "title": "Approximate Proportion of ␣ Helix and"
+  },
+  "Box 5-1": {
+   "page": 168,
+   "title": "Carbon Monoxide: A Stealthy Killer"
+  },
+  "Fig. 5-1": {
+   "page": 158,
+   "title": "Heme. The heme group is present in myoglobin, hemoglo-"
+  },
+  "Fig. 5-2": {
+   "page": 159,
+   "title": "The heme group viewed from the side. This view shows"
+  },
+  "Fig. 5-3": {
+   "page": 159,
+   "title": "Myoglobin. (PDB ID 1MBO) The eight ␣-helical segments"
+  },
+  "Fig. 5-4": {
+   "page": 160,
+   "title": "Graphical representations of ligand binding. The fraction"
+  },
+  "Fig. 5-5": {
+   "page": 162,
+   "title": "Steric effects caused by ligand binding to the heme of"
+  },
+  "Fig. 5-6": {
+   "page": 163,
+   "title": "Comparison of the structures of myoglobin (PDB ID 1MBO)"
+  },
+  "Fig. 5-7": {
+   "page": 164,
+   "title": "The amino acid sequences of whale myoglobin and the ␣"
+  },
+  "Fig. 5-8": {
+   "page": 164,
+   "title": "Dominant interactions between hemoglobin subunits."
+  },
+  "Fig. 5-9": {
+   "page": 164,
+   "title": "Some ion pairs that stabilize the T state of deoxyhemo-"
+  },
+  "Fig. 5-10": {
+   "page": 165,
+   "title": "The T S R transition. (PDB ID 1HGA and 1BBB) In these"
+  },
+  "Fig. 5-11": {
+   "page": 165,
+   "title": "Changes in conformation near heme on O2 binding to"
+  },
+  "Fig. 5-12": {
+   "page": 166,
+   "title": "A sigmoid (cooperative) binding curve. A sigmoid bind-"
+  },
+  "Fig. 5-13": {
+   "page": 166,
+   "title": "Structural changes in a multisubunit protein undergoing"
+  },
+  "Fig. 5-14": {
+   "page": 167,
+   "title": "Hill plots for oxygen binding to myoglobin and hemoglobin."
+  },
+  "Fig. 5-15": {
+   "page": 170,
+   "title": "Two general models for the interconver-"
+  },
+  "Fig. 5-16": {
+   "page": 170,
+   "title": "Effect of pH on oxygen binding to hemoglobin. The pH of"
+  },
+  "Fig. 5-17": {
+   "page": 172,
+   "title": "Effect of BPG on oxygen binding to hemoglobin. The BPG"
+  },
+  "Fig. 5-18": {
+   "page": 172,
+   "title": "Binding of BPG to deoxyhemoglobin. (a) BPG binding"
+  },
+  "Fig. 5-19": {
+   "page": 173,
+   "title": "A comparison of (a) uniform, cup-shaped, normal erythro-"
+  },
+  "Fig. 5-20": {
+   "page": 173,
+   "title": "Normal and sickle-cell hemoglobin. (a) Subtle differences"
+  },
+  "Fig. 5-21": {
+   "page": 176,
+   "title": "Immunoglobulin G. (a) Pairs of heavy and light chains"
+  },
+  "Fig. 5-22": {
+   "page": 176,
+   "title": "Binding of IgG to an antigen. To generate an optimal fit"
+  },
+  "Fig. 5-24": {
+   "page": 177,
+   "title": "Phagocytosis of an antibody-bound virus by a macro-"
+  },
+  "Fig. 5-25": {
+   "page": 177,
+   "title": "Induced fit in the binding of an antigen to IgG. The mole-"
+  },
+  "Fig. 5-26": {
+   "page": 178,
+   "title": "Antibody techniques. The specific reac-"
+  },
+  "Fig. 5-27": {
+   "page": 180,
+   "title": "Myosin. (a) Myosin has two heavy chains (in two shades"
+  },
+  "Fig. 5-29": {
+   "page": 181,
+   "title": "Skeletal muscle. (a) Muscle"
+  },
+  "Fig. 5-30": {
+   "page": 182,
+   "title": "Muscle contraction. Thick"
+  },
+  "Fig. 5-31": {
+   "page": 183,
+   "title": "Molecular mechanism of muscle contraction. Conforma-"
+  },
+  "Fig. 5-32": {
+   "page": 183,
+   "title": "Regulation of muscle contraction by tropomyosin and"
+  },
+  "Table 5-1": {
+   "page": 161,
+   "title": "Some Protein Dissociation Constants"
+  },
+  "Table 5-2": {
+   "page": 175,
+   "title": "Some Types of Leukocytes Associated with"
+  },
+  "Box 6-1": {
+   "page": 204,
+   "title": "Transformations of the Michaelis-Menten Equation: The Double"
+  },
+  "Box 6-2": {
+   "page": 209,
+   "title": "Kinetic Tests for Determining Inhibition Mechanisms"
+  },
+  "Box 6-3": {
+   "page": 211,
+   "title": "Curing African Sleeping Sickness with a Biochemical Trojan H"
+  },
+  "Fig. 6-1": {
+   "page": 192,
+   "title": "Binding of a substrate to an enzyme at the active site."
+  },
+  "Fig. 6-2": {
+   "page": 192,
+   "title": "Reaction coordinate diagram. The free energy of the sys-"
+  },
+  "Fig. 6-3": {
+   "page": 193,
+   "title": "Reaction coordinate diagram comparing enzyme-catalyzed"
+  },
+  "Fig. 6-4": {
+   "page": 195,
+   "title": "Complementary shapes of a substrate and its binding site"
+  },
+  "Fig. 6-5": {
+   "page": 196,
+   "title": "An imaginary enzyme (stickase) designed to catalyze"
+  },
+  "Fig. 6-6": {
+   "page": 197,
+   "title": "Role of binding energy in catalysis. To lower the activation"
+  },
+  "Fig. 6-7": {
+   "page": 198,
+   "title": "Rate enhancement by entropy reduction. Shown here are"
+  },
+  "Fig. 6-8": {
+   "page": 199,
+   "title": "How a catalyst circumvents unfavorable charge develop-"
+  },
+  "Fig. 6-9": {
+   "page": 199,
+   "title": "Amino acids in general acid-base catalysis. Many organic"
+  },
+  "Fig. 6-10": {
+   "page": 201,
+   "title": "Initial velocities of enzyme-catalyzed reactions. A theo-"
+  },
+  "Fig. 6-11": {
+   "page": 201,
+   "title": "Effect of substrate concentration on the initial velocity"
+  },
+  "Fig. 6-12": {
+   "page": 203,
+   "title": "Dependence of initial velocity on substrate concentra-"
+  },
+  "Fig. 6-13": {
+   "page": 206,
+   "title": "Common mechanisms for enzyme-catalyzed bisubstrate"
+  },
+  "Fig. 6-14": {
+   "page": 207,
+   "title": "Steady-state kinetic analysis of bisubstrate reactions. In"
+  },
+  "Fig. 6-15": {
+   "page": 208,
+   "title": "Three types of reversible inhibition. (a) Competitive"
+  },
+  "Fig. 6-16": {
+   "page": 210,
+   "title": "Irreversible inhibition. Reaction of chymotrypsin with"
+  },
+  "Fig. 6-17": {
+   "page": 213,
+   "title": "A transition-state analog. In glycolysis, a class II aldol-"
+  },
+  "Fig. 6-18": {
+   "page": 213,
+   "title": "The pH-activity profiles of two enzymes. These curves"
+  },
+  "Fig. 6-19": {
+   "page": 214,
+   "title": "Structure of chymotrypsin. (PDB ID 7GCH) (a) A repre-"
+  },
+  "Fig. 6-20": {
+   "page": 215,
+   "title": "Pre–steady state kinetic evidence for an acyl-enzyme"
+  },
+  "Fig. 6-21": {
+   "page": 215,
+   "title": "The pH dependence of chymotrypsin-catalyzed reactions."
+  },
+  "Fig. 6-22": {
+   "page": 217,
+   "title": "Hydrolytic cleavage of a peptide bond by chymotrypsin. The r"
+  },
+  "Fig. 6-23": {
+   "page": 219,
+   "title": "Mechanism of action of HIV protease. Two active-site"
+  },
+  "Fig. 6-24": {
+   "page": 219,
+   "title": "HIV protease inhibitors. The hydroxyl group (red) acts as"
+  },
+  "Fig. 6-25": {
+   "page": 220,
+   "title": "Induced fit in hexokinase. (a) Hexokinase has a U-shaped"
+  },
+  "Fig. 6-26": {
+   "page": 221,
+   "title": "Two-step reaction catalyzed by enolase. (a)"
+  },
+  "Fig. 6-27": {
+   "page": 222,
+   "title": "Hen egg white lysozyme and the reaction it catalyzes."
+  },
+  "Fig. 6-28": {
+   "page": 223,
+   "title": "Lysozyme reaction. In this reaction (described"
+  },
+  "Fig. 6-29": {
+   "page": 224,
+   "title": "The transpeptidase reaction. This reaction, which links"
+  },
+  "Fig. 6-30": {
+   "page": 225,
+   "title": "Transpeptidase inhibition by ␤-lactam antibiotics."
+  },
+  "Fig. 6-31": {
+   "page": 225,
+   "title": "␤-Lactamases and ␤-lactamase inhibition. (a) ␤-"
+  },
+  "Fig. 6-32": {
+   "page": 227,
+   "title": "Subunit interactions in an allosteric enzyme, and inter-"
+  },
+  "Fig. 6-33": {
+   "page": 227,
+   "title": "The regulatory enzyme aspartate transcarbamoylase."
+  },
+  "Fig. 6-34": {
+   "page": 228,
+   "title": "Substrate-activity curves for representative allosteric"
+  },
+  "Fig. 6-35": {
+   "page": 229,
+   "title": "Some enzyme modification reactions."
+  },
+  "Fig. 6-36": {
+   "page": 230,
+   "title": "Regulation of muscle glycogen phosphorylase activity"
+  },
+  "Fig. 6-37": {
+   "page": 232,
+   "title": "Multiple regulatory phosphorylations. The enzyme gly-"
+  },
+  "Fig. 6-38": {
+   "page": 232,
+   "title": "Activation of zymogens by proteolytic cleavage. Shown here i"
+  },
+  "Fig. 6-39": {
+   "page": 233,
+   "title": "The function of fibrin in blood clots. (a) A blood clot"
+  },
+  "Fig. 6-40": {
+   "page": 233,
+   "title": "The coagulation cascades. The interlinked intrinsic and"
+  },
+  "Fig. 6-41": {
+   "page": 235,
+   "title": "The royal families of Europe and inheritance of hemo-"
+  },
+  "Fig. 6-42": {
+   "page": 236,
+   "title": "Regulation of muscle glycogen phosphorylase activity"
+  },
+  "Table 6-1": {
+   "page": 190,
+   "title": "Some Inorganic Ions That Serve as"
+  },
+  "Table 6-2": {
+   "page": 191,
+   "title": "Some Coenzymes That Serve as Transient Carriers of Specific "
+  },
+  "Table 6-3": {
+   "page": 191,
+   "title": "International Classification of Enzymes"
+  },
+  "Table 6-4": {
+   "page": 194,
+   "title": "Relationship between K9eq and DG98"
+  },
+  "Table 6-5": {
+   "page": 195,
+   "title": "Some Rate Enhancements Produced"
+  },
+  "Table 6-6": {
+   "page": 204,
+   "title": "Km for Some Enzymes and Substrates"
+  },
+  "Table 6-7": {
+   "page": 205,
+   "title": "Turnover Number, kcat, of Some Enzymes"
+  },
+  "Table 6-8": {
+   "page": 205,
+   "title": "Enzymes for Which kcat/Km Is Close to the Diffusion-Controll"
+  },
+  "Table 6-9": {
+   "page": 209,
+   "title": "Effects of Reversible Inhibitors on"
+  },
+  "Table 6-10": {
+   "page": 231,
+   "title": "Consensus Sequences for Protein Kinases"
+  },
+  "Box 7-1": {
+   "page": 250,
+   "title": "Blood Glucose Measurements in the Diagnosis and"
+  },
+  "Box 7-2": {
+   "page": 254,
+   "title": "Sugar Is Sweet, and So Are . . . a Few Other Things"
+  },
+  "Fig. 7-1": {
+   "page": 244,
+   "title": "Representative monosaccharides. (a) Two trioses, an"
+  },
+  "Fig. 7-2": {
+   "page": 245,
+   "title": "Three ways to represent the two enantiomers of glyceral-"
+  },
+  "Fig. 7-3": {
+   "page": 246,
+   "title": "Aldoses and ketoses. The series of (a) D-aldoses and"
+  },
+  "Fig. 7-4": {
+   "page": 247,
+   "title": "Epimers. D-Glucose and two of its epimers are shown as"
+  },
+  "Fig. 7-5": {
+   "page": 247,
+   "title": "Formation of hemiacetals and hemiketals. An aldehyde"
+  },
+  "Fig. 7-7": {
+   "page": 248,
+   "title": "Pyranoses and furanoses. The pyranose forms of D-glucose"
+  },
+  "Fig. 7-8": {
+   "page": 249,
+   "title": "Conformational formulas of pyranoses. (a) Two chair"
+  },
+  "Fig. 7-9": {
+   "page": 249,
+   "title": "Some hexose derivatives important in biology. In amino"
+  },
+  "Fig. 7-10": {
+   "page": 252,
+   "title": "Formation of maltose. A disaccharide is formed from two"
+  },
+  "Fig. 7-11": {
+   "page": 253,
+   "title": "Two common disaccharides. Like maltose in Figure 7–10,"
+  },
+  "Fig. 7-12": {
+   "page": 254,
+   "title": "Homo- and heteropolysaccharides. Polysaccharides may"
+  },
+  "Fig. 7-13": {
+   "page": 256,
+   "title": "Glycogen and starch. (a) A short segment of amylose, a"
+  },
+  "Fig. 7-14": {
+   "page": 257,
+   "title": "Cellulose. Two units of a cellulose chain; the D-glucose"
+  },
+  "Fig. 7-15": {
+   "page": 257,
+   "title": "Cellulose breakdown by Trichonympha, a protist in the gut"
+  },
+  "Fig. 7-16": {
+   "page": 258,
+   "title": "Chitin. (a) A short segment of chitin, a homopoly-"
+  },
+  "Fig. 7-17": {
+   "page": 258,
+   "title": "Conformation at the glycosidic bonds of cellulose, amy-"
+  },
+  "Fig. 7-18": {
+   "page": 259,
+   "title": "A map of favored conformations for oligosaccharides and"
+  },
+  "Fig. 7-19": {
+   "page": 259,
+   "title": "Helical structure of starch (amylose). (a) In the most"
+  },
+  "Fig. 7-20": {
+   "page": 260,
+   "title": "Cellulose chains. Scale drawing of segments of two parallel"
+  },
+  "Fig. 7-21": {
+   "page": 260,
+   "title": "Agarose. The repeating unit consists of D-galactose"
+  },
+  "Fig. 7-22": {
+   "page": 261,
+   "title": "Repeating units of some common glycosaminoglycans of"
+  },
+  "Fig. 7-23": {
+   "page": 262,
+   "title": "Interaction between a glycosaminoglycan and its binding pro-"
+  },
+  "Fig. 7-24": {
+   "page": 263,
+   "title": "Glycoconjugates. The structures of some typical proteo-"
+  },
+  "Fig. 7-25": {
+   "page": 264,
+   "title": "Proteoglycan structure, showing the tetrasaccharide"
+  },
+  "Fig. 7-26": {
+   "page": 264,
+   "title": "Two families of membrane proteoglycans. (a) Schematic"
+  },
+  "Fig. 7-27": {
+   "page": 265,
+   "title": "Four types of protein interactions with NS domains of hepara"
+  },
+  "Fig. 7-28": {
+   "page": 266,
+   "title": "Proteoglycan aggregate of the extracellular matrix. Sche-"
+  },
+  "Fig. 7-29": {
+   "page": 266,
+   "title": "Interactions between cells and the extracellular matrix."
+  },
+  "Fig. 7-30": {
+   "page": 267,
+   "title": "Oligosaccharide linkages in glycoproteins. (a) O-linked"
+  },
+  "Fig. 7-31": {
+   "page": 268,
+   "title": "Bacterial lipopolysaccharides. Schematic diagram of the"
+  },
+  "Fig. 7-32": {
+   "page": 270,
+   "title": "Role of lectin-ligand interactions in leukocyte movement"
+  },
+  "Fig. 7-33": {
+   "page": 271,
+   "title": "Binding site on influenza neuraminidase for N-acetyl-"
+  },
+  "Fig. 7-34": {
+   "page": 271,
+   "title": "An ulcer in the making. Helicobacter pylori cells adhering t"
+  },
+  "Fig. 7-35": {
+   "page": 272,
+   "title": "Details of a lectin-carbohydrate interaction. Structure of"
+  },
+  "Fig. 7-36": {
+   "page": 273,
+   "title": "Hydrophobic interactions of sugar residues. Sugar units"
+  },
+  "Fig. 7-37": {
+   "page": 273,
+   "title": "Role of oligosaccharides in recognition"
+  },
+  "Fig. 7-38": {
+   "page": 275,
+   "title": "Methods of carbohydrate analysis. A carbohydrate purified in"
+  },
+  "Fig. 7-39": {
+   "page": 275,
+   "title": "Separation and quantification of the oligosaccharides in"
+  },
+  "Fig. 7-40": {
+   "page": 276,
+   "title": "Oligosaccharide microarrays to determine the specificity"
+  },
+  "Table 7-1": {
+   "page": 252,
+   "title": "Symbols and Abbreviations for"
+  },
+  "Table 7-2": {
+   "page": 262,
+   "title": "Structures and Roles of Some Polysaccharides"
+  },
+  "Fig. 8-1": {
+   "page": 281,
+   "title": "Structure of nucleotides. (a) General structure showing"
+  },
+  "Fig. 8-2": {
+   "page": 282,
+   "title": "Major purine and pyrimidine bases of nucleic acids. Some"
+  },
+  "Fig. 8-3": {
+   "page": 283,
+   "title": "Conformations of ribose. (a) In solution, the straight-chain"
+  },
+  "Fig. 8-4": {
+   "page": 283,
+   "title": "Deoxyribonucleotides and ribonucleotides of nucleic"
+  },
+  "Fig. 8-5": {
+   "page": 284,
+   "title": "Some minor purine and pyrimidine bases, shown as the"
+  },
+  "Fig. 8-6": {
+   "page": 284,
+   "title": "Some adenosine monophosphates. Adenosine 29-mono-"
+  },
+  "Fig. 8-7": {
+   "page": 285,
+   "title": "Phosphodiester linkages in the covalent backbone of DNA"
+  },
+  "Fig. 8-8": {
+   "page": 285,
+   "title": "Hydrolysis of RNA under alkaline conditions."
+  },
+  "Fig. 8-9": {
+   "page": 286,
+   "title": "Tautomeric forms of uracil. The lactam form predominates"
+  },
+  "Fig. 8-10": {
+   "page": 286,
+   "title": "Absorption spectra of the common nucleotides. The"
+  },
+  "Fig. 8-11": {
+   "page": 287,
+   "title": "Hydrogen-bonding patterns in the base pairs defined by"
+  },
+  "Fig. 8-12": {
+   "page": 288,
+   "title": "X-ray diffraction pattern of DNA fibers. The spots form-"
+  },
+  "Fig. 8-13": {
+   "page": 289,
+   "title": "Watson-Crick model for the structure of DNA. The original"
+  },
+  "Fig. 8-14": {
+   "page": 289,
+   "title": "Complementarity of strands"
+  },
+  "Fig. 8-15": {
+   "page": 290,
+   "title": "Replication of DNA as suggested by Watson and Crick."
+  },
+  "Fig. 8-16": {
+   "page": 290,
+   "title": "Structural variation in DNA. (a) The conformation of a"
+  },
+  "Fig. 8-17": {
+   "page": 291,
+   "title": "Comparison of A, B, and Z forms of DNA. Each structure"
+  },
+  "Fig. 8-18": {
+   "page": 292,
+   "title": "Palindromes and mirror repeats. Palindromes are sequences"
+  },
+  "Fig. 8-19": {
+   "page": 292,
+   "title": "Hairpins and cruciforms. Palindromic DNA (or RNA)"
+  },
+  "Fig. 8-20": {
+   "page": 293,
+   "title": "DNA structures containing three or four DNA strands."
+  },
+  "Fig. 8-21": {
+   "page": 294,
+   "title": "Bacterial mRNA. Schematic diagrams show (a) monocis-"
+  },
+  "Fig. 8-22": {
+   "page": 294,
+   "title": "Typical right-handed stacking pattern of single-stranded"
+  },
+  "Fig. 8-23": {
+   "page": 295,
+   "title": "Secondary structure of RNAs. (a) Bulge, internal loop,"
+  },
+  "Fig. 8-24": {
+   "page": 295,
+   "title": "Base-paired helical structures in an RNA. Shown here is"
+  },
+  "Fig. 8-25": {
+   "page": 296,
+   "title": "Three-dimensional structure in RNA. (a) Three-dimensional"
+  },
+  "Fig. 8-26": {
+   "page": 297,
+   "title": "Reversible denaturation and annealing (renaturation) of"
+  },
+  "Fig. 8-27": {
+   "page": 298,
+   "title": "Heat denaturation of DNA. (a) The denaturation, or"
+  },
+  "Fig. 8-28": {
+   "page": 298,
+   "title": "Partially denatured DNA. This DNA was partially dena-"
+  },
+  "Fig. 8-29": {
+   "page": 299,
+   "title": "DNA hybridization. Two DNA samples to be compared"
+  },
+  "Fig. 8-30": {
+   "page": 300,
+   "title": "Some well-characterized nonenzymatic reactions of"
+  },
+  "Fig. 8-31": {
+   "page": 301,
+   "title": "Formation of pyrimidine dimers induced by UV light."
+  },
+  "Fig. 8-32": {
+   "page": 301,
+   "title": "Chemical agents that cause"
+  },
+  "Fig. 8-33": {
+   "page": 303,
+   "title": "DNA sequencing by the Sanger method. This method"
+  },
+  "Fig. 8-34": {
+   "page": 304,
+   "title": "Strategy for automating DNA-sequencing reactions."
+  },
+  "Fig. 8-35": {
+   "page": 305,
+   "title": "Chemical synthesis of DNA by the phosphoramidite"
+  },
+  "Fig. 8-36": {
+   "page": 306,
+   "title": "Nucleoside phosphates. General structure of the nucleo-"
+  },
+  "Fig. 8-37": {
+   "page": 307,
+   "title": "The phosphate ester and phosphoanhydride bonds of"
+  },
+  "Fig. 8-38": {
+   "page": 307,
+   "title": "Some coenzymes containing adenosine. The adenosine"
+  },
+  "Fig. 8-39": {
+   "page": 308,
+   "title": "Three regulatory nucleotides."
+  },
+  "Table 8-1": {
+   "page": 282,
+   "title": "Nucleotide and Nucleic Acid Nomenclature"
+  },
+  "Box 9-1": {
+   "page": 329,
+   "title": "METHODS A Powerful Tool in Forensic Medicine"
+  },
+  "Box 9-2": {
+   "page": 340,
+   "title": "Personalized Genomic Medicine"
+  },
+  "Box 9-3": {
+   "page": 350,
+   "title": "Getting to Know the Neanderthals"
+  },
+  "Fig. 9-1": {
+   "page": 315,
+   "title": "Schematic illustration of DNA cloning. A cloning vector and"
+  },
+  "Fig. 9-2": {
+   "page": 317,
+   "title": "Cleavage of DNA molecules by restriction endonucleases."
+  },
+  "Fig. 9-3": {
+   "page": 318,
+   "title": "The constructed E. coli plasmid pBR322. Note the location"
+  },
+  "Fig. 9-4": {
+   "page": 319,
+   "title": "Use of pBR322 to clone foreign DNA in E. coli and identify"
+  },
+  "Fig. 9-5": {
+   "page": 320,
+   "title": "Bacterial artificial chromosomes (BACs) as cloning vectors."
+  },
+  "Fig. 9-6": {
+   "page": 321,
+   "title": "Construction of a yeast artificial chromosome (YAC). A"
+  },
+  "Fig. 9-7": {
+   "page": 322,
+   "title": "DNA sequences in a typical E. coli expression vector. The"
+  },
+  "Fig. 9-8": {
+   "page": 322,
+   "title": "Regulated expression of RecA protein in a bacterial cell. Th"
+  },
+  "Fig. 9-9": {
+   "page": 324,
+   "title": "Cloning with baculoviruses. (a) Shown here is the construc-"
+  },
+  "Fig. 9-10": {
+   "page": 325,
+   "title": "Two approaches to site-di-"
+  },
+  "Fig. 9-11": {
+   "page": 326,
+   "title": "Use of tagged proteins in"
+  },
+  "Fig. 9-12": {
+   "page": 328,
+   "title": "Amplification of a DNA segment"
+  },
+  "Fig. 9-13": {
+   "page": 331,
+   "title": "Quantitative PCR. PCR can be used quantitatively, by care-"
+  },
+  "Fig. 9-14": {
+   "page": 332,
+   "title": "Building a cDNA library from mRNA. A cell’s total mRNA"
+  },
+  "Fig. 9-15": {
+   "page": 333,
+   "title": "Synteny in the human and mouse genomes. Large seg-"
+  },
+  "Fig. 9-16": {
+   "page": 334,
+   "title": "Green fluorescent protein (GFP). (a) The GFP protein"
+  },
+  "Fig. 9-17": {
+   "page": 334,
+   "title": "Indirect immunofluorescence. (a) The protein of interest"
+  },
+  "Fig. 9-18": {
+   "page": 335,
+   "title": "Specialized DNA libraries. Cloning of a cDNA next to the"
+  },
+  "Fig. 9-19": {
+   "page": 335,
+   "title": "The use of epitope tags to study protein-protein interac-"
+  },
+  "Fig. 9-20": {
+   "page": 336,
+   "title": "Tandem affinity purification (TAP) tags. A TAP-tagged"
+  },
+  "Fig. 9-21": {
+   "page": 336,
+   "title": "Yeast two-hybrid analysis. (a) The goal is to bring together"
+  },
+  "Fig. 9-22": {
+   "page": 337,
+   "title": "Photolithography to create a DNA microarray. 1 A com-"
+  },
+  "Fig. 9-23": {
+   "page": 338,
+   "title": "A DNA microarray experiment. A microarray can be pre-"
+  },
+  "Fig. 9-24": {
+   "page": 339,
+   "title": "Enlarged image of a DNA microarray. Each glowing spot"
+  },
+  "Fig. 9-25": {
+   "page": 341,
+   "title": "Next-generation pyrosequencing. (a) Pyrosequencing uses"
+  },
+  "Fig. 9-26": {
+   "page": 342,
+   "title": "Next-generation reversible terminator sequencing. (a) The re"
+  },
+  "Fig. 9-27": {
+   "page": 343,
+   "title": "Sequence assembly. In a genomic sequence, each base pair"
+  },
+  "Fig. 9-28": {
+   "page": 343,
+   "title": "Introns and exons. This gene transcript contains five ex-"
+  },
+  "Fig. 9-29": {
+   "page": 344,
+   "title": "A snapshot of the human genome. (a) This pie chart shows"
+  },
+  "Fig. 9-30": {
+   "page": 345,
+   "title": "Haplotype identification. (a) Single nucleotide polymor-"
+  },
+  "Fig. 9-31": {
+   "page": 346,
+   "title": "Genomic alterations in the human lineage. (a) This evolu-"
+  },
+  "Fig. 9-32": {
+   "page": 346,
+   "title": "Determination of sequence alterations unique to one an-"
+  },
+  "Fig. 9-33": {
+   "page": 347,
+   "title": "Accelerated evolution in some human"
+  },
+  "Fig. 9-34": {
+   "page": 348,
+   "title": "Linkage analysis in the discovery of disease genes."
+  },
+  "Fig. 9-35": {
+   "page": 349,
+   "title": "The paths of human migrations. When a small part of a"
+  },
+  "Table 9-1": {
+   "page": 315,
+   "title": "Some Enzymes Used in Recombinant DNA Technology"
+  },
+  "Table 9-2": {
+   "page": 316,
+   "title": "Recognition Sequences for Some Type II Restriction Endonucle"
+  },
+  "Table 9-3": {
+   "page": 325,
+   "title": "Commonly Used Protein Tags"
+  },
+  "Box 10-1": {
+   "page": 369,
+   "title": ""
+  },
+  "Fig. 10-1": {
+   "page": 357,
+   "title": "Two conventions for naming fatty acids. (a) Standard"
+  },
+  "Fig. 10-2": {
+   "page": 359,
+   "title": "The packing of fatty acids into stable aggregates. The"
+  },
+  "Fig. 10-3": {
+   "page": 360,
+   "title": "Glycerol and a triacylglycerol. The mixed triacylglycerol"
+  },
+  "Fig. 10-4": {
+   "page": 360,
+   "title": "Fat stores in cells. (a) Cross section of human white adi-"
+  },
+  "Fig. 10-5": {
+   "page": 361,
+   "title": "Fatty acid composition of three food fats. Olive oil, butter"
+  },
+  "Fig. 10-6": {
+   "page": 362,
+   "title": "Biological wax. (a) Triacontanoylpalmitate, the major"
+  },
+  "Fig. 10-7": {
+   "page": 363,
+   "title": "Some common types of storage and membrane lipids. All"
+  },
+  "Fig. 10-8": {
+   "page": 363,
+   "title": "L-Glycerol 3-phosphate, the backbone of phospholipids."
+  },
+  "Fig. 10-9": {
+   "page": 364,
+   "title": "Glycerophospholipids. The common glycerophospholipids"
+  },
+  "Fig. 10-10": {
+   "page": 365,
+   "title": "Ether lipids. Plasmalogens have an ether-linked"
+  },
+  "Fig. 10-11": {
+   "page": 365,
+   "title": "Two galactolipids of chloroplast thylakoid membranes. In"
+  },
+  "Fig. 10-12": {
+   "page": 366,
+   "title": "An unusual membrane lipid found only in some archaea."
+  },
+  "Fig. 10-13": {
+   "page": 367,
+   "title": "Sphingolipids. The first three carbons at the polar end of"
+  },
+  "Fig. 10-14": {
+   "page": 367,
+   "title": "The molecular structures of two types of"
+  },
+  "Fig. 10-15": {
+   "page": 368,
+   "title": "Glycosphingolipids as determinants of blood"
+  },
+  "Fig. 10-16": {
+   "page": 368,
+   "title": "The specificities of phospholipases. Phospholipases A1"
+  },
+  "Fig. 10-17": {
+   "page": 368,
+   "title": "Cholesterol. In this chemical structure of cholesterol, the"
+  },
+  "Fig. 10-18": {
+   "page": 371,
+   "title": "Arachidonic acid and some eicosanoid deriva-"
+  },
+  "Fig. 10-19": {
+   "page": 372,
+   "title": "Steroids derived from cholesterol."
+  },
+  "Fig. 10-20": {
+   "page": 373,
+   "title": "Vitamin D3 production and metabolism."
+  },
+  "Fig. 10-21": {
+   "page": 374,
+   "title": "Vitamin A1 and its precursor and derivatives. (a) ␤-"
+  },
+  "Fig. 10-22": {
+   "page": 375,
+   "title": "Some other biologically active isoprenoid compounds or"
+  },
+  "Fig. 10-23": {
+   "page": 376,
+   "title": "Lipids as pigments in plants and bird feathers. Com-"
+  },
+  "Fig. 10-24": {
+   "page": 376,
+   "title": "Three polyketide natural products"
+  },
+  "Fig. 10-25": {
+   "page": 377,
+   "title": "Common procedures in the extraction, separation, and"
+  },
+  "Fig. 10-26": {
+   "page": 379,
+   "title": "Determination of fatty acid structure by mass spec-"
+  },
+  "Table 10-1": {
+   "page": 358,
+   "title": "Some Naturally Occurring Fatty Acids: Structure, Properties,"
+  },
+  "Table 10-2": {
+   "page": 362,
+   "title": "Trans Fatty Acids in Some Typical Fast"
+  },
+  "Table 10-3": {
+   "page": 380,
+   "title": "Eight Major Categories of Biological Lipids"
+  },
+  "Box 11-1": {
+   "page": 408,
+   "title": ""
+  },
+  "Box 11-2": {
+   "page": 415,
+   "title": "A Defective Ion Channel in Cystic Fibrosis"
+  },
+  "Fig. 11-1": {
+   "page": 385,
+   "title": "Biological membranes. This electron micrograph of a thin-"
+  },
+  "Fig. 11-2": {
+   "page": 386,
+   "title": "Lipid composition of the plasma membrane and organelle"
+  },
+  "Fig. 11-3": {
+   "page": 387,
+   "title": "Fluid mosaic model for plasma membrane structure. The"
+  },
+  "Fig. 11-4": {
+   "page": 388,
+   "title": "Amphipathic lipid aggregates that form in water. (a) In"
+  },
+  "Fig. 11-5": {
+   "page": 388,
+   "title": "Asymmetric distribution of phospholipids between the inner"
+  },
+  "Fig. 11-6": {
+   "page": 389,
+   "title": "The distribution of lipids in the membranes of a typical"
+  },
+  "Fig. 11-7": {
+   "page": 389,
+   "title": "Peripheral, integral, and amphitropic proteins. Membrane"
+  },
+  "Fig. 11-8": {
+   "page": 390,
+   "title": "Transbilayer disposition of glycophorin in an erythrocyte."
+  },
+  "Fig. 11-9": {
+   "page": 391,
+   "title": "Integral membrane proteins. For known proteins of the"
+  },
+  "Fig. 11-10": {
+   "page": 391,
+   "title": "Bacteriorhodopsin, a membrane-spanning protein. (PDB ID"
+  },
+  "Fig. 11-11": {
+   "page": 392,
+   "title": "Lipid annuli associated with two integral membrane pro-"
+  },
+  "Fig. 11-12": {
+   "page": 392,
+   "title": "Hydropathy plots. Average hydropathy index (see Table 3–1)"
+  },
+  "Fig. 11-13": {
+   "page": 393,
+   "title": "Tyr and Trp residues of membrane proteins clustering at"
+  },
+  "Fig. 11-14": {
+   "page": 393,
+   "title": "Membrane proteins with ␤-barrel structure. Three proteins"
+  },
+  "Fig. 11-15": {
+   "page": 394,
+   "title": "Lipid-linked membrane proteins. Covalently attached lipids a"
+  },
+  "Fig. 11-16": {
+   "page": 395,
+   "title": "Two extreme states of bilayer lipids. (a) In the liquid-"
+  },
+  "Fig. 11-17": {
+   "page": 396,
+   "title": "Motion of single phospholipids in a bilayer. (a) Uncatalyzed"
+  },
+  "Fig. 11-18": {
+   "page": 397,
+   "title": "Measurement of lateral diffusion rates of lipids by fluores-"
+  },
+  "Fig. 11-19": {
+   "page": 398,
+   "title": "Hop diffusion of individual lipid molecules. The motion of"
+  },
+  "Fig. 11-20": {
+   "page": 398,
+   "title": "Restricted motion of the erythrocyte chloride-bicarbon-"
+  },
+  "Fig. 11-21": {
+   "page": 399,
+   "title": "Membrane microdomains (rafts). Stable associations of"
+  },
+  "Fig. 11-22": {
+   "page": 400,
+   "title": "Caveolin forces inward curvature of a membrane."
+  },
+  "Fig. 11-23": {
+   "page": 400,
+   "title": "Membrane fusion. The fusion of two membranes is"
+  },
+  "Fig. 11-24": {
+   "page": 401,
+   "title": "Three models for protein-induced curvature of membranes."
+  },
+  "Fig. 11-25": {
+   "page": 401,
+   "title": "Membrane fusion during neurotransmitter release at a syn-"
+  },
+  "Fig. 11-26": {
+   "page": 403,
+   "title": "Summary of transporter types. Some types (ionophores,"
+  },
+  "Fig. 11-27": {
+   "page": 403,
+   "title": "Movement of solutes across a permeable membrane."
+  },
+  "Fig. 11-28": {
+   "page": 404,
+   "title": "Energy changes accompanying passage of a hydrophilic"
+  },
+  "Fig. 11-29": {
+   "page": 404,
+   "title": "Differences between channels and transporters. (a) In"
+  },
+  "Fig. 11-30": {
+   "page": 405,
+   "title": "Membrane topology of the glucose transporter GLUT1."
+  },
+  "Fig. 11-31": {
+   "page": 406,
+   "title": "Kinetics of glucose transport into erythrocytes. (a) The"
+  },
+  "Fig. 11-32": {
+   "page": 406,
+   "title": "Model of glucose transport into erythrocytes by GLUT1."
+  },
+  "Fig. 11-33": {
+   "page": 407,
+   "title": "Chloride-bicarbonate exchanger of the erythrocyte"
+  },
+  "Fig. 11-34": {
+   "page": 409,
+   "title": "Three general classes of transport systems. Transporters"
+  },
+  "Fig. 11-36": {
+   "page": 411,
+   "title": "The general structure of the P-type ATPases. (a) P-type"
+  },
+  "Fig. 11-37": {
+   "page": 412,
+   "title": "Postulated mechanism of the SERCA pump. The trans-"
+  },
+  "Fig. 11-38": {
+   "page": 412,
+   "title": "Role of the NaⴙKⴙ ATPase in animal cells. This active"
+  },
+  "Fig. 11-39": {
+   "page": 413,
+   "title": "Two proton pumps with similar structures. (a) The"
+  },
+  "Fig. 11-40": {
+   "page": 414,
+   "title": "Two ABC transporters. (a) The multidrug transporter of"
+  },
+  "Fig. 11-41": {
+   "page": 416,
+   "title": "Lactose uptake in E. coli. (a) The primary transport of"
+  },
+  "Fig. 11-42": {
+   "page": 417,
+   "title": "The lactose transporter (lactose permease) of E. coli."
+  },
+  "Fig. 11-43": {
+   "page": 417,
+   "title": "Glucose transport in intestinal epithelial cells. Glucose is"
+  },
+  "Fig. 11-44": {
+   "page": 418,
+   "title": "Valinomycin, a peptide ionophore that binds Kⴙ. In this"
+  },
+  "Fig. 11-45": {
+   "page": 420,
+   "title": "Aquaporin. The protein is a tetramer of identical sub-"
+  },
+  "Fig. 11-46": {
+   "page": 421,
+   "title": "Electrical measurements of ion-channel func-"
+  },
+  "Fig. 11-47": {
+   "page": 422,
+   "title": "The Kⴙ channel of Streptomyces lividans. (PDB ID 1BL8)"
+  },
+  "Fig. 11-48": {
+   "page": 423,
+   "title": "Structural basis for voltage gating in the Kⴙ channel. (PDB"
+  },
+  "Table 11-1": {
+   "page": 386,
+   "title": "Major Components of Plasma Membranes in Various Organisms"
+  },
+  "Table 11-2": {
+   "page": 396,
+   "title": "Fatty Acid Composition of E. coli Cells Cultured at Differen"
+  },
+  "Table 11-3": {
+   "page": 407,
+   "title": "Glucose Transporters in Humans"
+  },
+  "Table 11-4": {
+   "page": 416,
+   "title": "Cotransport Systems Driven by Gradients of"
+  },
+  "Table 11-5": {
+   "page": 419,
+   "title": "Permeability Characteristics and Predominant Distribution of"
+  },
+  "Table 11-6": {
+   "page": 425,
+   "title": "Transport Systems Described Elsewhere in This Text"
+  },
+  "Table 11-7": {
+   "page": 426,
+   "title": "Some Diseases Resulting from Ion Channel Defects"
+  },
+  "Box 12-1": {
+   "page": 435,
+   "title": "METHODS Scatchard Analysis Quantifies the Receptor-Ligand In"
+  },
+  "Box 12-2": {
+   "page": 441,
+   "title": "G Proteins: Binary Switches in Health and Disease"
+  },
+  "Box 12-3": {
+   "page": 448,
+   "title": "METHODS FRET: Biochemistry Visualized in a Living Cell"
+  },
+  "Box 12-4": {
+   "page": 481,
+   "title": "Color Blindness: John Dalton’s Experiment from the Grave"
+  },
+  "Box 12-5": {
+   "page": 490,
+   "title": "Development of Protein Kinase Inhibitors for Cancer Treatmen"
+  },
+  "Fig. 12-1": {
+   "page": 434,
+   "title": "Five features of signal-transducing systems."
+  },
+  "Fig. 12-2": {
+   "page": 436,
+   "title": "Six general types of signal transducers."
+  },
+  "Fig. 12-3": {
+   "page": 438,
+   "title": "Epinephrine and its synthetic analogs. Epinephrine, also"
+  },
+  "Fig. 12-4": {
+   "page": 439,
+   "title": "Transduction of the epinephrine signal: the ␤-adrenergic"
+  },
+  "Fig. 12-5": {
+   "page": 440,
+   "title": "The GTPase switch. G proteins cycle between GDP-bound"
+  },
+  "Fig. 12-6": {
+   "page": 440,
+   "title": "Activation of cAMP-dependent protein kinase (PKA)."
+  },
+  "Fig. 12-7": {
+   "page": 444,
+   "title": "Epinephrine cascade. Epinephrine triggers a series of reac-"
+  },
+  "Fig. 12-8": {
+   "page": 445,
+   "title": "Desensitization of the ␤-adrenergic receptor in the contin-"
+  },
+  "Fig. 12-9": {
+   "page": 447,
+   "title": "Nucleation of supramolecular complexes by A kinase"
+  },
+  "Fig. 12-10": {
+   "page": 450,
+   "title": "Hormone-activated phospholipase C and IP3. Two intra-"
+  },
+  "Fig. 12-11": {
+   "page": 451,
+   "title": "Calmodulin. This is the protein mediator of many Ca2⫹-"
+  },
+  "Fig. 12-12": {
+   "page": 452,
+   "title": "Triggering of oscillations in intracellular [Ca21] by extra-"
+  },
+  "Fig. 12-13": {
+   "page": 453,
+   "title": "The ␤-adrenergic receptor and several other GPCRs. (a) The"
+  },
+  "Fig. 12-14": {
+   "page": 454,
+   "title": "Activation of the insulin-receptor tyrosine kinase by auto-"
+  },
+  "Fig. 12-15": {
+   "page": 455,
+   "title": "Regulation of gene expression by"
+  },
+  "Fig. 12-16": {
+   "page": 456,
+   "title": "Insulin action on glycogen synthesis and GLUT4 move-"
+  },
+  "Fig. 12-17": {
+   "page": 457,
+   "title": "Receptor tyrosine kinases. Growth factor receptors that"
+  },
+  "Fig. 12-18": {
+   "page": 457,
+   "title": "The JAK-STAT transduction mechanism for the erythro-"
+  },
+  "Fig. 12-19": {
+   "page": 458,
+   "title": "Cross talk between the insulin receptor and the"
+  },
+  "Fig. 12-20": {
+   "page": 459,
+   "title": "Two types of guanylyl cyclase that participate in signal"
+  },
+  "Fig. 12-21": {
+   "page": 461,
+   "title": "Interaction of a PTB domain with a P –Tyr residue in a"
+  },
+  "Fig. 12-22": {
+   "page": 461,
+   "title": "Mechanism of autoinhibition of Src and GSK3. (a) In"
+  },
+  "Fig. 12-23": {
+   "page": 462,
+   "title": "Some binding modules of signaling proteins. Each protein"
+  },
+  "Fig. 12-24": {
+   "page": 463,
+   "title": "A scaffold protein from yeast that organizes and regu-"
+  },
+  "Fig. 12-25": {
+   "page": 464,
+   "title": "Transmembrane electrical potential. (a) The electrogenic"
+  },
+  "Fig. 12-26": {
+   "page": 466,
+   "title": "Role of voltage-gated and ligand-gated ion channels in"
+  },
+  "Fig. 12-27": {
+   "page": 467,
+   "title": "Voltage-gated Na1 channels of neurons. Sodium chan-"
+  },
+  "Fig. 12-28": {
+   "page": 469,
+   "title": "The acetylcholine receptor ion channel. (a) Each of the"
+  },
+  "Fig. 12-29": {
+   "page": 470,
+   "title": "Two-way signaling by integrins. All integrins have one \u0003"
+  },
+  "Fig. 12-30": {
+   "page": 472,
+   "title": "General mechanism by which steroid and thyroid hormones, ret"
+  },
+  "Fig. 12-31": {
+   "page": 473,
+   "title": "The two-component signaling mechanism in bacterial"
+  },
+  "Fig. 12-32": {
+   "page": 474,
+   "title": "Some stimuli that produce responses in plants."
+  },
+  "Fig. 12-33": {
+   "page": 475,
+   "title": "Structural similarities between plant and animal signals."
+  },
+  "Fig. 12-34": {
+   "page": 475,
+   "title": "Transduction mechanism for detection of ethylene by"
+  },
+  "Fig. 12-35": {
+   "page": 476,
+   "title": "Similarities between the signaling pathways that trigger"
+  },
+  "Fig. 12-36": {
+   "page": 477,
+   "title": "Light reception in the vertebrate eye. The lens focuses"
+  },
+  "Fig. 12-37": {
+   "page": 478,
+   "title": "Light-induced hyperpolarization of rod cells. The rod"
+  },
+  "Fig. 12-38": {
+   "page": 478,
+   "title": "Complex of rhodopsin with the G protein transducin."
+  },
+  "Fig. 12-39": {
+   "page": 479,
+   "title": "Molecular consequences of photon absorption by rho-"
+  },
+  "Fig. 12-40": {
+   "page": 480,
+   "title": "Absorption spectra of purified rhodopsin and the red,"
+  },
+  "Fig. 12-41": {
+   "page": 482,
+   "title": "Molecular events of olfaction. These interactions occur in t"
+  },
+  "Fig. 12-42": {
+   "page": 482,
+   "title": "Transduction mechanism for sweet tastants."
+  },
+  "Fig. 12-43": {
+   "page": 483,
+   "title": "Common features of signaling systems that detect hor-"
+  },
+  "Fig. 12-44": {
+   "page": 484,
+   "title": "Eukaryotic cell cycle. The durations (in hours) of the four"
+  },
+  "Fig. 12-45": {
+   "page": 485,
+   "title": "Activation of cyclin-dependent protein kinases (CDKs)"
+  },
+  "Fig. 12-46": {
+   "page": 486,
+   "title": "Variations in the activities of specific CDKs during the"
+  },
+  "Fig. 12-47": {
+   "page": 486,
+   "title": "Regulation of CDK by phosphorylation and proteolysis."
+  },
+  "Fig. 12-48": {
+   "page": 487,
+   "title": "Regulation of cell division by growth factors. The path"
+  },
+  "Fig. 12-49": {
+   "page": 488,
+   "title": "Regulation of passage from G1 to S by phosphorylation of"
+  },
+  "Fig. 12-50": {
+   "page": 489,
+   "title": "Oncogene-encoded defective EGF receptor. The product"
+  },
+  "Fig. 12-51": {
+   "page": 493,
+   "title": "Multistep transition from normal epithelial cell to"
+  },
+  "Fig. 12-52": {
+   "page": 494,
+   "title": "Initial events of apoptosis. Apoptosis-triggering signals"
+  },
+  "Table 12-1": {
+   "page": 436,
+   "title": "Some Signals to Which Cells Respond"
+  },
+  "Table 12-2": {
+   "page": 444,
+   "title": "Some Enzymes and Other Proteins Regulated by cAMP-Dependent "
+  },
+  "Table 12-3": {
+   "page": 446,
+   "title": "Some Signals That Use cAMP as"
+  },
+  "Table 12-4": {
+   "page": 447,
+   "title": "Some Signals That Act through Phospholipase C, IP3, and Ca21"
+  },
+  "Table 12-5": {
+   "page": 451,
+   "title": "Some Proteins Regulated by Ca21"
+  },
+  "Table 12-6": {
+   "page": 465,
+   "title": "Ion Concentrations in Cells and Extracellular Fluids (mM)"
+  },
+  "Table 12-7": {
+   "page": 474,
+   "title": "Signaling Components Present in Mammals, Plants, or Bacteria"
+  },
+  "Table 12-8": {
+   "page": 483,
+   "title": "Some Signals That Act through GPCRs"
+  },
+  "Box 13-1": {
+   "page": 525,
+   "title": "Firefly Flashes: Glowing Reports of ATP"
+  },
+  "Fig. 13-1": {
+   "page": 512,
+   "title": "Two mechanisms for cleavage of a COC or COH bond."
+  },
+  "Fig. 13-2": {
+   "page": 512,
+   "title": "Common nucleophiles and electrophiles in biochemical"
+  },
+  "Fig. 13-3": {
+   "page": 513,
+   "title": "Chemical properties of carbonyl groups. (a) The carbon"
+  },
+  "Fig. 13-4": {
+   "page": 513,
+   "title": "Some common reactions that form and break COC"
+  },
+  "Fig. 13-5": {
+   "page": 514,
+   "title": "Carbocations in carbon–carbon bond formation. In one of"
+  },
+  "Fig. 13-6": {
+   "page": 514,
+   "title": "Isomerization and elimination reactions. (a) The conver-"
+  },
+  "Fig. 13-7": {
+   "page": 515,
+   "title": "A free radical–initiated decarboxylation reaction. The bio-"
+  },
+  "Fig. 13-8": {
+   "page": 515,
+   "title": "Phosphoryl group transfers: some of the participants."
+  },
+  "Fig. 13-9": {
+   "page": 516,
+   "title": "The oxidation levels of carbon in biomolecules. Each"
+  },
+  "Fig. 13-10": {
+   "page": 516,
+   "title": "An oxidation-reduction reaction. Shown here is the oxi-"
+  },
+  "Fig. 13-11": {
+   "page": 518,
+   "title": "Chemical basis for the large free-energy change associ-"
+  },
+  "Fig. 13-12": {
+   "page": 518,
+   "title": "Mg21 and ATP. Formation of Mg21"
+  },
+  "Fig. 13-13": {
+   "page": 520,
+   "title": "Hydrolysis of phosphoenolpyru-"
+  },
+  "Fig. 13-14": {
+   "page": 520,
+   "title": "Hydrolysis of 1,3-bisphos-"
+  },
+  "Fig. 13-15": {
+   "page": 520,
+   "title": "Hydrolysis of phosphocre-"
+  },
+  "Fig. 13-16": {
+   "page": 521,
+   "title": "Hydrolysis of acetyl-coenzyme A. Acetyl-CoA is a"
+  },
+  "Fig. 13-17": {
+   "page": 521,
+   "title": "Free energy of hydrolysis for"
+  },
+  "Fig. 13-18": {
+   "page": 522,
+   "title": "ATP hydrolysis in two steps. (a) The contribution of ATP"
+  },
+  "Fig. 13-19": {
+   "page": 523,
+   "title": "Ranking of biological phosphate compounds by standard"
+  },
+  "Fig. 13-20": {
+   "page": 524,
+   "title": "Nucleophilic displacement reactions of"
+  },
+  "Fig. 13-21": {
+   "page": 526,
+   "title": "Ping-Pong mechanism of nucleoside diphosphate kinase. The en"
+  },
+  "Fig. 13-22": {
+   "page": 529,
+   "title": "Different levels of oxidation of carbon compounds in"
+  },
+  "Fig. 13-23": {
+   "page": 530,
+   "title": "Measurement of the standard reduction potential (E⬘⬚)"
+  },
+  "Fig. 13-24": {
+   "page": 533,
+   "title": "NAD and NADP. (a) Nicotinamide adenine dinucleotide,"
+  },
+  "Fig. 13-25": {
+   "page": 534,
+   "title": "The Rossmann fold. This structural motif is found in the"
+  },
+  "Fig. 13-26": {
+   "page": 535,
+   "title": "Niacin (nicotinic acid) and its derivative nicotinamide."
+  },
+  "Fig. 13-27": {
+   "page": 536,
+   "title": "Oxidized and reduced FAD and FMN. FMN consists of"
+  },
+  "Table 13-1": {
+   "page": 507,
+   "title": "Some Physical Constants and Units"
+  },
+  "Table 13-2": {
+   "page": 508,
+   "title": "Relationship between Equilibrium"
+  },
+  "Table 13-3": {
+   "page": 508,
+   "title": "Relationships among K9eq, DG98, and"
+  },
+  "Table 13-4": {
+   "page": 509,
+   "title": "Standard Free-Energy Changes of Some Chemical Reactions"
+  },
+  "Table 13-5": {
+   "page": 518,
+   "title": "Adenine Nucleotide, Inorganic Phosphate, and"
+  },
+  "Table 13-6": {
+   "page": 521,
+   "title": "Standard Free Energies of Hydrolysis of"
+  },
+  "Table 13-7": {
+   "page": 531,
+   "title": "Standard Reduction Potentials of Some"
+  },
+  "Table 13-8": {
+   "page": 534,
+   "title": "Stereospecificity of Dehydrogenases That Employ NAD1 or NADP"
+  },
+  "Table 13-9": {
+   "page": 536,
+   "title": "Some Enzymes (Flavoproteins) That"
+  },
+  "Box 14-1": {
+   "page": 556,
+   "title": "High Rate of Glycolysis in Tumors Suggests Targets"
+  },
+  "Box 14-2": {
+   "page": 564,
+   "title": "Athletes, Alligators, and Coelacanths: Glycolysis at Limitin"
+  },
+  "Box 14-3": {
+   "page": 566,
+   "title": "Ethanol Fermentations: Brewing Beer and Producing Biofuels"
+  },
+  "Box 14-4": {
+   "page": 576,
+   "title": "Why Pythagoras Wouldn't Eat Falafel: Glucose 6-Phosphate"
+  },
+  "Fig. 14-1": {
+   "page": 543,
+   "title": "Major pathways of glucose utilization. Although not the only"
+  },
+  "Fig. 14-2": {
+   "page": 545,
+   "title": "The two phases of glycolysis. For each molecule of glu-"
+  },
+  "Fig. 14-3": {
+   "page": 547,
+   "title": "The chemical logic of the glycolytic pathway. In this sim-"
+  },
+  "Fig. 14-4": {
+   "page": 548,
+   "title": "Three possible catabolic fates of the pyruvate formed in"
+  },
+  "Fig. 14-5": {
+   "page": 549,
+   "title": "The phosphohexose isomerase reaction."
+  },
+  "Fig. 14-6": {
+   "page": 551,
+   "title": "The class I aldolase reaction. The reaction"
+  },
+  "Fig. 14-7": {
+   "page": 552,
+   "title": "Fate of the glucose carbons in the formation of glyceral-"
+  },
+  "Fig. 14-8": {
+   "page": 553,
+   "title": "The glyceraldehyde 3-phosphate dehydrogenase reaction."
+  },
+  "Fig. 14-9": {
+   "page": 554,
+   "title": "The phosphoglycerate mutase reaction."
+  },
+  "Fig. 14-10": {
+   "page": 559,
+   "title": "Effect of type 1 diabetes on carbohydrate and"
+  },
+  "Fig. 14-11": {
+   "page": 560,
+   "title": "Entry of dietary glycogen, starch, disaccharides, and hexose"
+  },
+  "Fig. 14-12": {
+   "page": 561,
+   "title": "Breakdown of intracellular glycogen by glycogen phos-"
+  },
+  "Fig. 14-13": {
+   "page": 562,
+   "title": "Conversion of galactose to glucose 1-phosphate. The"
+  },
+  "Fig. 14-14": {
+   "page": 565,
+   "title": "The alcohol dehydrogenase reaction."
+  },
+  "Fig. 14-15": {
+   "page": 567,
+   "title": "Thiamine pyrophosphate (TPP) and"
+  },
+  "Fig. 14-16": {
+   "page": 569,
+   "title": "Carbohydrate synthesis from simple precursors. The"
+  },
+  "Fig. 14-17": {
+   "page": 569,
+   "title": "Opposing pathways of glycolysis and gluconeogenesis"
+  },
+  "Fig. 14-18": {
+   "page": 571,
+   "title": "Synthesis of phosphoenolpyruvate from pyruvate. (a) In"
+  },
+  "Fig. 14-19": {
+   "page": 571,
+   "title": "Role of biotin in the pyruvate carboxylase reaction. The"
+  },
+  "Fig. 14-20": {
+   "page": 572,
+   "title": "Alternative paths from pyruvate to phosphoenolpyru-"
+  },
+  "Fig. 14-21": {
+   "page": 575,
+   "title": "General scheme of the pentose phosphate pathway."
+  },
+  "Fig. 14-22": {
+   "page": 577,
+   "title": "Oxidative reactions of the pentose phosphate pathway."
+  },
+  "Fig. 14-23": {
+   "page": 578,
+   "title": "Nonoxidative reactions of the pentose phosphate path-"
+  },
+  "Fig. 14-24": {
+   "page": 578,
+   "title": "The first reaction catalyzed by transketolase. (a) The"
+  },
+  "Fig. 14-25": {
+   "page": 579,
+   "title": "The reaction catalyzed by"
+  },
+  "Fig. 14-26": {
+   "page": 579,
+   "title": "The second reaction"
+  },
+  "Fig. 14-27": {
+   "page": 579,
+   "title": "Carbanion intermediates stabilized by covalent interac-"
+  },
+  "Fig. 14-28": {
+   "page": 580,
+   "title": "Role of NADPH in regulating the partitioning of glucose"
+  },
+  "Table 14-1": {
+   "page": 568,
+   "title": "Some TPP-Dependent Reactions"
+  },
+  "Table 14-2": {
+   "page": 570,
+   "title": "Free-Energy Changes of Glycolytic Reactions in Erythrocytes"
+  },
+  "Table 14-3": {
+   "page": 573,
+   "title": "Sequential Reactions in Gluconeogenesis Starting from Pyruva"
+  },
+  "Table 14-4": {
+   "page": 574,
+   "title": "Glucogenic Amino Acids, Grouped by Site"
+  },
+  "Box 15-1": {
+   "page": 598,
+   "title": "METHODS Metabolic Control Analysis: Quantitative Aspects"
+  },
+  "Box 15-2": {
+   "page": 602,
+   "title": "Isozymes: Different Proteins That Catalyze the Same Reaction"
+  },
+  "Box 15-3": {
+   "page": 611,
+   "title": "Genetic Mutations That Lead to Rare Forms"
+  },
+  "Box 15-4": {
+   "page": 616,
+   "title": "Carl and Gerty Cori: Pioneers in Glycogen Metabolism and Dis"
+  },
+  "Fig. 15-1": {
+   "page": 588,
+   "title": "Metabolism as a three-dimensional meshwork. A typical"
+  },
+  "Fig. 15-2": {
+   "page": 590,
+   "title": "Factors affecting the activity of enzymes. The total activit"
+  },
+  "Fig. 15-3": {
+   "page": 591,
+   "title": "The metabolome of E. coli growing on glucose. Summary"
+  },
+  "Fig. 15-4": {
+   "page": 591,
+   "title": "Comparison of Km and substrate concentration for some"
+  },
+  "Fig. 15-5": {
+   "page": 592,
+   "title": "Protein phosphorylation and dephosphorylation. Protein"
+  },
+  "Fig. 15-6": {
+   "page": 592,
+   "title": "Near-equilibrium and nonequilibrium steps in a metabolic"
+  },
+  "Fig. 15-7": {
+   "page": 594,
+   "title": "Effect of ATP concentration on the initial reaction velocity"
+  },
+  "Fig. 15-8": {
+   "page": 595,
+   "title": "Role of AMP-activated protein kinase (AMPK) in car-"
+  },
+  "Fig. 15-9": {
+   "page": 596,
+   "title": "Dependence of glycolytic flux in a rat liver homogenate"
+  },
+  "Fig. 15-10": {
+   "page": 597,
+   "title": "Flux control coefficient, C, in a branched metabolic"
+  },
+  "Fig. 15-11": {
+   "page": 597,
+   "title": "Elasticity coefficient, ´, of an enzyme with typical"
+  },
+  "Fig. 15-12": {
+   "page": 600,
+   "title": "Control of glycogen synthesis from blood glucose in"
+  },
+  "Fig. 15-13": {
+   "page": 601,
+   "title": "Glycolysis and gluconeogenesis. Opposing pathways"
+  },
+  "Fig. 15-14": {
+   "page": 603,
+   "title": "Comparison of the kinetic properties of hexokinase IV"
+  },
+  "Fig. 15-15": {
+   "page": 603,
+   "title": "Regulation of hexokinase IV"
+  },
+  "Fig. 15-16": {
+   "page": 604,
+   "title": "Phosphofructokinase-1 (PFK-1) and its regulation."
+  },
+  "Fig. 15-17": {
+   "page": 605,
+   "title": "Regulation of fructose 1,6-bisphosphatase (FBPase-1)"
+  },
+  "Fig. 15-18": {
+   "page": 605,
+   "title": "Role of fructose 2,6-bisphosphate in regulation of gly-"
+  },
+  "Fig. 15-19": {
+   "page": 606,
+   "title": "Regulation of fructose 2,6-bisphosphate level. (a) The"
+  },
+  "Fig. 15-20": {
+   "page": 607,
+   "title": "Structure and action of phosphoprotein phosphatase"
+  },
+  "Fig. 15-21": {
+   "page": 607,
+   "title": "Regulation of pyruvate kinase. The enzyme is allosteri-"
+  },
+  "Fig. 15-22": {
+   "page": 608,
+   "title": "Two alternative fates for pyruvate. Pyruvate can be"
+  },
+  "Fig. 15-23": {
+   "page": 609,
+   "title": "Mechanism of gene regulation by the transcription fac-"
+  },
+  "Fig. 15-24": {
+   "page": 610,
+   "title": "Mechanism of gene regulation by the transcription fac-"
+  },
+  "Fig. 15-25": {
+   "page": 611,
+   "title": "The PEP carboxykinase promoter region, showing the"
+  },
+  "Fig. 15-26": {
+   "page": 613,
+   "title": "Glycogen granules in a hepatocyte. Glycogen, a storage"
+  },
+  "Fig. 15-27": {
+   "page": 613,
+   "title": "Removal of a glucose residue"
+  },
+  "Fig. 15-28": {
+   "page": 614,
+   "title": "Glycogen breakdown near an (␣1n6) branch point."
+  },
+  "Fig. 15-29": {
+   "page": 614,
+   "title": "Reaction catalyzed by phosphoglucomutase. The reac-"
+  },
+  "Fig. 15-30": {
+   "page": 615,
+   "title": "Hydrolysis of"
+  },
+  "Fig. 15-31": {
+   "page": 618,
+   "title": "Formation of a sugar nucleotide. A condensation"
+  },
+  "Fig. 15-32": {
+   "page": 618,
+   "title": "Glycogen synthesis. A glycogen chain is elongated by"
+  },
+  "Fig. 15-33": {
+   "page": 619,
+   "title": "Branch synthesis in glycogen. The glycogen-branching"
+  },
+  "Fig. 15-34": {
+   "page": 619,
+   "title": "Glycogenin structure. (PDB 1D 1LL2) Muscle glycogenin"
+  },
+  "Fig. 15-35": {
+   "page": 620,
+   "title": "Glycogenin and the structure of the glycogen particle. (a) G"
+  },
+  "Fig. 15-36": {
+   "page": 621,
+   "title": "Regulation of muscle glycogen phosphorylase by cova-"
+  },
+  "Fig. 15-37": {
+   "page": 622,
+   "title": "Cascade mechanism of epinephrine and"
+  },
+  "Fig. 15-38": {
+   "page": 622,
+   "title": "Glycogen phosphorylase of liver as a glucose sensor."
+  },
+  "Fig. 15-39": {
+   "page": 623,
+   "title": "Effects of GSK3 on glycogen synthase activity. Glycogen"
+  },
+  "Fig. 15-40": {
+   "page": 623,
+   "title": "Priming of GSK3 phosphorylation of glycogen synthase."
+  },
+  "Fig. 15-41": {
+   "page": 624,
+   "title": "The path from insulin to GSK3 and glycogen"
+  },
+  "Fig. 15-42": {
+   "page": 625,
+   "title": "Glycogen-targeting protein GM. The"
+  },
+  "Fig. 15-43": {
+   "page": 625,
+   "title": "Regulation of carbohydrate metabolism in the liver."
+  },
+  "Fig. 15-44": {
+   "page": 626,
+   "title": "Difference in the regulation of carbohydrate metabo-"
+  },
+  "Table 15-1": {
+   "page": 590,
+   "title": "Average Half-Life of Proteins"
+  },
+  "Table 15-2": {
+   "page": 592,
+   "title": "Relationship between Hill Coefficient and"
+  },
+  "Table 15-3": {
+   "page": 593,
+   "title": "Equilibrium Constants, Mass-Action Coefficients, and Free-En"
+  },
+  "Table 15-4": {
+   "page": 594,
+   "title": "Relative Changes in [ATP] and [AMP] When ATP Is Consumed"
+  },
+  "Table 15-5": {
+   "page": 609,
+   "title": "Some of the Genes Regulated by Insulin"
+  },
+  "Box 16-1": {
+   "page": 642,
+   "title": "Moonlighting Enzymes: Proteins with More Than One Job"
+  },
+  "Box 16-2": {
+   "page": 646,
+   "title": "Synthases and Synthetases; Ligases and Lyases; Kinases, Phos"
+  },
+  "Box 16-3": {
+   "page": 648,
+   "title": "Citrate: A Symmetric Molecule That Reacts Asymmetrically"
+  },
+  "Fig. 16-1": {
+   "page": 634,
+   "title": "Catabolism of proteins, fats, and carbohydrates in the"
+  },
+  "Fig. 16-2": {
+   "page": 634,
+   "title": "Overall reaction catalyzed by the pyruvate dehydrogenase"
+  },
+  "Fig. 16-3": {
+   "page": 635,
+   "title": "Coenzyme A (CoA). A hydroxyl group of pantothenic acid"
+  },
+  "Fig. 16-4": {
+   "page": 635,
+   "title": "Lipoic acid (lipoate) in amide linkage with a Lys residue."
+  },
+  "Fig. 16-5": {
+   "page": 636,
+   "title": "The pyruvate dehydrogenase complex. (a) Cryoelectron"
+  },
+  "Fig. 16-6": {
+   "page": 637,
+   "title": "Oxidative decarboxylation of pyruvate to acetyl-CoA by the"
+  },
+  "Fig. 16-7": {
+   "page": 639,
+   "title": "Reactions of the citric acid cycle. The carbon atoms shaded "
+  },
+  "Fig. 16-8": {
+   "page": 640,
+   "title": "Structure of citrate synthase. The flexible domain of each"
+  },
+  "Fig. 16-9": {
+   "page": 641,
+   "title": "Citrate synthase. In the mammalian citrate"
+  },
+  "Fig. 16-10": {
+   "page": 642,
+   "title": "Iron-sulfur center in aconitase. The iron-sulfur center is"
+  },
+  "Fig. 16-11": {
+   "page": 643,
+   "title": "Isocitrate dehydrogenase. In this reaction,"
+  },
+  "Fig. 16-12": {
+   "page": 644,
+   "title": "A conserved mechanism for oxidative decarboxylation."
+  },
+  "Fig. 16-13": {
+   "page": 645,
+   "title": "The succinyl-CoA synthetase reaction. (a) In step 1 a"
+  },
+  "Fig. 16-14": {
+   "page": 649,
+   "title": "Products of one turn of the citric acid cycle. At each turn"
+  },
+  "Fig. 16-15": {
+   "page": 650,
+   "title": "Biosynthetic precursors produced by an incomplete citric"
+  },
+  "Fig. 16-16": {
+   "page": 651,
+   "title": "Role of the citric acid cycle in anabolism. Intermediates"
+  },
+  "Fig. 16-17": {
+   "page": 652,
+   "title": "The role of biotin in the reaction catalyzed"
+  },
+  "Fig. 16-18": {
+   "page": 653,
+   "title": "Biological tethers. The cofactors lipoate, biotin, and the"
+  },
+  "Fig. 16-19": {
+   "page": 654,
+   "title": "Regulation of metabolite flow from the"
+  },
+  "Fig. 16-20": {
+   "page": 655,
+   "title": "Dilution of a solution containing a noncovalently bound"
+  },
+  "Fig. 16-21": {
+   "page": 656,
+   "title": "A mutant isocitrate dehydrogenase acquires a new"
+  },
+  "Fig. 16-22": {
+   "page": 657,
+   "title": "Glyoxylate cycle. The citrate synthase, aconitase, and"
+  },
+  "Fig. 16-23": {
+   "page": 658,
+   "title": "Electron micrograph of a germinating cucumber seed,"
+  },
+  "Fig. 16-24": {
+   "page": 658,
+   "title": "Relationship between the glyoxylate and citric acid cycles."
+  },
+  "Fig. 16-25": {
+   "page": 659,
+   "title": "Coordinated regulation of glyoxylate and citric acid"
+  },
+  "Table 16-1": {
+   "page": 649,
+   "title": "Stoichiometry of Coenzyme Reduction and ATP Formation in the"
+  },
+  "Table 16-2": {
+   "page": 651,
+   "title": "Anaplerotic Reactions"
+  },
+  "Box 17-1": {
+   "page": 676,
+   "title": "Fat Bears Carry Out \u0002 Oxidation in Their Sleep"
+  },
+  "Box 17-2": {
+   "page": 680,
+   "title": "Coenzyme B12: A Radical Solution to a Perplexing Problem"
+  },
+  "Fig. 17-1": {
+   "page": 668,
+   "title": "Processing of dietary lipids in vertebrates. Digestion and"
+  },
+  "Fig. 17-2": {
+   "page": 669,
+   "title": "Molecular structure of a chylomicron. The surface is a layer"
+  },
+  "Fig. 17-3": {
+   "page": 670,
+   "title": "Mobilization of triacylglycerols stored in adipose tissue."
+  },
+  "Fig. 17-4": {
+   "page": 671,
+   "title": "Entry of glycerol into the glycolytic pathway."
+  },
+  "Fig. 17-5": {
+   "page": 671,
+   "title": "Conversion of a"
+  },
+  "Fig. 17-6": {
+   "page": 672,
+   "title": "Fatty acid entry into mitochondria via the acyl-carnitine/"
+  },
+  "Fig. 17-7": {
+   "page": 673,
+   "title": "Stages of fatty acid oxidation. Stage 1: A long-chain fatty"
+  },
+  "Fig. 17-8": {
+   "page": 673,
+   "title": "The ␤-oxidation pathway. (a) In each pass through this"
+  },
+  "Fig. 17-9": {
+   "page": 675,
+   "title": "A conserved reaction sequence to introduce a carbonyl"
+  },
+  "Fig. 17-10": {
+   "page": 677,
+   "title": "Oxidation of a monounsaturated fatty acid. Oleic acid, as"
+  },
+  "Fig. 17-11": {
+   "page": 678,
+   "title": "Oxidation of a polyunsaturated fatty acid. The example"
+  },
+  "Fig. 17-12": {
+   "page": 678,
+   "title": "Oxidation of propionyl-CoA produced by ␤ oxidation of"
+  },
+  "Fig. 17-13": {
+   "page": 679,
+   "title": "Coordinated regulation of fatty acid synthesis and"
+  },
+  "Fig. 17-14": {
+   "page": 683,
+   "title": "Comparison of ␤ oxidation in mitochondria and in per-"
+  },
+  "Fig. 17-15": {
+   "page": 683,
+   "title": "Triacylglycerols as glucose source in seeds. \u0002 Oxidation"
+  },
+  "Fig. 17-16": {
+   "page": 684,
+   "title": "The enzymes of ␤ oxidation. Shown here are the different sub"
+  },
+  "Fig. 17-17": {
+   "page": 685,
+   "title": "The ␻ oxidation of fatty acids in the endoplasmic reticu-"
+  },
+  "Fig. 17-18": {
+   "page": 685,
+   "title": "The ␣ oxidation of a branched-chain fatty acid (phy-"
+  },
+  "Fig. 17-19": {
+   "page": 687,
+   "title": "Formation of ketone bodies from acetyl-CoA. Healthy,"
+  },
+  "Fig. 17-20": {
+   "page": 687,
+   "title": "D-␤-Hydroxybutyrate as a fuel. D-\u0002-Hydroxybutyrate,"
+  },
+  "Fig. 17-21": {
+   "page": 688,
+   "title": "Ketone body formation and export from the liver. Con-"
+  },
+  "Table 17-1": {
+   "page": 676,
+   "title": "Yield of ATP during Oxidation of One Molecule of Palmitoyl-C"
+  },
+  "Box 18-1": {
+   "page": 708,
+   "title": "Assays for Tissue Damage"
+  },
+  "Box 18-2": {
+   "page": 724,
+   "title": "Scientific Sleuths Solve a Murder Mystery"
+  },
+  "Fig. 18-1": {
+   "page": 696,
+   "title": "Overview of amino acid catabolism in mammals. The amino grou"
+  },
+  "Fig. 18-2": {
+   "page": 697,
+   "title": "Amino group catabolism. (a) Overview of catabolism of"
+  },
+  "Fig. 18-3": {
+   "page": 698,
+   "title": "Part of the human digestive (gastrointestinal) tract."
+  },
+  "Fig. 18-4": {
+   "page": 699,
+   "title": "Enzyme-catalyzed transaminations. In many aminotrans-"
+  },
+  "Fig. 18-5": {
+   "page": 700,
+   "title": "Pyridoxal phosphate, the prosthetic group of amino-"
+  },
+  "Fig. 18-6": {
+   "page": 701,
+   "title": "Some amino acid transformations at the \u0002"
+  },
+  "Fig. 18-7": {
+   "page": 702,
+   "title": "Reaction catalyzed by glutamate dehydrogenase. The"
+  },
+  "Fig. 18-8": {
+   "page": 702,
+   "title": "Ammonia transport in the form of glutamine. Excess"
+  },
+  "Fig. 18-9": {
+   "page": 703,
+   "title": "Glucose-alanine cycle. Alanine serves as a carrier of"
+  },
+  "Fig. 18-10": {
+   "page": 704,
+   "title": "Urea cycle and reactions that feed amino groups into"
+  },
+  "Fig. 18-11": {
+   "page": 706,
+   "title": "Nitrogen-acquiring reactions in the synthesis"
+  },
+  "Fig. 18-12": {
+   "page": 707,
+   "title": "Links between the urea cycle and citric acid cycle."
+  },
+  "Fig. 18-13": {
+   "page": 709,
+   "title": "Synthesis of N-acetylglutamate and its activation of"
+  },
+  "Fig. 18-14": {
+   "page": 710,
+   "title": "Treatment for deficiencies in urea cycle enzymes."
+  },
+  "Fig. 18-15": {
+   "page": 711,
+   "title": "Summary of amino acid catabolism. Amino acids are"
+  },
+  "Fig. 18-16": {
+   "page": 712,
+   "title": "Some enzyme cofactors important in one-carbon transfer react"
+  },
+  "Fig. 18-17": {
+   "page": 713,
+   "title": "Conversions of one-carbon units on tetrahydrofolate."
+  },
+  "Fig. 18-18": {
+   "page": 714,
+   "title": "Synthesis of methionine and S-adenosylmethionine in"
+  },
+  "Fig. 18-19": {
+   "page": 715,
+   "title": "Catabolic pathways for alanine, glycine, ser-"
+  },
+  "Fig. 18-20": {
+   "page": 716,
+   "title": "Interplay of the pyridoxal phosphate and"
+  },
+  "Fig. 18-21": {
+   "page": 718,
+   "title": "Catabolic pathways for tryptophan, lysine, phenylala-"
+  },
+  "Fig. 18-22": {
+   "page": 719,
+   "title": "Tryptophan as precursor. The aromatic rings of trypto-"
+  },
+  "Fig. 18-23": {
+   "page": 719,
+   "title": "Catabolic pathways for phenylalanine and tyrosine. In"
+  },
+  "Fig. 18-24": {
+   "page": 720,
+   "title": "Role of tetrahydrobiopterin in the phenylalanine"
+  },
+  "Fig. 18-25": {
+   "page": 720,
+   "title": "Alternative pathways for catabolism of phenyl-"
+  },
+  "Fig. 18-26": {
+   "page": 721,
+   "title": "Catabolic pathways for arginine, histidine, glutamate,"
+  },
+  "Fig. 18-27": {
+   "page": 722,
+   "title": "Catabolic pathways for methionine, isoleucine,"
+  },
+  "Fig. 18-28": {
+   "page": 723,
+   "title": "Catabolic pathways for the three branched-"
+  },
+  "Fig. 18-29": {
+   "page": 724,
+   "title": "Catabolic pathway for asparagine and aspartate. Both"
+  },
+  "Table 18-1": {
+   "page": 709,
+   "title": "Nonessential and Essential Amino Acids"
+  },
+  "Table 18-2": {
+   "page": 717,
+   "title": "Some Human Genetic Disorders Affecting Amino Acid Catabolism"
+  },
+  "Box 19-1": {
+   "page": 746,
+   "title": "Hot, Stinking Plants and Alternative Respiratory Pathways"
+  },
+  "Box 19-2": {
+   "page": 756,
+   "title": "METHODS Atomic Force Microscopy to Visualize Membrane Protei"
+  },
+  "Fig. 19-1": {
+   "page": 732,
+   "title": "The chemiosmotic mechanism for ATP synthesis. (a) In"
+  },
+  "Fig. 19-2": {
+   "page": 733,
+   "title": "Biochemical anatomy of a mitochondrion. (a) The outer"
+  },
+  "Fig. 19-3": {
+   "page": 735,
+   "title": "Ubiquinone (Q, or coenzyme Q). Complete reduction of"
+  },
+  "Fig. 19-4": {
+   "page": 736,
+   "title": "Prosthetic groups of cytochromes. (a) Each group consists of"
+  },
+  "Fig. 19-5": {
+   "page": 736,
+   "title": "Iron-sulfur centers. The Fe-S centers of iron-sulfur protein"
+  },
+  "Fig. 19-6": {
+   "page": 737,
+   "title": "Method for determining the sequence of electron carriers."
+  },
+  "Fig. 19-7": {
+   "page": 738,
+   "title": "Separation of functional complexes of the respiratory chain."
+  },
+  "Fig. 19-8": {
+   "page": 739,
+   "title": "Path of electrons from NADH, succinate, fatty acyl–CoA,"
+  },
+  "Fig. 19-9": {
+   "page": 739,
+   "title": "NADH : ubiquinone oxidoreductase (Complex I). (PDB ID"
+  },
+  "Fig. 19-10": {
+   "page": 740,
+   "title": "Structure of Complex II (succinate dehydrogenase)."
+  },
+  "Fig. 19-11": {
+   "page": 741,
+   "title": "Cytochrome bc1 complex (Complex III). (PDB ID 1BGY)"
+  },
+  "Fig. 19-12": {
+   "page": 741,
+   "title": "The Q cycle, shown"
+  },
+  "Fig. 19-13": {
+   "page": 742,
+   "title": "Structure of cytochrome oxidase (Complex IV). This com-"
+  },
+  "Fig. 19-14": {
+   "page": 742,
+   "title": "Path of electrons through Complex IV. The three proteins"
+  },
+  "Fig. 19-15": {
+   "page": 743,
+   "title": "A putative respirasome composed of Complexes III and"
+  },
+  "Fig. 19-16": {
+   "page": 744,
+   "title": "Summary of the flow of electrons and protons through"
+  },
+  "Fig. 19-17": {
+   "page": 744,
+   "title": "Proton-motive force. The inner mitochondrial membrane"
+  },
+  "Fig. 19-18": {
+   "page": 745,
+   "title": "ROS formation in mitochondria and mitochondrial"
+  },
+  "Fig. 19-19": {
+   "page": 748,
+   "title": "Chemiosmotic model. In this simple representation of the"
+  },
+  "Fig. 19-20": {
+   "page": 749,
+   "title": "Coupling of electron transfer and ATP synthesis in mito-"
+  },
+  "Fig. 19-21": {
+   "page": 749,
+   "title": "Two chemical uncouplers of oxidative phosphorylation."
+  },
+  "Fig. 19-22": {
+   "page": 750,
+   "title": "Evidence for the role of a proton gradient in ATP synthe-"
+  },
+  "Fig. 19-23": {
+   "page": 751,
+   "title": "Catalytic mechanism of F1. (a) 18O-exchange experiment. F1 s"
+  },
+  "Fig. 19-24": {
+   "page": 751,
+   "title": "Reaction coordinate diagrams for ATP synthase and for"
+  },
+  "Fig. 19-25": {
+   "page": 753,
+   "title": "Mitochondrial ATP synthase complex. (a) A cartoon view"
+  },
+  "Fig. 19-26": {
+   "page": 754,
+   "title": "Binding-change model for ATP synthase. The F1 complex has th"
+  },
+  "Fig. 19-27": {
+   "page": 754,
+   "title": "Experimental demonstration of rotation of Fo and ␥. F1 genet"
+  },
+  "Fig. 19-28": {
+   "page": 755,
+   "title": "A model for proton-driven rotation of the c ring. The"
+  },
+  "Fig. 19-29": {
+   "page": 756,
+   "title": "Different organisms have different numbers of c subunits"
+  },
+  "Fig. 19-30": {
+   "page": 757,
+   "title": "Adenine nucleotide and phosphate translocases. Trans-"
+  },
+  "Fig. 19-31": {
+   "page": 758,
+   "title": "Malate-aspartate shuttle. This shuttle for transporting"
+  },
+  "Fig. 19-32": {
+   "page": 759,
+   "title": "Glycerol 3-phosphate shuttle. This alternative means of"
+  },
+  "Fig. 19-33": {
+   "page": 760,
+   "title": "Structure of bovine F1-ATPase in a complex with its regula-"
+  },
+  "Fig. 19-34": {
+   "page": 761,
+   "title": "Hypoxia-inducible factor (HIF-1) regulates gene expres-"
+  },
+  "Fig. 19-35": {
+   "page": 762,
+   "title": "Regulation of the ATP-producing pathways. This dia-"
+  },
+  "Fig. 19-36": {
+   "page": 763,
+   "title": "Heat generation by uncoupled mitochondria. The uncou-"
+  },
+  "Fig. 19-37": {
+   "page": 763,
+   "title": "Mitochondria of adrenal gland, specialized for steroid"
+  },
+  "Fig. 19-38": {
+   "page": 764,
+   "title": "Path of electron flow in mitochondrial cytochrome P-450"
+  },
+  "Fig. 19-39": {
+   "page": 764,
+   "title": "Role of cytochrome c in apoptosis. Cytochrome c is a"
+  },
+  "Fig. 19-40": {
+   "page": 765,
+   "title": "Mitochondrial genes and mutations. (a) Map"
+  },
+  "Fig. 19-41": {
+   "page": 766,
+   "title": "Rotation of bacterial flagella by proton-motive force. The"
+  },
+  "Fig. 19-42": {
+   "page": 766,
+   "title": "Single cells contain many mitochondria. A typical animal"
+  },
+  "Fig. 19-43": {
+   "page": 767,
+   "title": "Heteroplasmy in mitochondrial genomes. (a) When a"
+  },
+  "Fig. 19-44": {
+   "page": 768,
+   "title": "Defective oxidative phosphorylation in pancreatic ␤ cells"
+  },
+  "Fig. 19-45": {
+   "page": 769,
+   "title": "Solar energy as the ultimate source of all biological en-"
+  },
+  "Fig. 19-46": {
+   "page": 770,
+   "title": "The light reactions of photosynthesis generate energy-"
+  },
+  "Fig. 19-47": {
+   "page": 770,
+   "title": "Chloroplast. (a) Schematic diagram. (b) Electron micro-"
+  },
+  "Fig. 19-48": {
+   "page": 771,
+   "title": "Electromagnetic radiation. The"
+  },
+  "Fig. 19-49": {
+   "page": 772,
+   "title": "Primary and secondary photopigments. (a) Chloro-"
+  },
+  "Fig. 19-50": {
+   "page": 773,
+   "title": "Absorption of visible light by photopigments. Plants are"
+  },
+  "Fig. 19-51": {
+   "page": 773,
+   "title": "A light-harvesting complex, LHCII. (PDB ID 2BHW) The"
+  },
+  "Fig. 19-52": {
+   "page": 774,
+   "title": "A phycobilisome. In these highly structured assemblies"
+  },
+  "Fig. 19-53": {
+   "page": 774,
+   "title": "Two ways to determine the action spectrum for pho-"
+  },
+  "Fig. 19-54": {
+   "page": 775,
+   "title": "Organization of photosystems in the thylakoid mem-"
+  },
+  "Fig. 19-55": {
+   "page": 775,
+   "title": "Exciton and electron transfer. This generalized scheme"
+  },
+  "Fig. 19-56": {
+   "page": 777,
+   "title": "Functional modules of photosynthetic machinery in"
+  },
+  "Fig. 19-57": {
+   "page": 778,
+   "title": "Photoreaction center of the purple bacterium Rhodopseu-"
+  },
+  "Fig. 19-58": {
+   "page": 779,
+   "title": "Integration of photosystems I and II in chloroplasts. This"
+  },
+  "Fig. 19-59": {
+   "page": 780,
+   "title": "Photosystem II of the cyanobacterium Synechococcus"
+  },
+  "Fig. 19-60": {
+   "page": 781,
+   "title": "The supramolecular complex of PSI and its associated"
+  },
+  "Fig. 19-61": {
+   "page": 782,
+   "title": "Electron and proton flow through the cytochrome b6f"
+  },
+  "Fig. 19-62": {
+   "page": 784,
+   "title": "Localization of PSI and PSII in thylakoid membranes."
+  },
+  "Fig. 19-63": {
+   "page": 784,
+   "title": "Balancing of electron flow in PSI and PSII by state tran-"
+  },
+  "Fig. 19-64": {
+   "page": 785,
+   "title": "Water-splitting activity of the oxygen-evolving complex. (a)"
+  },
+  "Fig. 19-65": {
+   "page": 787,
+   "title": "Proton and electron circuits during photophosphorylation."
+  },
+  "Fig. 19-66": {
+   "page": 788,
+   "title": "Orientation of the ATP synthase is fixed relative to the"
+  },
+  "Fig. 19-67": {
+   "page": 789,
+   "title": "The photosynthetic membranes of a cyanobacterium."
+  },
+  "Fig. 19-68": {
+   "page": 790,
+   "title": "Dual roles of cytochrome b6f and cytochrome c6 in"
+  },
+  "Fig. 19-69": {
+   "page": 791,
+   "title": "A different mechanism for light-driven proton pumping"
+  },
+  "Table 19-1": {
+   "page": 734,
+   "title": "Some Important Reactions Catalyzed by NAD(P)H-Linked Dehydro"
+  },
+  "Table 19-2": {
+   "page": 737,
+   "title": "Standard Reduction Potentials of Respiratory Chain and Relat"
+  },
+  "Table 19-3": {
+   "page": 738,
+   "title": "The Protein Components of the Mitochondrial Electron-Transfe"
+  },
+  "Table 19-4": {
+   "page": 739,
+   "title": "Agents That Interfere with Oxidative Phosphorylation or Phot"
+  },
+  "Table 19-5": {
+   "page": 760,
+   "title": "ATP Yield from Complete Oxidation of Glucose"
+  },
+  "Table 19-6": {
+   "page": 766,
+   "title": "Respiratory Proteins Encoded by Mitochondrial Genes in Human"
+  },
+  "Box 20-1": {
+   "page": 816,
+   "title": "Will Genetic Engineering of Photosynthetic Organisms Increas"
+  },
+  "Fig. 20-1": {
+   "page": 800,
+   "title": "Assimilation of CO2 into biomass in plants. The light-driven"
+  },
+  "Fig. 20-2": {
+   "page": 800,
+   "title": "Amyloplasts filled with starch (dark granules) are stained"
+  },
+  "Fig. 20-3": {
+   "page": 801,
+   "title": "Plastids: their origins and interconversions. All types of"
+  },
+  "Fig. 20-4": {
+   "page": 801,
+   "title": "The three stages of CO2 assimilation in photosynthetic"
+  },
+  "Fig. 20-5": {
+   "page": 802,
+   "title": "Structure of ribulose 1,5-bisphos-"
+  },
+  "Fig. 20-6": {
+   "page": 803,
+   "title": "Central role of Mg21 in the catalytic mechanism of"
+  },
+  "Fig. 20-7": {
+   "page": 803,
+   "title": "First stage of CO2 assimilation: rubisco's"
+  },
+  "Fig. 20-8": {
+   "page": 804,
+   "title": "Role of rubisco activase in the carbamoylation of Lys201 of"
+  },
+  "Fig. 20-9": {
+   "page": 805,
+   "title": "Second stage of CO2 assimilation. 3-Phosphoglycerate is"
+  },
+  "Fig. 20-10": {
+   "page": 806,
+   "title": "Third stage of CO2 assimilation. This schematic diagram"
+  },
+  "Fig. 20-11": {
+   "page": 807,
+   "title": "Transketolase-catalyzed reactions"
+  },
+  "Fig. 20-12": {
+   "page": 807,
+   "title": "TPP as a cofactor for transketolase."
+  },
+  "Fig. 20-13": {
+   "page": 808,
+   "title": "Regeneration of ribulose 1,5-bisphosphate. The starting mat-"
+  },
+  "Fig. 20-14": {
+   "page": 808,
+   "title": "Stoichiometry of CO2 assimilation in"
+  },
+  "Fig. 20-15": {
+   "page": 809,
+   "title": "The Pi–triose phosphate antiport system of the inner"
+  },
+  "Fig. 20-16": {
+   "page": 810,
+   "title": "Role of the Pi–triose phosphate antiporter in the trans-"
+  },
+  "Fig. 20-17": {
+   "page": 811,
+   "title": "Source of ATP and NADPH. ATP and NADPH"
+  },
+  "Fig. 20-18": {
+   "page": 811,
+   "title": "Activation of chloroplast fructose 1,6-bisphosphatase."
+  },
+  "Fig. 20-19": {
+   "page": 811,
+   "title": "Light activation of several enzymes of the Calvin cycle."
+  },
+  "Fig. 20-20": {
+   "page": 813,
+   "title": "Oxygenase activity of rubisco. Rubisco can incorporate"
+  },
+  "Fig. 20-21": {
+   "page": 813,
+   "title": "Glycolate pathway. This pathway, which salvages 2-phos-"
+  },
+  "Fig. 20-22": {
+   "page": 814,
+   "title": "The glycine decarboxylase system. Glycine decarboxyl-"
+  },
+  "Fig. 20-23": {
+   "page": 815,
+   "title": "Carbon assimilation in C4 plants. The C4 pathway,"
+  },
+  "Fig. 20-24": {
+   "page": 819,
+   "title": "Sucrose synthesis. Sucrose is synthesized from UDP-"
+  },
+  "Fig. 20-25": {
+   "page": 820,
+   "title": "Fructose 2,6-bisphosphate as regulator of sucrose"
+  },
+  "Fig. 20-26": {
+   "page": 821,
+   "title": "Regulation of sucrose phosphate synthase by phosphory-"
+  },
+  "Fig. 20-27": {
+   "page": 821,
+   "title": "Regulation of ADP-glucose phosphorylase by"
+  },
+  "Fig. 20-28": {
+   "page": 822,
+   "title": "Cellulose structure. The plant cell wall is made up in part"
+  },
+  "Fig. 20-29": {
+   "page": 822,
+   "title": "One proposed model for synthesis of cellulose in a vas-"
+  },
+  "Fig. 20-30": {
+   "page": 823,
+   "title": "Peptidoglycan structure. This is the peptidoglycan of the"
+  },
+  "Fig. 20-31": {
+   "page": 824,
+   "title": "Synthesis of bacterial peptidogly-"
+  },
+  "Fig. 20-32": {
+   "page": 825,
+   "title": "Conversion of stored fatty acids to sucrose in germinat-"
+  },
+  "Fig. 20-33": {
+   "page": 826,
+   "title": "Conversion of the glycerol moiety of triacylglycerols to"
+  },
+  "Fig. 20-34": {
+   "page": 827,
+   "title": "Pools of hexose phosphates, pentose phosphates, and"
+  },
+  "Box 21-1": {
+   "page": 844,
+   "title": ""
+  },
+  "Box 21-2": {
+   "page": 866,
+   "title": "ApoE Alleles Predict Incidence of Alzheimer Disease"
+  },
+  "Box 21-3": {
+   "page": 872,
+   "title": "The Lipid Hypothesis and the Development of Statins"
+  },
+  "Fig. 21-1": {
+   "page": 834,
+   "title": "The acetyl-CoA carboxylase reaction. Acetyl-CoA carbox-"
+  },
+  "Fig. 21-2": {
+   "page": 835,
+   "title": "Addition of two carbons to a growing fatty acyl chain: a"
+  },
+  "Fig. 21-3": {
+   "page": 835,
+   "title": "The structure of fatty acid synthase type I systems."
+  },
+  "Fig. 21-4": {
+   "page": 836,
+   "title": "The overall process of palmitate synthesis. The fatty acyl"
+  },
+  "Fig. 21-5": {
+   "page": 836,
+   "title": "Acyl carrier protein (ACP). The prosthetic group is"
+  },
+  "Fig. 21-6": {
+   "page": 837,
+   "title": "Sequence of events during synthesis of a fatty acid. The"
+  },
+  "Fig. 21-7": {
+   "page": 839,
+   "title": "Beginning of the second round of the fatty acid synthesis"
+  },
+  "Fig. 21-8": {
+   "page": 840,
+   "title": "Subcellular localization of lipid metabolism. Yeast and"
+  },
+  "Fig. 21-9": {
+   "page": 840,
+   "title": "Production of NADPH. Two routes to NADPH, catalyzed"
+  },
+  "Fig. 21-10": {
+   "page": 841,
+   "title": "Shuttle for transfer of acetyl groups from mitochondria"
+  },
+  "Fig. 21-11": {
+   "page": 842,
+   "title": "Regulation of fatty acid synthesis. (a) In the cells of ver-"
+  },
+  "Fig. 21-12": {
+   "page": 842,
+   "title": "Routes of synthesis of other fatty acids. Palmitate is the"
+  },
+  "Fig. 21-13": {
+   "page": 843,
+   "title": "Electron transfer in the desaturation of fatty acids in"
+  },
+  "Fig. 21-14": {
+   "page": 843,
+   "title": "Action of plant desaturases. Desaturases in plants oxi-"
+  },
+  "Fig. 21-15": {
+   "page": 846,
+   "title": "The “cyclic” pathway from arachidonate to prostaglan-"
+  },
+  "Fig. 21-16": {
+   "page": 847,
+   "title": "The “linear” pathway from arachidonate to leukotrienes."
+  },
+  "Fig. 21-17": {
+   "page": 848,
+   "title": "Biosynthesis of phosphatidic acid. A fatty acyl group is"
+  },
+  "Fig. 21-18": {
+   "page": 849,
+   "title": "Phosphatidic acid in lipid biosynthesis. Phosphatidic"
+  },
+  "Fig. 21-19": {
+   "page": 849,
+   "title": "Regulation of triacylglycerol synthesis by insulin. Insulin"
+  },
+  "Fig. 21-20": {
+   "page": 850,
+   "title": "The triacylglycerol cycle. In mammals, triacylglycerol"
+  },
+  "Fig. 21-21": {
+   "page": 851,
+   "title": "Glyceroneogene-"
+  },
+  "Fig. 21-22": {
+   "page": 851,
+   "title": "Regulation of glyceroneogenesis. (a) Glucocorticoid"
+  },
+  "Fig. 21-23": {
+   "page": 853,
+   "title": "Head-group attachment. The phospholipid head group is"
+  },
+  "Fig. 21-24": {
+   "page": 853,
+   "title": "Two general strategies for forming the phosphodiester"
+  },
+  "Fig. 21-25": {
+   "page": 854,
+   "title": "Origin of the polar head groups of phospho-"
+  },
+  "Fig. 21-26": {
+   "page": 855,
+   "title": "Synthesis of cardiolipin and phosphati-"
+  },
+  "Fig. 21-27": {
+   "page": 856,
+   "title": "The major path from phosphati-"
+  },
+  "Fig. 21-28": {
+   "page": 856,
+   "title": "Summary of the pathways for synthesis of major phospholipids"
+  },
+  "Fig. 21-29": {
+   "page": 857,
+   "title": "Pathways for phosphatidylserine and phosphatidylcho-"
+  },
+  "Fig. 21-30": {
+   "page": 858,
+   "title": "Synthesis of ether lipids and plasmalogens. The newly"
+  },
+  "Fig. 21-31": {
+   "page": 859,
+   "title": "Biosynthesis of sphingolipids. Condensation of palmitoyl-"
+  },
+  "Fig. 21-32": {
+   "page": 860,
+   "title": "Origin of the carbon atoms of cholesterol. This can be"
+  },
+  "Fig. 21-33": {
+   "page": 860,
+   "title": "Summary of cholesterol biosynthesis. The four stages"
+  },
+  "Fig. 21-34": {
+   "page": 861,
+   "title": "Formation of mevalonate from acetyl-CoA. The origin of"
+  },
+  "Fig. 21-35": {
+   "page": 861,
+   "title": "Conversion of mevalonate to activated isoprene units."
+  },
+  "Fig. 21-36": {
+   "page": 862,
+   "title": "Formation of squalene. This 30-carbon structure arises"
+  },
+  "Fig. 21-37": {
+   "page": 863,
+   "title": "Ring closure converts linear squalene"
+  },
+  "Fig. 21-38": {
+   "page": 864,
+   "title": "Metabolic fates of cholesterol."
+  },
+  "Fig. 21-39": {
+   "page": 865,
+   "title": "Lipoproteins. (a) Structure of a low-density lipoprotein"
+  },
+  "Fig. 21-40": {
+   "page": 867,
+   "title": "Lipoproteins and lipid transport. Lipids are transported"
+  },
+  "Fig. 21-41": {
+   "page": 868,
+   "title": "Uptake of cholesterol by receptor-mediated endocytosis."
+  },
+  "Fig. 21-42": {
+   "page": 869,
+   "title": "Reaction catalyzed by lecithin-cholesterol acyl transfer-"
+  },
+  "Fig. 21-43": {
+   "page": 870,
+   "title": "Regulation of cholesterol formation balances synthesis"
+  },
+  "Fig. 21-44": {
+   "page": 870,
+   "title": "Regulation of cholesterol synthesis by SREBP. Sterol"
+  },
+  "Fig. 21-45": {
+   "page": 871,
+   "title": "Action of RXR-LXR dimer on expression of genes for lipid"
+  },
+  "Fig. 21-46": {
+   "page": 872,
+   "title": "Role of foam cells in formation of atherosclerotic plaques."
+  },
+  "Fig. 21-47": {
+   "page": 874,
+   "title": "Reverse cholesterol transport. ApoA-I and HDLs pick up"
+  },
+  "Fig. 21-48": {
+   "page": 874,
+   "title": "Some steroid hormones derived from cholesterol. The"
+  },
+  "Fig. 21-49": {
+   "page": 875,
+   "title": "Side-chain cleavage in the synthesis of steroid hormones."
+  },
+  "Fig. 21-50": {
+   "page": 875,
+   "title": "Overview of isoprenoid biosynthesis. The structures of"
+  },
+  "Table 21-1": {
+   "page": 865,
+   "title": "Major Classes of Human Plasma Lipoproteins: Some Properties"
+  },
+  "Table 21-2": {
+   "page": 866,
+   "title": "Apolipoproteins of the Human Plasma Lipoproteins"
+  },
+  "Box 22-1": {
+   "page": 884,
+   "title": "Unusual Lifestyles of the Obscure but Abundant"
+  },
+  "Box 22-2": {
+   "page": 906,
+   "title": "On Kings and Vampires"
+  },
+  "Fig. 22-1": {
+   "page": 882,
+   "title": "The nitrogen cycle. The total amount of nitrogen fixed annua"
+  },
+  "Fig. 22-2": {
+   "page": 883,
+   "title": "Nitrate assimila-"
+  },
+  "Fig. 22-3": {
+   "page": 886,
+   "title": "Enzymes and cofactors of the nitrogenase complex. (PDB"
+  },
+  "Fig. 22-4": {
+   "page": 886,
+   "title": "Electron path in nitrogen fixation by the nitrogenase"
+  },
+  "Fig. 22-5": {
+   "page": 887,
+   "title": "Two reasonable hypotheses for the intermediates involved"
+  },
+  "Fig. 22-6": {
+   "page": 887,
+   "title": "Nitrogen-fixing nodules. (a) Root nodules"
+  },
+  "Fig. 22-7": {
+   "page": 889,
+   "title": "Subunit structure of bacterial type I glutamine synthetase."
+  },
+  "Fig. 22-8": {
+   "page": 889,
+   "title": "Allosteric regulation of glutamine synthetase. The"
+  },
+  "Fig. 22-9": {
+   "page": 890,
+   "title": "Second level of regulation of glutamine synthetase: cova-"
+  },
+  "Fig. 22-10": {
+   "page": 890,
+   "title": "Proposed mechanism for glutamine amido-"
+  },
+  "Fig. 22-11": {
+   "page": 891,
+   "title": "Overview of amino acid biosynthesis. The carbon skele-"
+  },
+  "Fig. 22-12": {
+   "page": 893,
+   "title": "Biosynthesis of proline and arginine from glutamate in bac-"
+  },
+  "Fig. 22-13": {
+   "page": 894,
+   "title": "Ornithine ␦-aminotransferase"
+  },
+  "Fig. 22-14": {
+   "page": 894,
+   "title": "Biosynthesis of serine from 3-phosphoglycerate and of"
+  },
+  "Fig. 22-15": {
+   "page": 895,
+   "title": "Biosynthesis of cysteine from serine in bacteria and"
+  },
+  "Fig. 22-16": {
+   "page": 895,
+   "title": "Biosynthesis of cysteine from homocysteine and serine"
+  },
+  "Fig. 22-17": {
+   "page": 896,
+   "title": "Biosynthesis of six essential amino acids from oxalo-"
+  },
+  "Fig. 22-18": {
+   "page": 899,
+   "title": "Biosynthesis of chorismate, an intermedi-"
+  },
+  "Fig. 22-19": {
+   "page": 900,
+   "title": "Biosynthesis of tryp-"
+  },
+  "Fig. 22-20": {
+   "page": 901,
+   "title": "Tryptophan synthase reaction. (a) This enzyme"
+  },
+  "Fig. 22-21": {
+   "page": 902,
+   "title": "Biosynthesis of phenylalanine and tyrosine from"
+  },
+  "Fig. 22-22": {
+   "page": 903,
+   "title": "Biosynthesis of histidine in bacteria and plants. Atoms"
+  },
+  "Fig. 22-23": {
+   "page": 904,
+   "title": "Allosteric regulation of isoleucine biosynthesis. The first"
+  },
+  "Fig. 22-24": {
+   "page": 904,
+   "title": "Interlocking regulatory mechanisms in the biosynthesis"
+  },
+  "Fig. 22-25": {
+   "page": 905,
+   "title": "Biosynthesis of ␦-aminolevulinate. (a) In most animals,"
+  },
+  "Fig. 22-26": {
+   "page": 905,
+   "title": "Biosynthesis of heme from ␦-aminolevulinate. Ac"
+  },
+  "Fig. 22-27": {
+   "page": 907,
+   "title": "Bilirubin and its breakdown prod-"
+  },
+  "Fig. 22-28": {
+   "page": 908,
+   "title": "Biosynthesis of creatine and phosphocreatine. Creatine"
+  },
+  "Fig. 22-29": {
+   "page": 908,
+   "title": "Glutathione metabolism. (a) Biosynthesis of glutathione."
+  },
+  "Fig. 22-30": {
+   "page": 909,
+   "title": "Biosynthesis of two plant substances from amino acids."
+  },
+  "Fig. 22-31": {
+   "page": 910,
+   "title": "Biosynthesis of some neurotransmitters from amino"
+  },
+  "Fig. 22-32": {
+   "page": 911,
+   "title": "Biosynthesis of spermidine and spermine. The PLP-"
+  },
+  "Fig. 22-33": {
+   "page": 911,
+   "title": "Biosynthesis of nitric oxide. Both steps are catalyzed by ni"
+  },
+  "Fig. 22-34": {
+   "page": 912,
+   "title": "Origin of the ring atoms of purines. This information"
+  },
+  "Fig. 22-35": {
+   "page": 913,
+   "title": "De novo synthesis of purine nucleotides: construction of the"
+  },
+  "Fig. 22-36": {
+   "page": 914,
+   "title": "Biosynthesis of AMP and GMP from IMP."
+  },
+  "Fig. 22-37": {
+   "page": 914,
+   "title": "Regulatory mechanisms in the biosynthesis of adenine"
+  },
+  "Fig. 22-38": {
+   "page": 915,
+   "title": "De novo synthesis of pyrimidine nucleotides: biosynthesis"
+  },
+  "Fig. 22-39": {
+   "page": 916,
+   "title": "Channeling of intermediates in bacterial carbamoyl"
+  },
+  "Fig. 22-40": {
+   "page": 916,
+   "title": "Allosteric regulation of aspartate transcarbamoylase by"
+  },
+  "Fig. 22-41": {
+   "page": 917,
+   "title": "Reduction of ribonucleotides to deoxyribonucleotides by"
+  },
+  "Fig. 22-42": {
+   "page": 917,
+   "title": "Ribonucleotide reductase. (a) A schematic diagram"
+  },
+  "Fig. 22-43": {
+   "page": 918,
+   "title": "Proposed mechanism for ribonucleotide"
+  },
+  "Fig. 22-44": {
+   "page": 919,
+   "title": "Regulation of ribonucleotide reductase by deoxynucleo-"
+  },
+  "Fig. 22-45": {
+   "page": 919,
+   "title": "Oligomerization of ribonucleotide reductase induced by"
+  },
+  "Fig. 22-46": {
+   "page": 920,
+   "title": "Biosynthesis of thymidylate (dTMP). The pathways are"
+  },
+  "Fig. 22-47": {
+   "page": 920,
+   "title": "Conversion of dUMP to dTMP by thymidylate synthase"
+  },
+  "Fig. 22-48": {
+   "page": 921,
+   "title": "Catabolism of purine nucleotides. Note that primates"
+  },
+  "Fig. 22-49": {
+   "page": 922,
+   "title": "Catabolism of a pyrimidine. Shown here is the pathway"
+  },
+  "Fig. 22-50": {
+   "page": 923,
+   "title": "Allopurinol, an inhibitor of xanthine oxidase. Hypoxan-"
+  },
+  "Fig. 22-51": {
+   "page": 923,
+   "title": "Azaserine and acivicin, inhibitors of glutamine amido-"
+  },
+  "Fig. 22-52": {
+   "page": 924,
+   "title": "Thymidylate synthesis and folate metabo-"
+  },
+  "Fig. 22-53": {
+   "page": 924,
+   "title": "Conversion of dUMP to dTMP and its inhi-"
+  },
+  "Table 22-1": {
+   "page": 892,
+   "title": "Amino Acid Biosynthetic Families,"
+  },
+  "Box 23-1": {
+   "page": 931,
+   "title": ""
+  },
+  "Box 23-2": {
+   "page": 946,
+   "title": "and the Muscle Builder’s Friends"
+  },
+  "Fig. 23-1": {
+   "page": 930,
+   "title": "Signaling by the neuroendocrine system. (a) In neuronal"
+  },
+  "Fig. 23-2": {
+   "page": 932,
+   "title": "The structure of thyrotropin-releasing hormone (TRH)."
+  },
+  "Fig. 23-3": {
+   "page": 932,
+   "title": "Two general mechanisms of hormone action. The peptide"
+  },
+  "Fig. 23-4": {
+   "page": 934,
+   "title": "Insulin. Mature insulin is formed from its larger precursor"
+  },
+  "Fig. 23-5": {
+   "page": 934,
+   "title": "Proteolytic processing of the pro-opiomelanocortin"
+  },
+  "Fig. 23-6": {
+   "page": 936,
+   "title": "The major endocrine glands. The glands are shaded pink."
+  },
+  "Fig. 23-7": {
+   "page": 937,
+   "title": "Some of the major endocrine hormones and their"
+  },
+  "Fig. 23-8": {
+   "page": 938,
+   "title": "Neuroendocrine origins of hormone signals. (a) Location"
+  },
+  "Fig. 23-9": {
+   "page": 938,
+   "title": "Two hormones of the posterior pituitary gland. The"
+  },
+  "Fig. 23-10": {
+   "page": 939,
+   "title": "Cascade of hormone release following central nervous"
+  },
+  "Fig. 23-11": {
+   "page": 940,
+   "title": "Specialized metabolic functions of mammalian tissues."
+  },
+  "Fig. 23-12": {
+   "page": 941,
+   "title": "Metabolic pathways for glucose 6-phosphate in the liver."
+  },
+  "Fig. 23-13": {
+   "page": 941,
+   "title": "Metabolism of amino acids in the liver."
+  },
+  "Fig. 23-14": {
+   "page": 943,
+   "title": "Metabolism of fatty acids in the liver."
+  },
+  "Fig. 23-15": {
+   "page": 943,
+   "title": "Adipocytes of white and brown adipose tissue. Schematic"
+  },
+  "Fig. 23-16": {
+   "page": 945,
+   "title": "Brown adipose tissue in infants and adults. (a) At birth,"
+  },
+  "Fig. 23-17": {
+   "page": 945,
+   "title": "Energy sources for muscle contraction. Different fuels are"
+  },
+  "Fig. 23-18": {
+   "page": 948,
+   "title": "Phosphocreatine buffers ATP concentration during exer-"
+  },
+  "Fig. 23-19": {
+   "page": 948,
+   "title": "Metabolic cooperation between skeletal muscle and"
+  },
+  "Fig. 23-20": {
+   "page": 948,
+   "title": "Electron micrograph of heart muscle. In the profuse mito-"
+  },
+  "Fig. 23-21": {
+   "page": 949,
+   "title": "The fuels that supply ATP in the brain. The energy source"
+  },
+  "Fig. 23-22": {
+   "page": 949,
+   "title": "Glucose metabolism in the brain. The technique of posi-"
+  },
+  "Fig. 23-23": {
+   "page": 950,
+   "title": "The composition of blood (by weight). Whole blood can"
+  },
+  "Fig. 23-24": {
+   "page": 951,
+   "title": "Physiological effects of low blood glucose in humans."
+  },
+  "Fig. 23-25": {
+   "page": 952,
+   "title": "The well-fed state: the lipogenic liver. Immediately after"
+  },
+  "Fig. 23-26": {
+   "page": 953,
+   "title": "The endocrine system of the pancreas. The pancreas"
+  },
+  "Fig. 23-27": {
+   "page": 953,
+   "title": "Glucose regulation of insulin secre-"
+  },
+  "Fig. 23-28": {
+   "page": 954,
+   "title": "ATP-gated K channels in \u0002 cells. (a) The ATP-gated chan-"
+  },
+  "Fig. 23-29": {
+   "page": 955,
+   "title": "The fasting state: the glucogenic liver. After"
+  },
+  "Fig. 23-30": {
+   "page": 957,
+   "title": "Fuel metabolism in the liver during prolonged fasting or"
+  },
+  "Fig. 23-31": {
+   "page": 958,
+   "title": "Plasma concentrations of fatty acids, glucose, and"
+  },
+  "Fig. 23-32": {
+   "page": 961,
+   "title": "Set-point model for maintaining constant mass. When"
+  },
+  "Fig. 23-33": {
+   "page": 961,
+   "title": "Obesity caused by defective leptin production. Both of"
+  },
+  "Fig. 23-34": {
+   "page": 961,
+   "title": "Hypothalamic regulation of food intake and energy"
+  },
+  "Fig. 23-35": {
+   "page": 962,
+   "title": "Hormones that control eating. In the arcuate nucleus of"
+  },
+  "Fig. 23-36": {
+   "page": 963,
+   "title": "The JAK-STAT mechanism of leptin signal transduction"
+  },
+  "Fig. 23-37": {
+   "page": 964,
+   "title": "A possible mechanism for cross talk between receptors"
+  },
+  "Fig. 23-38": {
+   "page": 964,
+   "title": "The role of AMP-activated protein kinase (AMPK) in"
+  },
+  "Fig. 23-39": {
+   "page": 965,
+   "title": "Formation of adiponectin and its actions through"
+  },
+  "Fig. 23-40": {
+   "page": 966,
+   "title": "mTORC1 stimulates cell growth and prolifera-"
+  },
+  "Fig. 23-41": {
+   "page": 966,
+   "title": "Mode of action of PPARs. PPARs are transcription factors"
+  },
+  "Fig. 23-42": {
+   "page": 967,
+   "title": "Metabolic integration by PPARs."
+  },
+  "Fig. 23-43": {
+   "page": 967,
+   "title": "Variations in blood concentrations of glucose, ghre-"
+  },
+  "Fig. 23-44": {
+   "page": 969,
+   "title": "Overloading adipocytes with triacylglycerols triggers"
+  },
+  "Table 23-1": {
+   "page": 933,
+   "title": "Classes of Hormones"
+  },
+  "Table 23-2": {
+   "page": 942,
+   "title": "Pathways of Carbohydrate, Amino Acid, and Fat Metabolism Ill"
+  },
+  "Table 23-3": {
+   "page": 952,
+   "title": "Effects of Insulin on Blood Glucose: Uptake of Glucose by Ce"
+  },
+  "Table 23-4": {
+   "page": 956,
+   "title": "Effects of Glucagon on Blood Glucose: Production and Release"
+  },
+  "Table 23-5": {
+   "page": 956,
+   "title": "Available Metabolic Fuels in a Normal-Weight, 70 kg Man and "
+  },
+  "Table 23-6": {
+   "page": 959,
+   "title": "Physiological and Metabolic Effects of Epinephrine: Preparat"
+  },
+  "Table 23-7": {
+   "page": 970,
+   "title": "Treatments for Type 2 Diabetes Mellitus"
+  },
+  "Box 24-1": {
+   "page": 992,
+   "title": "Curing Disease by Inhibiting Topoisomerases"
+  },
+  "Box 24-2": {
+   "page": 998,
+   "title": "METHODS Epigenetics, Nucleosome Structure, and Histone Varia"
+  },
+  "Fig. 24-1": {
+   "page": 979,
+   "title": "Bacteriophage T2 protein coat surrounded by its single,"
+  },
+  "Fig. 24-2": {
+   "page": 980,
+   "title": "Colinearity of the coding nucleotide sequences of DNA"
+  },
+  "Fig. 24-3": {
+   "page": 982,
+   "title": "The length of the E. coli chromosome (1.7 mm) depicted in"
+  },
+  "Fig. 24-4": {
+   "page": 982,
+   "title": "DNA from a lysed E. coli cell. In this electron micrograph s"
+  },
+  "Fig. 24-5": {
+   "page": 983,
+   "title": "Eukaryotic chromosomes. (a) A pair of linked and condensed s"
+  },
+  "Fig. 24-6": {
+   "page": 983,
+   "title": "A dividing mitochondrion. Some mitochondrial proteins"
+  },
+  "Fig. 24-7": {
+   "page": 984,
+   "title": "Introns in two eukaryotic genes. The gene for ovalbumin"
+  },
+  "Fig. 24-8": {
+   "page": 984,
+   "title": "Important structural elements of a yeast chromosome."
+  },
+  "Fig. 24-9": {
+   "page": 985,
+   "title": "Supercoils. A typical phone cord is coiled like a DNA helix,"
+  },
+  "Fig. 24-10": {
+   "page": 986,
+   "title": "Supercoiling of DNA. When the axis of the DNA double"
+  },
+  "Fig. 24-11": {
+   "page": 986,
+   "title": "The effects of replication and transcription on DNA"
+  },
+  "Fig. 24-12": {
+   "page": 987,
+   "title": "Relaxed and supercoiled plasmid DNAs. The molecule in the le"
+  },
+  "Fig. 24-13": {
+   "page": 987,
+   "title": "Effects of DNA underwinding. (a) A segment of DNA in"
+  },
+  "Fig. 24-14": {
+   "page": 988,
+   "title": "Linking number, Lk. Here, as usual, each blue ribbon rep-"
+  },
+  "Fig. 24-15": {
+   "page": 988,
+   "title": "Linking number applied to closed-circular DNA mole-"
+  },
+  "Fig. 24-16": {
+   "page": 989,
+   "title": "Negative and positive supercoils. For the relaxed DNA"
+  },
+  "Fig. 24-17": {
+   "page": 989,
+   "title": "Ribbon model for illustrating twist and writhe. The tan"
+  },
+  "Fig. 24-18": {
+   "page": 990,
+   "title": "Promotion of cruciform structures by DNA underwind-"
+  },
+  "Fig. 24-19": {
+   "page": 990,
+   "title": "Visualization of topoisomers. In this experiment, all DNA"
+  },
+  "Fig. 24-20": {
+   "page": 991,
+   "title": "The type I topoisomerase reaction. Bacte-"
+  },
+  "Fig. 24-21": {
+   "page": 991,
+   "title": "Alteration of the linking number by a eukaryotic type"
+  },
+  "Fig. 24-22": {
+   "page": 992,
+   "title": "Plectonemic supercoiling. (a) Elec-"
+  },
+  "Fig. 24-23": {
+   "page": 994,
+   "title": "Plectonemic and solenoidal supercoiling of the same"
+  },
+  "Fig. 24-24": {
+   "page": 994,
+   "title": "Changes in chromosome structure during the eukary-"
+  },
+  "Fig. 24-25": {
+   "page": 995,
+   "title": "Nucleosomes. (a) Regularly spaced nucleosomes consist"
+  },
+  "Fig. 24-26": {
+   "page": 996,
+   "title": "DNA wrapped around a histone core. (a) The simplified"
+  },
+  "Fig. 24-27": {
+   "page": 997,
+   "title": "Chromatin assembly. (a) Relaxed, closed-circular DNA."
+  },
+  "Fig. 24-28": {
+   "page": 997,
+   "title": "The effect of DNA sequence on nucleosome binding."
+  },
+  "Fig. 24-29": {
+   "page": 1000,
+   "title": "The 30 nm fiber, a higher-order organization of nucleo-"
+  },
+  "Fig. 24-30": {
+   "page": 1000,
+   "title": "Loops of DNA attached to a chromo-"
+  },
+  "Fig. 24-31": {
+   "page": 1001,
+   "title": "Compaction of DNA in a eukaryotic chromosome. This"
+  },
+  "Fig. 24-32": {
+   "page": 1001,
+   "title": "Structure of SMC proteins. (a) SMC proteins have five domain"
+  },
+  "Fig. 24-33": {
+   "page": 1002,
+   "title": "The possible role of condensins in chromatin condensa-"
+  },
+  "Fig. 24-34": {
+   "page": 1002,
+   "title": "The roles of cohesins and condensins in the eukaryotic"
+  },
+  "Fig. 24-35": {
+   "page": 1003,
+   "title": "E. coli nucleoids. The DNA of these cells is stained with a"
+  },
+  "Fig. 24-36": {
+   "page": 1003,
+   "title": "Looped domains of the E. coli chromosome. Each"
+  },
+  "Table 24-1": {
+   "page": 981,
+   "title": "The Sizes of DNA and Viral Particles for Some Bacterial Viru"
+  },
+  "Table 24-2": {
+   "page": 982,
+   "title": "DNA, Gene, and Chromosome Content in Some Genomes"
+  },
+  "Table 24-3": {
+   "page": 985,
+   "title": "Telomere Sequences"
+  },
+  "Table 24-4": {
+   "page": 995,
+   "title": "Types and Properties of the Common Histones"
+  },
+  "Box 25-1": {
+   "page": 1037,
+   "title": "DNA Repair and Cancer"
+  },
+  "Box 25-2": {
+   "page": 1045,
+   "title": "Why Proper Chromosomal Segregation Matters"
+  },
+  "Fig. 25-1": {
+   "page": 1010,
+   "title": "Map of the E. coli chromosome. The map shows the rela-"
+  },
+  "Fig. 25-2": {
+   "page": 1011,
+   "title": "The Meselson-Stahl experiment. (a) Cells were grown"
+  },
+  "Fig. 25-3": {
+   "page": 1012,
+   "title": "Visualization of DNA replication. Stages in the replication"
+  },
+  "Fig. 25-4": {
+   "page": 1013,
+   "title": "Defining DNA strands at the replication fork. A new DNA"
+  },
+  "Fig. 25-5": {
+   "page": 1014,
+   "title": "Elongation of a DNA chain. (a) The catalytic mecha-"
+  },
+  "Fig. 25-6": {
+   "page": 1015,
+   "title": "Contribution of base-pair geometry to the"
+  },
+  "Fig. 25-7": {
+   "page": 1016,
+   "title": "An example of error correction by the 39S59 exonuclease"
+  },
+  "Fig. 25-8": {
+   "page": 1017,
+   "title": "Nick translation. The bacterial DNA polymerase I has three"
+  },
+  "Fig. 25-9": {
+   "page": 1018,
+   "title": "DNA polymerase III. (a) Architecture of bacterial"
+  },
+  "Fig. 25-10": {
+   "page": 1019,
+   "title": "Arrangement of sequences in the E. coli replication origin,"
+  },
+  "Fig. 25-11": {
+   "page": 1020,
+   "title": "Model for initiation of replication at the E. coli origin, o"
+  },
+  "Fig. 25-12": {
+   "page": 1021,
+   "title": "Synthesis of Okazaki fragments."
+  },
+  "Fig. 25-13": {
+   "page": 1022,
+   "title": "DNA synthesis on the leading and lagging strands."
+  },
+  "Fig. 25-14": {
+   "page": 1023,
+   "title": "The DNA polymerase III clamp loader."
+  },
+  "Fig. 25-15": {
+   "page": 1023,
+   "title": "Final steps in the synthesis of lagging strand segments."
+  },
+  "Fig. 25-16": {
+   "page": 1024,
+   "title": "Mechanism of the DNA ligase reaction. In each of the"
+  },
+  "Fig. 25-17": {
+   "page": 1024,
+   "title": "Termination of chromosome replication in E. coli. The"
+  },
+  "Fig. 25-18": {
+   "page": 1025,
+   "title": "Role of topoisomerases in replication termination. Rep-"
+  },
+  "Fig. 25-19": {
+   "page": 1026,
+   "title": "Assembly of a pre-replicative complex at a eukaryotic"
+  },
+  "Fig. 25-20": {
+   "page": 1028,
+   "title": "Ames test for carcinogens, based on their mutagenicity."
+  },
+  "Fig. 25-21": {
+   "page": 1029,
+   "title": "Methylation and mismatch repair. Methylation of DNA"
+  },
+  "Fig. 25-22": {
+   "page": 1030,
+   "title": "A model for the early steps of methyl-directed mis-"
+  },
+  "Fig. 25-23": {
+   "page": 1031,
+   "title": "Completing methyl-directed mismatch repair. The"
+  },
+  "Fig. 25-24": {
+   "page": 1032,
+   "title": "DNA repair by the base-excision repair pathway. 1 A"
+  },
+  "Fig. 25-25": {
+   "page": 1033,
+   "title": "Nucleotide-excision repair in E. coli and humans."
+  },
+  "Fig. 25-26": {
+   "page": 1034,
+   "title": "Repair of pyrimidine dimers with photo-"
+  },
+  "Fig. 25-27": {
+   "page": 1035,
+   "title": "Example of how DNA damage results in mutations. (a)"
+  },
+  "Fig. 25-28": {
+   "page": 1035,
+   "title": "Direct repair of alkylated bases by AlkB. The AlkB protein i"
+  },
+  "Fig. 25-29": {
+   "page": 1036,
+   "title": "DNA damage and its effect on DNA"
+  },
+  "Fig. 25-30": {
+   "page": 1039,
+   "title": "Recombinational DNA repair at a collapsed replication"
+  },
+  "Fig. 25-31": {
+   "page": 1040,
+   "title": "The RecBCD helicase/nuclease. (a) A cutaway view of"
+  },
+  "Fig. 25-32": {
+   "page": 1041,
+   "title": "RecA protein filaments. RecA and other recombinases"
+  },
+  "Fig. 25-33": {
+   "page": 1042,
+   "title": "Catalysis of DNA branch migration and"
+  },
+  "Fig. 25-34": {
+   "page": 1043,
+   "title": "Meiosis in animal germ-line cells. The chromosomes of"
+  },
+  "Fig. 25-35": {
+   "page": 1045,
+   "title": "Recombination during prophase I in meiosis. (a) Model"
+  },
+  "Fig. 25-36": {
+   "page": 1046,
+   "title": "The contribution of independent assortment to genetic"
+  },
+  "Fig. 25-37": {
+   "page": 1047,
+   "title": "A site-specific recombination reaction. (a) The reaction"
+  },
+  "Fig. 25-38": {
+   "page": 1048,
+   "title": "Effects of site-specific recombination. The outcome"
+  },
+  "Fig. 25-39": {
+   "page": 1048,
+   "title": "DNA deletion to undo a deleterious effect of recombi-"
+  },
+  "Fig. 25-40": {
+   "page": 1049,
+   "title": "Duplication of the DNA sequence at a target site when"
+  },
+  "Fig. 25-41": {
+   "page": 1050,
+   "title": "Two general pathways for transposition: direct (simple)"
+  },
+  "Fig. 25-42": {
+   "page": 1051,
+   "title": "Recombination of the V and J gene segments of the"
+  },
+  "Fig. 25-43": {
+   "page": 1052,
+   "title": "Mechanism of immunoglobulin gene rearrangement."
+  },
+  "Table 25-1": {
+   "page": 1016,
+   "title": "Comparison of Three DNA Polymerases of E. coli"
+  },
+  "Table 25-2": {
+   "page": 1018,
+   "title": "Subunits of DNA Polymerase III of E. coli"
+  },
+  "Table 25-3": {
+   "page": 1019,
+   "title": "Proteins Required to Initiate Replication at the E. coli Ori"
+  },
+  "Table 25-4": {
+   "page": 1023,
+   "title": "Proteins of the E. coli Replisome"
+  },
+  "Table 25-5": {
+   "page": 1028,
+   "title": "Types of DNA Repair Systems in E. coli"
+  },
+  "Table 25-6": {
+   "page": 1036,
+   "title": "Genes Induced as Part of the SOS response in E. coli"
+  },
+  "Box 26-1": {
+   "page": 1062,
+   "title": "METHODS RNA Polymerase Leaves Its Footprint on a Promoter"
+  },
+  "Box 26-2": {
+   "page": 1089,
+   "title": "Fighting AIDS with Inhibitors of HIV Reverse Transcriptase"
+  },
+  "Box 26-3": {
+   "page": 1095,
+   "title": "METHODS"
+  },
+  "Box 26-4": {
+   "page": 1096,
+   "title": "An Expanding RNA Universe Filled with TUF RNAs"
+  },
+  "Fig. 26-1": {
+   "page": 1058,
+   "title": "Transcription by RNA polymerase in E. coli. For"
+  },
+  "Fig. 26-2": {
+   "page": 1059,
+   "title": "Template and nontemplate (coding) DNA strands."
+  },
+  "Fig. 26-3": {
+   "page": 1059,
+   "title": "Organization of coding information in the adenovirus ge-"
+  },
+  "Fig. 26-4": {
+   "page": 1060,
+   "title": "Structure of the RNA polymerase holoenzyme of the"
+  },
+  "Fig. 26-5": {
+   "page": 1061,
+   "title": "Typical E. coli promoters recognized by an RNA polymerase"
+  },
+  "Fig. 26-6": {
+   "page": 1063,
+   "title": "Transcription initiation and elongation by E. coli RNA"
+  },
+  "Fig. 26-7": {
+   "page": 1065,
+   "title": "Termination of transcription in E. coli. (a) \u0006-Independent"
+  },
+  "Fig. 26-8": {
+   "page": 1065,
+   "title": "Some common sequences in promoters recognized by eu-"
+  },
+  "Fig. 26-9": {
+   "page": 1066,
+   "title": "Transcription at RNA polymerase II promoters. (a) The se-"
+  },
+  "Fig. 26-10": {
+   "page": 1069,
+   "title": "Actinomycin D and"
+  },
+  "Fig. 26-11": {
+   "page": 1070,
+   "title": "Formation of the primary transcript and its process-"
+  },
+  "Fig. 26-12": {
+   "page": 1071,
+   "title": "The 5⬘ cap of mRNA. (a) 7-Methylguanosine (m G)"
+  },
+  "Fig. 26-13": {
+   "page": 1072,
+   "title": "Transesterification reaction."
+  },
+  "Fig. 26-14": {
+   "page": 1072,
+   "title": "Splicing mechanism of group I"
+  },
+  "Fig. 26-15": {
+   "page": 1073,
+   "title": "Splicing mechanism of"
+  },
+  "Fig. 26-16": {
+   "page": 1074,
+   "title": "Splicing mechanism in mRNA primary transcripts. (a) RNA pair"
+  },
+  "Fig. 26-17": {
+   "page": 1075,
+   "title": "Addition of the poly(A) tail to the primary RNA tran-"
+  },
+  "Fig. 26-18": {
+   "page": 1076,
+   "title": "Overview of the processing of a eukaryotic mRNA. The"
+  },
+  "Fig. 26-19": {
+   "page": 1076,
+   "title": "Two mechanisms for the alternative processing of com-"
+  },
+  "Fig. 26-20": {
+   "page": 1077,
+   "title": "Alternative processing of the cal-"
+  },
+  "Fig. 26-21": {
+   "page": 1077,
+   "title": "Summary of splicing patterns. Exons are shown in shades"
+  },
+  "Fig. 26-22": {
+   "page": 1078,
+   "title": "Some modified bases of rRNAs and tRNAs, produced in"
+  },
+  "Fig. 26-23": {
+   "page": 1078,
+   "title": "Processing of pre-rRNA transcripts in"
+  },
+  "Fig. 26-24": {
+   "page": 1079,
+   "title": "Processing of pre-rRNA transcripts in vertebrates. Dur-"
+  },
+  "Fig. 26-25": {
+   "page": 1080,
+   "title": "The function of snoRNAs in"
+  },
+  "Fig. 26-26": {
+   "page": 1080,
+   "title": "Processing of tRNAs in bacteria and eukaryotes. The"
+  },
+  "Fig. 26-27": {
+   "page": 1081,
+   "title": "Synthesis and processing of miRNAs. The primary tran-"
+  },
+  "Fig. 26-28": {
+   "page": 1082,
+   "title": "Hammerhead ribozyme. Certain viruslike elements, or"
+  },
+  "Fig. 26-29": {
+   "page": 1083,
+   "title": "Secondary structure of the self-splicing rRNA intron of"
+  },
+  "Fig. 26-30": {
+   "page": 1084,
+   "title": "In vitro catalytic activity of L-19 IVS. (a) L-19 IVS is gen"
+  },
+  "Fig. 26-31": {
+   "page": 1086,
+   "title": "Extension of the central dogma to include RNA-dependent"
+  },
+  "Fig. 26-32": {
+   "page": 1086,
+   "title": "Retroviral infection of a mammalian cell and integration"
+  },
+  "Fig. 26-33": {
+   "page": 1087,
+   "title": "Structure and gene products of an integrated retroviral"
+  },
+  "Fig. 26-34": {
+   "page": 1088,
+   "title": "Rous sarcoma virus genome. The src gene encodes a ty-"
+  },
+  "Fig. 26-35": {
+   "page": 1088,
+   "title": "The genome of HIV, the virus that causes AIDS. In ad-"
+  },
+  "Fig. 26-36": {
+   "page": 1088,
+   "title": "Eukaryotic transposons. The Ty element of the yeast Sac-"
+  },
+  "Fig. 26-37": {
+   "page": 1090,
+   "title": "Introns that move: homing and retrohoming. Certain in-"
+  },
+  "Fig. 26-38": {
+   "page": 1091,
+   "title": "Telomere synthesis and structure. (a) The"
+  },
+  "Fig. 26-39": {
+   "page": 1093,
+   "title": "Possible prebiotic synthesis of adenine from ammonium"
+  },
+  "Fig. 26-40": {
+   "page": 1094,
+   "title": "Self-sustained replication of an RNA enzyme. This sys-"
+  },
+  "Table 26-1": {
+   "page": 1064,
+   "title": "The Seven ␴ Subunits of Escherichia coli"
+  },
+  "Table 26-2": {
+   "page": 1066,
+   "title": "Proteins Required for Initiation of Transcription at the RNA"
+  },
+  "Box 27-1": {
+   "page": 1108,
+   "title": "Exceptions That Prove the Rule: Natural Variations in the Ge"
+  },
+  "Box 27-2": {
+   "page": 1117,
+   "title": "From an RNA World to a Protein World"
+  },
+  "Box 27-3": {
+   "page": 1124,
+   "title": "Natural and Unnatural Expansion of the Genetic Code"
+  },
+  "Box 27-4": {
+   "page": 1134,
+   "title": "Induced Variation in the Genetic Code: Nonsense Suppression"
+  },
+  "Fig. 27-1": {
+   "page": 1104,
+   "title": "Ribosomes and endoplasmic reticulum. Electron micro-"
+  },
+  "Fig. 27-2": {
+   "page": 1104,
+   "title": "Crick’s adaptor hypothesis. Today we know that the amino"
+  },
+  "Fig. 27-3": {
+   "page": 1104,
+   "title": "Overlapping versus nonoverlapping genetic codes. In a"
+  },
+  "Fig. 27-4": {
+   "page": 1105,
+   "title": "The triplet, nonoverlapping code. Evidence for the"
+  },
+  "Fig. 27-5": {
+   "page": 1105,
+   "title": "Reading frames in the genetic code. In a triplet, nonoverlap"
+  },
+  "Fig. 27-6": {
+   "page": 1107,
+   "title": "Effect of a termination codon in a repeating tetranucleotide"
+  },
+  "Fig. 27-7": {
+   "page": 1107,
+   "title": "“Dictionary” of amino acid code words in mRNAs. The co-"
+  },
+  "Fig. 27-8": {
+   "page": 1110,
+   "title": "Pairing relationship of codon and anticodon. (a) Align-"
+  },
+  "Fig. 27-9": {
+   "page": 1111,
+   "title": "Translational frameshifting in a retroviral transcript. The "
+  },
+  "Fig. 27-10": {
+   "page": 1112,
+   "title": "RNA editing of the transcript of"
+  },
+  "Fig. 27-11": {
+   "page": 1112,
+   "title": "Deamination reactions that result in RNA editing. (a) The"
+  },
+  "Fig. 27-12": {
+   "page": 1113,
+   "title": "RNA editing of the transcript of the gene for the apoB-"
+  },
+  "Fig. 27-13": {
+   "page": 1114,
+   "title": "An overview of the five stages of protein synthesis. 1"
+  },
+  "Fig. 27-14": {
+   "page": 1116,
+   "title": "The structure of ribosomes. Our understanding of ribo-"
+  },
+  "Fig. 27-15": {
+   "page": 1118,
+   "title": "Conservation of secondary structure in the small subunit"
+  },
+  "Fig. 27-16": {
+   "page": 1118,
+   "title": "Summary of the composition and mass of ribosomes in"
+  },
+  "Fig. 27-17": {
+   "page": 1119,
+   "title": "General cloverleaf secondary structure of tRNAs. The"
+  },
+  "Fig. 27-18": {
+   "page": 1119,
+   "title": "Three-dimensional structure of yeast tRNA"
+  },
+  "Fig. 27-19": {
+   "page": 1120,
+   "title": "Aminoacylation"
+  },
+  "Fig. 27-20": {
+   "page": 1121,
+   "title": "General structure of aminoacyl-tRNAs. The aminoacyl"
+  },
+  "Fig. 27-21": {
+   "page": 1122,
+   "title": "Nucleotide positions in tRNAs that are recognized by"
+  },
+  "Fig. 27-22": {
+   "page": 1123,
+   "title": "Aminoacyl-tRNA synthetases. Both synthetases are com-"
+  },
+  "Fig. 27-23": {
+   "page": 1123,
+   "title": "Structural elements of tRNAAla that"
+  },
+  "Fig. 27-24": {
+   "page": 1127,
+   "title": "Proof that polypeptides grow by addition of amino acid"
+  },
+  "Fig. 27-25": {
+   "page": 1128,
+   "title": "Formation of the initiation complex in bacteria. The com-"
+  },
+  "Fig. 27-26": {
+   "page": 1129,
+   "title": "Messenger RNA sequences that serve as signals for ini-"
+  },
+  "Fig. 27-27": {
+   "page": 1130,
+   "title": "Initiation of protein synthesis in eukaryotes. The five"
+  },
+  "Fig. 27-28": {
+   "page": 1130,
+   "title": "Circularization of the mRNA in the eukaryotic initiation"
+  },
+  "Fig. 27-29": {
+   "page": 1131,
+   "title": "First elongation step in bacteria: binding of the second"
+  },
+  "Fig. 27-30": {
+   "page": 1132,
+   "title": "Second elongation step in bacteria: formation of the first"
+  },
+  "Fig. 27-31": {
+   "page": 1133,
+   "title": "Third elongation step in bacteria: translocation. (a) The"
+  },
+  "Fig. 27-32": {
+   "page": 1135,
+   "title": "Termination of protein synthesis in bacteria. Termina-"
+  },
+  "Fig. 27-33": {
+   "page": 1136,
+   "title": "Coupling of transcription and translation in bacteria."
+  },
+  "Fig. 27-34": {
+   "page": 1137,
+   "title": "Some modified amino acid residues. (a) Phosphorylated"
+  },
+  "Fig. 27-35": {
+   "page": 1137,
+   "title": "Farnesylation of a Cys residue. The thioether linkage is"
+  },
+  "Fig. 27-36": {
+   "page": 1138,
+   "title": "Disruption of peptide bond formation by puromycin. The"
+  },
+  "Fig. 27-37": {
+   "page": 1140,
+   "title": "Amino-terminal signal sequences of some eukaryotic"
+  },
+  "Fig. 27-38": {
+   "page": 1141,
+   "title": "Directing eukaryotic proteins with the appropriate sig-"
+  },
+  "Fig. 27-39": {
+   "page": 1142,
+   "title": "Synthesis of the core oligosaccharide of glycoproteins."
+  },
+  "Fig. 27-40": {
+   "page": 1143,
+   "title": "Pathway taken by proteins destined for lysosomes, the"
+  },
+  "Fig. 27-41": {
+   "page": 1143,
+   "title": "Phosphorylation of mannose residues"
+  },
+  "Fig. 27-42": {
+   "page": 1144,
+   "title": "Targeting of nuclear proteins. (a) 1 A protein with an"
+  },
+  "Fig. 27-43": {
+   "page": 1145,
+   "title": "Signal sequences that target proteins to different loca-"
+  },
+  "Fig. 27-44": {
+   "page": 1145,
+   "title": "Model for protein export in bacteria. 1 A"
+  },
+  "Fig. 27-45": {
+   "page": 1146,
+   "title": "Summary of endocytosis"
+  },
+  "Fig. 27-46": {
+   "page": 1146,
+   "title": "Clathrin. (a) Three light (L) chains (Mr 35,000) and three"
+  },
+  "Fig. 27-47": {
+   "page": 1147,
+   "title": "Three-step pathway by which ubiquitin is attached to a"
+  },
+  "Fig. 27-48": {
+   "page": 1148,
+   "title": "Three-dimensional structure of the eukaryotic protea-"
+  },
+  "Table 27-1": {
+   "page": 1106,
+   "title": "Incorporation of Amino Acids into Polypeptides in Response t"
+  },
+  "Table 27-2": {
+   "page": 1106,
+   "title": "Trinucleotides That Induce Specific Binding"
+  },
+  "Table 27-3": {
+   "page": 1107,
+   "title": "Degeneracy of the Genetic Code"
+  },
+  "Table 27-4": {
+   "page": 1110,
+   "title": "How the Wobble Base of the Anticodon"
+  },
+  "Table 27-5": {
+   "page": 1115,
+   "title": "Components Required for the Five Major Stages of Protein"
+  },
+  "Table 27-6": {
+   "page": 1116,
+   "title": "RNA and Protein Components of the E. coli Ribosome"
+  },
+  "Table 27-7": {
+   "page": 1119,
+   "title": "The Two Classes of Aminoacyl-tRNA"
+  },
+  "Table 27-8": {
+   "page": 1131,
+   "title": "Protein Factors Required for Initiation of"
+  },
+  "Table 27-9": {
+   "page": 1148,
+   "title": "Relationship between Protein Half-Life and"
+  },
+  "Box 28-1": {
+   "page": 1194,
+   "title": "METHODS Of Fins, Wings, Beaks, and Things"
+  },
+  "Fig. 28-1": {
+   "page": 1156,
+   "title": "Seven processes that affect the steady-state concentration"
+  },
+  "Fig. 28-2": {
+   "page": 1156,
+   "title": "Consensus sequence for many E. coli promoters. Most base sub"
+  },
+  "Fig. 28-3": {
+   "page": 1157,
+   "title": "Consensus sequence for promoters that regulate expression of"
+  },
+  "Fig. 28-4": {
+   "page": 1158,
+   "title": "Common patterns of regulation of transcription initiation."
+  },
+  "Fig. 28-5": {
+   "page": 1158,
+   "title": "The interaction between activators/repressors and RNA"
+  },
+  "Fig. 28-6": {
+   "page": 1159,
+   "title": "Representative bacterial operon. Genes A, B, and C are"
+  },
+  "Fig. 28-7": {
+   "page": 1159,
+   "title": "Lactose metabolism in E. coli. Uptake and metabolism of"
+  },
+  "Fig. 28-8": {
+   "page": 1160,
+   "title": "The lac operon. (a) The lac operon. The lacI gene encodes"
+  },
+  "Fig. 28-9": {
+   "page": 1161,
+   "title": "Groups in DNA available for protein binding. (a) Shown"
+  },
+  "Fig. 28-10": {
+   "page": 1161,
+   "title": "Specific amino acid residue–base pair interactions. The"
+  },
+  "Fig. 28-11": {
+   "page": 1162,
+   "title": "Helix-turn-helix. (PDB ID 2PE5) (a) DNA-binding domain"
+  },
+  "Fig. 28-12": {
+   "page": 1163,
+   "title": "Zinc fingers. (PDB ID 1ZAA) Three zinc fingers (shades of"
+  },
+  "Fig. 28-13": {
+   "page": 1163,
+   "title": "Homeodomains. (PDB ID 1FJL) Shown here are two home-"
+  },
+  "Fig. 28-14": {
+   "page": 1164,
+   "title": "Leucine zippers. (a) Compari-"
+  },
+  "Fig. 28-15": {
+   "page": 1164,
+   "title": "Helix-loop-helix. (PDB ID 1HLO) The human transcription"
+  },
+  "Fig. 28-16": {
+   "page": 1166,
+   "title": "CRP homodimer with bound cAMP. (PDB ID 1RUN) Note"
+  },
+  "Fig. 28-17": {
+   "page": 1166,
+   "title": "Positive regulation of the lac operon by CRP. The binding"
+  },
+  "Fig. 28-18": {
+   "page": 1167,
+   "title": "The trp operon. This operon is regulated by two mech-"
+  },
+  "Fig. 28-19": {
+   "page": 1168,
+   "title": "Transcriptional attenuation in the trp operon. Transcrip-"
+  },
+  "Fig. 28-20": {
+   "page": 1169,
+   "title": "SOS response in E. coli. See Table 25–6 for the func-"
+  },
+  "Fig. 28-21": {
+   "page": 1170,
+   "title": "Translational feedback in some ribosomal protein operons."
+  },
+  "Fig. 28-22": {
+   "page": 1171,
+   "title": "Stringent response in E. coli. This response to amino acid"
+  },
+  "Fig. 28-23": {
+   "page": 1172,
+   "title": "Regulation of bacterial mRNA function in trans by sRNAs."
+  },
+  "Fig. 28-24": {
+   "page": 1172,
+   "title": "Regulation of bacterial mRNA function in cis by ribo-"
+  },
+  "Fig. 28-25": {
+   "page": 1173,
+   "title": "Salmonella typhimurium, with flagella evident."
+  },
+  "Fig. 28-26": {
+   "page": 1173,
+   "title": "Regulation of flagellin genes in Salmonella: phase varia-"
+  },
+  "Fig. 28-27": {
+   "page": 1177,
+   "title": "The advantages of combinatorial control. Combinatorial"
+  },
+  "Fig. 28-28": {
+   "page": 1178,
+   "title": "Eukaryotic promoters and regulatory proteins. RNA poly-"
+  },
+  "Fig. 28-29": {
+   "page": 1179,
+   "title": "The components of transcriptional activation. Activators"
+  },
+  "Fig. 28-30": {
+   "page": 1180,
+   "title": "Regulation of transcription of GAL genes in yeast. Galac-"
+  },
+  "Fig. 28-31": {
+   "page": 1182,
+   "title": "Transcription activators. (a) Typical activators such as"
+  },
+  "Fig. 28-32": {
+   "page": 1183,
+   "title": "Mechanisms of steroid hormone receptor function. There"
+  },
+  "Fig. 28-33": {
+   "page": 1183,
+   "title": "Typical steroid hormone receptors. These receptor pro-"
+  },
+  "Fig. 28-34": {
+   "page": 1184,
+   "title": "Translational regulation of eukaryotic mRNA. One of the"
+  },
+  "Fig. 28-35": {
+   "page": 1185,
+   "title": "Gene silencing by RNA interference. (a) Small tempo-"
+  },
+  "Fig. 28-36": {
+   "page": 1186,
+   "title": "Life cycle of the fruit fly"
+  },
+  "Fig. 28-37": {
+   "page": 1187,
+   "title": "Early development in Drosophila. During development of"
+  },
+  "Fig. 28-38": {
+   "page": 1189,
+   "title": "Distribution of a maternal gene product in a Drosophila"
+  },
+  "Fig. 28-39": {
+   "page": 1189,
+   "title": "Regulatory circuits of the anterior-posterior axis in a Dro-"
+  },
+  "Fig. 28-40": {
+   "page": 1190,
+   "title": "Distribution of the fushi tarazu (ftz) gene product in ear-"
+  },
+  "Fig. 28-41": {
+   "page": 1190,
+   "title": "The Hox gene clusters and their effects on development."
+  },
+  "Fig. 28-42": {
+   "page": 1191,
+   "title": "Effects of mutations in Hox genes in Drosophila. (a) Normal"
+  },
+  "Fig. 28-43": {
+   "page": 1192,
+   "title": "Totipotent and pluripotent stem cells. Cells of the morula"
+  },
+  "Fig. 28-44": {
+   "page": 1193,
+   "title": "Stem cell proliferation versus differentiation and devel-"
+  },
+  "Table 28-1": {
+   "page": 1174,
+   "title": "Examples of Gene Regulation by Recombination"
+  },
+  "Table 28-2": {
+   "page": 1176,
+   "title": "Some Enzyme Complexes Catalyzing Chromatin Structural Change"
+  },
+  "Table 28-3": {
+   "page": 1181,
+   "title": "Genes of Galactose Metabolism in Yeast"
+  },
+  "Table 28-4": {
+   "page": 1183,
+   "title": "Hormone Response Elements (HREs)"
+  }
+ }
+}
