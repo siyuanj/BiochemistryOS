@@ -29,6 +29,7 @@
 各模式通用的功能：
 
 - 分子式开关（地图标签加分子式；反应面板给出分子式方程和元素守恒检查）。
+- 结构式：代谢物面板画出结构式，反应面板画出“结构式方程”（辅因子写在箭头上，酰基辅酶 A 简写为 R–CO–S-CoA），悬停提示附小图。结构取自 ChEBI 的 pH 7 带电形式，校验脚本逐个核对它与分子式完全一致；由页面内置的 SmilesDrawer 绘制，离线可用。
 - 词根词缀：面板把英文名拆成带中文注音的词素（de-hydrogen-ase = 脱-氢-酶），并附 Box 16-2 等处的酶名辨析；点词素在图上高亮所有含它的名称，全图概览里有词根表。
 - 交互：选中后只保留与它直接相连的部分；悬停显示提示并突出邻居；面板里的代谢物可点，“返回”回到上一个；搜索按回车跳到最匹配的一项；选中状态写进网址，可直接分享。
 
@@ -63,7 +64,7 @@ python3 tools/build.py --single
 | `data/maps/*.escher.json` | 各模块的地图，[Escher](https://escher.github.io) 格式，可在 Escher Builder 里打开修改 |
 | `data/specs/*.json` | 用脚本生成地图时的输入（反应列表和排布方式） |
 | `data/reactions/*.json` | 每个反应的注释：酶名、EC、通路、生长步骤、调控、教材出处 |
-| `data/metabolites.json` | 代谢物的短名、中英文名、分子式 |
+| `data/metabolites.json` | 代谢物的短名、中英文名、分子式，以及结构式（SMILES 和来源 ChEBI 编号） |
 | `data/stages.json` | “生长”模式的 13 步 |
 | `data/cases.json` | “检验”模式的案例 |
 | `data/coverage.json` | 课件关键词清单，用来自动统计覆盖度 |
@@ -78,6 +79,8 @@ python3 tools/build.py --single
 | `tools/roots.py` | 名称拆分和覆盖率统计；`python3 tools/roots.py` 列出还拆不开的词 |
 | `tools/ledger.py` | 求能量账的系数、总反应式和 ATP 当量；`python3 tools/ledger.py tca` 打印一条路线 |
 | `tools/tissues.py` | 解析和校验组织标注 |
+| `tools/structures.py` | 从 BiGG/ChEBI 取结构式（`fetch`），核对 SMILES 与分子式（`check`） |
+| `web/vendor/` | 第三方脚本（SmilesDrawer 2.1.7，MIT），来源和哈希见其中的 README |
 | `tools/new_map.py` | 按 spec 生成一个模块的地图 |
 | `tools/import_escher.py` | 导入手工画好的 Escher 地图 |
 | `tools/models.py` | 下载并缓存代谢模型（化学计量和分子式的来源） |

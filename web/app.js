@@ -98,6 +98,10 @@
       expBy: '（前 {n} 步）', expBefore: '{a} 先于 {b} 被标记',
       traceLegend: '传递过标记的反应', traceNow: '本步正在传递', traceC: '碳标记', traceN: '氮标记', traceDim: '未标记 / 未映射',
       traceStats: '{r} 个反应有原子映射，{m} 个代谢物定义了原子', clear: '清除',
+      structure: '结构式', structureEq: '结构式方程', showStructure: '显示结构式', noStructure: '无结构式',
+      structureOf: '{name} 的结构式', structNote: '结构取自 ChEBI，按 pH 7 附近的带电形式画出，与上面的分子式一致；辅因子写在箭头上，酰基辅酶 A 简写为 R–CO–S-CoA。点结构看代谢物。',
+      fullStructure: '显示完整结构（含整个辅酶 A）',
+      structSource: '结构来源',
       formulas: '分子式', formulaEq: '分子式（带电形式）', balanced: '两边元素守恒（不计电荷）', balanceUnknown: '含未定义基团（R/X），未检查元素守恒',
       unbalanced: '元素不守恒：{d}', compartment: '区室',
       rootsH: '词根词缀', rootsTable: '词根词缀表', rootsHint: '点任一词素，在图上高亮所有含它的酶和代谢物。',
@@ -156,6 +160,10 @@
       expBy: ' (first {n} steps)', expBefore: '{a} is labeled before {b}',
       traceLegend: 'has carried label', traceNow: 'carrying label now', traceC: 'carbon label', traceN: 'nitrogen label', traceDim: 'unlabeled / not mapped',
       traceStats: '{r} reactions have atom maps; {m} metabolites have named atoms', clear: 'clear',
+      structure: 'Structure', structureEq: 'Equation in structures', showStructure: 'Show structure', noStructure: 'No structure',
+      structureOf: 'Structure of {name}', structNote: 'Structures from ChEBI, drawn in the charged form near pH 7 that matches the formula above; cofactors are written on the arrow and acyl-CoAs as R–CO–S-CoA. Click a structure to open the metabolite.',
+      fullStructure: 'Show the full structure (all of coenzyme A)',
+      structSource: 'Structure source',
       formulas: 'Formulas', formulaEq: 'Formulas (charged forms)', balanced: 'Elements balance on both sides (charge not counted)', balanceUnknown: 'Contains undefined groups (R/X); element balance not checked',
       unbalanced: 'Elements do not balance: {d}', compartment: 'Compartment',
       rootsH: 'Roots & affixes', rootsTable: 'Root & affix glossary', rootsHint: 'Click a piece to highlight every enzyme and metabolite that contains it.',
@@ -1186,6 +1194,7 @@
     if (info.formula) facts.push(`<span class="fmlinline">${esc(subFormula(info.formula))}</span>`);
     if (bigg && splitId(bigg).comp) facts.push(esc(t('comp_' + splitId(bigg).comp)));
     if (facts.length) html += `<div>${facts.join(' · ')}</div>`;
+    if (!info.currency && heavyAtoms(shownSmiles(uid, true)) <= 45) html += structSlot(uid, 0.6, 'tipstruct', true);
     if (bigg && state.mode === 'trace' && state.trace.result) {
       const atoms = labeledAt(state.trace.result, bigg, state.trace.step);
       if (atoms.length) html += `<div>${atomList(bigg, atoms)}</div>`;
@@ -1200,6 +1209,7 @@
     if (key !== tipKey) {
       tipKey = key;
       tip.innerHTML = tipHtml(hit);
+      drawStructures(tip);
       setHover(hit);
     }
     tip.hidden = !tip.innerHTML;
@@ -1588,6 +1598,103 @@
     else if (off.length) note = `<span class="bad">${esc(t('unbalanced', { d: off.join(', ') }))}</span>`;
     else note = `<span class="ok">✓ ${esc(t('balanced'))}</span>`;
     return `<div class="eq fml">${left} ${rx.rev ? '⇌' : '→'} ${right}</div><p class="balance">${note}</p>`;
+  }
+
+  // ------------------------------------------------------------------ structural formulas
+  // SMILES come from ChEBI (data/metabolites.json, chosen to match the charged formula);
+  // web/vendor/smiles-drawer.min.js draws them. Markup only holds <div data-struct="uid">
+  // slots, and drawStructures() fills them once the HTML is in the page.
+  const SD = window.SmilesDrawer;
+  const canDraw = !!(SD && SD.SvgDrawer && SD.parse);
+  const STRUCT_THEME = {
+    C: '#24292f', O: '#c4323d', N: '#2d5fb4', P: '#c0640f', S: '#9a7d00', F: '#2f8a4c', CL: '#2f8a4c',
+    BR: '#9b4a12', I: '#6b3fa0', B: '#c0640f', SI: '#c0640f', H: '#4b5563', BACKGROUND: '#ffffff',
+  };
+  const heavyAtoms = (smiles) => (String(smiles || '').match(/\[[^\]]+\]|Cl|Br|[BCNOPSFIbcnops]/g) || []).length;
+  // scale: screen pixels per drawing unit (a bond is 30 units), so all molecules share one bond length.
+  // short: draw an acyl-CoA as R-CO-S-CoA (smiles_short, made by tools/build.py) where one exists.
+  const shownSmiles = (uid, short) => (short && metInfo(uid).smiles_short) || metInfo(uid).smiles;
+  function structSlot(uid, scale, cls, short) {
+    if (!canDraw || !metInfo(uid).smiles) return '';
+    const name = metInfo(uid).en || uid;
+    // A <span> so the slot may sit inside the clickable <button> of the structural equation.
+    return `<span class="struct${cls ? ' ' + cls : ''}" data-struct="${esc(uid)}" data-scale="${scale}"${short ? ' data-short="1"' : ''} role="img" aria-label="${esc(t('structureOf', { name }))}"></span>`;
+  }
+  function drawStructures(root) {
+    if (!canDraw || !root) return;
+    root.querySelectorAll('[data-struct]').forEach((slot) => {
+      if (slot.firstChild) return;
+      const uid = slot.getAttribute('data-struct');
+      const scale = parseFloat(slot.getAttribute('data-scale')) || 1;
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      slot.appendChild(el);
+      SD.parse(shownSmiles(uid, slot.hasAttribute('data-short')), (tree) => {
+        try {
+          const drawer = new SD.SvgDrawer({
+            scale: 1, bondThickness: 1.1, bondLength: 30, padding: 4, compactDrawing: false,
+            fontSizeLarge: 11, fontSizeSmall: 9, themes: { light: STRUCT_THEME },
+          });
+          drawer.draw(tree, el, 'light');
+          const vb = (el.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+          // The placeholder atom of a shortened acyl-CoA stands for the rest of coenzyme A.
+          // SmilesDrawer sized the drawing for "*", so widen it on the side the label grows to.
+          el.querySelectorAll('text').forEach((txt) => {
+            if (txt.textContent.trim() !== '*' || vb.length !== 4) return;
+            txt.textContent = 'CoA';
+            txt.setAttribute('class', (txt.getAttribute('class') || '') + ' coa');
+            txt.setAttribute('fill', STRUCT_THEME.C);
+            const dir = txt.getAttribute('data-direction');
+            const extra = 22;
+            if (dir === 'left') { vb[0] -= extra; vb[2] += extra; } else if (dir === 'right') vb[2] += extra;
+            else { vb[0] -= extra / 2; vb[2] += extra; }
+            el.setAttribute('viewBox', vb.join(' '));
+          });
+          el.removeAttribute('style');
+          if (vb.length === 4 && vb[2] > 0) {
+            el.setAttribute('width', String(Math.round(vb[2] * scale)));
+            el.setAttribute('height', String(Math.round(vb[3] * scale)));
+          }
+        } catch (err) {
+          slot.remove();
+        }
+      }, () => slot.remove());
+    });
+  }
+  // The reaction drawn with structures; cofactors (ATP, NAD⁺, H⁺, H₂O …) are written on the arrow.
+  function structEqHtml(rx) {
+    if (!canDraw || ['transport', 'exchange'].includes(rx.ann.kind)) return '';
+    const uidOf = (m) => splitId(m.b).uid;
+    const minor = (uid) => uid === 'h' || uid === 'h2o';
+    let isMain = (m) => !metInfo(uidOf(m)).currency;
+    // A reaction among cofactors only (complex I, ATP synthase): draw the cofactors themselves.
+    if (!rx.mets.some(isMain)) isMain = (m) => !minor(uidOf(m));
+    const sideOf = (sign) => rx.mets.filter((m) => Math.sign(m.c) === sign * (rx.ann.flip ? -1 : 1));
+    const coef = (m) => (Math.abs(m.c) === 1 ? '' : num(Math.abs(m.c)) + ' ');
+    const short = (m) => {
+      const uid = uidOf(m);
+      if (uid === 'h') return 'H⁺';
+      const info = metInfo(uid);
+      return info.label || info.en || uid;
+    };
+    const cards = (ms) => ms.filter(isMain).map((m) => {
+      const uid = uidOf(m);
+      const big = heavyAtoms(shownSmiles(uid, true)) > 45;
+      const pic = structSlot(uid, big ? 0.45 : 0.7, '', true);
+      return `<button type="button" class="smol" data-sel-met="${esc(uid)}">${pic || `<span class="nostruct">${esc(t('noStructure'))}</span>`}`
+        + `<span class="cap">${esc(coef(m) + short(m))}</span></button>`;
+    }).join('<span class="splus">+</span>');
+    const cofactors = (ms) => ms.filter((m) => !isMain(m)).map((m) => coef(m) + short(m)).join(' + ');
+    const left = sideOf(-1);
+    const right = sideOf(1);
+    if (!left.some(isMain) && !right.some(isMain)) return '';
+    const cin = cofactors(left);
+    const cout = cofactors(right);
+    return `<h3>${esc(t('structureEq'))}</h3><div class="seq">`
+      + `<div class="sside">${cards(left)}</div>`
+      + `<div class="sarrow">${cin ? `<span class="co">${esc(cin)}</span>` : ''}<span class="arr">${rx.rev ? '⇌' : '⟶'}</span>`
+      + `${cout ? `<span class="co">${esc(cout)}</span>` : ''}</div>`
+      + `<div class="sside">${cards(right)}</div></div>`
+      + `<p class="sub">${esc(t('structNote'))}</p>`;
   }
 
   // ------------------------------------------------------------------ word roots
@@ -2045,6 +2152,7 @@
     html += '</p>';
     html += `<h3>${esc(t('equation'))}</h3><div class="eq">${equationHtml(rx, true)}</div>`;
     if (ann.kind !== 'exchange') html += formulaHtml(rx);
+    html += structEqHtml(rx);
     if (ann.note) html += `<p>${esc(T(ann.note))}</p>`;
     if (ann.kind !== 'exchange') html += atomMapSection(rx);
     if (!ann.kind || ann.kind === 'lumped') {
@@ -2096,6 +2204,17 @@
     pws.forEach((p) => { html += `<span class="tag" style="border-color:${esc(p.color)}">${esc(T(p))}</span>`; });
     comps.forEach((c) => { html += `<span class="tag">${esc(t('comp_' + c))}</span>`; });
     html += '</p>';
+    if (info.smiles && canDraw) {
+      const pic = structSlot(uid, 0.9, 'big');
+      if (info.currency) html += `<details class="structwrap"><summary>${esc(t('showStructure'))}</summary>${pic}</details>`;
+      else if (info.smiles_short) {
+        html += `<h3>${esc(t('structure'))}</h3>${structSlot(uid, 0.9, 'big', true)}`
+          + `<details class="structwrap"><summary>${esc(t('fullStructure'))}</summary>${pic}</details>`;
+      } else html += `<h3>${esc(t('structure'))}</h3>${pic}`;
+      if (info.smiles_note) html += `<p class="sub">${esc(T(info.smiles_note))}</p>`;
+    } else if (info.structure_note) {
+      html += `<p class="sub">${esc(t('noStructure'))}: ${esc(T(info.structure_note))}</p>`;
+    }
     if (info.formula) html += `<p class="sub">${esc(t('formula'))}: <span class="fmlinline">${esc(subFormula(info.formula))}</span></p>`;
     html += traceSection(uid);
     if (info.currency && rxs.length > 8) {
@@ -2103,7 +2222,7 @@
     } else {
       html += list(t('produced'), made) + list(t('consumed'), used) + list(t('bothWays'), both);
     }
-    html += `<footer>BiGG: ${esc(uid)}</footer>`;
+    html += `<footer>BiGG: ${esc(uid)}${info.chebi ? ` · ${esc(t('structSource'))}: ${esc(info.chebi)}` : ''}</footer>`;
     return html;
   }
 
@@ -2221,6 +2340,7 @@
     else if (state.mode === 'trace') html = panelTrace();
     else html = panelAtlas();
     panel.innerHTML = html;
+    drawStructures(panel);
   }
 
   // ------------------------------------------------------------------ actions

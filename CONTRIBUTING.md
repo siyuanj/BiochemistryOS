@@ -94,6 +94,13 @@ python3 tools/new_map.py data/specs/urea_cycle.json --stage 6 --pathway aa_catab
 
 代谢物条目的字段：`label`（图上的短名，如 `G6P`）、`en`、`zh`、`formula`（已自动填好，不要改）。ATP、NADH 这类到处出现的辅因子加 `"currency": true`。
 
+结构式：填好代谢物条目后运行 `python3 tools/structures.py fetch 编号1 编号2 …`，脚本从 BiGG 找到 ChEBI 条目，取与 `formula`（带电形式）完全一致的那个，写入 `chebi` 和 `smiles`；有并列候选时会打印出来，请看一眼选得对不对。要换成别的 ChEBI 条目，把 `chebi` 改成它再运行一次。几种特殊情况：
+- 蛋白质、聚合物没有小分子结构，写 `"structure_note": {"zh": "…", "en": "…"}` 说明原因。
+- 手写的 SMILES 加 `"smiles_source": "manual"` 和 `smiles_note`，说明从哪里改来。
+- 脚本自动补过环上 N–H 的条目会带 `smiles_note`。
+
+校验会核对每个 SMILES 推出的分子式与 `formula` 完全相同。没有结构式只给警告，不会让校验失败。
+
 ### 第 4 步：校验
 
 ```bash

@@ -26,6 +26,7 @@ from pathlib import Path
 import extras
 import ledger
 import roots
+import structures
 import tissues
 import tracing
 
@@ -314,6 +315,34 @@ def validate(args, report):
                 incomplete_mets.append(f'{uid}: {field} is empty')
     for line in incomplete_mets:
         report.warn('metabolites.json', line)
+    # Structural formulas: the drawn SMILES must give exactly the (charged) formula shown beside it.
+    n_structures = 0
+    for uid, entry in sorted(metabolites.items()):
+        if entry.get('smiles'):
+            n_structures += 1
+            reason = structures.compare(entry['smiles'], entry.get('formula', ''))
+            if reason:
+                report.error(f'metabolites.json {uid}', f'{reason}; fix "smiles" or pin another "chebi" '
+                                                        f'(python3 tools/structures.py fetch {uid})')
+            if not re.fullmatch(r'CHEBI:\d+', str(entry.get('chebi', ''))):
+                report.error(f'metabolites.json {uid}', '"smiles" needs its source, e.g. "chebi": "CHEBI:15361"')
+            if entry.get('smiles_source', 'manual') != 'manual':
+                report.error(f'metabolites.json {uid}', '"smiles_source" can only be "manual"')
+            if entry.get('smiles_source') == 'manual' and not entry.get('smiles_note'):
+                report.error(f'metabolites.json {uid}', 'a hand-written SMILES needs "smiles_note" saying how it was made')
+            if 'smiles_note' in entry:
+                check_text(entry['smiles_note'], f'metabolites.json {uid} smiles_note', report)
+            short = structures.coa_short(entry['smiles'])
+            if short:
+                reason = structures.check_coa_short(short, entry.get('formula', ''),
+                                                    metabolites.get('coa', {}).get('formula', ''))
+                if reason:
+                    report.error(f'metabolites.json {uid}', f'acyl-CoA short form: {reason}')
+        elif entry.get('structure_note'):
+            check_text(entry['structure_note'], f'metabolites.json {uid} structure_note', report)
+        elif uid in used_metabolites:
+            report.warn('metabolites.json', f'{uid}: no structure; run python3 tools/structures.py fetch {uid} '
+                                            f'or explain with "structure_note"')
 
     # ---- reaction annotations ----
     incomplete = defaultdict(list)   # module -> [(rid, reasons)]
@@ -467,6 +496,7 @@ def validate(args, report):
         'reactions': len(equation),
         'reactions_complete': len(complete_reactions),
         'metabolites': len(used_metabolites),
+        'structures': n_structures,
         'balanced': balance['ok'],
         'cases_ready': sum(1 for c in cases if c.get('status') == 'ready'),
         'cases_total': len(cases),
@@ -565,7 +595,10 @@ def write_bundle(stats, parts):
     bundle = {
         'meta': {k: v for k, v in meta.items() if k != 'modules'},
         'modules': modules,
-        'metabolites': metabolites,
+        # Acyl-CoAs also get the R-CO-S-CoA form the page draws in equations and tooltips.
+        'metabolites': {uid: ({**m, 'smiles_short': structures.coa_short(m['smiles'])}
+                              if m.get('smiles') and structures.coa_short(m['smiles']) else m)
+                        for uid, m in metabolites.items()},
         'reactions': annotations,
         'stages': stages,
         'cases': cases,
@@ -589,9 +622,11 @@ def write_single_file(data_js):
     html = (WEB / 'index.html').read_text(encoding='utf-8')
     css = (WEB / 'style.css').read_text(encoding='utf-8')
     app = (WEB / 'app.js').read_text(encoding='utf-8')
+    drawer = (WEB / 'vendor' / 'smiles-drawer.min.js').read_text(encoding='utf-8')
     replacements = {
         '<link rel="stylesheet" href="style.css">': f'<style>\n{css}\n</style>',
         '<script src="data.js"></script>': f'<script>\n{data_js}\n</script>',
+        '<script src="vendor/smiles-drawer.min.js"></script>': f'<script>\n{drawer}\n</script>',
         '<script src="app.js"></script>': f'<script>\n{app}\n</script>',
     }
     for needle, replacement in replacements.items():
@@ -631,7 +666,8 @@ def main():
 
     print('Summary:')
     print(f'  modules {stats["modules"]}, reactions {stats["reactions"]} '
-          f'({stats["reactions_complete"]} fully annotated), metabolites {stats["metabolites"]}')
+          f'({stats["reactions_complete"]} fully annotated), metabolites {stats["metabolites"]} '
+          f'({stats["structures"]} with structural formulas)')
     print(f'  mass balance verified for {stats["balanced"]} reactions')
     print(f'  cases ready {stats["cases_ready"]}/{stats["cases_total"]}; '
           f'teacher keywords covered {stats["coverage_covered"]}/{stats["coverage_total"]}')
