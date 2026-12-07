@@ -1,5 +1,39 @@
 # STATUS
 
+## 2026-12-07 10:51 EST · D1 血糖模型独立页（Claude）
+
+### 1. 这次做了什么
+- 用户要求（原话）：“ok 先做D1”。
+- `4a750b7`：新增 `extras/glucose-model/`，共 15 个文件。
+  - 来源：gjt 的原型 deliverables-en，取自用户 Slack 转来的 `deliverables-en.zip`（SHA-256 `4f53269b…80f0`，压缩包内文件日期 2026-11-13），在 scratchpad 的新目录里解压后复制。
+  - 原样复制 `index.html`、`css/`、`js/`、`assets/`、两份 README 和 `docs/parameter-sources.xlsx`；按任务清单不放 `docs/design-notes.docx`。除 `index.html` 外，各文件与压缩包内文件 SHA-256 一致。
+  - `index.html` 只在 `<body>` 后加了一条横幅：任务清单要求的中英文“示意模型”说明，加上“原型 / Prototype: gjt”和返回主图的链接 `../../index.html`（署名和返回链接是我的判断）。
+  - `extra.json`：`author` 为 gjt，`case` 为 `fed_fasting`。
+  - 原型 README 第 7 节“已知简化与局限”保留在两份 README 里。
+- 发布前审查（我的判断：页面会公开发布）：原型的 HTML、JS、CSS 里没有外部网址（只有 SVG 命名空间），没有 fetch、XHR、WebSocket、eval 或本地存储；`innerHTML` 只写模型内部数值和固定酶名，搜索结果用文本节点；没有个人信息。
+- 任务清单和分工文档里 D1 标为已完成。
+
+### 2. 现在真实状态
+- 门禁：在“HEAD `4477459` + `extras/`”的导出副本上运行，最后一行 `OK`，standalone pages under extras/: 1；`--single` 构建把页面复制到了 `dist/extras/glucose-model/`。
+- 浏览器（导出副本用 `serve.py` 开在 8766 端口）：
+  - 1440×900：三栏布局完整，页脚底边等于视口高度 900，没有溢出。血糖 3.0、5.0、8.0、12.0 mM 时净肝糖输出为 +0.58、+0.50、+0.35、+0.24，场景标签随之变化；敲除 GK 有结果；控制台没有报错；返回链接返回 200。
+  - 全图概览和 `fed_fasting` 案例里都出现入口，显示“作者 gjt”，在新标签页打开。
+- CI：check 47857858933、pages 47857858842 均为 success。线上 `extras/glucose-model/index.html` 返回 200 且含横幅，线上 `data.js` 含 `glucose-model`（11:00 EST 前后查询）。
+- 结构式工作线在我推送后提交了 `00ed897`、`f97b35d`。本节基于 `f97b35d` 重新读取后写入。
+
+### 3. 卡在哪
+- 无阻塞。
+- 归我的剩余工作：合并组员 PR、写最终报告。下一步：起草报告框架；报告需要 gjt 的真名，以及他做原型时是否用了 AI。
+
+### 4. 还没验证的
+- 这份原型是不是微信群里的最新版本（同上一节）。
+- 手机宽度（375 px）下原型自带的布局会重叠：信息面板压在通路图上。去掉横幅后同样重叠，属于原型本身，没有改。
+- 模型数值没有对照教材：血糖 12 mM 时净肝糖输出仍为正（+0.24），和“高血糖时肝摄取葡萄糖”的定性预期不完全一致。横幅已注明是示意模型；要不要另加说明，需要 gjt 或人工判断。
+- 单文件版 `dist/metabolic-network.html` 旁边的 `extras/` 里，返回链接 `../../index.html` 指向不存在的 `dist/index.html`；线上站点不受影响。
+
+### 5. 要用户定的
+- 无。
+
 ## 2026-12-07 10:50 EST · 结构式（Claude）
 
 ### 1. 这次做了什么
@@ -48,15 +82,20 @@
   - 面板没有横向溢出，最慢的面板 44 ms，控制台无报错；
   - 看过的截图：G6P、GAPDH、FBA、PGK（英文）、硫解酶、HMG-CoA 合酶、ATP 展开、乙酰乙酰 CoA 悬停提示。
 - 单文件 `dist/metabolic-network.html`（943 KB）：用临时 `http.server` 8766 端口打开（测完已停），页面没有任何外部脚本，结构式能画出。
+- 推送（用户要求“推送”）：15:50:15 UTC 推送 `4a750b7..f97b35d`。GitHub Actions 的 check 运行 47858945421、pages 运行 47858945357 均成功。
+- 公开站点（10:50 EST，curl）：
+  - `vendor/smiles-drawer.min.js` 返回 200，SHA-256 与本地一致；
+  - `data.js` 中 `"structures":127`，并含 `smiles_short`；
+  - 单文件版没有外部脚本。
+  - 内置浏览器打开公开站点的 HEX1 面板，结构式方程正常画出。
 
 ### 3. 卡在哪
-- 无阻塞。本次提交没有推送；推送后 GitHub Pages 才会更新。
+- 无阻塞。
 
 ### 4. 还没验证的
 - 精氨琥珀酸的 ChEBI 结构没有标出琥珀酸部分的立体构型；FBP、G6P、葡萄糖、核糖-5-磷酸的异头碳也未指定。我认为不影响教学，但没有逐个对照教材图。
 - 结构式只对照了 ChEBI 名称和分子式，没有逐张对照教材插图。教材多用 Haworth 式，SmilesDrawer 画的是键线式。
 - 方案里提过的“标出反应中变化的基团”没有做，需要原子级的对应关系，现在只有碳编号的示踪映射。
-- 推送后 CI 和 Pages 能否正常复制 `web/vendor/`，没有实际跑过。
 - 其他组员新加代谢物时，结构式要自己运行 `tools/structures.py fetch`。没有结构式只出警告，不会拦截。
 
 ### 5. 要用户定的
