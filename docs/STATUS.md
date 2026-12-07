@@ -1,5 +1,25 @@
 # STATUS
 
+## 2026-12-07 04:32 EST · 邀请第二位组员（Claude）
+
+### 1. 这次做了什么
+- 用户要求（原话）：“ChristAmour8 邀请他”。
+- 用 `gh api -X PUT repos/siyuanj/biochem-metabolic-network/collaborators/ChristAmour8 -f permission=push` 发出协作者邀请，权限 write，与第一位组员相同（我的判断）。
+
+### 2. 现在真实状态
+- 04:32 EST 用 `gh api` 查询：
+  - `ChristAmour8` 是普通用户账号（id 182075546），邀请 id 349414813，权限 write，状态待接受；
+  - `quanshengjie604-beep` 已在协作者列表里，角色 write，说明对方已接受邀请。
+
+### 3. 卡在哪
+- `ChristAmour8` 需要在 GitHub 通知或邮件里接受邀请，才能看到这个私有仓库。
+
+### 4. 还没验证的
+- 没有核实 `ChristAmour8` 就是用户说的那位同学：只确认了账号存在，并且只是按用户给的名字发出邀请。
+
+### 5. 要用户定的
+- 无。
+
 ## 2026-12-07 00:45 EST · 同位素示踪、分子式、词根词缀、交互优化（Claude）
 
 ### 1. 这次做了什么
