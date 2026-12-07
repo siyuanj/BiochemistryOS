@@ -1,0 +1,186 @@
+{
+ "PGMT": {
+  "enzyme": {
+   "short": "Phosphoglucomutase",
+   "en": "Phosphoglucomutase",
+   "zh": "磷酸葡萄糖变位酶"
+  },
+  "ec": "5.4.2.2",
+  "pathway": "glycogen",
+  "stage": 9,
+  "note": {
+   "en": "Reversible: glucose 6-phosphate ⇌ glucose 1-phosphate. Both glycogen synthesis and breakdown pass through it.",
+   "zh": "可逆：葡萄糖-6-磷酸 ⇌ 葡萄糖-1-磷酸。糖原的合成和分解都经过这一步。"
+  },
+  "ref": [
+   "Fig. 15-29"
+  ],
+  "regulation": []
+ },
+ "GALUi": {
+  "enzyme": {
+   "short": "UDP-glucose pyrophosphorylase",
+   "en": "UDP-glucose pyrophosphorylase",
+   "zh": "UDP-葡萄糖焦磷酸化酶"
+  },
+  "ec": "2.7.7.9",
+  "pathway": "glycogen",
+  "stage": 9,
+  "note": {
+   "en": "Glucose 1-phosphate + UTP → UDP-glucose + PPi. Hydrolysis of PPi by inorganic pyrophosphatase drives the reaction toward UDP-glucose (p. 618).",
+   "zh": "葡萄糖-1-磷酸 + UTP → UDP-葡萄糖 + PPi。无机焦磷酸酶水解 PPi，推动反应生成 UDP-葡萄糖（p. 618）。"
+  },
+  "ref": [
+   "Fig. 15-31",
+   "Fig. 15-32",
+   "p. 618"
+  ],
+  "regulation": []
+ },
+ "GLYS": {
+  "enzyme": {
+   "short": "Glycogen synthase",
+   "en": "Glycogen synthase",
+   "zh": "糖原合酶"
+  },
+  "ec": "2.4.1.11",
+  "pathway": "glycogen",
+  "stage": 9,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Insulin",
+    "effect": "activate",
+    "mode": "hormonal",
+    "note": {
+     "en": "Insulin activates PKB, which phosphorylates and inactivates GSK3, so glycogen synthase stays dephosphorylated and active (p. 624, Fig. 15-41).",
+     "zh": "胰岛素激活 PKB，PKB 使 GSK3 磷酸化失活，糖原合酶因而保持去磷酸化的活性形式（p. 624，Fig. 15-41）。"
+    }
+   },
+   {
+    "effector": "GSK3",
+    "effect": "inhibit",
+    "mode": "covalent",
+    "note": {
+     "en": "Glycogen synthase kinase 3 phosphorylates the enzyme (after priming by CKII), turning active synthase a into inactive synthase b (Fig. 15-39, Fig. 15-40).",
+     "zh": "糖原合酶激酶 3（在 CKII 引发磷酸化之后）使其磷酸化，活性的合酶 a 变为无活性的合酶 b（Fig. 15-39，Fig. 15-40）。"
+    }
+   },
+   {
+    "effector": "Glucose 6-phosphate",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "Binds synthase b and makes it a better substrate for dephosphorylation by PP1: the enzyme acts as a glucose 6-phosphate sensor (p. 623-624).",
+     "zh": "结合合酶 b，使其更容易被 PP1 去磷酸化而激活：糖原合酶相当于葡萄糖-6-磷酸的感受器（p. 623-624）。"
+    }
+   },
+   {
+    "effector": "Glucagon, epinephrine",
+    "effect": "inhibit",
+    "mode": "hormonal",
+    "note": {
+     "en": "Through PKA they keep PP1 away from glycogen, so the synthase stays phosphorylated and inactive (Fig. 15-39, Fig. 15-42).",
+     "zh": "经 PKA 使 PP1 离开糖原颗粒，合酶保持磷酸化的无活性形式（Fig. 15-39，Fig. 15-42）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Adds the glucose of UDP-glucose to the nonreducing end of a glycogen chain by an α1→4 bond. Drawn per glucose residue: one residue in, one out.",
+   "zh": "把 UDP-葡萄糖中的葡萄糖以 α1→4 键连到糖原链的非还原端。这里按“一个葡萄糖残基”计量。"
+  },
+  "ref": [
+   "Fig. 15-32",
+   "Fig. 15-39",
+   "Fig. 15-41",
+   "p. 623"
+  ]
+ },
+ "GLYP": {
+  "enzyme": {
+   "short": "Glycogen phosphorylase",
+   "en": "Glycogen phosphorylase",
+   "zh": "糖原磷酸化酶"
+  },
+  "ec": "2.4.1.1",
+  "pathway": "glycogen",
+  "stage": 9,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Glucagon, epinephrine",
+    "effect": "activate",
+    "mode": "hormonal",
+    "note": {
+     "en": "cAMP → PKA → phosphorylase b kinase → phosphorylation of Ser14 turns phosphorylase b into the active a form; a cascade that amplifies the signal (p. 621, Fig. 15-37). Glucagon acts on liver, epinephrine on muscle.",
+     "zh": "cAMP → PKA → 磷酸化酶 b 激酶 → Ser14 磷酸化，使磷酸化酶 b 变为活性的 a 型；级联放大信号（p. 621，Fig. 15-37）。胰高血糖素作用于肝，肾上腺素作用于肌肉。"
+    }
+   },
+   {
+    "effector": "AMP (muscle)",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "AMP accumulating in contracting muscle activates phosphorylase directly (p. 621).",
+     "zh": "收缩的肌肉中积累的 AMP 直接激活磷酸化酶（p. 621）。"
+    }
+   },
+   {
+    "effector": "Ca²⁺ (muscle)",
+    "effect": "activate",
+    "mode": "covalent",
+    "note": {
+     "en": "Ca2+ binds the calmodulin subunit of phosphorylase b kinase and activates it, which then phosphorylates phosphorylase (p. 621).",
+     "zh": "Ca²⁺ 结合磷酸化酶 b 激酶的钙调蛋白亚基并激活它，进而使磷酸化酶磷酸化（p. 621）。"
+    }
+   },
+   {
+    "effector": "Glucose (liver)",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "Glucose binding to liver phosphorylase a exposes its phosphoserines to PP1, which converts it to the less active b form: the liver enzyme is a glucose sensor (Fig. 15-38).",
+     "zh": "葡萄糖结合肝脏磷酸化酶 a 后，暴露出磷酸丝氨酸供 PP1 去磷酸化，酶变为活性较低的 b 型：肝脏的磷酸化酶是葡萄糖感受器（Fig. 15-38）。"
+    }
+   },
+   {
+    "effector": "Insulin",
+    "effect": "inhibit",
+    "mode": "hormonal",
+    "note": {
+     "en": "Acts indirectly by stimulating PP1, slowing glycogen breakdown (p. 622).",
+     "zh": "间接地通过激活 PP1 减慢糖原分解（p. 622）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Phosphorolysis: Pi attacks the α1→4 bond at a nonreducing end, releasing glucose 1-phosphate without spending ATP. It stops four residues from a branch point.",
+   "zh": "磷酸解：Pi 攻击非还原端的 α1→4 糖苷键，释放葡萄糖-1-磷酸，不消耗 ATP。在距分支点 4 个残基处停止。"
+  },
+  "ref": [
+   "Fig. 15-27",
+   "Fig. 15-36",
+   "Fig. 15-37",
+   "Fig. 15-38",
+   "p. 621"
+  ]
+ },
+ "GLYDB": {
+  "enzyme": {
+   "short": "Debranching enzyme",
+   "en": "Glycogen debranching enzyme",
+   "zh": "糖原脱支酶"
+  },
+  "ec": "3.2.1.33",
+  "pathway": "glycogen",
+  "stage": 9,
+  "note": {
+   "en": "Its transferase activity moves three residues of a branch to a nonreducing end; its α1→6 glucosidase activity then releases the last residue at the branch point as free glucose (Fig. 15-28). Only this glucosidase step is drawn.",
+   "zh": "其转移酶活性把分支上的 3 个残基移到非还原端，α1→6 葡萄糖苷酶活性再把分支点上的最后一个残基以游离葡萄糖释放（Fig. 15-28）。图上只画葡萄糖苷酶这一步。"
+  },
+  "ref": [
+   "Fig. 15-28"
+  ],
+  "regulation": []
+ }
+}

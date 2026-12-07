@@ -1,0 +1,57 @@
+{
+ "module": "beta_oxidation",
+ "name": "Fatty acid β oxidation",
+ "model": "recon1",
+ "dx": 6600,
+ "dy": 3300,
+ "paths": [
+  {"layout": "line", "start": [250, 300], "direction": "right", "reactions": ["FACOAL160", "C160CPT1", "C160CRNt"]},
+  {"layout": "line", "start_at": "pmtcrn_m", "direction": "down", "reactions": ["C160CPT2"]},
+  {"layout": "line", "start_at": "pmtcoa_m", "direction": "left", "reactions": ["ACOAD16m", "ECOAH16m", "HACD16m"]},
+  {"layout": "line", "start_at": "3ohdcoa_m", "direction": "down", "reactions": ["ACAA16m", "FAOXC140"]},
+  {"layout": "line", "start": [900, 2000], "direction": "right", "reactions": ["ETFQ16m"]}
+ ],
+ "main": {
+  "FACOAL160": ["hdca_c", "pmtcoa_c"],
+  "C160CPT1": ["pmtcoa_c", "pmtcrn_c"],
+  "C160CRNt": ["pmtcrn_c", "pmtcrn_m"],
+  "C160CPT2": ["pmtcrn_m", "pmtcoa_m"],
+  "ACOAD16m": ["pmtcoa_m", "hdd2coa_m"],
+  "ECOAH16m": ["hdd2coa_m", "3hhdcoa_m"],
+  "HACD16m": ["3hhdcoa_m", "3ohdcoa_m"],
+  "ACAA16m": ["3ohdcoa_m", "tdcoa_m"],
+  "FAOXC140": ["tdcoa_m", "accoa_m"],
+  "ETFQ16m": ["fadh2_m", "q10h2_m"]
+ },
+ "reactions": {
+  "ACOAD16m": {
+   "name": "Acyl-CoA dehydrogenase (VLCAD), C16",
+   "reversible": false,
+   "metabolites": {"pmtcoa_m": -1, "fad_m": -1, "hdd2coa_m": 1, "fadh2_m": 1}
+  },
+  "ECOAH16m": {
+   "name": "Enoyl-CoA hydratase, C16",
+   "reversible": true,
+   "metabolites": {"hdd2coa_m": -1, "h2o_m": -1, "3hhdcoa_m": 1}
+  },
+  "HACD16m": {
+   "name": "β-Hydroxyacyl-CoA dehydrogenase, C16",
+   "reversible": true,
+   "metabolites": {"3hhdcoa_m": -1, "nad_m": -1, "3ohdcoa_m": 1, "nadh_m": 1, "h_m": 1}
+  },
+  "ACAA16m": {
+   "name": "Acyl-CoA acetyltransferase (thiolase), C16",
+   "reversible": false,
+   "metabolites": {"3ohdcoa_m": -1, "coa_m": -1, "tdcoa_m": 1, "accoa_m": 1}
+  },
+  "ETFQ16m": {
+   "name": "ETF and ETF:ubiquinone oxidoreductase",
+   "reversible": false,
+   "metabolites": {"fadh2_m": -1, "q10_m": -1, "fad_m": 1, "q10h2_m": 1}
+  }
+ },
+ "metabolites": {
+  "3hhdcoa_m": {"name": "L-3-Hydroxyhexadecanoyl-CoA", "formula": "C37H62N7O18P3S"},
+  "3ohdcoa_m": {"name": "3-Oxohexadecanoyl-CoA", "formula": "C37H60N7O18P3S"}
+ }
+}

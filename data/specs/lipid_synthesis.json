@@ -1,0 +1,35 @@
+{
+ "module": "lipid_synthesis",
+ "name": "Fatty acid and cholesterol synthesis",
+ "model": "recon1",
+ "dx": 4400,
+ "dy": -3000,
+ "paths": [
+  {"layout": "line", "start": [250, 350], "direction": "right", "reactions": ["CITtam", "ACITL", "ACCOAC", "KAS8"]},
+  {"layout": "line", "start": [1090, 1050], "direction": "left", "reactions": ["MDH", "ME2"]},
+  {"layout": "line", "start_at": "pyr_c", "direction": "down", "reactions": ["PYRt2m"]},
+  {"layout": "line", "start": [670, 1900], "direction": "right", "reactions": ["ACACT1r_copy1", "HMGCOASi", "HMGCOAR"]}
+ ],
+ "main": {
+  "CITtam": ["cit_m", "cit_c"],
+  "ACITL": ["cit_c", "accoa_c"],
+  "ACCOAC": ["accoa_c", "malcoa_c"],
+  "KAS8": ["malcoa_c", "hdca_c"],
+  "MDH": ["oaa_c", "mal__L_c"],
+  "ME2": ["mal__L_c", "pyr_c"],
+  "PYRt2m": ["pyr_c", "pyr_m"],
+  "ACACT1r_copy1": ["accoa_c", "aacoa_c"],
+  "HMGCOASi": ["aacoa_c", "hmgcoa_c"],
+  "HMGCOAR": ["hmgcoa_c", "mev__R_c"]
+ },
+ "reactions": {
+  "HMGCOAR": {
+   "name": "HMG-CoA reductase",
+   "reversible": false,
+   "metabolites": {"hmgcoa_c": -1, "nadph_c": -2, "h_c": -2, "mev__R_c": 1, "coa_c": 1, "nadp_c": 2}
+  }
+ },
+ "metabolites": {
+  "mev__R_c": {"name": "(R)-Mevalonate", "formula": "C6H11O4"}
+ }
+}

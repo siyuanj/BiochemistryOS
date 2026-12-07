@@ -1,0 +1,225 @@
+{
+ "ACAA16m": {
+  "enzyme": {
+   "short": "Thiolase",
+   "en": "Acyl-CoA acetyltransferase (thiolase)",
+   "zh": "脂酰辅酶 A 乙酰基转移酶（硫解酶）"
+  },
+  "ec": "2.3.1.16",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "regulation": [
+   {
+    "effector": "Acetyl-CoA",
+    "effect": "inhibit",
+    "mode": "product",
+    "note": {
+     "en": "High concentrations of acetyl-CoA inhibit thiolase (p. 679).",
+     "zh": "乙酰辅酶 A 浓度高时抑制硫解酶（p. 679）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Step 4: CoA splits off acetyl-CoA; the remaining acyl-CoA is two carbons shorter (myristoyl-CoA, C14) and starts the next round.",
+   "zh": "第 4 步：辅酶 A 切下一个乙酰辅酶 A，剩下的脂酰辅酶 A 少两个碳（肉豆蔻酰辅酶 A，C14），进入下一轮。"
+  },
+  "ref": [
+   "Fig. 17-8",
+   "p. 679"
+  ]
+ },
+ "ACOAD16m": {
+  "enzyme": {
+   "short": "Acyl-CoA DH",
+   "en": "Acyl-CoA dehydrogenase (VLCAD)",
+   "zh": "脂酰辅酶 A 脱氢酶（极长链，VLCAD）"
+  },
+  "ec": "1.3.8.9",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "note": {
+   "en": "Step 1: makes a trans double bond between Cα and Cβ. Three isozymes cover different chain lengths; VLCAD acts on 12 to 18 carbons. FADH2 hands its electrons to ETF (p. 674, Fig. 19-8).",
+   "zh": "第 1 步：在 α、β 碳之间形成反式双键。三种同工酶分管不同链长，VLCAD 作用于 12–18 碳。FADH₂ 把电子交给 ETF（p. 674，Fig. 19-8）。"
+  },
+  "ref": [
+   "Fig. 17-8",
+   "p. 674"
+  ],
+  "regulation": []
+ },
+ "C160CPT1": {
+  "enzyme": {
+   "short": "CAT I",
+   "en": "Carnitine acyltransferase I",
+   "zh": "肉碱酰基转移酶 I"
+  },
+  "ec": "2.3.1.21",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Malonyl-CoA",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "Malonyl-CoA, the first intermediate of fatty acid synthesis, keeps fatty acids out of the mitochondria while the liver is making fat, so synthesis and oxidation do not run at the same time (p. 679, Fig. 17-13).",
+     "zh": "丙二酸单酰辅酶 A 是脂肪酸合成的第一个中间物。肝脏在合成脂肪时，它把脂肪酸挡在线粒体外，避免合成与氧化同时进行（p. 679，Fig. 17-13）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "First step of the carnitine shuttle, on the outer membrane: the fatty acyl group moves from CoA to carnitine. Rate-limiting for entry of fatty acids into the matrix.",
+   "zh": "肉碱穿梭的第一步，在线粒体外膜：脂酰基从辅酶 A 转到肉碱上。脂肪酸进入基质的限速步骤。"
+  },
+  "ref": [
+   "Fig. 17-6",
+   "Fig. 17-13",
+   "p. 679"
+  ]
+ },
+ "C160CPT2": {
+  "enzyme": {
+   "short": "CAT II",
+   "en": "Carnitine acyltransferase II",
+   "zh": "肉碱酰基转移酶 II"
+  },
+  "ec": "2.3.1.21",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "note": {
+   "en": "On the inner face of the inner membrane: the fatty acyl group goes back onto matrix CoA, and free carnitine returns to the intermembrane space through the acyl-carnitine/carnitine transporter. The cytosolic and matrix pools of CoA are kept separate.",
+   "zh": "在线粒体内膜内侧：脂酰基转回基质中的辅酶 A，游离肉碱经脂酰肉碱/肉碱转运蛋白回到膜间隙。胞质与基质的辅酶 A 库因此保持分开。"
+  },
+  "ref": [
+   "Fig. 17-6",
+   "p. 671"
+  ],
+  "regulation": []
+ },
+ "C160CRNt": {
+  "enzyme": {
+   "short": "Acyl-carnitine transporter",
+   "en": "Acyl-carnitine/carnitine transporter",
+   "zh": "脂酰肉碱/肉碱转运蛋白"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 5,
+  "kind": "transport",
+  "note": {
+   "en": "Fatty acyl-carnitine enters the matrix by facilitated diffusion in exchange for free carnitine (p. 671).",
+   "zh": "脂酰肉碱经易化扩散进入基质，同时换出一个游离肉碱（p. 671）。"
+  },
+  "ref": [
+   "Fig. 17-6"
+  ],
+  "regulation": []
+ },
+ "ECOAH16m": {
+  "enzyme": {
+   "short": "Enoyl-CoA hydratase",
+   "en": "Enoyl-CoA hydratase",
+   "zh": "烯脂酰辅酶 A 水合酶"
+  },
+  "ec": "4.2.1.17",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "note": {
+   "en": "Step 2: adds water across the double bond to give L-β-hydroxyacyl-CoA. For chains of 12 carbons or more, steps 2 to 4 are carried out by the trifunctional protein (TFP) on the inner membrane (p. 674).",
+   "zh": "第 2 步：在双键上加水，生成 L-β-羟脂酰辅酶 A。12 碳及以上的脂酰链，第 2–4 步由内膜上的三功能蛋白（TFP）完成（p. 674）。"
+  },
+  "ref": [
+   "Fig. 17-8",
+   "p. 674"
+  ],
+  "regulation": []
+ },
+ "ETFQ16m": {
+  "enzyme": {
+   "short": "ETF → Q",
+   "en": "Electron-transferring flavoprotein (ETF) and ETF:ubiquinone oxidoreductase",
+   "zh": "电子转移黄素蛋白（ETF）与 ETF:泛醌氧化还原酶"
+  },
+  "ec": "1.5.5.1",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "note": {
+   "en": "Electrons from the FADH2 of acyl-CoA dehydrogenase pass to ETF and then through ETF:ubiquinone oxidoreductase to Q, entering the respiratory chain at the same level as succinate. Drawn as one step; EC number is that of ETF:ubiquinone oxidoreductase.",
+   "zh": "脂酰辅酶 A 脱氢酶上 FADH₂ 的电子先交给 ETF，再经 ETF:泛醌氧化还原酶交给 Q，与琥珀酸在同一位置进入呼吸链。这里画成一步，EC 编号为 ETF:泛醌氧化还原酶的。"
+  },
+  "ref": [
+   "Fig. 19-8",
+   "Fig. 17-8"
+  ],
+  "regulation": []
+ },
+ "FACOAL160": {
+  "enzyme": {
+   "short": "Acyl-CoA synthetase",
+   "en": "Fatty acyl-CoA synthetase",
+   "zh": "脂酰辅酶 A 合成酶"
+  },
+  "ec": "6.2.1.3",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "note": {
+   "en": "Activation on the outer mitochondrial membrane: fatty acid + CoA + ATP → fatty acyl-CoA + AMP + PPi. Hydrolysis of PPi by inorganic pyrophosphatase pulls the reaction forward (p. 670).",
+   "zh": "在线粒体外膜上活化：脂肪酸 + CoA + ATP → 脂酰辅酶 A + AMP + PPi。无机焦磷酸酶水解 PPi，使反应向右进行（p. 670）。"
+  },
+  "ref": [
+   "Fig. 17-5",
+   "p. 670"
+  ],
+  "regulation": []
+ },
+ "FAOXC140": {
+  "enzyme": {
+   "short": "6 more rounds",
+   "en": "β oxidation, six more rounds (C14 to C2)",
+   "zh": "β-氧化再进行 6 轮（C14 → C2）"
+  },
+  "ec": "",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "kind": "lumped",
+  "note": {
+   "en": "Model reaction that lumps the remaining six rounds: myristoyl-CoA → 7 acetyl-CoA + 6 FADH2 + 6 NADH. With the first round, palmitoyl-CoA gives 8 acetyl-CoA, 7 FADH2 and 7 NADH in all (p. 674).",
+   "zh": "模型里把剩下的 6 轮合成一步：肉豆蔻酰辅酶 A → 7 乙酰辅酶 A + 6 FADH₂ + 6 NADH。加上第一轮，一分子软脂酰辅酶 A 共得 8 乙酰辅酶 A、7 FADH₂、7 NADH（p. 674）。"
+  },
+  "ref": [
+   "Fig. 17-8",
+   "p. 674"
+  ],
+  "regulation": []
+ },
+ "HACD16m": {
+  "enzyme": {
+   "short": "β-Hydroxyacyl-CoA DH",
+   "en": "β-Hydroxyacyl-CoA dehydrogenase",
+   "zh": "β-羟脂酰辅酶 A 脱氢酶"
+  },
+  "ec": "1.1.1.211",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "regulation": [
+   {
+    "effector": "NADH",
+    "effect": "inhibit",
+    "mode": "product",
+    "note": {
+     "en": "Inhibited when the [NADH]/[NAD+] ratio is high, a sign of energy sufficiency (p. 679).",
+     "zh": "[NADH]/[NAD⁺] 比值高（能量充足）时受抑制（p. 679）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Step 3: oxidizes the hydroxyl group to a keto group; NAD+ accepts the electrons. EC number given for the long-chain enzyme of TFP.",
+   "zh": "第 3 步：把羟基氧化为酮基，NAD⁺ 接受电子。EC 编号按三功能蛋白中的长链酶填写。"
+  },
+  "ref": [
+   "Fig. 17-8",
+   "p. 679"
+  ]
+ }
+}

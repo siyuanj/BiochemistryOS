@@ -175,8 +175,8 @@
    "en": "The electrons carried by NADH and FADH₂ must be converted into ATP."
   },
   "adds": {
-   "zh": "呼吸链复合体 I–IV 把电子传给 O₂ 并泵出质子；ATP 合酶利用质子梯度合成 ATP。目前图上已有苹果酸–天冬氨酸穿梭，呼吸链本身待补充。",
-   "en": "Complexes I–IV pass electrons to O₂ and pump protons; ATP synthase uses the proton gradient to make ATP. The malate–aspartate shuttle is already on the map; the respiratory chain itself is still to be added."
+   "zh": "呼吸链复合体 I–IV 把电子传给 O₂ 并泵出质子（每对电子：NADH 10 个，琥珀酸 6 个）；ATP 合酶利用质子梯度合成 ATP，每个 ATP 连同转运共需 4 个质子。两条穿梭把胞质 NADH 的电子送进线粒体。",
+   "en": "Complexes I–IV pass electrons to O₂ and pump protons (per electron pair: 10 for NADH, 6 for succinate); ATP synthase uses the proton gradient to make ATP, about 4 protons per ATP including transport. Two shuttles bring the electrons of cytosolic NADH into the mitochondrion."
   },
   "connects": {
    "zh": "线粒体基质中的 NADH 直接进入呼吸链；琥珀酸脱氢酶本身就是复合体 II。",

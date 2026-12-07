@@ -1,0 +1,246 @@
+{
+ "CITtam": {
+  "enzyme": {
+   "short": "Citrate transporter",
+   "en": "Citrate transporter",
+   "zh": "柠檬酸转运蛋白"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 10,
+  "kind": "transport",
+  "flip": true,
+  "note": {
+   "en": "Acetyl groups leave the mitochondrion as citrate, because acetyl-CoA itself cannot cross the inner membrane. Citrate is exported when mitochondrial acetyl-CoA and ATP are high (p. 840-841). In the model it is exchanged for malate.",
+   "zh": "乙酰辅酶 A 不能穿过线粒体内膜，乙酰基以柠檬酸的形式运出。线粒体内乙酰辅酶 A 和 ATP 充足时柠檬酸被运出（p. 840-841）。模型里它与苹果酸交换。"
+  },
+  "ref": [
+   "Fig. 21-10",
+   "p. 840"
+  ],
+  "regulation": []
+ },
+ "ACITL": {
+  "enzyme": {
+   "short": "Citrate lyase",
+   "en": "ATP-citrate lyase",
+   "zh": "ATP-柠檬酸裂解酶"
+  },
+  "ec": "2.3.3.8",
+  "pathway": "lipid_synthesis",
+  "stage": 10,
+  "note": {
+   "en": "Cleaves citrate back to acetyl-CoA and oxaloacetate in the cytosol, using ATP.",
+   "zh": "在胞质中消耗 ATP，把柠檬酸裂解回乙酰辅酶 A 和草酰乙酸。"
+  },
+  "ref": [
+   "Fig. 21-10",
+   "p. 840"
+  ],
+  "regulation": []
+ },
+ "ACCOAC": {
+  "enzyme": {
+   "short": "ACC",
+   "en": "Acetyl-CoA carboxylase",
+   "zh": "乙酰辅酶 A 羧化酶"
+  },
+  "ec": "6.4.1.2",
+  "pathway": "lipid_synthesis",
+  "stage": 10,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Citrate",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "Citrate exported from mitochondria is both the carbon source and the signal; it raises Vmax (p. 841, Fig. 21-11).",
+     "zh": "运出线粒体的柠檬酸既是原料又是信号，提高 Vmax（p. 841，Fig. 21-11）。"
+    }
+   },
+   {
+    "effector": "Palmitoyl-CoA",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "Feedback inhibition by the principal product of fatty acid synthesis (p. 841).",
+     "zh": "脂肪酸合成的主要产物反馈抑制（p. 841）。"
+    }
+   },
+   {
+    "effector": "AMPK",
+    "effect": "inhibit",
+    "mode": "covalent",
+    "note": {
+     "en": "When ATP falls and AMP rises, AMPK phosphorylates and inactivates ACC; malonyl-CoA falls and β oxidation is released (p. 679, Fig. 17-13).",
+     "zh": "ATP 降低、AMP 升高时，AMPK 使 ACC 磷酸化失活；丙二酸单酰辅酶 A 减少，β-氧化随之解除抑制（p. 679，Fig. 17-13）。"
+    }
+   },
+   {
+    "effector": "Glucagon, epinephrine",
+    "effect": "inhibit",
+    "mode": "hormonal",
+    "note": {
+     "en": "Trigger phosphorylation of ACC, which inactivates it and lowers its sensitivity to citrate (p. 841).",
+     "zh": "引起 ACC 磷酸化，使其失活并降低对柠檬酸的敏感性（p. 841）。"
+    }
+   },
+   {
+    "effector": "Insulin",
+    "effect": "activate",
+    "mode": "hormonal",
+    "note": {
+     "en": "An insulin-dependent protein phosphatase dephosphorylates and activates ACC (Fig. 17-13).",
+     "zh": "胰岛素依赖的蛋白磷酸酶使 ACC 去磷酸化而激活（Fig. 17-13）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Rate-limiting step of fatty acid synthesis. Its product malonyl-CoA also blocks carnitine acyltransferase I, so fatty acids are not oxidized while they are being made.",
+   "zh": "脂肪酸合成的限速步骤。产物丙二酸单酰辅酶 A 同时抑制肉碱酰基转移酶 I，使脂肪酸在合成时不被氧化。"
+  },
+  "ref": [
+   "Fig. 21-1",
+   "Fig. 21-11",
+   "Fig. 17-13",
+   "p. 841"
+  ]
+ },
+ "KAS8": {
+  "enzyme": {
+   "short": "Fatty acid synthase",
+   "en": "Fatty acid synthase",
+   "zh": "脂肪酸合酶"
+  },
+  "ec": "2.3.1.85",
+  "pathway": "lipid_synthesis",
+  "stage": 10,
+  "note": {
+   "en": "Seven cycles of condensation, reduction, dehydration and reduction on one multifunctional enzyme: acetyl-CoA + 7 malonyl-CoA + 14 NADPH + 14 H+ → palmitate + 7 CO2 + 8 CoA + 14 NADP+ + 6 H2O (Eq. 21-2).",
+   "zh": "在一个多功能酶上进行 7 轮缩合、还原、脱水、再还原：乙酰辅酶 A + 7 丙二酸单酰辅酶 A + 14 NADPH + 14 H⁺ → 软脂酸 + 7 CO₂ + 8 CoA + 14 NADP⁺ + 6 H₂O（式 21-2）。"
+  },
+  "ref": [
+   "Fig. 21-4",
+   "Fig. 21-6",
+   "p. 838"
+  ],
+  "regulation": []
+ },
+ "ME2": {
+  "enzyme": {
+   "short": "Malic enzyme",
+   "en": "Malic enzyme (NADP+)",
+   "zh": "苹果酸酶（NADP⁺）"
+  },
+  "ec": "1.1.1.40",
+  "pathway": "lipid_synthesis",
+  "stage": 10,
+  "note": {
+   "en": "Turns malate into pyruvate and makes NADPH for fatty acid synthesis; the pentose phosphate pathway is the other source of cytosolic NADPH. The pyruvate re-enters the mitochondrion (p. 839).",
+   "zh": "把苹果酸转为丙酮酸并生成 NADPH，供脂肪酸合成；胞质 NADPH 的另一来源是磷酸戊糖途径。丙酮酸再进入线粒体（p. 839）。"
+  },
+  "ref": [
+   "Fig. 21-9",
+   "Fig. 21-10",
+   "p. 839"
+  ],
+  "regulation": []
+ },
+ "ACACT1r_copy1": {
+  "enzyme": {
+   "short": "Thiolase (cyt)",
+   "en": "Thiolase (cytosolic acetyl-CoA acetyltransferase)",
+   "zh": "硫解酶（胞质乙酰辅酶 A 乙酰基转移酶）"
+  },
+  "ec": "2.3.1.9",
+  "pathway": "lipid_synthesis",
+  "stage": 10,
+  "note": {
+   "en": "First step toward cholesterol: two acetyl-CoA condense to acetoacetyl-CoA.",
+   "zh": "合成胆固醇的第一步：两分子乙酰辅酶 A 缩合为乙酰乙酰辅酶 A。"
+  },
+  "ref": [
+   "Fig. 21-34"
+  ],
+  "regulation": []
+ },
+ "HMGCOASi": {
+  "enzyme": {
+   "short": "HMG-CoA synthase (cyt)",
+   "en": "HMG-CoA synthase (cytosolic)",
+   "zh": "HMG-CoA 合酶（胞质）"
+  },
+  "ec": "2.3.3.10",
+  "pathway": "lipid_synthesis",
+  "stage": 10,
+  "note": {
+   "en": "Adds a third acetyl group. The mitochondrial isozyme of the liver uses the same reaction to make ketone bodies (Fig. 17-19).",
+   "zh": "加上第三个乙酰基。肝线粒体中的同工酶用同一反应生成酮体（Fig. 17-19）。"
+  },
+  "ref": [
+   "Fig. 21-34"
+  ],
+  "regulation": []
+ },
+ "HMGCOAR": {
+  "enzyme": {
+   "short": "HMG-CoA reductase",
+   "en": "HMG-CoA reductase",
+   "zh": "HMG-CoA 还原酶"
+  },
+  "ec": "1.1.1.34",
+  "pathway": "lipid_synthesis",
+  "stage": 10,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Cholesterol (SREBP)",
+    "effect": "inhibit",
+    "mode": "transcriptional",
+    "note": {
+     "en": "High cellular cholesterol keeps SREBP in the ER, so fewer reductase molecules are made; oxysterols also speed its degradation (p. 870, Fig. 21-44).",
+     "zh": "细胞胆固醇高时 SREBP 滞留在内质网，还原酶合成减少；氧化固醇还促进其降解（p. 870，Fig. 21-44）。"
+    }
+   },
+   {
+    "effector": "AMPK",
+    "effect": "inhibit",
+    "mode": "covalent",
+    "note": {
+     "en": "Phosphorylation when ATP is low (p. 870).",
+     "zh": "ATP 低时被磷酸化而失活（p. 870）。"
+    }
+   },
+   {
+    "effector": "Glucagon",
+    "effect": "inhibit",
+    "mode": "hormonal",
+    "note": {
+     "en": "Stimulates phosphorylation (inactivation) (p. 870).",
+     "zh": "促进其磷酸化（失活）（p. 870）。"
+    }
+   },
+   {
+    "effector": "Insulin",
+    "effect": "activate",
+    "mode": "hormonal",
+    "note": {
+     "en": "Promotes dephosphorylation (activation) (p. 870).",
+     "zh": "促进其去磷酸化（激活）（p. 870）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Committed step of cholesterol synthesis and its major control point (p. 869). Mevalonate goes on through activated isoprenes and squalene to cholesterol (Fig. 21-33). Statins resemble mevalonate and are competitive inhibitors (p. 873, Box 21-3). Drawn in the cytosol: in the model the enzyme sits in the ER lumen and peroxisome, which the textbook does not show.",
+   "zh": "胆固醇合成的定向步骤和主要调控点（p. 869）。甲羟戊酸再经活化异戊二烯、鲨烯生成胆固醇（Fig. 21-33）。他汀类药物结构类似甲羟戊酸，是它的竞争性抑制剂（p. 873，Box 21-3）。这里画在胞质：模型把该酶放在内质网腔和过氧化物酶体中，教材没有这样画。"
+  },
+  "ref": [
+   "Fig. 21-34",
+   "Fig. 21-43",
+   "p. 869",
+   "p. 870",
+   "p. 873"
+  ]
+ }
+}

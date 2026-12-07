@@ -1,0 +1,48 @@
+{
+ "module": "oxphos",
+ "name": "Oxidative phosphorylation",
+ "model": "recon1",
+ "dx": 6600,
+ "dy": 0,
+ "paths": [
+  {"layout": "line", "start": [250, 650], "direction": "right", "reactions": ["NADH2_u10m", "CYOR_u10m", "CYOOm"]},
+  {"layout": "line", "end_at": "q10h2_m", "direction": "down", "reactions": ["SUCDQm"]},
+  {"layout": "line", "start": [250, 1350], "direction": "right", "reactions": ["ATPS3m"]},
+  {"layout": "line", "start_at": "atp_m", "direction": "down", "reactions": ["ATPtm"]},
+  {"layout": "line", "start": [1350, 1770], "direction": "up", "reactions": ["PIt2m"]},
+  {"layout": "line", "start": [250, 2150], "direction": "right", "reactions": ["G3PD1", "G3PQm"]}
+ ],
+ "main": {
+  "NADH2_u10m": ["nadh_m", "q10h2_m"],
+  "CYOR_u10m": ["q10h2_m", "focytC_m"],
+  "CYOOm": ["focytC_m", "h2o_m"],
+  "SUCDQm": ["fadh2_m", "q10h2_m"],
+  "ATPS3m": ["adp_m", "atp_m"],
+  "ATPtm": ["atp_m", "atp_c"],
+  "PIt2m": ["pi_c", "pi_m"],
+  "G3PD1": ["dhap_c", "glyc3p_c"],
+  "G3PQm": ["glyc3p_c", "dhap_c"]
+ },
+ "reactions": {
+  "CYOOm": {
+   "name": "Cytochrome c oxidase (Complex IV)",
+   "reversible": false,
+   "metabolites": {"focytC_m": -4, "o2_m": -1, "h_m": -8, "ficytC_m": 4, "h2o_m": 2, "h_c": 4}
+  },
+  "SUCDQm": {
+   "name": "Succinate dehydrogenase (Complex II): FADH2 to ubiquinone",
+   "reversible": false,
+   "metabolites": {"fadh2_m": -1, "q10_m": -1, "fad_m": 1, "q10h2_m": 1}
+  },
+  "ATPS3m": {
+   "name": "ATP synthase (3 H+ per ATP)",
+   "reversible": false,
+   "metabolites": {"adp_m": -1, "pi_m": -1, "h_c": -3, "atp_m": 1, "h2o_m": 1, "h_m": 2}
+  },
+  "G3PQm": {
+   "name": "Glycerol 3-phosphate dehydrogenase (mitochondrial, ubiquinone)",
+   "reversible": false,
+   "metabolites": {"glyc3p_c": -1, "q10_m": -1, "dhap_c": 1, "q10h2_m": 1}
+  }
+ }
+}

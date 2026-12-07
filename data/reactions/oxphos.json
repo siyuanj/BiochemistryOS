@@ -1,0 +1,192 @@
+{
+ "NADH2_u10m": {
+  "enzyme": {
+   "short": "Complex I",
+   "en": "NADH:ubiquinone oxidoreductase (Complex I)",
+   "zh": "NADH:泛醌氧化还原酶（复合体 I）"
+  },
+  "ec": "7.1.1.2",
+  "pathway": "oxphos",
+  "stage": 4,
+  "note": {
+   "en": "Two electrons go from NADH through FMN and Fe-S centres to ubiquinone; 4 H+ are pumped out. Rotenone and amytal block it (Table 19-4).",
+   "zh": "两个电子从 NADH 经 FMN 和铁硫中心交给泛醌，同时泵出 4 个 H⁺。鱼藤酮和阿米妥抑制此复合体（Table 19-4）。"
+  },
+  "ref": [
+   "Fig. 19-9",
+   "Fig. 19-16",
+   "Table 19-4"
+  ],
+  "regulation": []
+ },
+ "SUCDQm": {
+  "enzyme": {
+   "short": "Complex II",
+   "en": "Succinate dehydrogenase (Complex II), FAD to ubiquinone",
+   "zh": "琥珀酸脱氢酶（复合体 II）：FADH₂ 把电子交给泛醌"
+  },
+  "ec": "1.3.5.1",
+  "pathway": "oxphos",
+  "stage": 4,
+  "note": {
+   "en": "Same enzyme as the succinate dehydrogenase step of the citric acid cycle. The model treats FAD as a free cofactor, so the hand-over from bound FAD through Fe-S centres to Q is drawn as its own step. Complex II pumps no protons, which is why succinate yields 6 H+ instead of 10 (p. 757).",
+   "zh": "与三羧酸循环里的琥珀酸脱氢酶是同一个酶。模型把 FAD 写成游离辅因子，所以把“结合态 FAD 经铁硫中心把电子交给 Q”单独画成一步。复合体 II 不泵质子，所以琥珀酸只带来 6 个 H⁺，而 NADH 是 10 个（p. 757）。"
+  },
+  "ref": [
+   "Fig. 19-8",
+   "Fig. 19-10",
+   "p. 757"
+  ],
+  "regulation": []
+ },
+ "CYOR_u10m": {
+  "enzyme": {
+   "short": "Complex III",
+   "en": "Ubiquinone:cytochrome c oxidoreductase (Complex III, cytochrome bc1)",
+   "zh": "泛醌:细胞色素 c 氧化还原酶（复合体 III，细胞色素 bc1）"
+  },
+  "ec": "7.1.1.8",
+  "pathway": "oxphos",
+  "stage": 4,
+  "note": {
+   "en": "The Q cycle passes electrons from QH2 to cytochrome c one at a time and moves 4 H+ out per QH2. Antimycin A and myxothiazol block it (Table 19-4).",
+   "zh": "通过 Q 循环把 QH₂ 的电子逐个交给细胞色素 c，每个 QH₂ 向外移出 4 个 H⁺。抗霉素 A 和粘噻唑抑制此复合体（Table 19-4）。"
+  },
+  "ref": [
+   "Fig. 19-11",
+   "Fig. 19-12",
+   "Table 19-4"
+  ],
+  "regulation": []
+ },
+ "CYOOm": {
+  "enzyme": {
+   "short": "Complex IV",
+   "en": "Cytochrome oxidase (Complex IV)",
+   "zh": "细胞色素氧化酶（复合体 IV）"
+  },
+  "ec": "7.1.1.9",
+  "pathway": "oxphos",
+  "stage": 4,
+  "note": {
+   "en": "4 cyt c (reduced) + 8 H+ (matrix) + O2 → 4 cyt c (oxidized) + 4 H+ (out) + 2 H2O (Eq. 19-4): 4 of the 8 protons make water, 4 are pumped. Cyanide and carbon monoxide block it (Table 19-4). The model has only a version with superoxide leak (CYOOm3), so this integer form is written in the spec.",
+   "zh": "4 细胞色素 c（还原型）+ 8 H⁺（基质）+ O₂ → 4 细胞色素 c（氧化型）+ 4 H⁺（泵出）+ 2 H₂O（式 19-4）：8 个质子中 4 个生成水、4 个被泵出。氰化物和一氧化碳抑制此复合体（Table 19-4）。模型里只有带超氧泄漏的版本（CYOOm3），这里在 spec 中写成整数系数的反应。"
+  },
+  "ref": [
+   "Fig. 19-14",
+   "p. 743",
+   "Table 19-4"
+  ],
+  "regulation": []
+ },
+ "ATPS3m": {
+  "enzyme": {
+   "short": "ATP synthase",
+   "en": "ATP synthase (FoF1)",
+   "zh": "ATP 合酶（FoF1）"
+  },
+  "ec": "7.1.2.2",
+  "pathway": "oxphos",
+  "stage": 4,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "ADP",
+    "effect": "activate",
+    "mode": "substrate",
+    "note": {
+     "en": "Acceptor control: respiration is generally limited by the supply of ADP; when ATP use raises ADP, electron transfer speeds up (p. 760, Fig. 19-20).",
+     "zh": "受体控制：呼吸速率通常受 ADP 供应限制；ATP 被消耗、ADP 增多时电子传递随之加快（p. 760，Fig. 19-20）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Protons flowing back through Fo drive ATP synthesis in F1. Drawn with 3 H+ per ATP; with the 1 H+ used by the phosphate translocase this gives the textbook value of 4 H+ per ATP, so P/O is 2.5 for NADH and 1.5 for succinate (p. 757). Oligomycin and venturicidin block it (Table 19-4). Under hypoxia the inhibitor protein IF1 blocks only the reverse, ATP-hydrolysing direction (p. 760).",
+   "zh": "质子经 Fo 流回基质，驱动 F1 合成 ATP。这里按每个 ATP 3 个 H⁺ 画；加上磷酸转运消耗的 1 个 H⁺，正好是教材的每个 ATP 4 个 H⁺，因此 NADH 的 P/O 为 2.5，琥珀酸为 1.5（p. 757）。寡霉素和文图里霉素抑制此酶（Table 19-4）。缺氧时抑制蛋白 IF1 只阻止反方向的 ATP 水解（p. 760）。"
+  },
+  "ref": [
+   "Fig. 19-25",
+   "p. 757",
+   "p. 760",
+   "Table 19-4"
+  ]
+ },
+ "ATPtm": {
+  "enzyme": {
+   "short": "ATP/ADP translocase",
+   "en": "Adenine nucleotide translocase",
+   "zh": "腺嘌呤核苷酸转位酶"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 4,
+  "kind": "transport",
+  "note": {
+   "en": "Antiporter: ADP3- in, ATP4- out. It moves one net negative charge outward, so the membrane potential favours it. Atractyloside blocks it (Table 19-4).",
+   "zh": "反向转运：ADP³⁻ 进、ATP⁴⁻ 出，净移出一个负电荷，因此受膜电位推动。苍术苷抑制此转运（Table 19-4）。"
+  },
+  "ref": [
+   "Fig. 19-30",
+   "Table 19-4"
+  ],
+  "regulation": []
+ },
+ "PIt2m": {
+  "enzyme": {
+   "short": "Pi translocase",
+   "en": "Phosphate translocase",
+   "zh": "磷酸转位酶"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 4,
+  "kind": "transport",
+  "note": {
+   "en": "Symporter: H2PO4- enters with one H+, using part of the proton gradient.",
+   "zh": "同向转运：H₂PO₄⁻ 与一个 H⁺ 一起进入基质，消耗一部分质子梯度。"
+  },
+  "ref": [
+   "Fig. 19-30"
+  ],
+  "regulation": []
+ },
+ "G3PD1": {
+  "enzyme": {
+   "short": "Glycerol-3-P DH (cyt)",
+   "en": "Glycerol 3-phosphate dehydrogenase (cytosolic)",
+   "zh": "甘油-3-磷酸脱氢酶（胞质）"
+  },
+  "ec": "1.1.1.8",
+  "pathway": "shuttle",
+  "stage": 4,
+  "flip": true,
+  "note": {
+   "en": "Cytosolic NADH reduces dihydroxyacetone phosphate to glycerol 3-phosphate (glycerol 3-phosphate shuttle; skeletal muscle and brain).",
+   "zh": "胞质 NADH 把磷酸二羟丙酮还原为甘油-3-磷酸（甘油-3-磷酸穿梭，见于骨骼肌和脑）。"
+  },
+  "ref": [
+   "Fig. 19-32"
+  ],
+  "regulation": []
+ },
+ "G3PQm": {
+  "enzyme": {
+   "short": "Glycerol-3-P DH (mito)",
+   "en": "Glycerol 3-phosphate dehydrogenase (mitochondrial)",
+   "zh": "甘油-3-磷酸脱氢酶（线粒体）"
+  },
+  "ec": "1.1.5.3",
+  "pathway": "shuttle",
+  "stage": 4,
+  "note": {
+   "en": "A flavoprotein on the outer face of the inner membrane passes the electrons to Q, not to Complex I, so each cytosolic NADH yields only 1.5 ATP by this shuttle instead of 2.5 (p. 759). The model writes FAD as a free cofactor; here the electrons go straight to Q as in Fig. 19-8.",
+   "zh": "位于线粒体内膜外侧的黄素蛋白把电子直接交给 Q，而不是复合体 I，所以经这条穿梭每个胞质 NADH 只得 1.5 个 ATP，而不是 2.5 个（p. 759）。模型把 FAD 写成游离辅因子；这里按 Fig. 19-8 让电子直接交给 Q。"
+  },
+  "ref": [
+   "Fig. 19-8",
+   "Fig. 19-32",
+   "p. 759"
+  ],
+  "regulation": []
+ }
+}

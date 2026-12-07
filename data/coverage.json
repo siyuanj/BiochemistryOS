@@ -76,7 +76,7 @@
     "reactions": [],
     "metabolites": [],
     "regulated": [
-     "GLCP"
+     "GLYP"
     ]
    }
   },
@@ -241,7 +241,7 @@
      "NADH2_u10m",
      "SUCD1m",
      "CYOR_u10m",
-     "CYOOm2"
+     "CYOOm"
     ],
     "metabolites": [],
     "regulated": []
@@ -255,7 +255,7 @@
    },
    "needs": {
     "reactions": [
-     "ATPS4m"
+     "ATPS3m"
     ],
     "metabolites": [],
     "regulated": []
@@ -269,8 +269,8 @@
    },
    "needs": {
     "reactions": [
-     "PSII",
-     "PSI"
+     "PSIIred",
+     "PSIred"
     ],
     "metabolites": [],
     "regulated": []
@@ -320,8 +320,8 @@
     "reactions": [],
     "metabolites": [],
     "regulated": [
-     "GLGNS1",
-     "GLCP"
+     "GLYS",
+     "GLYP"
     ]
    }
   },
@@ -333,7 +333,7 @@
    },
    "needs": {
     "reactions": [
-     "RBPC"
+     "RBPCh"
     ],
     "metabolites": [],
     "regulated": []
@@ -365,7 +365,7 @@
     "reactions": [],
     "metabolites": [],
     "regulated": [
-     "HMGCOARx"
+     "HMGCOAR"
     ]
    }
   },
@@ -478,7 +478,7 @@
     "metabolites": [],
     "regulated": [
      "PYK",
-     "GLCP"
+     "GLYP"
     ]
    }
   }

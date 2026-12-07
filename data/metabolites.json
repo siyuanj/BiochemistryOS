@@ -11,6 +11,18 @@
   "zh": "2-磷酸甘油酸",
   "formula": "C3H4O7P"
  },
+ "3hhdcoa": {
+  "en": "L-β-Hydroxyhexadecanoyl-CoA",
+  "zh": "L-β-羟十六酰辅酶 A",
+  "label": "L-β-Hydroxyacyl-CoA",
+  "formula": "C37H62N7O18P3S"
+ },
+ "3ohdcoa": {
+  "en": "β-Ketohexadecanoyl-CoA",
+  "zh": "β-酮十六酰辅酶 A",
+  "label": "β-Ketoacyl-CoA",
+  "formula": "C37H60N7O18P3S"
+ },
  "3pg": {
   "label": "3-PG",
   "en": "3-Phosphoglycerate",
@@ -28,6 +40,12 @@
   "en": "6-Phosphoglucono-δ-lactone",
   "zh": "6-磷酸葡萄糖酸内酯",
   "formula": "C6H9O9P"
+ },
+ "aacoa": {
+  "en": "Acetoacetyl-CoA",
+  "zh": "乙酰乙酰辅酶 A",
+  "label": "Acetoacetyl-CoA",
+  "formula": "C25H36N7O18P3S"
  },
  "accoa": {
   "label": "Acetyl-CoA",
@@ -112,6 +130,13 @@
   "formula": "C21H32N7O16P3S",
   "currency": true
  },
+ "crn": {
+  "en": "L-Carnitine",
+  "zh": "L-肉碱",
+  "label": "Carnitine",
+  "formula": "C7H15NO3",
+  "currency": true
+ },
  "dhap": {
   "label": "DHAP",
   "en": "Dihydroxyacetone phosphate",
@@ -150,11 +175,31 @@
   "zh": "果糖-1,6-二磷酸",
   "formula": "C6H10O12P2"
  },
+ "ficytC": {
+  "en": "Cytochrome c (oxidized)",
+  "zh": "细胞色素 c（氧化型）",
+  "label": "cyt c (ox)",
+  "formula": "C42H54FeN8O6S2",
+  "currency": true
+ },
+ "focytC": {
+  "en": "Cytochrome c (reduced)",
+  "zh": "细胞色素 c（还原型）",
+  "label": "cyt c (red)",
+  "formula": "C42H54FeN8O6S2",
+  "currency": true
+ },
  "fum": {
   "label": "Fumarate",
   "en": "Fumarate",
   "zh": "延胡索酸",
   "formula": "C4H2O4"
+ },
+ "g1p": {
+  "en": "Glucose 1-phosphate",
+  "zh": "葡萄糖-1-磷酸",
+  "label": "G1P",
+  "formula": "C6H11O9P"
  },
  "g3p": {
   "label": "G3P",
@@ -187,6 +232,18 @@
   "zh": "L-谷氨酸",
   "formula": "C5H8NO4"
  },
+ "glyc3p": {
+  "en": "Glycerol 3-phosphate",
+  "zh": "甘油-3-磷酸",
+  "label": "Glycerol-3-P",
+  "formula": "C3H7O6P"
+ },
+ "glycogen1": {
+  "en": "Glycogen (one glucose residue)",
+  "zh": "糖原（一个葡萄糖残基）",
+  "label": "Glycogen",
+  "formula": "C6H10O5"
+ },
  "gtp": {
   "label": "GTP",
   "en": "GTP",
@@ -215,6 +272,24 @@
   "formula": "CHO3",
   "currency": true
  },
+ "hdca": {
+  "en": "Palmitate (hexadecanoate, C16:0)",
+  "zh": "软脂酸（棕榈酸，十六烷酸）",
+  "label": "Palmitate",
+  "formula": "C16H31O2"
+ },
+ "hdd2coa": {
+  "en": "trans-Δ2-Hexadecenoyl-CoA",
+  "zh": "反式-Δ²-十六碳烯酰辅酶 A",
+  "label": "trans-Δ²-Enoyl-CoA",
+  "formula": "C37H60N7O17P3S"
+ },
+ "hmgcoa": {
+  "en": "β-Hydroxy-β-methylglutaryl-CoA (HMG-CoA)",
+  "zh": "β-羟-β-甲戊二酸单酰辅酶 A（HMG-CoA）",
+  "label": "HMG-CoA",
+  "formula": "C27H39N7O20P3S"
+ },
  "icit": {
   "label": "Isocitrate",
   "en": "Isocitrate",
@@ -232,6 +307,18 @@
   "en": "L-Malate",
   "zh": "L-苹果酸",
   "formula": "C4H4O5"
+ },
+ "malcoa": {
+  "en": "Malonyl-CoA",
+  "zh": "丙二酸单酰辅酶 A",
+  "label": "Malonyl-CoA",
+  "formula": "C24H33N7O19P3S"
+ },
+ "mev__R": {
+  "en": "Mevalonate",
+  "zh": "甲羟戊酸",
+  "label": "Mevalonate",
+  "formula": "C6H11O4"
  },
  "nad": {
   "label": "NAD⁺",
@@ -267,6 +354,13 @@
   "zh": "铵离子",
   "formula": "H4N"
  },
+ "o2": {
+  "en": "Oxygen",
+  "zh": "氧气",
+  "label": "O₂",
+  "formula": "O2",
+  "currency": true
+ },
  "oaa": {
   "label": "OAA",
   "en": "Oxaloacetate",
@@ -292,6 +386,18 @@
   "formula": "HO4P",
   "currency": true
  },
+ "pmtcoa": {
+  "en": "Palmitoyl-CoA",
+  "zh": "软脂酰辅酶 A",
+  "label": "Palmitoyl-CoA",
+  "formula": "C37H62N7O17P3S"
+ },
+ "pmtcrn": {
+  "en": "Palmitoyl-carnitine",
+  "zh": "软脂酰肉碱",
+  "label": "Palmitoyl-carnitine",
+  "formula": "C23H45NO4"
+ },
  "ppi": {
   "label": "PPi",
   "en": "Pyrophosphate",
@@ -310,6 +416,20 @@
   "en": "Pyruvate",
   "zh": "丙酮酸",
   "formula": "C3H3O3"
+ },
+ "q10": {
+  "en": "Ubiquinone (coenzyme Q)",
+  "zh": "泛醌（辅酶 Q）",
+  "label": "Q",
+  "formula": "C59H90O4",
+  "currency": true
+ },
+ "q10h2": {
+  "en": "Ubiquinol",
+  "zh": "泛醇（还原型泛醌）",
+  "label": "QH₂",
+  "formula": "C59H92O4",
+  "currency": true
  },
  "r1p": {
   "label": "R1P",
@@ -347,11 +467,37 @@
   "zh": "琥珀酰辅酶 A",
   "formula": "C25H35N7O19P3S"
  },
+ "tdcoa": {
+  "en": "Myristoyl-CoA (C14)",
+  "zh": "肉豆蔻酰辅酶 A（C14）",
+  "label": "Myristoyl-CoA",
+  "formula": "C35H58N7O17P3S"
+ },
+ "udp": {
+  "en": "UDP",
+  "zh": "尿苷二磷酸",
+  "label": "UDP",
+  "formula": "C9H11N2O12P2",
+  "currency": true
+ },
+ "udpg": {
+  "en": "UDP-glucose",
+  "zh": "UDP-葡萄糖",
+  "label": "UDP-glucose",
+  "formula": "C15H22N2O17P2"
+ },
  "urea": {
   "label": "Urea",
   "en": "Urea",
   "zh": "尿素",
   "formula": "CH4N2O"
+ },
+ "utp": {
+  "en": "UTP",
+  "zh": "尿苷三磷酸",
+  "label": "UTP",
+  "formula": "C9H11N2O15P3",
+  "currency": true
  },
  "xu5p__D": {
   "label": "Xu5P",
