@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hepatic Glycolysis ⇄ Gluconeogenesis · Glucose–Pyruvate, Ten Steps</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Added when the prototype was placed on the course site: disclaimer, credit, link back. -->
+<div class="site-banner" role="note" style="flex:0 0 auto;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;padding:6px 16px;background:#fff4d6;border-bottom:1px solid #e3c770;font-size:13px;line-height:1.45;color:#5a4300">
+  <span><b>示意模型：参数为文献量级，不作生理预测。</b> Illustrative model: parameters are literature-scale estimates, not physiological predictions. · 原型 / Prototype: gjt</span>
+  <a href="../../index.html" style="color:#5a4300;white-space:nowrap">← 返回代谢网络 / Back to the metabolic network</a>
+</div>
+
+<!-- ============ Top bar ============ -->
+<header class="topbar">
+  <div class="brand">
+    <h1>Hepatic Glycolysis ⇄ Gluconeogenesis</h1>
+    <span class="subtitle">Glucose ⇄ Pyruvate · ten-step backbone + 4 gluconeogenic bypasses</span>
+  </div>
+  <div class="topbar-status">
+    <span class="chip" id="chip-glc">Blood glucose <b>5.0</b> mM</span>
+    <span class="chip" id="chip-hgo">Net hepatic glucose output <b>+0.50</b></span>
+    <span class="chip chip-muted" id="chip-scenario">Fasting · glucose output</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ============ Left: pathway map ============ -->
+  <section class="panel panel-map" aria-label="Pathway map">
+    <div class="panel-head">
+      <h2>Pathway map</h2>
+      <div class="panel-tools">
+        <button type="button" class="btn btn-sm" id="btn-reset-view" title="Fit to window">Fit</button>
+        <button type="button" class="btn btn-sm" id="btn-export-svg" title="Export SVG">Export SVG</button>
+      </div>
+    </div>
+    <div class="map-wrap" id="map-wrap">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720"
+           preserveAspectRatio="xMidYMid meet" role="img"
+           aria-label="Hepatic glycolysis and gluconeogenesis pathway map"></svg>
+    </div>
+    <div class="map-hint" id="map-hint">
+      Click a metabolite, reaction arrow, or enzyme name to see details in the explanation panel.
+    </div>
+  </section>
+
+  <!-- ============ Middle: explanation panel ============ -->
+  <section class="panel panel-info" aria-label="Explanation panel">
+    <div class="panel-head">
+      <h2>Explanation</h2>
+      <div class="search-box">
+        <input type="search" id="search-input"
+               placeholder="Search metabolites / reactions / enzymes (name, abbreviation, ID)"
+               autocomplete="off" aria-label="Search">
+        <ul class="search-results" id="search-results" hidden></ul>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab is-active" data-tab="metabolites" role="tab">Metabolites</button>
+      <button type="button" class="tab" data-tab="reactions" role="tab">Reactions</button>
+      <button type="button" class="tab" data-tab="enzymes" role="tab">Enzymes / transporters</button>
+      <button type="button" class="tab" data-tab="pathways" role="tab">Pathways</button>
+    </div>
+
+    <div class="info-body" id="info-body">
+      <div class="empty-state" id="empty-state">
+        <p class="empty-title">Nothing selected yet</p>
+        <p>Click any metabolite node, reaction arrow, or enzyme name on the map to see a detailed entry here.</p>
+      </div>
+      <article class="entry" id="entry" hidden></article>
+    </div>
+  </section>
+
+  <!-- ============ Right: controls ============ -->
+  <section class="panel panel-control" aria-label="Controls">
+    <div class="panel-head">
+      <h2>Controls</h2>
+      <button type="button" class="btn btn-sm" id="btn-reset-all" title="Reset to default state">Reset</button>
+    </div>
+
+    <div class="control-scroll">
+
+      <!-- --- 1. Blood glucose --- -->
+      <div class="ctrl-block">
+        <div class="ctrl-title">
+          Blood glucose (the only master variable)
+          <output class="ctrl-value" id="glc-value">5.0 mM</output>
+        </div>
+        <input type="range" id="glc-range" min="3" max="12" step="0.1" value="5.0"
+               aria-label="Blood glucose concentration">
+        <div class="ctrl-scale"><span>3.0</span><span>5.0 fasting</span><span>7.8 postprandial</span><span>12.0</span></div>
+        <p class="ctrl-note">
+          Changing blood glucose alters glucokinase (GK) activity and the F-2,6-BP level,
+          which in turn reshuffles every flux. Hormones are not part of the model;
+          enzyme expression is held constant.
+        </p>
+        <button type="button" class="btn btn-sm btn-wide" id="btn-sweep">Plot glucose–flux curve</button>
+        <div class="mini-chart" id="mini-chart" hidden>
+          <canvas id="chart-canvas" width="600" height="220"></canvas>
+          <p class="mini-note" id="chart-note"></p>
+        </div>
+      </div>
+
+      <!-- --- 2. Flux readout --- -->
+      <div class="ctrl-block">
+        <div class="ctrl-title">Current fluxes (µmol·min⁻¹·g⁻¹ liver)</div>
+        <table class="flux-table" id="flux-table">
+          <tbody></tbody>
+        </table>
+        <p class="ctrl-note">
+          Positive = glycolytic direction (glucose → pyruvate); negative = gluconeogenic.
+          In the fasting state most shared steps are negative, meaning the net flow runs
+          toward gluconeogenesis.
+        </p>
+      </div>
+
+      <!-- --- 3. Knockout --- -->
+      <div class="ctrl-block">
+        <div class="ctrl-title">Enzyme knockout (simulated genetic defect)</div>
+        <div class="ko-list" id="ko-list"></div>
+        <p class="ctrl-note">
+          Knockout sets Vmax to zero and re-solves the steady state. Upstream intermediates
+          accumulate, downstream pools fall, and the panel reports the likely compensating bypass.
+        </p>
+        <div class="ko-result" id="ko-result" hidden></div>
+      </div>
+
+      <!-- --- 4. Drugs --- -->
+      <div class="ctrl-block">
+        <div class="ctrl-title">Drug inhibition (dose + IC₅₀)</div>
+        <div class="drug-list" id="drug-list"></div>
+        <p class="ctrl-note">
+          Inhibition strength follows the mechanism: non-competitive
+          Vmax_eff = Vmax/(1+([I]/IC₅₀)^h); competitive is treated as Vmax/(1+[I]/IC₅₀).
+        </p>
+      </div>
+
+      <!-- --- 5. Energy --- -->
+      <div class="ctrl-block">
+        <div class="ctrl-title">Energy balance</div>
+        <div class="energy-box" id="energy-box"></div>
+      </div>
+
+      <!-- --- 6. Notes --- -->
+      <div class="ctrl-block ctrl-block-note">
+        <div class="ctrl-title">Notes</div>
+        <p class="ctrl-note" id="disclaimer"></p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span id="footer-left">Teaching model, rough quantitative · not for clinical use</span>
+  <span id="footer-right"></span>
+</footer>
+
+<script src="js/model.js"></script>
+<script src="js/content.js"></script>
+<script src="js/diagram.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

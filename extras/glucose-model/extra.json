@@ -1,0 +1,13 @@
+{
+ "title": {
+  "zh": "血糖与肝糖输出：糖酵解 ⇄ 糖异生模型",
+  "en": "Blood glucose and hepatic glucose output: a glycolysis ⇄ gluconeogenesis model"
+ },
+ "summary": {
+  "zh": "拖动血糖（3–12 mM），看肝细胞里糖酵解与糖异生共用的 7 步怎样改变净方向；可敲除酶或加药。",
+  "en": "Drag plasma glucose (3–12 mM) and watch the seven shared steps of glycolysis and gluconeogenesis change their net direction in a hepatocyte; knock out enzymes or add drugs."
+ },
+ "author": "gjt",
+ "case": "fed_fasting",
+ "entry": "index.html"
+}
