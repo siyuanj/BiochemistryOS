@@ -1,0 +1,20 @@
+You are a UI designer. Use your image generation tool to create 3 high-fidelity UI mockup images (landscape, about 1536x1024). Do not write or change any code.
+
+The attached screenshot is the current web app: an interactive metabolic-network map (a biochemistry teaching tool) used as a desktop, with app windows floating over it and a taskbar at the bottom. Redesign it in a premium macOS (Sonoma / Tahoe) visual language. Use an original logo (a small multicolour ring); no Apple logo, no Apple trademarks.
+
+Keep: the map as the desktop wallpaper (pathway regions as soft pastel blobs, metabolite nodes as small circles with labels, reaction lines coloured by pathway). Chinese UI labels are fine.
+
+Image 1, the whole desktop:
+- a thin translucent top menu bar: logo, bold app name "生长", menus "显示" "窗口" "前往"; on the right: zoom "100%", "EN", a search icon, the clock;
+- a floating frosted-glass Dock centred at the bottom with 6 colourful rounded-square app icons (leaf = 生长 growth, network = 全图 atlas, flask = 检验 cases, atom = 示踪 tracing, open book = 资料 library, card = 检查器 inspector) and small running-indicator dots;
+- the stage stepper as a floating glass pill at the top centre (buttons 0 to 12, previous / next);
+- a window on the right with red / yellow / green traffic-light buttons and a centred title, showing a step story card with headings 需求 / 加入 / 接入已有网络 / 冲突 / 调控如何解决 and enzyme tag chips;
+- the legend as a small glass card at the bottom left.
+
+Image 2: a Spotlight-style search open over the map: a large rounded translucent search field, a result list with small app icons, one row highlighted in system blue.
+
+Image 3, a close-up detail sheet: window chrome; the "显示" menu dropdown open with check-marked items (辅因子, 调控, 分子式) and keyboard shortcuts; the Dock with magnification on hover and a dark tooltip label above one icon.
+
+Style: light mode, neutral cool greys (#f5f5f7), hairline borders, soft large shadows, vibrancy blur, SF-like typography, generous spacing, refined and calm.
+
+After generating, copy each image into the current directory as mock-1-desktop.png, mock-2-spotlight.png, mock-3-details.png and print their absolute paths. Do nothing else.

@@ -20,3 +20,6 @@ report/members.local.json
 
 # Python bytecode
 __pycache__/
+
+# Design reference images (screenshots and AI mockups); kept locally, see docs/STATUS.md
+资料/设计参考/**/*.png
