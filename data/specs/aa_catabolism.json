@@ -1,0 +1,42 @@
+{
+ "module": "aa_catabolism",
+ "name": "Amino acid catabolism: collecting and transporting amino groups",
+ "model": "recon1",
+ "dx": 2200,
+ "dy": 6000,
+ "paths": [
+  {"layout": "line", "start": [250, 300], "direction": "right", "side": "left", "step": 560, "reactions": ["ALATA_L", "GLNS"]},
+  {"layout": "line", "start_at": "glu__L_c", "direction": "down", "reactions": ["GLUt2m", "GLUDym"]},
+  {"layout": "line", "start_at": "gln__L_c", "direction": "down", "reactions": ["GLNtm"]},
+  {"layout": "line", "start_at": "gln__L_m", "end_at": "glu__L_m", "direction": "left", "step": 560, "reactions": ["GLUNm"]},
+  {"layout": "line", "start": [1930, 300], "direction": "down", "reactions": ["PPCOACm", "MMEm", "MMMm"]},
+  {"layout": "line", "start": [250, 1560], "direction": "right", "side": "left", "reactions": ["PAH", "TYRTA"]},
+  {"layout": "line", "start_at": "34hpp_c", "direction": "down", "reactions": ["34HPPOR"]},
+  {"layout": "line", "start_at": "hgentis_c", "direction": "left", "reactions": ["HGNTOR", "MACACI"]},
+  {"layout": "line", "start_at": "4fumacac_c", "direction": "down", "reactions": ["FUMAC"]}
+ ],
+ "main": {
+  "ALATA_L": ["ala__L_c", "glu__L_c"],
+  "GLNS": ["glu__L_c", "gln__L_c"],
+  "GLUt2m": ["glu__L_c", "glu__L_m"],
+  "GLUDym": ["glu__L_m", "nh4_m"],
+  "GLNtm": ["gln__L_c", "gln__L_m"],
+  "GLUNm": ["gln__L_m", "glu__L_m"],
+  "PPCOACm": ["ppcoa_m", "mmcoa__S_m"],
+  "MMEm": ["mmcoa__S_m", "mmcoa__R_m"],
+  "MMMm": ["mmcoa__R_m", "succoa_m"],
+  "PAH": ["phe__L_c", "tyr__L_c"],
+  "TYRTA": ["tyr__L_c", "34hpp_c"],
+  "34HPPOR": ["34hpp_c", "hgentis_c"],
+  "HGNTOR": ["hgentis_c", "4mlacac_c"],
+  "MACACI": ["4mlacac_c", "4fumacac_c"],
+  "FUMAC": ["4fumacac_c", "fum_c"]
+ },
+ "reactions": {
+  "PAH": {
+   "name": "Phenylalanine hydroxylase with dihydrobiopterin reductase (net)",
+   "reversible": false,
+   "metabolites": {"phe__L_c": -1, "o2_c": -1, "nadh_c": -1, "h_c": -1, "tyr__L_c": 1, "h2o_c": 1, "nad_c": 1}
+  }
+ }
+}

@@ -11,6 +11,12 @@
   "zh": "2-磷酸甘油酸",
   "formula": "C3H4O7P"
  },
+ "34hpp": {
+  "en": "p-Hydroxyphenylpyruvate",
+  "zh": "对羟苯丙酮酸",
+  "label": "p-Hydroxyphenylpyruvate",
+  "formula": "C9H7O4"
+ },
  "3hhdcoa": {
   "en": "L-β-Hydroxyhexadecanoyl-CoA",
   "zh": "L-β-羟十六酰辅酶 A",
@@ -28,6 +34,18 @@
   "en": "3-Phosphoglycerate",
   "zh": "3-磷酸甘油酸",
   "formula": "C3H4O7P"
+ },
+ "4fumacac": {
+  "en": "Fumarylacetoacetate",
+  "zh": "延胡索酰乙酰乙酸",
+  "label": "Fumarylacetoacetate",
+  "formula": "C8H6O6"
+ },
+ "4mlacac": {
+  "en": "Maleylacetoacetate",
+  "zh": "马来酰乙酰乙酸",
+  "label": "Maleylacetoacetate",
+  "formula": "C8H6O6"
  },
  "6pgc": {
   "label": "6-PG",
@@ -47,6 +65,12 @@
   "label": "Acetoacetyl-CoA",
   "formula": "C25H36N7O18P3S"
  },
+ "acac": {
+  "en": "Acetoacetate",
+  "zh": "乙酰乙酸",
+  "label": "Acetoacetate",
+  "formula": "C4H5O3"
+ },
  "accoa": {
   "label": "Acetyl-CoA",
   "en": "Acetyl-CoA",
@@ -65,6 +89,12 @@
   "en": "α-Ketoglutarate",
   "zh": "α-酮戊二酸",
   "formula": "C5H4O5"
+ },
+ "ala__L": {
+  "en": "L-Alanine",
+  "zh": "L-丙氨酸",
+  "label": "Ala",
+  "formula": "C3H7NO2"
  },
  "amp": {
   "label": "AMP",
@@ -232,6 +262,12 @@
   "zh": "葡萄糖",
   "formula": "C6H12O6"
  },
+ "gln__L": {
+  "en": "L-Glutamine",
+  "zh": "L-谷氨酰胺",
+  "label": "Gln",
+  "formula": "C5H10N2O3"
+ },
  "glu__L": {
   "label": "Glu",
   "en": "L-Glutamate",
@@ -290,6 +326,12 @@
   "label": "trans-Δ²-Enoyl-CoA",
   "formula": "C37H60N7O17P3S"
  },
+ "hgentis": {
+  "en": "Homogentisate",
+  "zh": "尿黑酸",
+  "label": "Homogentisate",
+  "formula": "C8H7O4"
+ },
  "hmgcoa": {
   "en": "β-Hydroxy-β-methylglutaryl-CoA (HMG-CoA)",
   "zh": "β-羟-β-甲戊二酸单酰辅酶 A（HMG-CoA）",
@@ -325,6 +367,18 @@
   "zh": "甲羟戊酸",
   "label": "Mevalonate",
   "formula": "C6H11O4"
+ },
+ "mmcoa__R": {
+  "en": "L-Methylmalonyl-CoA ((R)-methylmalonyl-CoA)",
+  "zh": "L-甲基丙二酸单酰辅酶 A",
+  "label": "L-Methylmalonyl-CoA",
+  "formula": "C25H35N7O19P3S"
+ },
+ "mmcoa__S": {
+  "en": "D-Methylmalonyl-CoA ((S)-methylmalonyl-CoA)",
+  "zh": "D-甲基丙二酸单酰辅酶 A",
+  "label": "D-Methylmalonyl-CoA",
+  "formula": "C25H35N7O19P3S"
  },
  "nad": {
   "label": "NAD⁺",
@@ -385,6 +439,12 @@
   "zh": "磷酸烯醇式丙酮酸",
   "formula": "C3H2O6P"
  },
+ "phe__L": {
+  "en": "L-Phenylalanine",
+  "zh": "L-苯丙氨酸",
+  "label": "Phe",
+  "formula": "C9H11NO2"
+ },
  "pi": {
   "label": "Pi",
   "en": "Inorganic phosphate",
@@ -403,6 +463,12 @@
   "zh": "软脂酰肉碱",
   "label": "Palmitoyl-carnitine",
   "formula": "C23H45NO4"
+ },
+ "ppcoa": {
+  "en": "Propionyl-CoA",
+  "zh": "丙酰辅酶 A",
+  "label": "Propionyl-CoA",
+  "formula": "C24H36N7O17P3S"
  },
  "ppi": {
   "label": "PPi",
@@ -478,6 +544,12 @@
   "zh": "肉豆蔻酰辅酶 A（C14）",
   "label": "Myristoyl-CoA",
   "formula": "C35H58N7O17P3S"
+ },
+ "tyr__L": {
+  "en": "L-Tyrosine",
+  "zh": "L-酪氨酸",
+  "label": "Tyr",
+  "formula": "C9H11NO3"
  },
  "udp": {
   "en": "UDP",
