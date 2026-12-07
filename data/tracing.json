@@ -1,0 +1,556 @@
+{
+ "about": {
+  "en": "Atom maps for isotope tracing. 'atoms' names the traced C and N atoms of each metabolite (base id, all compartments). 'maps' gives, for each reaction, which atom goes where, written in either direction of the equation: each metabolite is followed by one letter per traced atom, carbons first, then ':' and nitrogens. A metabolite that appears twice in the equation is written twice. Metabolites without an atom definition (ATP, CoA, THF ...) may appear in a map only as a place where traced atoms leave the network. 'partial' marks carriers whose untraced part (CoA, carnitine, THF) is ignored; 'sym' lists atoms that a symmetric molecule makes indistinguishable. Presets reproduce textbook labeling experiments; 'off' switches reactions off to match the problem's assumptions; 'expect' is checked by tools/build.py.",
+  "zh": "同位素示踪的原子映射。atoms 给每个代谢物（不分区室）要追踪的 C、N 原子命名；maps 写出每个反应中原子的去向（方向可与模型方程相同或相反）：代谢物后括号内每个字母代表一个被追踪的原子，先碳后氮，用冒号隔开；方程里系数为 2 的代谢物写两次。没有原子定义的代谢物（ATP、CoA、THF 等）只能作为标记离开网络的出口出现。partial 表示载体分子只追踪酰基或一碳单位；sym 列出对称分子中无法区分的原子。presets 复现教材的标记实验，off 关闭与题目假设不符的反应，expect 由 tools/build.py 自动核对。"
+ },
+ "atoms": {
+  "glc__D": {"C": 6},
+  "g6p": {"C": 6},
+  "f6p": {"C": 6},
+  "fdp": {"C": 6},
+  "f26bp": {"C": 6},
+  "g1p": {"C": 6},
+  "glycogen1": {"C": 6, "note": {"en": "One glucosyl residue of glycogen.", "zh": "糖原中的一个葡萄糖残基。"}},
+  "dhap": {"C": 3, "note": {"en": "C1 carries the phosphate, C3 is the CH2OH; C1-C3 come from fructose C1-C3.", "zh": "C1 连磷酸，C3 为 CH2OH；C1–C3 来自果糖 C1–C3。"}},
+  "g3p": {"C": 3, "note": {"en": "C1 is the aldehyde, C3 carries the phosphate.", "zh": "C1 为醛基，C3 连磷酸。"}},
+  "13dpg": {"C": 3},
+  "3pg": {"C": 3},
+  "2pg": {"C": 3},
+  "pep": {"C": 3, "note": {"en": "C1 is the carboxyl, C3 the CH2.", "zh": "C1 为羧基，C3 为 CH2。"}},
+  "pyr": {"C": 3, "note": {"en": "C1 is the carboxyl, C2 the carbonyl, C3 the methyl.", "zh": "C1 羧基，C2 羰基，C3 甲基。"}},
+  "lac__L": {"C": 3},
+  "glyc3p": {"C": 3, "note": {"en": "sn-Glycerol 3-phosphate: C3 carries the phosphate.", "zh": "sn-甘油-3-磷酸：C3 连磷酸。"}},
+  "6pgl": {"C": 6},
+  "6pgc": {"C": 6},
+  "ru5p__D": {"C": 5},
+  "xu5p__D": {"C": 5},
+  "r5p": {"C": 5},
+  "r1p": {"C": 5},
+  "s7p": {"C": 7},
+  "e4p": {"C": 4},
+  "prpp": {"C": 5, "note": {"en": "Ribose C1-C5; they become C1'-C5' of nucleotides.", "zh": "核糖 C1–C5，进入核苷酸后成为 C1'–C5'。"}},
+  "co2": {"C": 1},
+  "hco3": {"C": 1},
+  "accoa": {"C": 2, "partial": true, "note": {"en": "Acetyl group only: C1 is the thioester carbonyl (acetate carboxyl), C2 the methyl.", "zh": "只追踪乙酰基：C1 为硫酯羰基（乙酸羧基碳），C2 为甲基。"}},
+  "cit": {"C": 6, "note": {"en": "C1-C2 are the arm made from acetyl-CoA (C1 carboxyl, C2 CH2), C3 the central carbon, C4-C5 the arm from oxaloacetate, C6 the central carboxyl. Aconitase tells the two arms apart (Box 16-3).", "zh": "C1–C2 为乙酰 CoA 提供的一臂（C1 羧基，C2 CH2），C3 为中心碳，C4–C5 为草酰乙酸一臂，C6 为中心羧基。顺乌头酸酶能区分两臂（Box 16-3）。"}},
+  "icit": {"C": 6, "note": {"en": "Numbered as citrate: C4 now carries the OH, C6 is the carboxyl lost by isocitrate dehydrogenase.", "zh": "编号同柠檬酸：C4 带羟基，C6 是异柠檬酸脱氢酶脱去的羧基。"}},
+  "akg": {"C": 5, "note": {"en": "C1 is the carboxyl next to the ketone (lost by the α-ketoglutarate dehydrogenase complex), C5 the far carboxyl.", "zh": "C1 为与酮基相邻的羧基（被 α-酮戊二酸脱氢酶复合体脱去），C5 为远端羧基。"}},
+  "succoa": {"C": 4, "partial": true, "note": {"en": "Succinyl group only: C1 is the thioester carbonyl.", "zh": "只追踪琥珀酰基：C1 为硫酯羰基。"}},
+  "succ": {"C": 4, "sym": [["C1", "C4"], ["C2", "C3"]], "note": {"en": "Symmetric: C1 and C4 (and C2 and C3) cannot be told apart.", "zh": "对称分子：C1 与 C4、C2 与 C3 无法区分。"}},
+  "fum": {"C": 4, "sym": [["C1", "C4"], ["C2", "C3"]], "note": {"en": "Symmetric, like succinate.", "zh": "与琥珀酸一样是对称分子。"}},
+  "mal__L": {"C": 4},
+  "oaa": {"C": 4, "note": {"en": "C1 is the carboxyl next to the ketone, C4 the carboxyl added by pyruvate carboxylase.", "zh": "C1 为与酮基相邻的羧基，C4 为丙酮酸羧化酶加上的羧基。"}},
+  "asp__L": {"C": 4, "N": 1},
+  "asn__L": {"C": 4, "N": ["Nα", "Nδ"], "note": {"en": "Nδ is the amide nitrogen.", "zh": "Nδ 为酰胺氮。"}},
+  "glu__L": {"C": 5, "N": 1},
+  "gln__L": {"C": 5, "N": ["Nα", "Nε"], "note": {"en": "Nε is the amide nitrogen.", "zh": "Nε 为酰胺氮。"}},
+  "ala__L": {"C": 3, "N": 1},
+  "ser__L": {"C": 3, "N": 1},
+  "pser__L": {"C": 3, "N": 1},
+  "3php": {"C": 3},
+  "gly": {"C": 2, "N": 1},
+  "hcys__L": {"C": 4, "N": 1},
+  "cyst__L": {"C": ["Hcy-C1", "Hcy-C2", "Hcy-C3", "Hcy-C4", "Ser-C1", "Ser-C2", "Ser-C3"], "N": ["Hcy-N", "Ser-N"]},
+  "cys__L": {"C": 3, "N": 1},
+  "2obut": {"C": 4},
+  "glu5p": {"C": 5, "N": 1},
+  "glu5sa": {"C": 5, "N": 1},
+  "1pyr5c": {"C": 5, "N": 1, "note": {"en": "Numbered as glutamate: C1 carboxyl, C2 = Cα ... C5 = Cδ.", "zh": "按谷氨酸编号：C1 羧基，C2 为 Cα……C5 为 Cδ。"}},
+  "pro__L": {"C": 5, "N": 1},
+  "nh4": {"N": 1},
+  "n2": {"N": 2, "sym": [["N1", "N2"]]},
+  "cbp": {"C": 1, "N": 1},
+  "orn": {"C": 5, "N": ["Nα", "Nδ"]},
+  "citr__L": {"C": 6, "N": ["Nα", "Nδ", "Nω"], "note": {"en": "C6 and Nω come from carbamoyl phosphate.", "zh": "C6 与 Nω 来自氨甲酰磷酸。"}},
+  "argsuc": {"C": ["C1", "C2", "C3", "C4", "C5", "C6", "S-C1", "S-C2", "S-C3", "S-C4"], "N": ["Nα", "Nδ", "Nω1", "Nω2"], "note": {"en": "S-C1 to S-C4 are the aspartate carbons that leave as fumarate; Nω2 is the aspartate nitrogen.", "zh": "S-C1～S-C4 为天冬氨酸的碳，之后以延胡索酸离开；Nω2 为天冬氨酸的氮。"}},
+  "arg__L": {"C": 6, "N": ["Nα", "Nδ", "Nω1", "Nω2"], "sym": [["Nω1", "Nω2"]], "note": {"en": "The two terminal guanidino nitrogens are equivalent.", "zh": "胍基末端两个氮等价。"}},
+  "urea": {"C": 1, "N": 2, "sym": [["N1", "N2"]]},
+  "hdca": {"C": 16, "note": {"en": "C1 is the carboxyl, C16 the methyl end.", "zh": "C1 为羧基，C16 为甲基端。"}},
+  "pmtcoa": {"C": 16, "partial": true},
+  "pmtcrn": {"C": 16, "partial": true},
+  "hdd2coa": {"C": 16, "partial": true},
+  "3hhdcoa": {"C": 16, "partial": true},
+  "3ohdcoa": {"C": 16, "partial": true},
+  "tdcoa": {"C": 14, "partial": true},
+  "malcoa": {"C": 3, "partial": true, "note": {"en": "C1 is the thioester carbonyl, C3 the free carboxyl added by acetyl-CoA carboxylase (lost again in each condensation).", "zh": "C1 为硫酯羰基，C3 为乙酰 CoA 羧化酶加上的游离羧基（每次缩合时又脱去）。"}},
+  "aacoa": {"C": 4, "partial": true},
+  "hmgcoa": {"C": 6, "partial": true, "note": {"en": "C1 is the thioester carbonyl, C5 the free carboxyl, C6 the 3-methyl.", "zh": "C1 为硫酯羰基，C5 为游离羧基，C6 为 3-甲基。"}},
+  "mev__R": {"C": 6, "note": {"en": "Numbered as in Fig. 21-34: C1 carboxyl, C5 CH2OH, C6 the 3-methyl.", "zh": "按图 21-34 编号：C1 羧基，C5 为 CH2OH，C6 为 3-甲基。"}},
+  "ppcoa": {"C": 3, "partial": true},
+  "mmcoa__S": {"C": ["C1", "C2", "C3", "CH3"], "partial": true, "note": {"en": "C1 thioester carbonyl, C3 the carboxyl added by propionyl-CoA carboxylase, CH3 the former propionyl C3.", "zh": "C1 为硫酯羰基，C3 为丙酰 CoA 羧化酶加上的羧基，CH3 为原丙酰基 C3。"}},
+  "mmcoa__R": {"C": ["C1", "C2", "C3", "CH3"], "partial": true},
+  "mlthf": {"C": ["CH2"], "partial": true, "note": {"en": "The one-carbon unit only.", "zh": "只追踪一碳单位。"}},
+  "10fthf": {"C": ["CHO"], "partial": true, "note": {"en": "The formyl group only.", "zh": "只追踪甲酰基。"}},
+  "pram": {"C": 5, "N": 1, "note": {"en": "The amino N becomes N9 of the purine ring.", "zh": "氨基 N 成为嘌呤环的 N9。"}},
+  "imp": {"C": ["C2", "C4", "C5", "C6", "C8", "C1'", "C2'", "C3'", "C4'", "C5'"], "N": ["N1", "N3", "N7", "N9"]},
+  "xmp": {"C": ["C2", "C4", "C5", "C6", "C8", "C1'", "C2'", "C3'", "C4'", "C5'"], "N": ["N1", "N3", "N7", "N9"]},
+  "gmp": {"C": ["C2", "C4", "C5", "C6", "C8", "C1'", "C2'", "C3'", "C4'", "C5'"], "N": ["N1", "N2", "N3", "N7", "N9"]},
+  "dcamp": {"C": ["C2", "C4", "C5", "C6", "C8", "C1'", "C2'", "C3'", "C4'", "C5'", "S-C1", "S-C2", "S-C3", "S-C4"], "N": ["N1", "N3", "N6", "N7", "N9"], "note": {"en": "S-C1 to S-C4 are the aspartate carbons that leave as fumarate; N6 is the aspartate nitrogen that stays in AMP.", "zh": "S-C1～S-C4 为天冬氨酸的碳，之后以延胡索酸离开；N6 为留在 AMP 中的天冬氨酸氮。"}},
+  "cbasp": {"C": ["C2", "C4", "C5", "C6", "COO"], "N": ["N1", "N3"], "note": {"en": "Named by the ring position each atom takes in orotate; COO is the aspartate α-carboxyl, removed by OMP decarboxylase.", "zh": "按各原子在乳清酸环中的位置命名；COO 为天冬氨酸 α-羧基，之后被 OMP 脱羧酶脱去。"}},
+  "dhor__S": {"C": ["C2", "C4", "C5", "C6", "COO"], "N": ["N1", "N3"]},
+  "orot": {"C": ["C2", "C4", "C5", "C6", "COO"], "N": ["N1", "N3"], "note": {"en": "COO is the 6-carboxyl.", "zh": "COO 为 6 位羧基。"}},
+  "orot5p": {"C": ["C2", "C4", "C5", "C6", "COO", "C1'", "C2'", "C3'", "C4'", "C5'"], "N": ["N1", "N3"]},
+  "ump": {"C": ["C2", "C4", "C5", "C6", "C1'", "C2'", "C3'", "C4'", "C5'"], "N": ["N1", "N3"]},
+  "udp": {"C": ["C2", "C4", "C5", "C6", "C1'", "C2'", "C3'", "C4'", "C5'"], "N": ["N1", "N3"]},
+  "utp": {"C": ["C2", "C4", "C5", "C6", "C1'", "C2'", "C3'", "C4'", "C5'"], "N": ["N1", "N3"]},
+  "ctp": {"C": ["C2", "C4", "C5", "C6", "C1'", "C2'", "C3'", "C4'", "C5'"], "N": ["N1", "N3", "N4"]},
+  "dudp": {"C": ["C2", "C4", "C5", "C6", "C1'", "C2'", "C3'", "C4'", "C5'"], "N": ["N1", "N3"]},
+  "dutp": {"C": ["C2", "C4", "C5", "C6", "C1'", "C2'", "C3'", "C4'", "C5'"], "N": ["N1", "N3"]},
+  "dump": {"C": ["C2", "C4", "C5", "C6", "C1'", "C2'", "C3'", "C4'", "C5'"], "N": ["N1", "N3"]},
+  "dtmp": {"C": ["C2", "C4", "C5", "C6", "CH3", "C1'", "C2'", "C3'", "C4'", "C5'"], "N": ["N1", "N3"], "note": {"en": "CH3 is the 5-methyl of thymine.", "zh": "CH3 为胸腺嘧啶的 5-甲基。"}},
+  "udpg": {"C": ["Glc-C1", "Glc-C2", "Glc-C3", "Glc-C4", "Glc-C5", "Glc-C6", "C2", "C4", "C5", "C6", "C1'", "C2'", "C3'", "C4'", "C5'"], "N": ["N1", "N3"], "note": {"en": "Glc-C1 to Glc-C6 are the glucose carbons; the rest belong to UDP.", "zh": "Glc-C1～Glc-C6 为葡萄糖的碳，其余属于 UDP。"}}
+ },
+ "maps": {
+  "GLCt1": "glc__D_e(abcdef) -> glc__D_c(abcdef)",
+  "HEX1": "glc__D_c(abcdef) -> g6p_c(abcdef)",
+  "PGI": "g6p_c(abcdef) -> f6p_c(abcdef)",
+  "PFK": "f6p_c(abcdef) -> fdp_c(abcdef)",
+  "FBA": "fdp_c(abcdef) -> dhap_c(abc) + g3p_c(def)",
+  "TPI": "dhap_c(abc) -> g3p_c(cba)",
+  "GAPD": "g3p_c(abc) -> 13dpg_c(abc)",
+  "PGK": "13dpg_c(abc) -> 3pg_c(abc)",
+  "PGM": "3pg_c(abc) -> 2pg_c(abc)",
+  "ENO": "2pg_c(abc) -> pep_c(abc)",
+  "PYK": "pep_c(abc) -> pyr_c(abc)",
+  "LDH_L": "pyr_c(abc) -> lac__L_c(abc)",
+  "L_LACt2r": "lac__L_c(abc) -> lac__L_e(abc)",
+
+  "G6PDH2r": "g6p_c(abcdef) -> 6pgl_c(abcdef)",
+  "PGL": "6pgl_c(abcdef) -> 6pgc_c(abcdef)",
+  "GND": "6pgc_c(abcdef) -> co2_c(a) + ru5p__D_c(bcdef)",
+  "RPE": "ru5p__D_c(abcde) -> xu5p__D_c(abcde)",
+  "RPI": "ru5p__D_c(abcde) -> r5p_c(abcde)",
+  "TKT1": "r5p_c(abcde) + xu5p__D_c(fghij) -> g3p_c(hij) + s7p_c(fgabcde)",
+  "TALA": "s7p_c(abcdefg) + g3p_c(hij) -> e4p_c(defg) + f6p_c(abchij)",
+  "TKT2": "xu5p__D_c(abcde) + e4p_c(fghi) -> f6p_c(abfghi) + g3p_c(cde)",
+
+  "PYRt2m": "pyr_c(abc) -> pyr_m(abc)",
+  "PDHm": "pyr_m(abc) -> co2_m(a) + accoa_m(bc)",
+  "CSm": "oaa_m(abcd) + accoa_m(ef) -> cit_m(efbcda)",
+  "ACONTm": "cit_m(abcdef) -> icit_m(abcdef)",
+  "ICDHxm": "icit_m(abcdef) -> co2_m(f) + akg_m(edcba)",
+  "AKGDm": "akg_m(abcde) -> co2_m(a) + succoa_m(bcde)",
+  "SUCOAS1m": "succoa_m(abcd) -> succ_m(abcd)",
+  "SUCD1m": "succ_m(abcd) -> fum_m(abcd)",
+  "FUMm": "fum_m(abcd) -> mal__L_m(abcd)",
+  "MDHm": "mal__L_m(abcd) -> oaa_m(abcd)",
+  "CO2t": "co2_e(a) -> co2_c(a)",
+  "CO2tm": "co2_c(a) -> co2_m(a)",
+
+  "ASPGLUm": "glu__L_c(abcde:f) + asp__L_m(ghij:k) -> asp__L_c(ghij:k) + glu__L_m(abcde:f)",
+  "ASPTA": "asp__L_c(abcd:e) + akg_c(fghij) -> oaa_c(abcd) + glu__L_c(fghij:e)",
+  "ASPTAm": "oaa_m(abcd) + glu__L_m(efghi:j) -> asp__L_m(abcd:j) + akg_m(efghi)",
+  "AKGMALtm": "mal__L_c(abcd) + akg_m(efghi) -> mal__L_m(abcd) + akg_c(efghi)",
+  "MDH": "oaa_c(abcd) -> mal__L_c(abcd)",
+  "G3PD1": "dhap_c(abc) -> glyc3p_c(cba)",
+  "G3PQm": "glyc3p_c(abc) -> dhap_c(cba)",
+
+  "FACOAL160": "hdca_c(abcdefghijklmnop) -> pmtcoa_c(abcdefghijklmnop)",
+  "C160CPT1": "pmtcoa_c(abcdefghijklmnop) -> pmtcrn_c(abcdefghijklmnop)",
+  "C160CRNt": "pmtcrn_c(abcdefghijklmnop) -> pmtcrn_m(abcdefghijklmnop)",
+  "C160CPT2": "pmtcrn_m(abcdefghijklmnop) -> pmtcoa_m(abcdefghijklmnop)",
+  "ACOAD16m": "pmtcoa_m(abcdefghijklmnop) -> hdd2coa_m(abcdefghijklmnop)",
+  "ECOAH16m": "hdd2coa_m(abcdefghijklmnop) -> 3hhdcoa_m(abcdefghijklmnop)",
+  "HACD16m": "3hhdcoa_m(abcdefghijklmnop) -> 3ohdcoa_m(abcdefghijklmnop)",
+  "ACAA16m": "3ohdcoa_m(abcdefghijklmnop) -> accoa_m(ab) + tdcoa_m(cdefghijklmnop)",
+  "FAOXC140": "tdcoa_m(abcdefghijklmn) -> accoa_m(ab) + accoa_m(cd) + accoa_m(ef) + accoa_m(gh) + accoa_m(ij) + accoa_m(kl) + accoa_m(mn)",
+
+  "ALATA_L": "akg_c(abcde) + ala__L_c(fgh:i) -> glu__L_c(abcde:i) + pyr_c(fgh)",
+  "GLNtm": "gln__L_c(abcde:fg) -> gln__L_m(abcde:fg)",
+  "GLUDym": "glu__L_m(abcde:f) -> akg_m(abcde) + nh4_m(:f)",
+  "GLUNm": "gln__L_m(abcde:fg) -> glu__L_m(abcde:f) + nh4_m(:g)",
+  "GLUt2m": "glu__L_c(abcde:f) -> glu__L_m(abcde:f)",
+  "GLNS": "glu__L_c(abcde:f) + nh4_c(:g) -> gln__L_c(abcde:fg)",
+  "PPCOACm": "ppcoa_m(abc) + hco3_m(d) -> mmcoa__S_m(abdc)",
+  "MMEm": "mmcoa__S_m(abcd) -> mmcoa__R_m(abcd)",
+  "MMMm": "mmcoa__R_m(abcd) -> succoa_m(adbc)",
+
+  "CBPSam": "hco3_m(a) + nh4_m(:b) -> cbp_m(a:b)",
+  "OCBTm": "cbp_m(a:b) + orn_m(cdefg:hi) -> citr__L_m(cdefga:hib)",
+  "CITRtm": "citr__L_m(abcdef:ghi) -> citr__L_c(abcdef:ghi)",
+  "ARGSS": "asp__L_c(abcd:e) + citr__L_c(fghijk:lmn) -> argsuc_c(fghijkabcd:lmne)",
+  "ARGSL": "argsuc_c(abcdefghij:klmn) -> arg__L_c(abcdef:klmn) + fum_c(ghij)",
+  "ARGN": "arg__L_c(abcdef:ghij) -> orn_c(abcde:gh) + urea_c(f:ij)",
+  "ORNt3m": "orn_c(abcde:fg) -> orn_m(abcde:fg)",
+
+  "PCm": "pyr_m(abc) + hco3_m(d) -> oaa_m(abcd)",
+  "PEPCK": "oaa_c(abcd) -> co2_c(d) + pep_c(abc)",
+  "GNGREV": "pep_c(abc) + pep_c(def) -> fdp_c(cbadef)",
+  "FBP": "fdp_c(abcdef) -> f6p_c(abcdef)",
+  "FBP26": "f26bp_c(abcdef) -> f6p_c(abcdef)",
+  "PFK26": "f6p_c(abcdef) -> f26bp_c(abcdef)",
+  "G6Pter": "g6p_c(abcdef) -> g6p_r(abcdef)",
+  "G6PPer": "g6p_r(abcdef) -> glc__D_r(abcdef)",
+  "GLCter": "glc__D_r(abcdef) -> glc__D_c(abcdef)",
+
+  "PGMT": "g1p_c(abcdef) -> g6p_c(abcdef)",
+  "GALUi": "g1p_c(abcdef) + utp_c(ghijklmno:pq) -> udpg_c(abcdefghijklmno:pq)",
+  "GLYS": "udpg_c(abcdefghijklmno:pq) -> glycogen1_c(abcdef) + udp_c(ghijklmno:pq)",
+  "GLYP": "glycogen1_c(abcdef) -> g1p_c(abcdef)",
+  "GLYDB": "glycogen1_c(abcdef) -> glc__D_c(abcdef)",
+
+  "CITtam": "cit_m(abcdef) + mal__L_c(ghij) -> cit_c(abcdef) + mal__L_m(ghij)",
+  "ACITL": "cit_c(abcdef) -> accoa_c(ab) + oaa_c(fcde)",
+  "ACCOAC": "accoa_c(ab) + hco3_c(c) -> malcoa_c(abc)",
+  "KAS8": "accoa_c(ab) + malcoa_c(cde) + malcoa_c(fgh) + malcoa_c(ijk) + malcoa_c(lmn) + malcoa_c(opq) + malcoa_c(rst) + malcoa_c(uvw) -> hdca_c(uvrsoplmijfgcdab) + co2_c(e) + co2_c(h) + co2_c(k) + co2_c(n) + co2_c(q) + co2_c(t) + co2_c(w)",
+  "ME2": "mal__L_c(abcd) -> co2_c(d) + pyr_c(abc)",
+  "ACACT1r_copy1": "accoa_c(ab) + accoa_c(cd) -> aacoa_c(abcd)",
+  "HMGCOASi": "aacoa_c(abcd) + accoa_c(ef) -> hmgcoa_c(abcfed)",
+  "HMGCOAR": "hmgcoa_c(abcdef) -> mev__R_c(edcbaf)",
+
+  "ASNS1": "asp__L_c(abcd:e) + gln__L_c(fghij:kl) -> asn__L_c(abcd:el) + glu__L_c(fghij:k)",
+  "CYSTS": "hcys__L_c(abcd:e) + ser__L_c(fgh:i) -> cyst__L_c(abcdfgh:ei)",
+  "CYSTGL": "cyst__L_c(abcdefg:hi) -> 2obut_c(abcd) + cys__L_c(efg:i) + nh4_c(:h)",
+  "GLU5Km": "glu__L_m(abcde:f) -> glu5p_m(abcde:f)",
+  "G5SDym": "glu5p_m(abcde:f) -> glu5sa_m(abcde:f)",
+  "G5SADrm": "glu5sa_m(abcde:f) -> 1pyr5c_m(abcde:f)",
+  "P5CRm": "1pyr5c_m(abcde:f) -> pro__L_m(abcde:f)",
+  "ORNTArm": "akg_m(abcde) + orn_m(fghij:kl) -> glu5sa_m(fghij:k) + glu__L_m(abcde:l)",
+  "GLUSy": "akg_c(abcde) + gln__L_c(fghij:kl) -> glu__L_c(abcde:l) + glu__L_c(fghij:k)",
+  "NIT": "n2_c(:ab) -> nh4_c(:a) + nh4_c(:b)",
+  "PGCD": "3pg_c(abc) -> 3php_c(abc)",
+  "PSERT": "3php_c(abc) + glu__L_c(defgh:i) -> akg_c(defgh) + pser__L_c(abc:i)",
+  "PSP_L": "pser__L_c(abc:d) -> ser__L_c(abc:d)",
+  "GHMT2r": "ser__L_c(abc:d) -> gly_c(ab:d) + mlthf_c(c)",
+  "PPM": "r1p_c(abcde) -> r5p_c(abcde)",
+  "PRPPS": "r5p_c(abcde) -> prpp_c(abcde)",
+
+  "GLUPRT": "gln__L_c(abcde:fg) + prpp_c(hijkl) -> glu__L_c(abcde:f) + pram_c(hijkl:g)",
+  "PURSYN": "10fthf_c(a) + 10fthf_c(b) + asp__L_c(cdef:g) + co2_c(h) + gln__L_c(ijklm:no) + gly_c(pq:r) + pram_c(stuvw:x) -> fum_c(cdef) + glu__L_c(ijklm:n) + imp_c(bpqhastuvw:gorx)",
+  "IMPD": "imp_c(abcdefghij:klmn) -> xmp_c(abcdefghij:klmn)",
+  "GMPS2": "gln__L_c(abcde:fg) + xmp_c(hijklmnopq:rstu) -> glu__L_c(abcde:f) + gmp_c(hijklmnopq:rgstu)",
+  "ADSS": "asp__L_c(abcd:e) + imp_c(fghijklmno:pqrs) -> dcamp_c(fghijklmnoabcd:pqers)",
+  "ADSL1r": "dcamp_c(abcdefghijklmn:opqrs) -> amp_c(abcdefghij:opqrs) + fum_c(klmn)",
+  "CBPS": "hco3_c(a) + gln__L_c(bcdef:gh) -> cbp_c(a:h) + glu__L_c(bcdef:g)",
+  "ASPCT": "asp__L_c(abcd:e) + cbp_c(f:g) -> cbasp_c(fdcba:eg)",
+  "DHORTS": "cbasp_c(abcde:fg) -> dhor__S_c(abcde:fg)",
+  "DHORD9": "dhor__S_c(abcde:fg) -> orot_c(abcde:fg)",
+  "ORPT": "orot_c(abcde:fg) + prpp_c(hijkl) -> orot5p_c(abcdehijkl:fg)",
+  "OMPDC": "orot5p_c(abcdefghij:kl) -> co2_c(e) + ump_c(abcdfghij:kl)",
+  "UMPK": "ump_c(abcdefghi:jk) -> udp_c(abcdefghi:jk)",
+  "NDPK2": "udp_c(abcdefghi:jk) -> utp_c(abcdefghi:jk)",
+  "CTPS2": "gln__L_c(abcde:fg) + utp_c(hijklmnop:qr) -> ctp_c(hijklmnop:qrg) + glu__L_c(abcde:f)",
+  "RNDR4": "udp_c(abcdefghi:jk) -> dudp_c(abcdefghi:jk)",
+  "NDPK6": "dudp_c(abcdefghi:jk) -> dutp_c(abcdefghi:jk)",
+  "DUTPDP": "dutp_c(abcdefghi:jk) -> dump_c(abcdefghi:jk)",
+  "TMDS": "dump_c(abcdefghi:jk) + mlthf_c(l) -> dtmp_c(abcdlefghi:jk)"
+ },
+ "skipped": {
+  "en": "Not mapped: exchange reactions, electron transport and ATP synthesis (no C or N moves into a traced metabolite), nucleoside diphosphate kinase NDPK1m, the phenylalanine/tyrosine degradation steps (ring rearrangements not drawn atom by atom here), ribonucleotide reductase on ADP (RNDR1) and dihydrofolate reductase (carrier only).",
+  "zh": "未映射：交换反应、电子传递与 ATP 合成（不把 C、N 带入被追踪的代谢物）、NDPK1m、苯丙氨酸/酪氨酸降解各步（环重排未逐原子描绘）、ADP 的核糖核苷酸还原（RNDR1）和二氢叶酸还原酶（只涉及载体）。"
+ },
+ "presets": [
+  {
+   "id": "glc1",
+   "isotope": ["14C"],
+   "title": {"en": "[1-¹⁴C]Glucose, first pass", "zh": "[1-¹⁴C]葡萄糖：第一轮去向"},
+   "source": {"en": "Ch. 16, Problem 18", "zh": "第 16 章习题 18"},
+   "label": [{"met": "glc__D_c", "atoms": ["C1"]}],
+   "off": ["PCm"],
+   "summary": {
+    "en": "Glucose C1 becomes C1 of fructose 1,6-bisphosphate, then C3 of glyceraldehyde 3-phosphate, the methyl of pyruvate and of acetyl-CoA. In the citric acid cycle it becomes C4 of α-ketoglutarate; after symmetric succinate it is spread over C2 and C3 of oxaloacetate.",
+    "zh": "葡萄糖 C1 依次成为果糖-1,6-二磷酸 C1、甘油醛-3-磷酸 C3、丙酮酸与乙酰 CoA 的甲基；进入柠檬酸循环后成为 α-酮戊二酸 C4，经过对称的琥珀酸后平分到草酰乙酸 C2 和 C3。"
+   },
+   "facts": [
+    {"en": "Aldolase and triose phosphate isomerase send glucose C1 and C6 to the same carbon (C3) of glyceraldehyde 3-phosphate.", "zh": "醛缩酶加磷酸丙糖异构酶使葡萄糖 C1 与 C6 落到甘油醛-3-磷酸的同一个碳（C3）。", "ref": "Fig. 14-7"},
+    {"en": "Pyruvate carboxylase is switched off here, as the problem follows only the glycolysis → cycle route; switch it on and oxaloacetate gets C3 one step after pyruvate.", "zh": "本预设关闭了丙酮酸羧化酶，因为题目只沿糖酵解→循环这条路；打开后草酰乙酸在丙酮酸之后一步就标记在 C3。", "ref": "Fig. 14-18"},
+    {"en": "Succinate is symmetric, so the label that entered as one carbon is split between two positions.", "zh": "琥珀酸是对称分子，一个位置进入的标记被分到两个位置。", "ref": "Fig. 16-7"}
+   ],
+   "expect": [
+    {"met": "fdp_c", "first": ["C1"]},
+    {"met": "g3p_c", "first": ["C3"]},
+    {"met": "pep_c", "first": ["C3"]},
+    {"met": "accoa_m", "first": ["C2"]},
+    {"met": "cit_m", "first": ["C2"]},
+    {"met": "akg_m", "first": ["C4"]},
+    {"met": "oaa_m", "first": ["C2", "C3"]}
+   ],
+   "ref": ["p. 663", "Fig. 14-7", "Fig. 16-7"]
+  },
+  {
+   "id": "triose",
+   "isotope": ["14C"],
+   "title": {"en": "Equivalence of triose phosphates", "zh": "两种磷酸丙糖等价"},
+   "source": {"en": "Ch. 14, Problem 9", "zh": "第 14 章习题 9"},
+   "label": [{"met": "g3p_c", "atoms": ["C1"]}],
+   "summary": {
+    "en": "Glyceraldehyde 3-phosphate labeled at C1 gives fructose 1,6-bisphosphate labeled at C4 directly (aldolase), and at C3 one step later through dihydroxyacetone phosphate (triose phosphate isomerase).",
+    "zh": "C1 标记的甘油醛-3-磷酸经醛缩酶逆反应直接给出 C4 标记的果糖-1,6-二磷酸；经磷酸丙糖异构酶转成磷酸二羟丙酮后，晚一步给出 C3 标记。"
+   },
+   "facts": [
+    {"en": "Both aldolase and triose phosphate isomerase are freely reversible, so the label shows up at C3 and C4.", "zh": "醛缩酶与磷酸丙糖异构酶都可逆，因此标记出现在 C3 和 C4。", "ref": "Fig. 14-7"}
+   ],
+   "expect": [
+    {"met": "fdp_c", "first": ["C4"], "via": "FBA"},
+    {"met": "fdp_c", "atoms": {"equal": ["C3", "C4"]}, "by": 2}
+   ],
+   "ref": ["p. 583", "Fig. 14-7"]
+  },
+  {
+   "id": "bicarb",
+   "isotope": ["14C"],
+   "title": {"en": "H¹⁴CO₃⁻ during gluconeogenesis", "zh": "糖异生中的 H¹⁴CO₃⁻"},
+   "source": {"en": "Ch. 14, Problem 20; Ch. 16, Problem 17", "zh": "第 14 章习题 20；第 16 章习题 17"},
+   "label": [{"met": "hco3_m", "atoms": ["C"]}],
+   "summary": {
+    "en": "Pyruvate carboxylase puts the label on C4 of oxaloacetate, and PEP carboxykinase removes that same carbon. The label reaches PEP (C1) and glucose (C3, C4) only because malate and fumarate exchange with oxaloacetate, and fumarate is symmetric.",
+    "zh": "丙酮酸羧化酶把标记加在草酰乙酸 C4，而 PEP 羧激酶脱去的正是这个碳。标记之所以还能进入 PEP（C1）和葡萄糖（C3、C4），是因为草酰乙酸与苹果酸、延胡索酸互相转化，而延胡索酸是对称的。"
+   },
+   "facts": [
+    {"en": "The CO2 fixed by pyruvate carboxylase is released again by PEP carboxykinase, so there is no net fixation.", "zh": "丙酮酸羧化酶固定的 CO2 又被 PEP 羧激酶释放，没有净固定。", "ref": "Fig. 14-18"},
+    {"en": "The same bicarbonate also labels carbamoyl phosphate, so urea carbon is labeled too.", "zh": "同一个碳酸氢根也进入氨甲酰磷酸，所以尿素的碳也被标记。", "ref": "Fig. 18-10"}
+   ],
+   "expect": [
+    {"met": "oaa_m", "first": ["C4"], "via": "PCm"},
+    {"met": "pep_c", "first": ["C1"]},
+    {"met": "glc__D_c", "first": ["C3", "C4"]},
+    {"met": "urea_c", "atoms": {"include": ["C"]}}
+   ],
+   "ref": ["p. 584", "p. 663", "Fig. 14-17", "Fig. 14-18"]
+  },
+  {
+   "id": "pyr1",
+   "isotope": ["14C"],
+   "title": {"en": "[1-¹⁴C]Pyruvate into glucose", "zh": "[1-¹⁴C]丙酮酸合成葡萄糖"},
+   "source": {"en": "Ch. 14, Problem 20", "zh": "第 14 章习题 20"},
+   "label": [{"met": "pyr_c", "atoms": ["C1"]}],
+   "summary": {
+    "en": "The pyruvate carboxyl becomes C1 of oxaloacetate and of PEP, and ends up at C3 and C4 of glucose. The same carbon is lost as CO2 if pyruvate goes through pyruvate dehydrogenase instead.",
+    "zh": "丙酮酸的羧基成为草酰乙酸与 PEP 的 C1，最终落在葡萄糖 C3、C4。若丙酮酸改走丙酮酸脱氢酶，这个碳就以 CO2 失去。"
+   },
+   "facts": [
+    {"en": "Two PEP molecules make one hexose; PEP C1 becomes C3 in one half and C4 in the other.", "zh": "两分子 PEP 合成一分子己糖；PEP C1 在两半中分别成为 C3 和 C4。", "ref": "Fig. 14-17"},
+    {"en": "Pyruvate dehydrogenase releases C1 as CO2.", "zh": "丙酮酸脱氢酶以 CO2 形式释放 C1。", "ref": "Fig. 16-2"}
+   ],
+   "expect": [
+    {"met": "pep_c", "first": ["C1"]},
+    {"met": "glc__D_c", "first": ["C3", "C4"]},
+    {"met": "co2_m", "via": "PDHm"}
+   ],
+   "ref": ["p. 584", "Fig. 14-17"]
+  },
+  {
+   "id": "pyr3",
+   "isotope": ["14C"],
+   "title": {"en": "[3-¹⁴C]Pyruvate in mitochondria", "zh": "线粒体中的 [3-¹⁴C]丙酮酸"},
+   "source": {"en": "Ch. 16, Problem 16", "zh": "第 16 章习题 16"},
+   "label": [{"met": "pyr_m", "atoms": ["C3"]}],
+   "off": ["PCm"],
+   "summary": {
+    "en": "The methyl carbon becomes the acetyl methyl, then C4 of α-ketoglutarate. After one turn it sits on C2 and C3 of oxaloacetate; it is first released as CO2 in a later turn, and each turn releases only part of it.",
+    "zh": "甲基碳成为乙酰基甲基，再成为 α-酮戊二酸 C4。一轮之后落在草酰乙酸 C2 和 C3；要到之后的循环才开始以 CO2 释放，且每轮只释放一部分。"
+   },
+   "facts": [
+    {"en": "Carbons that enter as acetyl-CoA are not the ones released as CO2 in the same turn.", "zh": "以乙酰 CoA 进入的碳不在同一轮被释放为 CO2。", "ref": "Fig. 16-7"},
+    {"en": "Pyruvate carboxylase is switched off to follow the problem, which asks only about the cycle.", "zh": "按题意只看循环，本预设关闭了丙酮酸羧化酶。", "ref": "p. 663"}
+   ],
+   "expect": [
+    {"met": "akg_m", "first": ["C4"]},
+    {"met": "oaa_m", "first": ["C2", "C3"]},
+    {"before": ["oaa_m", "co2_m"]}
+   ],
+   "ref": ["p. 663", "Fig. 16-7"]
+  },
+  {
+   "id": "acetate1",
+   "isotope": ["14C"],
+   "title": {"en": "[1-¹⁴C]Acetyl-CoA and the citrate puzzle", "zh": "[1-¹⁴C]乙酰 CoA 与“柠檬酸之谜”"},
+   "source": {"en": "Box 16-3", "zh": "Box 16-3"},
+   "label": [{"met": "accoa_m", "atoms": ["C1"]}],
+   "summary": {
+    "en": "The acetyl carboxyl ends up only in the carboxyl of α-ketoglutarate that is far from the ketone (C5), so the first CO2 released carries no label. Early workers expected half the label in each carboxyl, because citrate looks symmetric; aconitase tells its two arms apart.",
+    "zh": "乙酰羧基只进入 α-酮戊二酸远离酮基的羧基（C5），所以第一个释放的 CO2 不带标记。早期研究者以为柠檬酸对称、两个羧基应各占一半标记；实际上顺乌头酸酶能区分柠檬酸的两臂。"
+   },
+   "facts": [
+    {"en": "Citrate is prochiral: the enzyme binds it at three points and acts on one arm only.", "zh": "柠檬酸是前手性分子：酶以三点结合，只作用于其中一臂。", "ref": "Box 16-3"},
+    {"en": "The label leaves as CO2 only after it has passed symmetric succinate and come back as oxaloacetate.", "zh": "标记要经过对称的琥珀酸、回到草酰乙酸之后，才会以 CO2 离开。", "ref": "Fig. 16-7"}
+   ],
+   "expect": [
+    {"met": "akg_m", "first": ["C5"]},
+    {"before": ["succ_m", "co2_m"]}
+   ],
+   "ref": ["p. 648", "Fig. 16-7"]
+  },
+  {
+   "id": "propionate",
+   "isotope": ["14C"],
+   "title": {"en": "[3-¹⁴C]Propionate to oxaloacetate", "zh": "[3-¹⁴C]丙酸生成草酰乙酸"},
+   "source": {"en": "Ch. 17, Problem 24", "zh": "第 17 章习题 24"},
+   "label": [{"met": "ppcoa_m", "atoms": ["C3"]}],
+   "summary": {
+    "en": "Propionyl-CoA is carboxylated to D-methylmalonyl-CoA, epimerized, and rearranged by the B12 enzyme methylmalonyl-CoA mutase to succinyl-CoA; the former methyl becomes C2 of succinyl-CoA. Symmetric succinate then puts the label on C2 and C3 of oxaloacetate.",
+    "zh": "丙酰 CoA 羧化为 D-甲基丙二酸单酰 CoA，差向异构后由依赖 B12 的甲基丙二酸单酰 CoA 变位酶重排为琥珀酰 CoA，原甲基成为琥珀酰 CoA 的 C2；经对称的琥珀酸后，标记落在草酰乙酸 C2 和 C3。"
+   },
+   "facts": [
+    {"en": "The mutase moves the –CO–S-CoA group onto the methyl carbon.", "zh": "变位酶把 –CO–S-CoA 基团移到甲基碳上。", "ref": "Fig. 17-12"}
+   ],
+   "expect": [
+    {"met": "succoa_m", "first": ["C2"], "via": "MMMm"},
+    {"met": "oaa_m", "first": ["C2", "C3"]}
+   ],
+   "ref": ["p. 692", "Fig. 17-12"]
+  },
+  {
+   "id": "palmitate",
+   "isotope": ["14C"],
+   "title": {"en": "[U-¹⁴C]Palmitate: label in glucose, no net glucose", "zh": "[U-¹⁴C]软脂酸：葡萄糖有标记，但没有净合成"},
+   "source": {"en": "p. 574", "zh": "第 574 页"},
+   "label": [{"met": "hdca_c", "atoms": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13", "C14", "C15", "C16"]}],
+   "summary": {
+    "en": "β-Oxidation turns all 16 carbons into acetyl-CoA. Its carbons do reach oxaloacetate, PEP and glucose, yet mammals make no net glucose from fatty acids: each turn of the cycle releases two CO2 for the two carbons that enter. Tracing shows where atoms go, not net flux.",
+    "zh": "β-氧化把 16 个碳全部变成乙酰 CoA。这些碳确实会到达草酰乙酸、PEP 和葡萄糖，但哺乳动物不能由脂肪酸净合成葡萄糖：每轮循环进入两个碳，也释放两个 CO2。示踪显示原子去向，不等于净通量。"
+   },
+   "facts": [
+    {"en": "No net conversion of fatty acids to glucose occurs in mammals.", "zh": "哺乳动物中不存在脂肪酸到葡萄糖的净转化。", "ref": "p. 574"},
+    {"en": "Plants and bacteria with the glyoxylate cycle can make net glucose from acetyl-CoA.", "zh": "具有乙醛酸循环的植物和细菌可以由乙酰 CoA 净合成葡萄糖。", "ref": "p. 656"}
+   ],
+   "expect": [
+    {"met": "accoa_m", "via": "ACAA16m"},
+    {"met": "glc__D_c", "labeled": true}
+   ],
+   "ref": ["p. 574", "Fig. 16-7"]
+  },
+  {
+   "id": "fas",
+   "isotope": ["14C"],
+   "title": {"en": "Acetyl-CoA primer in fatty acid synthesis", "zh": "脂肪酸合成中的乙酰 CoA 引物"},
+   "source": {"en": "Ch. 21, Problem 1", "zh": "第 21 章习题 1"},
+   "label": [{"met": "accoa_c", "atoms": ["C1", "C2"]}],
+   "summary": {
+    "en": "The acetyl-CoA that primes fatty acid synthase becomes C15 and C16 of palmitate, the methyl end. The other 14 carbons come from malonyl-CoA, which reaches them one step later because acetyl-CoA carboxylase must act first. With excess unlabeled malonyl-CoA, only C15 and C16 are labeled.",
+    "zh": "作为引物的乙酰 CoA 成为软脂酸的 C15、C16（甲基端）。其余 14 个碳来自丙二酸单酰 CoA，需先经乙酰 CoA 羧化酶，因此晚一步才被标记。若加入过量未标记的丙二酸单酰 CoA，只有 C15、C16 被标记。"
+   },
+   "facts": [
+    {"en": "Each malonyl group loses its free carboxyl as CO2 in the condensation, so the CO2 fixed by acetyl-CoA carboxylase does not stay in palmitate.", "zh": "每个丙二酸单酰基在缩合时以 CO2 失去游离羧基，所以乙酰 CoA 羧化酶固定的 CO2 不留在软脂酸中。", "ref": "Fig. 21-2"}
+   ],
+   "expect": [
+    {"met": "hdca_c", "first": ["C15", "C16"], "via": "KAS8"},
+    {"met": "malcoa_c", "first": ["C1", "C2"]}
+   ],
+   "ref": ["p. 878", "Fig. 21-1", "Fig. 21-2"]
+  },
+  {
+   "id": "bloch",
+   "isotope": ["14C"],
+   "title": {"en": "Carboxyl-labeled acetate to mevalonate", "zh": "羧基标记的乙酸生成甲羟戊酸"},
+   "source": {"en": "Fig. 21-32 (Bloch's labeling experiments)", "zh": "图 21-32（Bloch 的标记实验）"},
+   "label": [{"met": "accoa_c", "atoms": ["C1"]}],
+   "summary": {
+    "en": "Three acetyl-CoA make mevalonate. Acetate carboxyl carbons end up at C1, C3 and C5 of mevalonate, methyl carbons at C2, C4 and C6. Bloch fed methyl- or carboxyl-labeled acetate and used this pattern to work out how cholesterol is built.",
+    "zh": "三分子乙酰 CoA 合成甲羟戊酸。乙酸的羧基碳落在甲羟戊酸 C1、C3、C5，甲基碳落在 C2、C4、C6。Bloch 分别喂甲基或羧基标记的乙酸，据此推出胆固醇的合成方式。"
+   },
+   "facts": [
+    {"en": "C1 and C2 of mevalonate come from the acetyl-CoA added by HMG-CoA synthase.", "zh": "甲羟戊酸 C1、C2 来自 HMG-CoA 合酶加入的那分子乙酰 CoA。", "ref": "Fig. 21-34"}
+   ],
+   "expect": [
+    {"met": "mev__R_c", "first": ["C1"], "via": "HMGCOAR"},
+    {"met": "mev__R_c", "atoms": {"equal": ["C1", "C3", "C5"]}, "by": 10},
+    {"met": "hmgcoa_c", "atoms": {"equal": ["C1", "C3", "C5"]}, "by": 10}
+   ],
+   "ref": ["p. 860", "Fig. 21-32", "Fig. 21-34"]
+  },
+  {
+   "id": "glu_urea",
+   "isotope": ["14C", "15N"],
+   "title": {"en": "[2-¹⁴C, ¹⁵N]Glutamate and the urea cycle", "zh": "[2-¹⁴C, ¹⁵N]谷氨酸与尿素循环"},
+   "source": {"en": "Ch. 18, Problem 16", "zh": "第 18 章习题 16"},
+   "label": [{"met": "glu__L_c", "atoms": ["C2", "N"]}],
+   "summary": {
+    "en": "The nitrogen reaches urea by two routes: as NH4+ released by glutamate dehydrogenase into carbamoyl phosphate, and through aspartate made by transamination. The carbon follows α-ketoglutarate into the cycle and arrives at C1/C4 of succinate.",
+    "zh": "氮经两条路进入尿素：经谷氨酸脱氢酶释放为 NH4+ 后进入氨甲酰磷酸；经转氨生成的天冬氨酸进入精氨琥珀酸。碳随 α-酮戊二酸进入循环，到达琥珀酸 C1/C4。"
+   },
+   "facts": [
+    {"en": "Each urea molecule gets one N from carbamoyl phosphate and one from aspartate.", "zh": "每分子尿素一个 N 来自氨甲酰磷酸，另一个来自天冬氨酸。", "ref": "Fig. 18-10"},
+    {"en": "In this network CO2 is not turned back into HCO3-, so ¹⁴C cannot reach urea through carbamoyl phosphate.", "zh": "本网络没有 CO2 → HCO3- 的反应，因此 ¹⁴C 不能经氨甲酰磷酸进入尿素。", "ref": "Fig. 18-11"}
+   ],
+   "expect": [
+    {"met": "urea_c", "atoms": {"include": ["N1", "N2"], "exclude": ["C"]}},
+    {"met": "succ_m", "first": ["C1", "C4"]},
+    {"met": "asp__L_c", "first": ["N"], "via": "ASPTA"},
+    {"met": "cbp_m", "first": ["N"]}
+   ],
+   "ref": ["p. 728", "Fig. 18-10", "Fig. 18-11"]
+  },
+  {
+   "id": "gly_purine",
+   "isotope": ["14C", "15N"],
+   "title": {"en": "[U-¹⁴C, ¹⁵N]Glycine into purines", "zh": "[U-¹⁴C, ¹⁵N]甘氨酸进入嘌呤"},
+   "source": {"en": "Fig. 22-34", "zh": "图 22-34"},
+   "label": [{"met": "gly_c", "atoms": ["C1", "C2", "N"]}],
+   "summary": {
+    "en": "Glycine is built into the purine ring whole: its carboxyl becomes C4, its α-carbon C5 and its nitrogen N7. The ring atoms were assigned this way by feeding ¹⁴C- and ¹⁵N-labeled precursors.",
+    "zh": "甘氨酸整分子进入嘌呤环：羧基碳成为 C4，α-碳成为 C5，氮成为 N7。嘌呤环各原子的来源正是用 ¹⁴C、¹⁵N 标记前体确定的。"
+   },
+   "facts": [
+    {"en": "The label passes from IMP into both GMP and AMP (through adenylosuccinate).", "zh": "标记从 IMP 进入 GMP，也经腺苷酸代琥珀酸进入 AMP。", "ref": "Fig. 22-36"}
+   ],
+   "expect": [
+    {"met": "imp_c", "atoms": {"equal": ["C4", "C5", "N7"]}},
+    {"met": "gmp_c", "atoms": {"equal": ["C4", "C5", "N7"]}}
+   ],
+   "ref": ["p. 912", "Fig. 22-34", "Fig. 22-35"]
+  },
+  {
+   "id": "gln_amide",
+   "isotope": ["15N"],
+   "title": {"en": "Amide-¹⁵N glutamine into nucleotides", "zh": "酰胺 ¹⁵N 谷氨酰胺进入核苷酸"},
+   "source": {"en": "Fig. 22-34, Fig. 22-38", "zh": "图 22-34、图 22-38"},
+   "label": [{"met": "gln__L_c", "atoms": ["Nε"]}],
+   "summary": {
+    "en": "Glutamine amidotransferases hand the amide nitrogen to N9 (PRPP amidotransferase) and N3 of purines, to N2 of guanine (GMP synthetase), to N3 of pyrimidines (carbamoyl phosphate synthetase II) and to N4 of cytosine (CTP synthetase). Later the label also spreads through glutamate and aspartate.",
+    "zh": "谷氨酰胺酰胺转移酶把酰胺氮交给嘌呤的 N9（PRPP 酰胺转移酶）和 N3、鸟嘌呤的 N2（GMP 合成酶）、嘧啶的 N3（氨甲酰磷酸合成酶 II）和胞嘧啶的 N4（CTP 合成酶）。之后标记还会经谷氨酸、天冬氨酸扩散。"
+   },
+   "facts": [
+    {"en": "Glutamine analogs such as azaserine block all these amidotransferases, which is why they inhibit nucleotide synthesis.", "zh": "氮杂丝氨酸等谷氨酰胺类似物抑制这些酰胺转移酶，从而抑制核苷酸合成。", "ref": "p. 923"}
+   ],
+   "expect": [
+    {"met": "pram_c", "first": ["N"], "via": "GLUPRT"},
+    {"met": "imp_c", "first": ["N3"], "via": "PURSYN"},
+    {"met": "gmp_c", "first": ["N2"], "via": "GMPS2"},
+    {"met": "ctp_c", "first": ["N4"], "via": "CTPS2"},
+    {"met": "ump_c", "first": ["N3"]}
+   ],
+   "ref": ["Fig. 22-34", "Fig. 22-35", "Fig. 22-38"]
+  },
+  {
+   "id": "succ_orot",
+   "isotope": ["14C"],
+   "title": {"en": "[U-¹⁴C]Succinate into orotate", "zh": "[U-¹⁴C]琥珀酸进入乳清酸"},
+   "source": {"en": "Ch. 22, Problem 14", "zh": "第 22 章习题 14"},
+   "label": [{"met": "succ_m", "atoms": ["C1", "C2", "C3", "C4"]}],
+   "summary": {
+    "en": "Succinate becomes oxaloacetate and then aspartate, which supplies C4, C5, C6 and the carboxyl of orotate. C2 comes from carbamoyl phosphate (bicarbonate) and stays unlabeled; the carboxyl is later removed by OMP decarboxylase.",
+    "zh": "琥珀酸转成草酰乙酸再转成天冬氨酸，后者提供乳清酸的 C4、C5、C6 和羧基。C2 来自氨甲酰磷酸（碳酸氢根），不带标记；羧基之后被 OMP 脱羧酶脱去。"
+   },
+   "facts": [
+    {"en": "Aspartate supplies N1, C4, C5 and C6 of the pyrimidine ring; carbamoyl phosphate supplies C2 and N3.", "zh": "天冬氨酸提供嘧啶环 N1、C4、C5、C6；氨甲酰磷酸提供 C2、N3。", "ref": "Fig. 22-38"}
+   ],
+   "expect": [
+    {"met": "orot_c", "atoms": {"equal": ["C4", "C5", "C6", "COO"]}},
+    {"met": "ump_c", "atoms": {"exclude": ["C2"]}}
+   ],
+   "ref": ["p. 927", "Fig. 22-38"]
+  },
+  {
+   "id": "ser_dtmp",
+   "isotope": ["14C"],
+   "title": {"en": "[3-¹⁴C]Serine to the methyl of dTMP", "zh": "[3-¹⁴C]丝氨酸到 dTMP 的甲基"},
+   "source": {"en": "Fig. 22-47", "zh": "图 22-47"},
+   "label": [{"met": "ser__L_c", "atoms": ["C3"]}],
+   "summary": {
+    "en": "Serine hydroxymethyltransferase moves serine C3 onto tetrahydrofolate as N5,N10-methylene-THF; thymidylate synthase then makes it the 5-methyl of dTMP. This is the step blocked by fluorouracil, and methotrexate stops it indirectly by blocking dihydrofolate reductase.",
+    "zh": "丝氨酸羟甲基转移酶把丝氨酸 C3 转给四氢叶酸，形成 N5,N10-亚甲基四氢叶酸；胸苷酸合酶再把它变成 dTMP 的 5-甲基。氟尿嘧啶阻断的正是这一步，甲氨蝶呤通过抑制二氢叶酸还原酶间接阻断它。"
+   },
+   "facts": [
+    {"en": "Thymidylate synthase both transfers and reduces the one-carbon unit, leaving dihydrofolate.", "zh": "胸苷酸合酶既转移又还原一碳单位，留下二氢叶酸。", "ref": "Fig. 22-47"},
+    {"en": "Glycine made in the same reaction keeps serine C1 and C2.", "zh": "同一反应生成的甘氨酸保留丝氨酸 C1、C2。", "ref": "Fig. 18-17"}
+   ],
+   "expect": [
+    {"met": "dtmp_c", "atoms": {"equal": ["CH3"]}},
+    {"met": "dtmp_c", "via": "TMDS"},
+    {"met": "gly_c", "never": true}
+   ],
+   "ref": ["p. 920", "Fig. 22-46", "Fig. 22-47"]
+  }
+ ]
+}

@@ -22,6 +22,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import tracing
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
 WEB = ROOT / 'web'
@@ -243,6 +245,7 @@ def validate(args, report):
 
     # ---- maps: stoichiometry, consistency, metabolite registry ----
     equation = {}            # rid -> participants
+    reversible = {}          # rid -> bool
     reaction_modules = defaultdict(list)
     used_metabolites = set()
     for module_id, body in maps.items():
@@ -250,6 +253,7 @@ def validate(args, report):
             rid = reaction['bigg_id']
             participants = sorted(reaction['metabolites'], key=lambda p: p['bigg_id'])
             reaction_modules[rid].append(module_id)
+            reversible[rid] = bool(reaction.get('reversibility'))
             if rid in equation:
                 if equation[rid] != participants:
                     report.error(rid, f'stoichiometry differs between modules {reaction_modules[rid]}')
@@ -394,6 +398,15 @@ def validate(args, report):
             item['status'] = 'pending' if missing else 'covered'
         item['missing'] = missing
 
+    # ---- isotope tracing: atom maps and textbook presets ----
+    tracing_data = read_json(DATA / 'tracing.json', report) or {}
+    net = tracing.validate(tracing_data, equation, reversible, metabolites, report, check_text, check_refs, figures)
+    n_presets = n_expect = 0
+    tracing_bundle = None
+    if net is not None:
+        n_presets, n_expect = tracing.check_presets(net, tracing_data, report, check_text, check_refs, figures)
+        tracing_bundle = tracing.compile_for_web(net, tracing_data)
+
     stats = {
         'modules': len(maps),
         'reactions': len(equation),
@@ -404,12 +417,16 @@ def validate(args, report):
         'cases_total': len(cases),
         'coverage_covered': sum(1 for i in coverage.get('items', []) if i.get('status') == 'covered'),
         'coverage_total': len(coverage.get('items', [])),
+        'tracing_maps': len(net.transfers) if net else 0,
+        'tracing_metabolites': len(net.atoms) if net else 0,
+        'tracing_presets': n_presets,
+        'tracing_expectations': n_expect,
     }
-    bundle_parts = (meta, metabolites, stages, cases, coverage, figures, annotations, maps)
+    bundle_parts = (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle)
     return stats, bundle_parts, incomplete
 
 
-def referenced_figures(figures, annotations, stages, cases):
+def referenced_figures(figures, annotations, stages, cases, tracing_bundle):
     keys = set()
     def take(refs):
         for ref in refs or []:
@@ -423,6 +440,9 @@ def referenced_figures(figures, annotations, stages, cases):
         take(case.get('ref'))
         for step in case.get('steps', []):
             take(step.get('ref'))
+    for preset in (tracing_bundle or {}).get('presets', []):
+        take(preset.get('ref'))
+        take([fact.get('ref') for fact in preset.get('facts', [])])
     return {key: figures[key] for key in sorted(keys) if key in figures}
 
 
@@ -459,7 +479,7 @@ def slim_map(body):
 
 
 def write_bundle(stats, parts):
-    meta, metabolites, stages, cases, coverage, figures, annotations, maps = parts
+    meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle = parts
     modules = []
     for module in meta.get('modules', []):
         if module['id'] in maps:
@@ -472,7 +492,8 @@ def write_bundle(stats, parts):
         'stages': stages,
         'cases': cases,
         'coverage': coverage.get('items', []),
-        'figures': referenced_figures(figures, annotations, stages, cases),
+        'figures': referenced_figures(figures, annotations, stages, cases, tracing_bundle),
+        'tracing': tracing_bundle,
         'build': {'generated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'stats': stats},
     }
     text = 'window.NETWORK_DATA = ' + json.dumps(bundle, ensure_ascii=False, separators=(',', ':')) + ';\n'
@@ -525,6 +546,8 @@ def main():
     print(f'  mass balance verified for {stats["balanced"]} reactions')
     print(f'  cases ready {stats["cases_ready"]}/{stats["cases_total"]}; '
           f'teacher keywords covered {stats["coverage_covered"]}/{stats["coverage_total"]}')
+    print(f'  isotope tracing: {stats["tracing_maps"]} reaction maps, {stats["tracing_metabolites"]} metabolites '
+          f'with atoms, {stats["tracing_presets"]} presets ({stats["tracing_expectations"]} expectations checked)')
     for module_id, items in sorted(incomplete.items()):
         print(f'  module {module_id}: {len(items)} reaction(s) still incomplete')
 

@@ -10,6 +10,10 @@
   --bad: #b3261e;
   --up: #1f7a4d;
   --down: #2b5fa8;
+  --trace-c: #d6336c;
+  --trace-c-soft: #fde3ec;
+  --trace-n: #1c64d6;
+  --trace-n-soft: #dfe9fb;
   --node: #fffaf0;
   --node-stroke: #6b5a3c;
   --fs-met: 22px;
@@ -127,6 +131,23 @@ main { flex: 1 1 auto; display: flex; min-height: 0; }
 .badge.block { fill: var(--bad); }
 .focus-ring { fill: none; stroke: var(--accent); stroke-width: 5; opacity: 0.9; pointer-events: none; }
 
+/* isotope tracing */
+.rxn.t-on path.seg { stroke-width: calc(var(--sw) * 1.45); }
+.rxn.t-now path.seg:not(.cof) { stroke-dasharray: calc(var(--sw) * 2.4) calc(var(--sw) * 1.2); animation: trace-march 0.8s linear infinite; }
+@keyframes trace-march { to { stroke-dashoffset: calc(var(--sw) * -3.6); } }
+@media (prefers-reduced-motion: reduce) { .rxn.t-now path.seg { animation: none; } }
+.rlabel.t-now { font-weight: 800; }
+.node.t-lab circle { fill: var(--trace-c-soft); stroke: var(--trace-c); stroke-width: 6; }
+.node.t-lab.t-n circle { fill: var(--trace-n-soft); stroke: var(--trace-n); }
+.node.t-lab.secondary circle { stroke-width: 4; }
+.node.t-new circle { stroke-width: 9; }
+.node.t-exit circle { stroke: var(--trace-c); stroke-dasharray: 4 3; }
+.node text .ta { font-weight: 750; }
+.ta.C { fill: var(--trace-c); color: var(--trace-c); }
+.ta.N { fill: var(--trace-n); color: var(--trace-n); }
+.node text .ta.new { text-decoration: underline; }
+.focus-ring.trace { stroke: var(--trace-c); stroke-dasharray: 10 6; }
+
 /* ---------- overlays ---------- */
 #legend {
   position: absolute; left: 12px; bottom: 12px; max-width: min(560px, calc(100% - 24px));
@@ -159,6 +180,15 @@ main { flex: 1 1 auto; display: flex; min-height: 0; }
 #stepper .dot.empty { background: transparent; border: 2px dashed #c9c5ba; }
 #stepper .dot.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 #stepper .sep { width: 1px; height: 18px; background: var(--line); margin: 0 3px; }
+#stepper input[type=range] { width: 200px; accent-color: var(--trace-c); }
+#stepper .tcount { font-size: 13px; font-variant-numeric: tabular-nums; min-width: 86px; text-align: center; color: var(--ink-soft); white-space: nowrap; }
+#stepper .nav.answer.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+#stepper .nav[hidden] { display: none; }
+#legend .tline { width: 18px; height: 4px; border-radius: 2px; background: var(--ink-soft); display: inline-block; }
+#legend .tline.now { background: repeating-linear-gradient(90deg, var(--ink-soft) 0 5px, transparent 5px 8px); }
+#legend .dot.tc { border-color: var(--trace-c); background: var(--trace-c-soft); }
+#legend .dot.tn { border-color: var(--trace-n); background: var(--trace-n-soft); }
+#legend .dot.faint { opacity: 0.3; }
 
 #intro {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; padding: 70px 24px 60px;
@@ -223,3 +253,33 @@ main { flex: 1 1 auto; display: flex; min-height: 0; }
 #panel .back { border: 0; background: none; padding: 0; color: var(--ink-soft); font-size: 12.5px; margin-bottom: 8px; }
 #panel .back:hover { color: var(--accent); }
 #panel footer { margin-top: 22px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ink-soft); }
+
+/* ---------- trace panel ---------- */
+#panel .iso { display: inline-block; font-size: 11px; font-weight: 700; color: var(--trace-c); border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; margin-right: 3px; line-height: 1.5; }
+#panel .ta { font-weight: 650; }
+#panel .atomrow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 5px 0; }
+#panel .atomrow .comp { font-size: 12px; color: var(--ink-soft); min-width: 52px; }
+#panel .atom { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 1px 7px; font-size: 12px; font-variant-numeric: tabular-nums; }
+#panel .atom.C { color: var(--trace-c); }
+#panel .atom.N { color: var(--trace-n); }
+#panel .atom.lab.C { background: var(--trace-c-soft); border-color: var(--trace-c); }
+#panel .atom.lab.N { background: var(--trace-n-soft); border-color: var(--trace-n); }
+#panel .atom.on { outline: 2px solid currentColor; outline-offset: 1px; font-weight: 700; }
+#panel .atom.all { color: var(--ink-soft); }
+#panel .atom:hover { border-color: currentColor; }
+#panel .offs { font-size: 13px; }
+#panel .offs .toggle { white-space: normal; color: var(--ink); }
+#panel .tnew li, #panel .facts li { font-size: 13px; }
+#panel .checks li { display: flex; gap: 8px; align-items: baseline; font-size: 13px; }
+#panel .checks .mark { flex: 0 0 14px; font-weight: 800; }
+#panel .checks .ok .mark { color: var(--good); }
+#panel .checks .bad { color: var(--bad); }
+#panel .amap .pair { display: inline-block; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; border-radius: 4px; padding: 0 4px; margin: 1px 2px 1px 0; background: var(--bg); color: var(--ink-soft); }
+#panel .amap .pair.lab.C { background: var(--trace-c-soft); color: var(--trace-c); }
+#panel .amap .pair.lab.N { background: var(--trace-n-soft); color: var(--trace-n); }
+#panel table.tatoms td { font-size: 12.5px; }
+@media (max-width: 760px) {
+  #stepper { flex-wrap: wrap; justify-content: center; }
+  #stepper input[type=range] { width: 120px; }
+  #stepper .tcount { min-width: 0; }
+}
