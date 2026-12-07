@@ -95,6 +95,8 @@ python3 tools/build.py --single
 | `web/` | 网页本体（原生 JavaScript，无依赖）；`web/data.js` 由 `build.py` 生成 |
 | `extras/<id>/` | 组员独立完成的页面，各带一个 `extra.json`；校验后随网页一起发布，全图和案例里有链接 |
 | `tools/extras.py` | 校验 `extras/` 下的页面（字段、入口文件、离线可用） |
+| `report/report.src.md` | 最终报告（英文）的源文件：正文手写，数字和复述网络的各节由脚本从数据生成 |
+| `tools/report.py` | 生成报告到 `dist/report/report.md`；姓名和学号读自不进 Git 的 `report/members.local.json`；`--final` 时还有 TODO 或缺姓名就报错 |
 
 ## 怎样加内容
 

@@ -1,0 +1,328 @@
+<!--
+Source of the final report; tools/report.py renders it to dist/report/report.md and drops this note.
+Numbers (stat placeholders) and the generated blocks (gen:NAME comments) come from the project data;
+names and student numbers come from report/members.local.json, which is not in Git.
+Open items are marked with the word in capitals that tools/report.py --final looks for.
+-->
+
+# A Metabolic Network That Grows, Can Be Tested, and Lets You Follow Atoms
+
+**Biochemistry (2) (English), Comprehensive homework** · Lehninger *Principles of Biochemistry*, 6th edition
+
+- Interactive network: <https://siyuanj.github.io/biochem-metabolic-network/>
+- Offline single file (opens by double-click, no installation): `metabolic-network.html`, submitted with this report and also at <https://siyuanj.github.io/biochem-metabolic-network/metabolic-network.html>
+
+In short, we built one network of {{stat.reactions}} reactions and {{stat.metabolites}} metabolites. It covers carbohydrates, lipids, amino acids and nucleotides, with the textbook's Fig. 15-1 as the starting reference, as the assignment suggests. Every reaction carries its enzyme, EC number (where one exists), pathway, growth step and a textbook reference, and the key enzymes also carry their regulation. Scripts check the chemistry and the references. You can read the network in four ways:
+
+- grow it in thirteen steps, each driven by a physiological need;
+- see the whole map;
+- stress-test it with diseases and drugs;
+- follow a labeled atom through it.
+
+TODO Figure 1: screenshot of the whole network (Atlas, 1440 × 900), with the legend visible.
+
+## 1. Team members
+
+| Name | Student ID | Handle in the project |
+|---|---|---|
+| {{member.siyuanj.name}} | {{member.siyuanj.id}} | siyuanj |
+| {{member.gjt.name}} | {{member.gjt.id}} | gjt |
+| {{member.quanshengjie604-beep.name}} | {{member.quanshengjie604-beep.id}} | quanshengjie604-beep |
+| {{member.ChristAmour8.name}} | {{member.ChristAmour8.id}} | ChristAmour8 |
+
+## 2. Contributions
+
+**{{member.siyuanj.name}} (siyuanj): direction, architecture, most of the network, integration.**
+- Chose the overall direction: the metabolic network as the backbone of the whole course, with "grow" and "stress-test" built on top.
+- Decided to build the framework first and then fill in details. Set up the private GitHub repository and gave teammates self-contained tasks that the validation scripts check automatically.
+- Working with an AI coding agent (Section 5), built:
+  - the data format, the validation scripts and the web page;
+  - all {{stat.modules}} current modules;
+  - five of the cases;
+  - isotope tracing, structural formulas, word roots, energy ledgers, tissue profiles and the desktop-style interface.
+- Wrote the task descriptions, coordinated the group, merged contributions and wrote this report.
+
+**{{member.gjt.name}} (gjt): ideas and prototypes.**
+- Wrote the group's brainstorming document.
+- Built a hepatocyte flux-map prototype.
+- Built a blood-glucose model of the seven steps shared by glycolysis and gluconeogenesis. It is published unchanged as a standalone page, linked from the Library and from the fed–fasting case.
+- Compiled two tables of the pathways and reactions taught in the course slides. Merged into our coverage checklist, they show which pathways the network still lacks.
+
+**{{member.quanshengjie604-beep.name}} (quanshengjie604-beep): plants and checking.** TODO replace with the member's own summary ("我负责的部分" in `docs/ai-log/quanshengjie604-beep.md`) after the pull request is merged.
+- Assigned: photophosphorylation and the Calvin cycle, the glyoxylate cycle, photorespiration (optional).
+- Assigned: checking the word-root etymologies that have no textbook source, and checking the expected results of the tracing experiments against the textbook problems.
+
+**{{member.ChristAmour8.name}} (ChristAmour8): cases and checking.** TODO replace with the member's own summary ("我负责的部分" in `docs/ai-log/ChristAmour8.md`) after the pull request is merged.
+- Assigned: five cases (chemotherapy targets, statins, respiratory-chain inhibitors and uncoupling, inborn errors of metabolism, high fructose), and the small fructose module they need.
+- Assigned: checking the EC numbers and the regulation entries against the textbook.
+
+## 3. Our approach
+
+Most metabolic maps are drawn once and then looked at. Ours is built from data, and the same data can be read several ways. Each reading answers a different question a student asks.
+
+### 3.1 One set of data, several ways to read it
+
+The network lives in plain data files: maps in the open Escher format, one annotation per reaction, the growth steps, the cases, atom maps and tissue marks. A build script validates everything and packs it into one web page. The page shows the same network in four apps, so a fact is written once and shows up wherever it matters:
+
+- **Grow:** the network in thirteen steps.
+- **Atlas:** the whole map, with energy ledgers, tissues and word roots as tabs.
+- **Stress-test:** cases and drugs.
+- **Trace:** isotope labeling.
+
+A **Details** window explains any metabolite or enzyme you click. A **Library** app holds the course-coverage checklist and the group members' own pages.
+
+### 3.2 Growing the network from needs (Section 4.3)
+
+The network does not appear all at once. It starts from the "currencies" ATP and NAD(P)H and grows in thirteen steps. Each step is driven by a need, for example:
+
+- "glycolysis releases only a small part of the energy of glucose";
+- "making glucose when fasting".
+
+Each step answers five questions, which are exactly the three things the assignment asks for, told as a story:
+
+1. **Need:** what the cell needs.
+2. **Adds:** which pathway is added.
+3. **Connects:** where it connects to what is already there.
+4. **Conflict:** what problem the new pathway creates.
+5. **Resolution:** how regulation solves it.
+
+### 3.3 Testing the network with cases (Section 4.7)
+
+A network is only useful if it explains what happens when something goes wrong. Each case marks reactions as faster, slower or blocked. It then shows which metabolites pile up or run out, step by step, with sources. The effects are curated from the textbook and the course readings; they are **not** computed by a simulation.
+
+### 3.4 Following atoms (isotope tracing)
+
+We numbered the carbon and nitrogen atoms of {{stat.tracing_metabolites}} metabolites and wrote an atom map for {{stat.tracing_maps}} reactions. You can put ¹⁴C or ¹⁵N on any atom and step forward to see where it goes. You can also step backwards to ask where an atom came from. There are {{stat.tracing_presets}} presets, each reproducing a textbook problem or a classic experiment (Section 4.8). The script checks the {{stat.tracing_expectations}} stated conclusions against the propagation every time the data change.
+
+### 3.5 Energy ledgers computed from the network
+
+For each route (glycolysis, complete oxidation of glucose or palmitate, the urea cycle, two substrate cycles, …), we list only the reactions and the species allowed in or out. The script then:
+
+1. solves for each reaction's coefficient so that all intermediates cancel;
+2. adds up the equations;
+3. converts the result to ATP equivalents with the textbook's P/O ratios.
+
+All {{stat.ledgers}} routes reproduce the textbook overall equation or ATP yield (Section 4.9).
+
+### 3.6 Tissues
+
+The same map can be switched to liver, skeletal muscle, white adipose tissue, brain or erythrocyte. Each profile marks what the tissue mainly does and what it lacks, with the textbook's reason and page.
+
+### 3.7 Reading enzyme names
+
+Enzyme names are systematic, and the course asked us to read Box 16-2 on names that are easily confused. The Details window splits every name into morphemes with their meaning, for example *de-hydrogen-ase*, and adds the Box 16-2 distinctions (synthase vs. synthetase, phosphorylase vs. phosphatase, …). Clicking a morpheme highlights every enzyme and metabolite whose name contains it. {{stat.roots_used}} morphemes split all {{stat.roots_words}} words in our names.
+
+### 3.8 Correctness checked by machine, sources checked by people
+
+Every push to the repository runs the same checks, and the page is published only if they pass:
+
+- each reaction's element balance ({{stat.balanced}} reactions);
+- each structural formula against its molecular formula ({{stat.structures}} structures, taken from ChEBI);
+- each atom map one-to-one;
+- each energy ledger against the textbook;
+- each tracing conclusion;
+- each figure or table cited, which must exist in an index of the textbook's figures.
+
+The facts themselves come from the textbook, located with a full-text search script that reports the printed page number. The EC numbers of the later modules were checked against the ExPASy enzyme database; those of the central map and the urea cycle are being checked by a group member. What only a person can judge is listed in Section 5.5.
+
+### 3.9 Built on public resources
+
+The layout of the central map comes from the Escher map "RECON1.Glycolysis TCA PPP". Stoichiometry and formulas come from the RECON1 human metabolic model. A few reactions that RECON1 lacks come from other models in the BiGG database, or were written from the textbook's overall equation and balanced by hand. Structures come from ChEBI. All sources are listed in Appendix B.
+
+## 4. The network explained
+
+### 4.1 Scope
+
+<!-- gen:scope -->
+
+The modules are:
+
+- the central map: glycolysis, fermentation, the pentose phosphate pathway, PDH and the citric acid cycle, the malate–aspartate shuttle;
+- the urea cycle;
+- oxidative phosphorylation;
+- fatty acid oxidation and ketone bodies;
+- lipid synthesis;
+- glycogen;
+- gluconeogenesis;
+- amino acid catabolism;
+- amino acid synthesis;
+- nucleotide synthesis.
+
+TODO add photosynthesis, the glyoxylate cycle and fructose metabolism here once those modules are merged.
+
+### 4.2 How to read the map
+
+- **Symbols:**
+  - A **circle** is a metabolite. Large circles are main metabolites; small ones are cofactors (ATP, NADH, CoA, …), drawn next to each reaction and hidden with the *Cofactors* switch.
+  - Each reaction is an **arrow** colored by its pathway.
+  - **★** marks a key enzyme or control point.
+  - **⊕/⊖** marks activation or inhibition, hidden with the *Regulation* switch.
+  - Shaded areas are compartments: the mitochondrial matrix and the endoplasmic reticulum.
+- **Selecting:** clicking a metabolite or enzyme keeps it and its direct neighbors bright and opens the Details window. That window shows the equation, the molecular-formula equation with its element check, the structural-formula equation, the regulation with sources, the atom map, the word roots and the cases the item appears in.
+- **Same metabolite in several places:** a metabolite that appears in several compartments or modules is drawn once per place. Selecting it highlights the reactions of every copy.
+
+TODO Figure 2: one reaction's Details window (for example PFK-1) with the structural-formula equation and regulation.
+
+### 4.3 The thirteen steps
+
+<!-- gen:stages -->
+
+### 4.4 Key enzymes and their regulation (requirement 1)
+
+Every reaction that the textbook treats as a control point (★), or that has documented regulation, is listed with its effectors. The mode is one of these:
+
+- allosteric;
+- covalent (phosphorylation, adenylylation);
+- hormonal (via a second messenger);
+- transcriptional;
+- product or substrate inhibition;
+- sequestration.
+
+<!-- gen:key_enzymes -->
+
+### 4.5 Coordinated regulation of oxidation and biosynthesis (requirement 2)
+
+The table below is computed from the regulation entries above. It lists every signal that acts on two or more reactions, so the pattern of coordination can be read off directly. Signals that activate some steps and inhibit others come first: these are the ones that switch the cell between burning and building.
+
+<!-- gen:signals -->
+
+Four patterns can be read off the table:
+
+1. **Opposite enzymes get opposite signals.**
+   - Fructose 2,6-bisphosphate and AMP activate PFK-1 and inhibit FBPase-1.
+   - Insulin and glucagon move glycogen synthase and glycogen phosphorylase in opposite directions, and also PFK-2 and FBPase-2.
+   - A pathway and its reverse therefore do not run at full speed together. The two substrate cycles in Section 4.9 show what each turn would cost if they did.
+2. **The energy charge sets the pace of oxidation.**
+   - ATP and NADH inhibit glycolysis, PDH and the citric acid cycle; ADP and AMP activate them, and ADP also drives ATP synthase.
+   - AMP inhibits FBPase-1, so gluconeogenesis waits while energy is low.
+   - ATP activates two biosynthetic enzymes, aspartate transcarbamoylase and ribonucleotide reductase.
+3. **Intermediates redirect carbon.**
+   - Citrate inhibits PFK-1 and activates acetyl-CoA carboxylase.
+   - Acetyl-CoA inhibits PDH and pyruvate kinase and activates pyruvate carboxylase.
+   - Malonyl-CoA, the product of acetyl-CoA carboxylase, inhibits carnitine acyltransferase I (Section 4.4). Fatty acids being made are therefore not oxidized at the same time (Step 10).
+4. **Hormones and AMPK switch whole programs.**
+   - Insulin and glucagon act in opposite directions on every hormone-controlled step in the table: glycolysis versus gluconeogenesis, glycogen synthesis versus breakdown, and fatty acid and cholesterol synthesis.
+   - AMPK, the energy sensor, inhibits acetyl-CoA carboxylase and HMG-CoA reductase.
+
+Biosynthetic pathways are also held back by their own end products. GMP, AMP, IMP and CTP feed back on the first committed steps of nucleotide synthesis; dATP inhibits ribonucleotide reductase; and the end products of glutamine metabolism inhibit glutamine synthetase.
+
+### 4.6 Where pathways meet (requirement 3)
+
+A metabolite that takes part in reactions of several pathways is where those pathways meet. The table lists every metabolite shared by at least three pathways. Transport steps and cofactors are not counted. Following these junctions is the quickest way to see how carbohydrate, lipid, amino acid and nucleotide metabolism form one network.
+
+<!-- gen:hubs -->
+
+- **Pyruvate and glucose 6-phosphate are the carbohydrate junctions.**
+  - Pyruvate can go to lactate, acetyl-CoA, oxaloacetate (for gluconeogenesis) or alanine (Steps 1, 3, 6 and 8). Malic enzyme also makes it from malate while supplying NADPH for fatty acid synthesis (Step 10).
+  - Glucose 6-phosphate is shared by glycolysis, the pentose phosphate pathway, gluconeogenesis and glycogen metabolism (Steps 2 and 9).
+- **Acetyl-CoA joins fat to carbohydrate.** β-Oxidation and PDH both make it, and fatty acid and cholesterol synthesis start from it (Steps 5 and 10). The link runs one way only: animals cannot make net glucose from acetyl-CoA (Step 8). The palmitate tracing experiment in Section 4.8 shows label reaching glucose without any net synthesis.
+- **Nitrogen enters through the citric acid cycle.**
+  - The cycle intermediates α-ketoglutarate, oxaloacetate, fumarate and succinyl-CoA link amino acid catabolism and the urea cycle to it (Step 6).
+  - Glutamate, glutamine and aspartate carry nitrogen into amino acid and nucleotide synthesis.
+
+### 4.7 Cases
+
+<!-- gen:cases -->
+
+### 4.8 Isotope-tracing experiments
+
+<!-- gen:presets -->
+
+### 4.9 Energy ledgers
+
+<!-- gen:ledgers -->
+
+### 4.10 Simplifications and limits
+
+- **Merged steps:**
+  - In gluconeogenesis, the reversible steps of glycolysis run in reverse and are drawn as one merged arrow. The mitochondrial PEP carboxykinase route is not drawn.
+  - The ten steps from PRPP to IMP are merged into one reaction.
+  - A few other multistep conversions are drawn as one arrow and labeled as merged.
+- **Respiratory chain:** drawn at the level of complexes, with ATP synthase written for a fixed number of protons.
+- **Organisms:** nitrogen fixation and glutamate synthase come from bacteria and plants. Some regulation (glutamine synthetase, aspartate transcarbamoylase, ribonucleotide reductase) is described in the textbook for *E. coli* or other bacteria, and the reaction notes say so.
+- **Model versus textbook:** dihydroorotate dehydrogenase passes its electrons to ubiquinone, as in the RECON1 model of the human enzyme; the textbook names NAD⁺. The reaction note explains the difference.
+- **Not yet drawn:** salvage pathways, nucleotide degradation, and the synthesis of the essential amino acids.
+- **Cases:** results are curated, not simulated. Where a statement is an inference rather than a direct quotation, the case says so.
+
+## 5. How AI tools helped
+
+TODO add the other members' tools and experience from their AI logs after their pull requests are merged.
+
+### 5.1 Tools
+
+- **AI agent:** an AI coding agent (Claude Code, desktop app), run mostly with Claude Fable 5.2 and Claude Opus 5.5.
+- **Connected to:**
+  - the course website, read only, to read the assignment and the slides' keyword pages;
+  - the textbook text, through our own full-text search script;
+  - a built-in browser, for testing the page;
+  - the GitHub command line;
+  - the public BiGG, ChEBI and ExPASy databases;
+  - email and Slack, to read teammates' messages and to send the task descriptions. A person approved each email before it was sent.
+- **Logs:** every member keeps a log of prompts and of what the AI did and what was checked, in `docs/ai-log/`. This section summarizes them.
+
+### 5.2 Who decided what
+
+**People decided:**
+- the direction (the network as the backbone, growing and stress-testing on top);
+- which features to build (tracing, formulas, structures, word roots, the desktop interface);
+- how to divide the work;
+- whether to send each message to teammates.
+
+Typical prompts were short and about goals, for example:
+- "我觉得代谢网络是本手 就是串起来整个课程的内容" (the metabolic network is the fundamental move that ties the whole course together);
+- "把同位素示踪功能加上" (add isotope tracing);
+- "我希望这个像一个生化操作系统一样" (I want this to feel like a biochemistry operating system).
+
+**The AI did:**
+- proposed options;
+- surveyed public data sources and chose the Escher format and the RECON1 model;
+- wrote the data format, validation scripts, map generator and web page;
+- drafted reaction annotations, growth-step texts, cases, atom maps and word-root notes;
+- searched the textbook for every claim and recorded the page.
+
+### 5.3 How AI output was checked
+
+Anything the AI wrote from memory was treated as unverified until it was checked. Each kind of output had its own check:
+
+- **Chemistry:** element balance, structure against formula, one-to-one atom maps, energy ledgers. These scripts run on every change. The newer validators (energy ledgers, tissue marks, case steps) were each tested with five or six deliberately wrong inputs to make sure they reject them.
+- **Textbook facts:** every regulation entry, number and case statement carries a page or figure. Figures and tables must exist in an index of the book, and quotations were found with the full-text search script.
+- **EC numbers:** those of the first 50 reactions were written from memory and are being checked by a group member; every later one was checked against ExPASy when it was added.
+- **The page:** opened in a browser at desktop and phone widths after every change. When structures were added, every reaction and metabolite was opened once.
+
+### 5.4 Mistakes the AI made, and how they were caught
+
+- A cited figure was wrong: folate regeneration is Fig. 22-47, not 22-52. Caught by reading the caption of every cited figure.
+- A first-draft definition of *lyase* contradicted Box 16-2. *Pyrophosphorylase* had been given the definition of *phosphorylase*, but Fig. 15-31 explains it is named for its reverse reaction. Caught by checking the naming notes against the textbook text.
+- Two morphemes with the same spelling split some names wrongly. Found and fixed in the AI's own review of the splits.
+- The palmitate ledger did not balance because carnitine was not allowed to leave, and the gluconeogenesis ledger was missing phosphoglucose isomerase. Caught because the solver could not cancel the intermediates.
+- A tissue entry (malic enzyme in adipose tissue) had no textbook passage behind it and was removed.
+- A diabetes-case draft stated that PEPCK and glucose 6-phosphatase expression rises without a direct source. It was relabeled as an inference from Table 23-3, and a page number was corrected.
+- The structure parser added a hydrogen to aromatic nitrogens. ChEBI's SMILES for 20 nucleotides and folates also lack a ring N–H. Both showed up as mismatches between the formula computed from the structure and the model's formula. The fix adds the missing hydrogen only next to a C=O, and only where the formula then matches exactly.
+- In coordinating the group, the AI assumed which classmate had made a prototype. A classmate's reply showed this was wrong, and the tasks were reassigned before any work was lost.
+
+### 5.5 What is still checked by people
+
+- The EC numbers and regulation entries of the main map.
+- The etymology notes that have no textbook source.
+- The expected results of the tracing presets against the textbook answers.
+
+These are assigned to group members (Section 2). The simplifications in Section 4.10 are our own decisions and are open to the teacher's correction.
+
+## Appendix A. Reproducing the network
+
+With Python 3.9 or later and nothing else installed:
+
+```
+python3 tools/build.py --check --require-complete all   # validate everything; the last line must be OK
+python3 tools/build.py --single                          # write the offline single file
+python3 tools/report.py                                  # regenerate this report from the data
+```
+
+## Appendix B. Data sources
+
+- Lehninger *Principles of Biochemistry*, 6th edition, and the course slides: enzymes, regulation, numbers and all statements.
+- Escher map "RECON1.Glycolysis TCA PPP" (MIT License): layout of the central map.
+- RECON1 model, BiGG database: stoichiometry, names and molecular formulas.
+- ChEBI: structures, in the charged form near pH 7.
+- ExPASy ENZYME: EC numbers.
+- SmilesDrawer 2.1.7 (MIT License): drawing structures in the page.
