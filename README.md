@@ -61,6 +61,8 @@ python3 tools/build.py --single
 | `tools/import_escher.py` | 导入手工画好的 Escher 地图 |
 | `tools/models.py` | 下载并缓存代谢模型（化学计量和分子式的来源） |
 | `tools/serve.py` | 本机预览 |
+| `tools/check_ec.py` | 到 ExPASy 酶数据库查 EC 编号对应的正式名称 |
+| `tools/textbook_grep.py` | 在本机的教材全文里搜索，结果带印刷页码（需要教材 PDF） |
 | `web/` | 网页本体（原生 JavaScript，无依赖）；`web/data.js` 由 `build.py` 生成 |
 
 ## 怎样加内容

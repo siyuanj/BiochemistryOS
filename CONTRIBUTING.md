@@ -50,7 +50,7 @@ python3 tools/serve.py
 - `reactions` 里写 BiGG 反应编号，按通路顺序排。编号可以在 <http://bigg.ucsd.edu> 搜，任务清单里已经列出核对过的编号。
 - `layout`：`line` 是直线（`start`、`start_at` 或 `end_at` 三选一定位置，`direction` 取 right / left / up / down）；`cycle` 是环（给 `center`、`radius`，至少 3 条反应）。拐弯就写两条 `line`，第二条用 `start_at` 接在第一条的末端代谢物上。
 - `main`：脚本会自动判断每个反应的主反应物和主产物。判断不了时它会报错并告诉你要补哪一个反应，按提示补 `"反应编号": ["主反应物", "主产物"]`。
-- 模型里没有的反应（例如模型把多步合并成一步，而教材分开讲），在 spec 的 `reactions` 和 `metabolites` 里自己定义，写法见 [tools/new_map.py](tools/new_map.py) 开头的说明和 [data/specs/starters/](data/specs/starters/) 里两个试过的例子（呼吸链、糖原）。自己定义的反应同样要过配平检查。
+- 模型里没有的反应（例如模型把多步合并成一步，而教材分开讲），在 spec 的 `reactions` 和 `metabolites` 里自己定义，写法见 [tools/new_map.py](tools/new_map.py) 开头的说明，照已完成的模块抄：[data/specs/oxphos.json](data/specs/oxphos.json)（呼吸链）、[data/specs/beta_oxidation.json](data/specs/beta_oxidation.json)（β-氧化）、[data/specs/glycogen.json](data/specs/glycogen.json)（糖原）。自己定义的反应同样要过配平检查。
 - `dx`、`dy`：模块在大图上的位置，用任务清单分配的值。模块内坐标保持在 x 0–2100、y 0–2400 之内。
 
 ### 第 2 步：生成地图
@@ -77,7 +77,7 @@ python3 tools/new_map.py data/specs/urea_cycle.json --stage 6 --pathway aa_catab
 | `pathway` | 是 | 通路编号，决定颜色 |
 | `stage` | 是 | 在第几步“长出来” |
 | `key` | 否 | `true` 表示关键酶或调控点，图上带 ★ |
-| `kind` | 否 | 转运写 `"transport"`；写了之后不要求 `ec` 和 `ref` |
+| `kind` | 否 | 转运写 `"transport"`，写了之后不要求 `ec` 和 `ref`；把多步合并成一步的反应（例如模型里的“剩下 6 轮 β-氧化”）写 `"lumped"`，不要求 `ec`，仍要求 `ref`，图上画成长虚线 |
 | `flip` | 否 | `true` 表示反应式按反方向显示（模型写的方向和通路走向相反时用） |
 | `regulation` | 否 | 调控列表，每条有 `effector`、`effect`（`activate` / `inhibit`）、`mode`，可加双语 `note` |
 | `note` | 否 | 一两句双语说明：`{"en": "...", "zh": "..."}` |
@@ -101,6 +101,8 @@ python3 tools/build.py --require-complete urea_cycle
 ```
 
 把模块名换成你自己的。最后一行是 `OK` 才算完成；有错误时每一行都会说明是哪个反应、哪个字段、怎么改。
+
+再运行 `python3 tools/check_ec.py 模块名`：它把每个 EC 编号在 ExPASy 酶数据库里的正式名称列在你写的酶名旁边，逐行看一眼两者是不是同一个酶。
 
 ### 第 5 步：看一眼，然后提交
 
@@ -127,7 +129,7 @@ python3 tools/build.py --require-complete urea_cycle
 
 1. 反应、酶名、调控以 Lehninger 第 6 版和课件为准。教材没讲的调控不要写。
 2. 每条调控都要能在 `ref` 给出的图或页里找到。AI 起草的内容，请打开教材那一页核对后再提交。
-3. `ref` 里的页码是教材的印刷页码，等于 PDF 页码减 31（例如 PDF 第 619 页是印刷第 588 页）。图号是否存在可以在 [data/textbook_figures.json](data/textbook_figures.json) 里查。教材本身不进仓库。
+3. `ref` 里的页码是教材的印刷页码，等于 PDF 页码减 31（例如 PDF 第 619 页是印刷第 588 页）。图号是否存在可以在 [data/textbook_figures.json](data/textbook_figures.json) 里查。教材本身不进仓库。有教材 PDF 的话，先运行一次 `python3 tools/textbook_index.py 教材.pdf`，之后可以用 `python3 tools/textbook_grep.py "malonyl-CoA.{0,60}inhibit"` 在全文里搜索，结果带印刷页码。
 4. 自己推断出来、教材没有直接写的结论，在 `note` 里写明“推断”。
 
 ## 5. AI 使用记录
