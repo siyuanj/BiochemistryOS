@@ -18,7 +18,7 @@
 - 浏览器（导出副本用 `serve.py` 开在 8766 端口）：
   - 1440×900：三栏布局完整，页脚底边等于视口高度 900，没有溢出。血糖 3.0、5.0、8.0、12.0 mM 时净肝糖输出为 +0.58、+0.50、+0.35、+0.24，场景标签随之变化；敲除 GK 有结果；控制台没有报错；返回链接返回 200。
   - 全图概览和 `fed_fasting` 案例里都出现入口，显示“作者 gjt”，在新标签页打开。
-- CI：check 47857858933、pages 47857858842 均为 success。线上 `extras/glucose-model/index.html` 返回 200 且含横幅，线上 `data.js` 含 `glucose-model`（11:00 EST 前后查询）。
+- CI：check 47857858933、pages 47857858842 均为 success。线上 `extras/glucose-model/index.html` 返回 200 且含横幅，线上 `data.js` 含 `glucose-model`（10:48 EST 前后查询）。
 - 结构式工作线在我推送后提交了 `00ed897`、`f97b35d`。本节基于 `f97b35d` 重新读取后写入。
 
 ### 3. 卡在哪
