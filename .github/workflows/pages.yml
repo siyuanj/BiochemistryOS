@@ -1,8 +1,8 @@
 name: pages
 
 # Publish the web app to GitHub Pages on every push to main.
-# The repository stays private; only the built site (web/ plus the
-# single-file page) is published.
+# The repository stays private; only the built site (web/, the single-file
+# page and the standalone pages under extras/) is published.
 
 on:
   push:
@@ -34,6 +34,8 @@ jobs:
           mkdir _site
           cp web/index.html web/app.js web/style.css web/data.js _site/
           cp dist/metabolic-network.html _site/
+          # Standalone pages, copied into dist/ by build.py after they passed validation.
+          if [ -d dist/extras ]; then cp -R dist/extras _site/extras; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

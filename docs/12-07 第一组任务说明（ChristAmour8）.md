@@ -85,7 +85,12 @@ python3 tools/build.py --check --require-complete all
 ```
 
   5. 原型 README 里的“已知简化与局限”保留在页面或 README 里。
-- 网页入口由 siyuanj 做：`build.py` 校验 `extra.json`，发布时复制这个文件夹，全图概览和饱食/空腹案例里出现链接。入口做好之前，校验不会检查这个文件夹，照常发 PR 即可。
+- 网页入口已经做好（2026-12-07）：
+  - `build.py` 会检查 `extra.json` 的字段、`entry` 文件存在、`case` 是已有案例；
+  - 还会检查页面没有从别的网站加载脚本、样式、图片或字体。普通 `<a href="https://...">` 链接可以保留。
+  - 通过后，发布时复制这个文件夹；全图概览、检验模式的案例列表和饱食/空腹案例里会出现链接。
+  - 本机预览时运行 `python3 tools/serve.py`，页面地址是 <http://127.0.0.1:8765/extras/glucose-model/index.html>。
+  - 校验报错时按提示把外部文件下载进文件夹，或改成本地引用。
 
 ### A10 光合作用与 Calvin 循环（最重要，约 1–1.5 天）
 

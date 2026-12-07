@@ -18,10 +18,12 @@ import argparse
 import datetime
 import json
 import re
+import shutil
 import sys
 from collections import defaultdict
 from pathlib import Path
 
+import extras
 import ledger
 import roots
 import tissues
@@ -31,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
 WEB = ROOT / 'web'
 DIST = ROOT / 'dist'
+EXTRAS = ROOT / 'extras'
 
 COMPARTMENT = re.compile(r'^(.*)_([a-z])$')
 ELEMENT = re.compile(r'([A-Z][a-z]?)(\d*)')
@@ -446,6 +449,9 @@ def validate(args, report):
                                    check_text, check_refs, figures)
     tissue_bundle = {'about': tissues_data.get('about'), 'tissues': tissue_list} if tissue_list else None
 
+    # ---- standalone pages under extras/ ----
+    extra_list = extras.validate(EXTRAS, {c.get('id') for c in cases}, report, check_text)
+
     stats = {
         'modules': len(maps),
         'reactions': len(equation),
@@ -469,9 +475,10 @@ def validate(args, report):
         'tissues': len(tissue_list),
         'tissue_marks': sum(len(g['reactions']) for t in tissue_list for g in t['groups']),
         'tissue_groups': sum(len(t['groups']) for t in tissue_list),
+        'extras': len(extra_list),
     }
     bundle_parts = (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle,
-                    roots_bundle, ledger_bundle, tissue_bundle)
+                    roots_bundle, ledger_bundle, tissue_bundle, extra_list)
     return stats, bundle_parts, incomplete
 
 
@@ -540,7 +547,7 @@ def slim_map(body):
 
 def write_bundle(stats, parts):
     (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle, roots_bundle,
-     ledger_bundle, tissue_bundle) = parts
+     ledger_bundle, tissue_bundle, extra_list) = parts
     modules = []
     for module in meta.get('modules', []):
         if module['id'] in maps:
@@ -560,6 +567,7 @@ def write_bundle(stats, parts):
         'roots': roots_bundle,
         'ledgers': ledger_bundle,
         'tissues': tissue_bundle,
+        'extras': extra_list,
         'build': {'generated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'stats': stats},
     }
     text = 'window.NETWORK_DATA = ' + json.dumps(bundle, ensure_ascii=False, separators=(',', ':')) + ';\n'
@@ -583,6 +591,11 @@ def write_single_file(data_js):
     DIST.mkdir(exist_ok=True)
     out = DIST / 'metabolic-network.html'
     out.write_text(html, encoding='utf-8')
+    # The standalone pages are linked as extras/<id>/..., next to the single file.
+    if (DIST / 'extras').exists():
+        shutil.rmtree(DIST / 'extras')
+    if EXTRAS.is_dir():
+        shutil.copytree(EXTRAS, DIST / 'extras', ignore=shutil.ignore_patterns('.*'))
     return out
 
 
@@ -623,6 +636,7 @@ def main():
           f'{stats["ledgers_textbook"]} checked against a textbook equation or ATP yield')
     print(f'  tissues: {stats["tissues"]} profiles, {stats["tissue_groups"]} referenced groups marking '
           f'{stats["tissue_marks"]} reactions')
+    print(f'  standalone pages under extras/: {stats["extras"]}')
     for module_id, items in sorted(incomplete.items()):
         print(f'  module {module_id}: {len(items)} reaction(s) still incomplete')
 

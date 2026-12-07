@@ -85,6 +85,8 @@ python3 tools/build.py --single
 | `tools/check_ec.py` | 到 ExPASy 酶数据库查 EC 编号对应的正式名称 |
 | `tools/textbook_grep.py` | 在本机的教材全文里搜索，结果带印刷页码（需要教材 PDF） |
 | `web/` | 网页本体（原生 JavaScript，无依赖）；`web/data.js` 由 `build.py` 生成 |
+| `extras/<id>/` | 组员独立完成的页面，各带一个 `extra.json`；校验后随网页一起发布，全图和案例里有链接 |
+| `tools/extras.py` | 校验 `extras/` 下的页面（字段、入口文件、离线可用） |
 
 ## 怎样加内容
 

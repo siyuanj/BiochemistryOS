@@ -257,6 +257,8 @@ main { flex: 1 1 auto; display: flex; min-height: 0; }
 #panel .caselist button.on { border-color: var(--accent); background: var(--accent-soft); }
 #panel .caselist button:disabled { border-style: dashed; color: var(--ink-soft); cursor: default; }
 #panel .caselist small { color: var(--ink-soft); display: block; }
+#panel .caselist a.extra { display: block; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; color: inherit; text-decoration: none; }
+#panel .caselist a.extra:hover { border-color: var(--accent); }
 
 /* Energy ledgers: coefficient badges on the map, the ledger card and its ATP table. */
 .badge.ledger { fill: var(--accent); font-size: calc(var(--fs-met) * 0.85); }

@@ -116,6 +116,7 @@
       cycle: '底物循环', stageLedgers: '这一步的能量账', checkedTextbook: '已与教材核对',
       tissuesH: '组织切换', tissue: '组织', wholeBody: '不分组织', tissueOn: '主要工作', tissueOff: '缺少或很少',
       inTissues: '在各组织', tissueClear: '回到不分组织', more: '另 {n} 个',
+      extrasH: '独立页面（组员作品）', extrasHint: '每个页面由组员独立完成，在新标签页打开。', by: '作者',
     },
     en: {
       build: 'Grow', atlas: 'Atlas', case: 'Stress-test',
@@ -173,6 +174,7 @@
       cycle: 'Substrate cycle', stageLedgers: 'Energy ledgers for this step', checkedTextbook: 'checked against the textbook',
       tissuesH: 'Tissue switch', tissue: 'Tissue', wholeBody: 'Any tissue', tissueOn: 'Main jobs', tissueOff: 'Lacks or has little',
       inTissues: 'In tissues', tissueClear: 'Back to any tissue', more: '{n} more',
+      extrasH: 'Standalone pages (by group members)', extrasHint: 'Each page was made on its own by a group member; it opens in a new tab.', by: 'by',
     },
   };
 
@@ -1834,6 +1836,16 @@
       + `${g.state === 'on' ? '✓' : '✕'} ${esc(tissueName(tz))} · ${esc(T(g.title))}</button>`)).join('') + '</p>';
   }
 
+  // ------------------------------------------------------------------ standalone pages
+  // extras/<id>/ folders checked by tools/extras.py; `only` limits the list (e.g. to one case).
+  function extrasList(only) {
+    const list = (D.extras || []).filter((x) => !only || only(x));
+    if (!list.length) return '';
+    return `<h3>${esc(t('extrasH'))}</h3><p class="sub">${esc(t('extrasHint'))}</p><div class="caselist extras">`
+      + list.map((x) => `<a class="extra" href="${esc(x.href)}" target="_blank" rel="noopener">${esc(T(x.title))} ↗`
+        + `<small>${esc(T(x.summary))}</small><small>${esc(t('by'))} ${esc(x.author)}</small></a>`).join('') + '</div>';
+  }
+
   // Ledgers a reaction belongs to; a substrate cycle is spelled out, since that is the warning.
   function ledgerChips(rid) {
     const routes = LEDGERS.filter((r) => r.reactions.some(([id]) => id === rid));
@@ -2145,6 +2157,7 @@
       }
     }
     html += ledgerList();
+    html += extrasList();
     html += rootsGlossary();
     const covList = (items) => '<ul class="plain cov">' + items.map((c) => {
       const mark = { covered: '✓', manual: '·', text: '–' }[c.status] || '○';
@@ -2175,7 +2188,7 @@
         html += `<button type="button" data-case="${esc(c.id)}" ${ready ? '' : 'disabled'}>${esc(T(c.title))}`
           + `<small>${ready ? esc(T(c.summary)) : esc(t('todo'))}</small></button>`;
       });
-      return html + '</div>';
+      return html + '</div>' + extrasList((x) => !!x.case);
     }
     html += `<button type="button" class="back" data-case="">${esc(t('back'))}</button>`;
     html += `<h2>${esc(T(cs.title))}</h2><p>${esc(T(cs.summary))}</p>`;
@@ -2187,6 +2200,7 @@
       html += `<li class="${i === state.step ? 'on' : ''}" data-casestep="${i}">${esc(T(step.text))}${refsHtml(step.ref)}</li>`;
     });
     html += '</ol>';
+    html += extrasList((x) => x.case === cs.id);
     html += `<h3>${esc(t('refs'))}</h3>` + refsHtml(cs.ref);
     return html;
   }
