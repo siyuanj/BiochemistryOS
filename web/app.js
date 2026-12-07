@@ -46,6 +46,13 @@
     return len < 1e-6 ? null : [x / len, y / len];
   };
   const fmt = (n) => String(Math.round(n * 10) / 10);
+  const SUB = '₀₁₂₃₄₅₆₇₈₉';
+  const subFormula = (f) => String(f || '').replace(/\d/g, (d) => SUB[d]);
+  const parseFormula = (f) => {
+    const counts = {};
+    String(f || '').replace(/([A-Z][a-z]?)(\d*)/g, (m, el, n) => { counts[el] = (counts[el] || 0) + (n ? parseInt(n, 10) : 1); return m; });
+    return counts;
+  };
 
   // ------------------------------------------------------------------ i18n
   const UI = {
@@ -85,6 +92,8 @@
       expBy: '（前 {n} 步）', expBefore: '{a} 先于 {b} 被标记',
       traceLegend: '传递过标记的反应', traceNow: '本步正在传递', traceC: '碳标记', traceN: '氮标记', traceDim: '未标记 / 未映射',
       traceStats: '{r} 个反应有原子映射，{m} 个代谢物定义了原子', clear: '清除',
+      formulas: '分子式', formulaEq: '分子式（带电形式）', balanced: '两边元素守恒（不计电荷）', balanceUnknown: '含未定义基团（R/X），未检查元素守恒',
+      unbalanced: '元素不守恒：{d}', compartment: '区室',
     },
     en: {
       build: 'Grow', atlas: 'Atlas', case: 'Stress-test',
@@ -122,6 +131,8 @@
       expBy: ' (first {n} steps)', expBefore: '{a} is labeled before {b}',
       traceLegend: 'has carried label', traceNow: 'carrying label now', traceC: 'carbon label', traceN: 'nitrogen label', traceDim: 'unlabeled / not mapped',
       traceStats: '{r} reactions have atom maps; {m} metabolites have named atoms', clear: 'clear',
+      formulas: 'Formulas', formulaEq: 'Formulas (charged forms)', balanced: 'Elements balance on both sides (charge not counted)', balanceUnknown: 'Contains undefined groups (R/X); element balance not checked',
+      unbalanced: 'Elements do not balance: {d}', compartment: 'Compartment',
     },
   };
 
@@ -130,7 +141,7 @@
   const state = {
     mode: 'build', stage: 0, caseId: null, step: -1,
     lang: stored || D.meta.defaultLang || 'zh',
-    sel: null, pathway: null, cofactors: true, regulation: true, query: '',
+    sel: null, pathway: null, cofactors: true, regulation: true, formula: false, query: '',
     trace: { preset: null, label: null, off: [], step: 0, result: null },
   };
   const t = (key, vars) => {
@@ -148,6 +159,7 @@
     if (Number.isInteger(s) && s >= 0 && s < D.stages.length) state.stage = s;
     if (p.get('case') && D.cases.some((c) => c.id === p.get('case'))) state.caseId = p.get('case');
     if (['zh', 'en'].includes(p.get('lang'))) state.lang = p.get('lang');
+    if (p.get('f') === '1') state.formula = true;
     if (state.mode === 'trace') {
       const tr = state.trace;
       const preset = (D.tracing && D.tracing.presets || []).find((q) => q.id === p.get('preset'));
@@ -183,6 +195,7 @@
       }
       p.set('tstep', tr.step);
     }
+    if (state.formula) p.set('f', '1');
     p.set('lang', state.lang);
     history.replaceState(null, '', '#' + p.toString());
   }
@@ -570,7 +583,7 @@
     model.nodes.forEach((node) => {
       const g = svgEl('g', {
         class: 'node' + (node.primary ? '' : ' secondary'),
-        transform: `translate(${fmt(node.x)},${fmt(node.y)})`, 'data-met': node.uid,
+        transform: `translate(${fmt(node.x)},${fmt(node.y)})`, 'data-met': node.uid, 'data-bigg': node.bigg,
       }, layers.nodes);
       if (node.primary) svgEl('circle', { class: 'halo' }, g);
       svgEl('circle', {}, g);
@@ -632,14 +645,21 @@
   // A node's label is its name; in trace mode the labeled atoms follow, coloured by element,
   // with the atoms that are new at this step underlined. The width feeds the label placement.
   const MAX_ATOMS_SHOWN = 4;
+  const FORMULA_EM = 0.78;  // matches the font-size of .node text .fml in style.css
   function setNodeText(node, atoms, fresh) {
     node.atoms = atoms;
     node.freshAtoms = fresh;
-    const key = (atoms && atoms.length ? atoms.join(',') + '|' + (fresh || []).join(',') : '') + '|' + state.lang;
+    const formula = state.formula && node.primary ? subFormula(metInfo(node.uid).formula) : '';
+    const key = (atoms && atoms.length ? atoms.join(',') + '|' + (fresh || []).join(',') : '') + '|' + formula + '|' + state.lang;
     if (node.textKey === key) return;
     node.textKey = key;
     node.textEl.textContent = node.name;
     let full = node.name;
+    let extra = 0;
+    if (formula) {
+      svgEl('tspan', { class: 'fml' }, node.textEl).textContent = ' ' + formula;
+      extra = textWidth(' ' + formula, 500) * FORMULA_EM;
+    }
     if (atoms && atoms.length) {
       const all = traceAtoms(node.bigg);
       let tokens = atoms;
@@ -656,7 +676,7 @@
       });
       full += ' ' + tokens.join(',');
     }
-    node.labelW = textWidth(full, node.primary ? 600 : 500);
+    node.labelW = textWidth(full, node.primary ? 600 : 500) + extra;
   }
 
   // ------------------------------------------------------------------ label placement
@@ -1028,6 +1048,62 @@
     applyView();
   }, { passive: false });
 
+  // ------------------------------------------------------------------ hover tooltip
+  const tip = document.createElement('div');
+  tip.id = 'tip';
+  tip.hidden = true;
+  $('#stage').appendChild(tip);
+  let tipKey = null;
+  function hideTip() { tip.hidden = true; tipKey = null; }
+  function tipHtml(hit) {
+    if (hit.hasAttribute('data-rxn')) {
+      const rx = (model.rxById.get(hit.getAttribute('data-rxn')) || [])[0];
+      if (!rx) return '';
+      const e = rx.ann.enzyme || {};
+      let html = `<b>${esc(state.lang === 'zh' ? (e.zh || e.en || rx.id) : (e.en || rx.id))}</b>`;
+      if (e.short && e.short !== e.en) html += ` <span class="dim2">${esc(e.short)}</span>`;
+      html += `<div class="eqline">${equationHtml(rx)}</div>`;
+      if (state.mode === 'trace' && state.trace.result) {
+        const first = state.trace.result.rxStep.get(rx.id);
+        if (first != null) html += `<div class="dim2">${esc(t('firstAt', { n: first }))}</div>`;
+      }
+      return html;
+    }
+    const uid = hit.getAttribute('data-met');
+    const bigg = hit.getAttribute('data-bigg');
+    const info = metInfo(uid);
+    let html = `<b>${esc(state.lang === 'zh' ? (info.zh || info.en) : info.en)}</b>`;
+    if (info.label) html += ` <span class="dim2">${esc(info.label)}</span>`;
+    const facts = [];
+    if (info.formula) facts.push(`<span class="fmlinline">${esc(subFormula(info.formula))}</span>`);
+    if (bigg && splitId(bigg).comp) facts.push(esc(t('comp_' + splitId(bigg).comp)));
+    if (facts.length) html += `<div>${facts.join(' · ')}</div>`;
+    if (bigg && state.mode === 'trace' && state.trace.result) {
+      const atoms = labeledAt(state.trace.result, bigg, state.trace.step);
+      if (atoms.length) html += `<div>${atomList(bigg, atoms)}</div>`;
+    }
+    return html;
+  }
+  svg.addEventListener('pointermove', (ev) => {
+    if (ev.pointerType === 'touch' || (drag && drag.moved)) { hideTip(); return; }
+    const hit = ev.target.closest ? ev.target.closest('[data-rxn], [data-met]') : null;
+    if (!hit) { hideTip(); return; }
+    const key = (hit.getAttribute('data-rxn') || hit.getAttribute('data-bigg') || hit.getAttribute('data-met')) + '|' + state.trace.step + '|' + state.lang;
+    if (key !== tipKey) {
+      tipKey = key;
+      tip.innerHTML = tipHtml(hit);
+    }
+    tip.hidden = !tip.innerHTML;
+    const box = $('#stage').getBoundingClientRect();
+    const x = ev.clientX - box.left + 16;
+    const y = ev.clientY - box.top + 18;
+    tip.style.left = Math.min(x, box.width - tip.offsetWidth - 8) + 'px';
+    tip.style.top = (y + tip.offsetHeight > box.height - 8 ? y - tip.offsetHeight - 30 : y) + 'px';
+  });
+  svg.addEventListener('pointerleave', hideTip);
+  svg.addEventListener('pointerdown', hideTip);
+  svg.addEventListener('wheel', hideTip, { passive: true });
+
   // ------------------------------------------------------------------ state -> classes
   const currentCase = () => D.cases.find((c) => c.id === state.caseId && c.status === 'ready') || null;
   const rxVisible = (rx) => {
@@ -1327,6 +1403,34 @@
     return `${left} ${rx.rev ? '⇌' : '→'} ${right}`;
   }
 
+  // The equation written with molecular formulas, and whether the elements balance.
+  function formulaHtml(rx) {
+    const side = (sign) => rx.mets.filter((m) => Math.sign(m.c) === sign).map((m) => {
+      const n = Math.abs(m.c);
+      const uid = splitId(m.b).uid;
+      const f = metInfo(uid).formula;
+      // A bare "H" reads like a hydrogen atom; the model species is the proton.
+      const shown = uid === 'h' ? 'H⁺' : (f ? subFormula(f) : '?');
+      return (n === 1 ? '' : n + ' ') + esc(shown);
+    }).join(' + ');
+    const left = side(rx.ann.flip ? 1 : -1);
+    const right = side(rx.ann.flip ? -1 : 1);
+    const total = {};
+    let unknown = false;
+    rx.mets.forEach((m) => {
+      const f = metInfo(splitId(m.b).uid).formula;
+      if (!f || /R|X/.test(f)) { unknown = true; return; }
+      const counts = parseFormula(f);
+      Object.keys(counts).forEach((el) => { total[el] = (total[el] || 0) + m.c * counts[el]; });
+    });
+    const off = Object.keys(total).filter((el) => Math.abs(total[el]) > 1e-6).map((el) => el + (total[el] > 0 ? '+' : '') + total[el]);
+    let note;
+    if (unknown) note = `<span class="sub">${esc(t('balanceUnknown'))}</span>`;
+    else if (off.length) note = `<span class="bad">${esc(t('unbalanced', { d: off.join(', ') }))}</span>`;
+    else note = `<span class="ok">✓ ${esc(t('balanced'))}</span>`;
+    return `<div class="eq fml">${left} ${rx.rev ? '⇌' : '→'} ${right}</div><p class="balance">${note}</p>`;
+  }
+
   function rxButton(rx) {
     const e = rx.ann.enzyme || {};
     return `<button type="button" class="link" data-sel-rxn="${esc(rx.id)}">${esc(e.short || e.en || rx.id)}</button>`;
@@ -1503,6 +1607,7 @@
     if (ann.todo || (!ann.kind && !(ann.ref && ann.ref.length))) html += `<span class="tag todo">${esc(t('incomplete'))}</span>`;
     html += '</p>';
     html += `<h3>${esc(t('equation'))}</h3><div class="eq">${equationHtml(rx)}</div>`;
+    if (ann.kind !== 'exchange') html += formulaHtml(rx);
     if (ann.note) html += `<p>${esc(T(ann.note))}</p>`;
     if (ann.kind !== 'exchange') html += atomMapSection(rx);
     if (!ann.kind || ann.kind === 'lumped') {
@@ -1550,7 +1655,7 @@
     pws.forEach((p) => { html += `<span class="tag" style="border-color:${esc(p.color)}">${esc(T(p))}</span>`; });
     comps.forEach((c) => { html += `<span class="tag">${esc(t('comp_' + c))}</span>`; });
     html += '</p>';
-    if (info.formula) html += `<p class="sub">${esc(t('formula'))}: ${esc(info.formula)}</p>`;
+    if (info.formula) html += `<p class="sub">${esc(t('formula'))}: <span class="fmlinline">${esc(subFormula(info.formula))}</span></p>`;
     html += traceSection(uid);
     if (info.currency && rxs.length > 8) {
       html += `<p class="sub">${rxs.length} ${esc(t('reactions'))}</p>`;
@@ -1802,6 +1907,7 @@
   });
   $('#toggle-cofactors').addEventListener('change', (ev) => { state.cofactors = ev.target.checked; update(); });
   $('#toggle-regulation').addEventListener('change', (ev) => { state.regulation = ev.target.checked; update(); });
+  $('#toggle-formula').addEventListener('change', (ev) => { state.formula = ev.target.checked; update(); });
   $('#search').addEventListener('input', (ev) => {
     state.query = ev.target.value.trim().toLowerCase();
     if (state.query && state.mode !== 'atlas') { state.mode = 'atlas'; state.pathway = null; }
@@ -1828,6 +1934,7 @@
 
   // ------------------------------------------------------------------ start
   readHash();
+  $('#toggle-formula').checked = state.formula;
   if (state.trace.label) {
     state.trace.result = propagate(state.trace.label, state.trace.off);
     state.trace.step = Math.min(state.trace.step, state.trace.result.steps);

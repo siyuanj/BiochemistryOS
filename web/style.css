@@ -131,6 +131,8 @@ main { flex: 1 1 auto; display: flex; min-height: 0; }
 .badge.block { fill: var(--bad); }
 .focus-ring { fill: none; stroke: var(--accent); stroke-width: 5; opacity: 0.9; pointer-events: none; }
 
+.node text .fml { font-size: 0.78em; font-weight: 500; fill: var(--ink-soft); }
+
 /* isotope tracing */
 .rxn.t-on path.seg { stroke-width: calc(var(--sw) * 1.45); }
 .rxn.t-now path.seg:not(.cof) { stroke-dasharray: calc(var(--sw) * 2.4) calc(var(--sw) * 1.2); animation: trace-march 0.8s linear infinite; }
@@ -283,3 +285,20 @@ main { flex: 1 1 auto; display: flex; min-height: 0; }
   #stepper input[type=range] { width: 120px; }
   #stepper .tcount { min-width: 0; }
 }
+
+/* ---------- formulas and tooltip ---------- */
+.fmlinline { font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+#panel .eq.fml { margin-top: 6px; color: var(--ink-soft); white-space: normal; line-height: 1.6; }
+#panel .balance { font-size: 12px; margin: 4px 0 0; }
+#panel .balance .ok { color: var(--good); }
+#panel .balance .bad { color: var(--bad); }
+#tip {
+  position: absolute; z-index: 5; pointer-events: none; max-width: 340px;
+  background: rgba(29, 36, 48, 0.94); color: #fff; border-radius: 8px; padding: 7px 10px;
+  font-size: 12.5px; line-height: 1.45; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+#tip[hidden] { display: none; }
+#tip .dim2 { color: #c9cfd8; }
+#tip .eqline { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; margin-top: 3px; color: #e6e9ee; }
+#tip .ta.C { color: #ff8fb4; }
+#tip .ta.N { color: #8fb8ff; }
