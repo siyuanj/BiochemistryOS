@@ -23,6 +23,10 @@
 - **全图**：整张网络，可搜索、按通路筛选，点代谢物或酶看详情。
 - **检验**：选一个病例或药物，看网络里哪些反应加快、减慢或受阻。
 
+## 在线版
+
+<https://siyuanj.github.io/biochem-metabolic-network/>（单文件版：[metabolic-network.html](https://siyuanj.github.io/biochem-metabolic-network/metabolic-network.html)）。每次推送到 `main`，`.github/workflows/pages.yml` 先跑与提交前相同的完整性校验，通过后自动发布。仓库本身保持私有，只发布网页文件。
+
 ## 怎样运行
 
 只需要 Python 3.9 以上，不用安装任何包。

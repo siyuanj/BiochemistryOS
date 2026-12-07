@@ -1,0 +1,49 @@
+name: pages
+
+# Publish the web app to GitHub Pages on every push to main.
+# The repository stays private; only the built site (web/ plus the
+# single-file page) is published.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Same gate as for commits: nothing incomplete or unbalanced is published.
+      - name: Validate and build
+        run: python3 tools/build.py --require-complete all --single --quiet
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp web/index.html web/app.js web/style.css web/data.js _site/
+          cp dist/metabolic-network.html _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
