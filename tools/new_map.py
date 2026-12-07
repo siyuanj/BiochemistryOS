@@ -39,8 +39,10 @@ Layouts:
             or  "end_at": "bigg_id" (finish at a metabolite already on this map);
             "direction": right | left | up | down;  "step": distance between metabolites (420)
     cycle   reactions in order around a circle; the last one returns to the first metabolite.
-            "center": [x, y];  "radius";  "start_angle" in degrees (0 = east, 90 = south);
-            "clockwise": true | false
+            "center": [x, y]  or  "start_at": "bigg_id" (the first metabolite is a node already
+            on this map; the circle is placed so that this node sits at start_angle);
+            "radius";  "start_angle" in degrees (0 = east, 90 = south);  "clockwise": true | false.
+            Two reactions make a substrate cycle (A -> B -> A) drawn as two arcs; give both in "main".
 
 Each reaction has one main reactant and one main product (the backbone of the
 path). They are inferred from the metabolites that neighbouring reactions
@@ -59,7 +61,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from import_escher import DATA, ROOT, load, register, universal_id  # noqa: E402
+from import_escher import COMPARTMENT, DATA, ROOT, load, register, universal_id  # noqa: E402
 from models import model_path  # noqa: E402
 
 CURRENCY = {
@@ -71,6 +73,12 @@ DIRECTIONS = {'right': (1.0, 0.0), 'left': (-1.0, 0.0), 'down': (0.0, 1.0), 'up'
 STEP = 420.0          # distance between consecutive main metabolites
 MARKER_GAP = 20.0     # distance from the midmarker to each multimarker
 CARBON = re.compile(r'C(?![a-z])(\d*)')
+
+
+def compartment(bigg_id):
+    """Compartment suffix of a BiGG id: 'g6p_c' -> 'c'; empty when there is none."""
+    match = COMPARTMENT.match(bigg_id)
+    return match.group(2) if match else ''
 
 
 def fail(message):
@@ -160,13 +168,22 @@ class Builder:
 
         # Side branches: metabolites on the reactant side fan out behind the first
         # multimarker, those on the product side fan out ahead of the second one.
+        # In a transport reaction (main metabolites in different compartments) a
+        # side metabolite goes to the end that lies in its own compartment, so the
+        # counter-ion of an antiporter is drawn on the correct side of the membrane.
         sign_in = 1 if coefficients[main_from] > 0 else -1
+        comp_from, comp_to = compartment(main_from), compartment(main_to)
+
+        def at_start(m, c):
+            if comp_from != comp_to and compartment(m) in (comp_from, comp_to):
+                return compartment(m) == comp_from
+            return (c > 0) == (sign_in > 0)
+
         for marker, point, tangent, normal, incoming in (
             (mm1, frame['mm1'], frame['t1'], frame['n1'], True),
             (mm2, frame['mm2'], frame['t2'], frame['n2'], False),
         ):
-            wanted = sign_in if incoming else -sign_in
-            side = [m for m, c in coefficients.items() if m not in main and (c > 0) == (wanted > 0)]
+            side = [m for m, c in coefficients.items() if m not in main and at_start(m, c) == incoming]
             small = sorted(m for m in side if self.is_currency(m))
             large = sorted(m for m in side if not self.is_currency(m))
             back = (-tangent[0], -tangent[1]) if incoming else tangent
@@ -331,17 +348,30 @@ def build_map(spec, builder):
         count = len(rids)
 
         if layout == 'cycle':
-            if count < 3:
-                fail(f'{where}: a cycle needs at least 3 reactions')
+            if count < 2:
+                fail(f'{where}: a cycle needs at least 2 reactions')
+            start_at = path.get('start_at')
+            if start_at and start_at not in builder.by_bigg:
+                fail(f'{where}: "{start_at}" is not on the map yet; an anchor must be drawn by an earlier path')
             mains = infer_mains(rids, builder, explicit, True, None, None)
+            if start_at and mains[0][0] != start_at:
+                fail(f'{where}: start_at is "{start_at}" but the first reaction starts from "{mains[0][0]}"')
             turn = 1 if path.get('clockwise', True) else -1
-            center = path.get('center', [0, 0])
             radius = float(path.get('radius', STEP / (2 * math.sin(math.pi / count))))
             start = math.radians(path.get('start_angle', 180))
+            if start_at:
+                # Place the circle so that the existing node lies on it at start_angle.
+                anchor = builder.nodes[builder.by_bigg[start_at]]
+                center = [anchor['x'] - radius * math.cos(start), anchor['y'] - radius * math.sin(start)]
+            else:
+                center = path.get('center', [0, 0])
             angles = [start + turn * 2 * math.pi * i / count for i in range(count + 1)]
             frames = cycle_frames(center, radius, angles, turn)
             node_ids = []
             for i in range(count):
+                if i == 0 and start_at:
+                    node_ids.append(builder.by_bigg[start_at])
+                    continue
                 x = center[0] + radius * math.cos(angles[i])
                 y = center[1] + radius * math.sin(angles[i])
                 node_ids.append(builder.add_metabolite(mains[i][0], x, y, True, (math.cos(angles[i]), math.sin(angles[i]))))

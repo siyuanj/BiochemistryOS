@@ -103,7 +103,10 @@ def register(raw, module, model_mets=None, pathway='', stage=None, dx=None, dy=N
             'ref': [],
         }
         new_rx += 1
-    dump(rx_path, dict(sorted(rx_file.items())))
+    # Rewrite only when something was added, and keep the order the authors chose;
+    # a brand-new file is sorted, later stubs go at the end.
+    if new_rx:
+        dump(rx_path, rx_file if rx_path.exists() else dict(sorted(rx_file.items())))
 
     met_path = DATA / 'metabolites.json'
     mets = load(met_path, {})
@@ -123,7 +126,8 @@ def register(raw, module, model_mets=None, pathway='', stage=None, dx=None, dy=N
                 'formula': from_model.get('formula', ''),
             }
             new_met += 1
-    dump(met_path, dict(sorted(mets.items())))
+    if new_met:
+        dump(met_path, dict(sorted(mets.items())))
 
     print(f'module {module}: {len(body["reactions"])} reactions on the map')
     print(f'  new reaction stubs: {new_rx} -> {rx_path.relative_to(ROOT)}')

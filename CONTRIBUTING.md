@@ -48,7 +48,7 @@ python3 tools/serve.py
 
 - `model`：反应的化学计量、名称、分子式从这个模型里取。`recon1` 是人的模型，首次使用会自动下载。植物（叶绿体）用 `iRC1080`，乙醛酸循环用 `e_coli_core`。
 - `reactions` 里写 BiGG 反应编号，按通路顺序排。编号可以在 <http://bigg.ucsd.edu> 搜，任务清单里已经列出核对过的编号。
-- `layout`：`line` 是直线（`start`、`start_at` 或 `end_at` 三选一定位置，`direction` 取 right / left / up / down）；`cycle` 是环（给 `center`、`radius`，至少 3 条反应）。拐弯就写两条 `line`，第二条用 `start_at` 接在第一条的末端代谢物上。
+- `layout`：`line` 是直线（`start`、`start_at` 或 `end_at` 三选一定位置，`direction` 取 right / left / up / down）；`cycle` 是环（给 `center` 或 `start_at`、`radius`；至少 2 条反应，2 条就是 A → B → A 的底物循环，例子见 [data/specs/gluconeogenesis.json](data/specs/gluconeogenesis.json) 里的 PFK-2/FBPase-2）。拐弯就写两条 `line`，第二条用 `start_at` 接在第一条的末端代谢物上。
 - `main`：脚本会自动判断每个反应的主反应物和主产物。判断不了时它会报错并告诉你要补哪一个反应，按提示补 `"反应编号": ["主反应物", "主产物"]`。
 - 模型里没有的反应（例如模型把多步合并成一步，而教材分开讲），在 spec 的 `reactions` 和 `metabolites` 里自己定义，写法见 [tools/new_map.py](tools/new_map.py) 开头的说明，照已完成的模块抄：[data/specs/oxphos.json](data/specs/oxphos.json)（呼吸链）、[data/specs/beta_oxidation.json](data/specs/beta_oxidation.json)（β-氧化）、[data/specs/glycogen.json](data/specs/glycogen.json)（糖原）。自己定义的反应同样要过配平检查。
 - `dx`、`dy`：模块在大图上的位置，用任务清单分配的值。模块内坐标保持在 x 0–2100、y 0–2400 之内。
