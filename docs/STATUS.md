@@ -27,7 +27,7 @@
 - EC：`tools/check_ec.py nucleotide` 全部编号在 ExPASy 存在，名称逐行对过；`PURSYN` 为 lumped，无 EC。
 - 出处（`tools/textbook_grep.py` 原文核对）：所引的 14 张图（22-34 至 22-42、22-44、22-46、22-47、22-52、22-53）图题与所引内容一致；dGTP 促进 ADP 还原 p. 919；FdUMP 为机制型失活剂、甲氨蝶呤抑制 DHFR p. 923；dTMP 合成 Fig. 22-46、22-47（p. 920）。
 - 浏览器（内置浏览器，1500×900，本机 8765 端口已有的 `tools/serve.py`）：生长第 11 步嘌呤行、嘧啶行、dTMP 列与叶酸行；`PURSYN`、`DHORD9`、`TMDS`、`NIT`、`GNGREV` 详情面板；全图。
-- 提交与推送：本节写完时尚未提交，结果记在下一节。
+- 提交 `19e3114`（生成器分侧规则及 3 张已有地图）、`b42a816`（模块，Closes #8）、`e0fded9`（文档），已推送；issue #8 状态 CLOSED。CI：check 运行 47749669959 success，pages 运行 47749669957 success；线上 data.js 显示 10 个模块、141 个反应，含 `PURSYN`（23:30 EST 用 curl 核对）。
 
 ### 3. 卡在哪
 - 另一位组员的 GitHub 账号还没有；`quanshengjie604-beep` 的邀请仍需对方接受（同前）。
