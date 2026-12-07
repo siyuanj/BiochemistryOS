@@ -7,24 +7,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header id="topbar">
-  <div id="title" class="brand"></div>
-  <nav id="modes" aria-label="Modes">
-    <button type="button" data-mode="build"></button>
-    <button type="button" data-mode="atlas"></button>
-    <button type="button" data-mode="case"></button>
-    <button type="button" data-mode="trace"></button>
-  </nav>
-  <div class="tools">
-    <input id="search" type="search" autocomplete="off" spellcheck="false">
-    <label class="toggle"><input type="checkbox" id="toggle-cofactors" checked><span data-i18n="cofactors"></span></label>
-    <label class="toggle"><input type="checkbox" id="toggle-regulation" checked><span data-i18n="regulation"></span></label>
-    <label class="toggle"><input type="checkbox" id="toggle-formula"><span data-i18n="formulas"></span></label>
-    <button type="button" id="fit" class="ghost" data-i18n="fit"></button>
-    <button type="button" id="lang" class="ghost"></button>
-  </div>
-</header>
-<main>
+<!-- BioChem OS shell: the map is the desktop, apps open as windows over it, one taskbar at the bottom. -->
+<main id="desk">
   <section id="stage">
     <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
       <g id="viewport">
@@ -40,8 +24,39 @@
     <div id="legend"></div>
     <div id="stepper" hidden></div>
   </section>
-  <aside id="panel"></aside>
+  <!-- One window per app; app.js builds them. -->
+  <div id="windows"></div>
 </main>
+<footer id="taskbar">
+  <div class="tb-left">
+    <button type="button" id="start-btn" class="tb-start" aria-haspopup="true" aria-expanded="false"><span class="logo-mark" aria-hidden="true"></span><b id="os-name"></b></button>
+    <button type="button" id="spot-open" class="tb-search"><span class="glass" aria-hidden="true"></span><span data-i18n="searchShort"></span><kbd>⌘K</kbd></button>
+  </div>
+  <nav id="apps" class="tb-apps" aria-label="Apps"></nav>
+  <div class="tb-tray">
+    <button type="button" id="tray-view-btn" class="tb-item" aria-haspopup="true" aria-expanded="false"><span class="sliders" aria-hidden="true"></span><span data-i18n="menuView"></span></button>
+    <button type="button" id="fit" class="tb-item tb-zoom"><span id="st-zoom"></span></button>
+    <button type="button" id="lang" class="tb-item"></button>
+    <span id="clock" class="tb-clock"></span>
+  </div>
+</footer>
+<div id="start-menu" class="popup" hidden></div>
+<div id="tray-view" class="popup" hidden>
+  <label class="toggle"><input type="checkbox" id="toggle-cofactors" checked><span data-i18n="cofactors"></span></label>
+  <label class="toggle"><input type="checkbox" id="toggle-regulation" checked><span data-i18n="regulation"></span></label>
+  <label class="toggle"><input type="checkbox" id="toggle-formula"><span data-i18n="formulas"></span></label>
+  <hr>
+  <button type="button" class="mi" data-sys="fit"><span data-i18n="fit"></span><kbd>0</kbd></button>
+  <button type="button" class="mi" data-sys="tidy"><span data-i18n="tidy"></span></button>
+</div>
+<div id="spotlight" hidden>
+  <div class="spot-box" role="dialog" aria-modal="true">
+    <div class="spot-field"><span class="glass" aria-hidden="true"></span><input id="search" type="search" autocomplete="off" spellcheck="false"></div>
+    <ul id="spot-results" role="listbox"></ul>
+    <div id="spot-foot" class="spot-foot"></div>
+  </div>
+</div>
+<div id="boot" hidden></div>
 <script src="data.js"></script>
 <script src="vendor/smiles-drawer.min.js"></script>
 <script src="app.js"></script>

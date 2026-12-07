@@ -80,7 +80,7 @@
       primary: '主要代谢物', secondary: '辅因子', key: '★ 关键酶', activates: '激活', inhibits: '抑制',
       results: '搜索结果', noResults: '没有匹配项。', introHint: '从一张白纸开始。点“下一步”，或按键盘 → 键。',
       act_prologue: '序', act_catabolism: '第一幕 取能', act_anabolism: '第二幕 建造', act_integration: '第三幕 协调',
-      source: '底图来源', generated: '数据生成于', clickHint: '点击代谢物或酶查看详情，与它相连的部分保持高亮；拖动平移，滚轮或双击缩放；/ 搜索，Esc 取消选择。',
+      source: '底图来源', generated: '数据生成于', clickHint: '点击代谢物或酶查看详情，与它相连的部分保持高亮；拖动平移，滚轮或双击缩放；⌘K 或 / 搜索，Esc 取消选择。',
       mode_allosteric: '变构', mode_covalent: '共价修饰', mode_hormonal: '激素', mode_transcriptional: '转录',
       mode_product: '产物抑制', mode_substrate: '底物', mode_sequestration: '隔离',
       comp_c: '胞质', comp_m: '线粒体', comp_e: '胞外', comp_x: '过氧化物酶体', comp_r: '内质网', comp_n: '细胞核', comp_g: '高尔基体', comp_l: '溶酶体',
@@ -121,6 +121,25 @@
       tissuesH: '组织切换', tissue: '组织', wholeBody: '不分组织', tissueOn: '主要工作', tissueOff: '缺少或很少',
       inTissues: '在各组织', tissueClear: '回到不分组织', more: '另 {n} 个',
       extrasH: '独立页面（组员作品）', extrasHint: '每个页面由组员独立完成，在新标签页打开。', by: '作者',
+      osName: '生化 OS', menuView: '显示', searchShort: '搜索',
+      spotHint: '搜索代谢物、酶、案例、示踪实验、能量账，或打开应用…', spotFoot: '↑ ↓ 选择 · 回车打开 · Esc 关闭', spotNone: '没有匹配项。',
+      kind_app: '应用', kind_met: '代谢物', kind_rxn: '酶 / 反应', kind_case: '案例', kind_preset: '示踪实验',
+      kind_ledger: '能量账', kind_tissue: '组织', kind_setting: '设置',
+      app_library: '资料', app_inspect: '详情',
+      app_overview: '概览', app_ledgers: '能量账', app_tissues: '组织', app_roots: '词根', app_coverage: '课件覆盖', app_extras: '独立页面', app_about: '关于本机',
+      desc_build: '从一张白纸开始，{n} 步长出整张网络', desc_atlas: '整张网络，按能量账、组织、词根来看',
+      desc_case: '用病例和药物检验这张网络', desc_trace: '给一个原子打上标记，看它走到哪里', desc_library: '课件覆盖、组员的独立页面、本机信息',
+      lensH: '换个角度看全图', lens_ledgers: '每条路线的总反应式和 ATP 账，由网络算出', lens_tissues: '肝、肌肉、脑等组织各自开着哪些通路',
+      lens_roots: '按词根词缀找出名字里含它的酶和代谢物',
+      win_min: '最小化', win_max: '最大化 / 还原', win_close: '关闭',
+      startMenu: '开始', sm_apps: '应用', sm_system: '系统', tidy: '重排窗口', reboot: '重新开机', zoomTitle: '缩放 {n}%，点击适应窗口',
+      st_modules: '{n} 个模块运行中', st_rx: '{n} 个反应', st_met: '{n} 个代谢物',
+      set_lang: '切换到 English', set_cof: '显示 / 隐藏辅因子', set_reg: '显示 / 隐藏调控', set_fml: '显示 / 隐藏分子式',
+      set_fit: '适应窗口', set_tidy: '重排窗口',
+      boot: '加载模块', aboutH: '关于本机', aboutProcs: '已加载的模块',
+      about_modules: '模块', about_stages: '生长步骤', about_struct: '结构式', about_cases: '检验案例', about_trace: '原子映射',
+      about_presets: '教材标记实验', about_ledgers: '能量账', about_tissues: '组织', about_roots: '词素', about_cov: '课件关键词',
+      about_paths: '课件通路清单', about_extras: '独立页面',
     },
     en: {
       build: 'Grow', atlas: 'Atlas', case: 'Stress-test',
@@ -142,7 +161,7 @@
       primary: 'main metabolite', secondary: 'cofactor', key: '★ key enzyme', activates: 'activates', inhibits: 'inhibits',
       results: 'Search results', noResults: 'No matches.', introHint: 'Start from a blank page. Click “Next” or press the → key.',
       act_prologue: 'Prologue', act_catabolism: 'Act 1 · Fuel', act_anabolism: 'Act 2 · Build', act_integration: 'Act 3 · Coordinate',
-      source: 'Base map', generated: 'Data built', clickHint: 'Click a metabolite or enzyme for details; what it connects to stays highlighted. Drag to pan, scroll or double-click to zoom; / to search, Esc to deselect.',
+      source: 'Base map', generated: 'Data built', clickHint: 'Click a metabolite or enzyme for details; what it connects to stays highlighted. Drag to pan, scroll or double-click to zoom; ⌘K or / to search, Esc to deselect.',
       mode_allosteric: 'allosteric', mode_covalent: 'covalent modification', mode_hormonal: 'hormonal', mode_transcriptional: 'transcriptional',
       mode_product: 'product inhibition', mode_substrate: 'substrate', mode_sequestration: 'sequestration',
       comp_c: 'cytosol', comp_m: 'mitochondrion', comp_e: 'extracellular', comp_x: 'peroxisome', comp_r: 'ER', comp_n: 'nucleus', comp_g: 'Golgi', comp_l: 'lysosome',
@@ -183,6 +202,25 @@
       tissuesH: 'Tissue switch', tissue: 'Tissue', wholeBody: 'Any tissue', tissueOn: 'Main jobs', tissueOff: 'Lacks or has little',
       inTissues: 'In tissues', tissueClear: 'Back to any tissue', more: '{n} more',
       extrasH: 'Standalone pages (by group members)', extrasHint: 'Each page was made on its own by a group member; it opens in a new tab.', by: 'by',
+      osName: 'BioChem OS', menuView: 'Display', searchShort: 'Search',
+      spotHint: 'Search metabolites, enzymes, cases, tracer experiments, ledgers, or open an app…', spotFoot: '↑ ↓ to choose · Enter to open · Esc to close', spotNone: 'No match.',
+      kind_app: 'App', kind_met: 'Metabolite', kind_rxn: 'Enzyme', kind_case: 'Case', kind_preset: 'Tracer',
+      kind_ledger: 'Ledger', kind_tissue: 'Tissue', kind_setting: 'Setting',
+      app_library: 'Library', app_inspect: 'Details',
+      app_overview: 'Overview', app_ledgers: 'Energy', app_tissues: 'Tissues', app_roots: 'Word roots', app_coverage: 'Coverage', app_extras: 'Pages', app_about: 'About',
+      desc_build: 'Start from a blank page and grow the network in {n} steps', desc_atlas: 'The whole network, by energy ledger, tissue or word root',
+      desc_case: 'Stress-test the network with cases and drugs', desc_trace: 'Label one atom and follow where it goes', desc_library: 'Course coverage, pages by group members, about this system',
+      lensH: 'Other ways to look at the map', lens_ledgers: 'Net equation and ATP account of each route, summed from the network', lens_tissues: 'Which pathways liver, muscle, brain and other tissues run',
+      lens_roots: 'Find the enzymes and metabolites whose names share a root or affix',
+      win_min: 'Minimize', win_max: 'Maximize / restore', win_close: 'Close',
+      startMenu: 'Start', sm_apps: 'Apps', sm_system: 'System', tidy: 'Tidy windows', reboot: 'Restart', zoomTitle: 'Zoom {n}%; click to fit',
+      st_modules: '{n} modules running', st_rx: '{n} reactions', st_met: '{n} metabolites',
+      set_lang: '切换到中文', set_cof: 'Show / hide cofactors', set_reg: 'Show / hide regulation', set_fml: 'Show / hide formulas',
+      set_fit: 'Fit to window', set_tidy: 'Tidy windows',
+      boot: 'Loading module', aboutH: 'About this system', aboutProcs: 'Loaded modules',
+      about_modules: 'Modules', about_stages: 'Growth steps', about_struct: 'Structures', about_cases: 'Cases', about_trace: 'Atom maps',
+      about_presets: 'Textbook tracer experiments', about_ledgers: 'Energy ledgers', about_tissues: 'Tissues', about_roots: 'Morphemes',
+      about_cov: 'Course keywords', about_paths: 'Course pathway list', about_extras: 'Standalone pages',
     },
   };
 
@@ -193,7 +231,30 @@
     lang: stored || D.meta.defaultLang || 'zh',
     sel: null, pathway: null, cofactors: true, regulation: true, formula: false, query: '', root: null, ledger: null, tissue: null,
     trace: { preset: null, label: null, off: [], step: 0, result: null, back: false },
+    atlasTab: 'overview', libTab: 'coverage',
   };
+  // The four scene apps are the modes: the one in front decides what the map shows.
+  const SCENES = ['build', 'atlas', 'case', 'trace'];
+  // Every app has one window. The library and the inspector float beside the scene app in front.
+  const APPS = SCENES.concat(['library', 'inspect']);
+  const ATLAS_TABS = ['overview', 'ledgers', 'tissues', 'roots'];
+  const LIB_TABS = ['coverage', 'extras', 'about'];
+  // One record per window: open (the app is running), min (kept in the taskbar only), max, z (stacking
+  // order), g (where it is drawn now) and x, y, w, h (the place the user gave it; null = the default
+  // place for this screen). User-given places are remembered per browser.
+  const wins = {};
+  (() => {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('mn-wins') || '{}') || {}; } catch (e) { saved = {}; }
+    APPS.forEach((id) => {
+      const g = saved[id] || {};
+      const ok = ['x', 'y', 'w', 'h'].every((k) => Number.isFinite(g[k]));
+      wins[id] = {
+        open: false, min: false, max: false, z: 0, el: null, g: null, html: null,
+        x: ok ? g.x : null, y: ok ? g.y : null, w: ok ? g.w : null, h: ok ? g.h : null,
+      };
+    });
+  })();
   const t = (key, vars) => {
     let s = (UI[state.lang] && UI[state.lang][key]) || UI.en[key] || key;
     if (vars) for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
@@ -219,7 +280,7 @@
 
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
-    if (['build', 'atlas', 'case', 'trace'].includes(p.get('mode'))) state.mode = p.get('mode');
+    if (SCENES.includes(p.get('mode'))) state.mode = p.get('mode');
     const s = parseInt(p.get('stage'), 10);
     if (Number.isInteger(s) && s >= 0 && s < D.stages.length) state.stage = s;
     if (p.get('case') && D.cases.some((c) => c.id === p.get('case'))) state.caseId = p.get('case');
@@ -228,6 +289,13 @@
     if (p.get('root') && D.roots && D.roots.morphemes[p.get('root')]) state.root = p.get('root');
     if (state.mode === 'atlas' && !state.root && ledgerById.has(p.get('ledger'))) state.ledger = p.get('ledger');
     if (state.mode === 'atlas' && !state.root && !state.ledger && tissueById.has(p.get('tissue'))) state.tissue = p.get('tissue');
+    if (state.mode === 'atlas') {
+      if (ATLAS_TABS.includes(p.get('tab'))) state.atlasTab = p.get('tab');
+      else if (state.root) state.atlasTab = 'roots';
+      else if (state.ledger) state.atlasTab = 'ledgers';
+      else if (state.tissue) state.atlasTab = 'tissues';
+    }
+    if (LIB_TABS.includes(p.get('lib'))) { state.libTab = p.get('lib'); wins.library.open = true; }
     const sel = p.get('sel') || '';
     if (sel.startsWith('r.') && model.rxById.has(sel.slice(2))) state.sel = { type: 'rxn', id: sel.slice(2) };
     if (sel.startsWith('m.') && model.nodesByMet.has(sel.slice(2))) state.sel = { type: 'met', id: sel.slice(2) };
@@ -272,6 +340,8 @@
     if (state.root && state.mode === 'atlas') p.set('root', state.root);
     if (state.ledger && state.mode === 'atlas') p.set('ledger', state.ledger);
     if (state.tissue && state.mode === 'atlas') p.set('tissue', state.tissue);
+    if (state.mode === 'atlas' && state.atlasTab !== 'overview') p.set('tab', state.atlasTab);
+    if (wins.library.open && !wins.library.min) p.set('lib', state.libTab);
     if (state.sel) p.set('sel', (state.sel.type === 'rxn' ? 'r.' : 'm.') + state.sel.id);
     p.set('lang', state.lang);
     history.replaceState(null, '', '#' + p.toString());
@@ -1013,6 +1083,7 @@
     svg.classList.toggle('lod-far', k < FAR_ZOOM);
     // Panning keeps the zoom, so labels are re-placed only when the zoom has changed.
     if (sceneReady && Math.abs(k - placedK) > placedK * 0.02) placeLabels();
+    renderZoom();
   }
 
   function visibleBox() {
@@ -1023,13 +1094,34 @@
     return x1 === Infinity ? null : { x1, y1, x2, y2 };
   }
 
+  // The part of the map no window covers: a window on the left or the right side narrows it.
+  function freeArea() {
+    const rect = svg.getBoundingClientRect();
+    let left = 0;
+    let right = rect.width;
+    if (!narrow()) {
+      APPS.forEach((id) => {
+        const w = wins[id];
+        if (!w.g || !winShown(id) || w.max || w.g.w > rect.width * 0.6) return;
+        if (w.g.x + w.g.w / 2 > rect.width / 2) right = Math.min(right, w.g.x);
+        else left = Math.max(left, w.g.x + w.g.w);
+      });
+      left = Math.max(0, left);
+      right = Math.min(rect.width, right);
+      // Windows that leave almost nothing free are ignored: the map is then simply behind them.
+      if (right - left < 280) { left = 0; right = rect.width; }
+    }
+    return { left, right, width: rect.width, height: rect.height };
+  }
+
   function fitTo(box, animate) {
     if (!box) return;
     const rect = svg.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
-    // Insets are in screen pixels: room for labels, the stepper (top) and the legend (bottom).
-    const narrow = rect.width < 560;
-    const inset = { left: narrow ? 40 : 70, right: narrow ? 90 : 140, top: 96, bottom: 96 };
+    // Insets are in screen pixels: the windows at the sides, room for labels, the stepper (top) and the legend (bottom).
+    const free = freeArea();
+    const tight = free.right - free.left < 560;
+    const inset = { left: free.left + (tight ? 40 : 70), right: rect.width - free.right + (tight ? 90 : 140), top: 96, bottom: 96 };
     const bw = Math.max(box.x2 - box.x1, 200);
     const bh = Math.max(box.y2 - box.y1, 200);
     const availW = Math.max(rect.width - inset.left - inset.right, 80);
@@ -1067,22 +1159,24 @@
     else points = (model.nodesByMet.get(sel.id) || []).filter((n) => n.primary && !n.el.classList.contains('hidden'));
     if (!points.length) return;
     const rect = svg.getBoundingClientRect();
+    const free = freeArea();
     const margin = 90;
     const onScreen = (pt) => {
       const sx = pt.x * view.k + view.x;
       const sy = pt.y * view.k + view.y;
-      return sx > margin && sx < rect.width - margin && sy > margin && sy < rect.height - margin;
+      return sx > free.left + margin && sx < free.right - margin && sy > margin && sy < rect.height - margin;
     };
     const k = Math.max(view.k, READ_ZOOM);
     if (k === view.k && points.some(onScreen)) return;
     const pt = points.find(onScreen) || points[0];
-    moveView({ k, x: rect.width / 2 - pt.x * k, y: rect.height / 2 - pt.y * k }, true);
+    moveView({ k, x: (free.left + free.right) / 2 - pt.x * k, y: rect.height / 2 - pt.y * k }, true);
   }
 
   // Zoom around a screen point (defaults to the middle of the map).
   function zoomBy(factor, mx, my) {
     const rect = svg.getBoundingClientRect();
-    const cx = mx == null ? rect.width / 2 : mx;
+    const free = freeArea();
+    const cx = mx == null ? (free.left + free.right) / 2 : mx;
     const cy = my == null ? rect.height / 2 : my;
     const k = Math.min(4, Math.max(0.04, view.k * factor));
     moveView({ k, x: cx - (cx - view.x) * (k / view.k), y: cy - (cy - view.y) * (k / view.k) }, true);
@@ -1399,11 +1493,10 @@
       });
     }
 
-    renderModes();
+    renderShell();
     renderStepper();
     renderIntro();
     renderLegend();
-    renderPanel();
     writeHash();
     placeLabels();
 
@@ -1440,19 +1533,121 @@
   }
 
   // ------------------------------------------------------------------ chrome
-  function renderModes() {
-    const labels = { build: t('build'), atlas: t('atlas'), case: t('case'), trace: t('trace') };
-    document.querySelectorAll('#modes button').forEach((btn, i) => {
-      const mode = btn.getAttribute('data-mode');
-      btn.innerHTML = `<small>${i + 1}</small>${esc(labels[mode])}`;
-      btn.classList.toggle('on', mode === state.mode);
+  // App icons: 24x24 strokes drawn in white on a coloured tile.
+  const ICONS = {
+    build: '<path d="M12 21v-8"/><path d="M12 13c0-4.4 3-7 8-7 0 4.4-3 7-8 7z"/><path d="M12 15.5c0-3.4-2.4-5.5-7-5.5 0 3.4 2.4 5.5 7 5.5z"/>',
+    atlas: '<circle cx="6" cy="6.5" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="12.5" r="2.4"/><circle cx="6" cy="18.5" r="2.2"/>'
+      + '<circle cx="18" cy="18" r="2.2"/><path d="M7.7 8l2.5 2.8M16.4 7.6l-2.7 3.1M10.3 14.3l-2.6 2.5M13.8 14.2l2.5 2.3M8.3 6.3h7.4"/>',
+    case: '<path d="M9 3h6"/><path d="M10 3v6.2L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/>',
+    trace: '<circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7"/>'
+      + '<ellipse cx="12" cy="12" rx="9.5" ry="3.7" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" transform="rotate(-60 12 12)"/>',
+    library: '<path d="M3.5 5.5h5.8A2.7 2.7 0 0 1 12 8.2V19a2 2 0 0 0-2-2H3.5z"/><path d="M20.5 5.5h-5.8A2.7 2.7 0 0 0 12 8.2V19a2 2 0 0 1 2-2h6.5z"/>',
+    inspect: '<rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>',
+    ledgers: '<path d="M13.5 2.5 5 13.5h6.2L10 21.5l8.5-11h-6.2z"/>',
+    tissues: '<path d="M8 3l3.5 2v4L8 11 4.5 9V5z"/><path d="M15.5 8l3.5 2v4l-3.5 2-3.5-2v-4z"/><path d="M8 13l3.5 2v4L8 21l-3.5-2v-4z"/>',
+    roots: '<text x="12" y="16.2" text-anchor="middle">Aa</text>',
+    coverage: '<path d="M4 6.5l2 2 3.5-3.5"/><path d="M12.5 7h7.5"/><path d="M4 13.5l2 2 3.5-3.5"/><path d="M12.5 14h7.5"/><path d="M5 20h2"/><path d="M12.5 20h7.5"/>',
+    extras: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M7 16.5l3-3.2 2.2 2.2 4.3-4.5"/>',
+    about: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.7" fill="currentColor"/>',
+    met: '<circle cx="12" cy="12" r="6"/>',
+    rxn: '<path d="M4 12h14"/><path d="M14 7.5 18.5 12 14 16.5"/>',
+    setting: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5V6M12 18v2.5M3.5 12H6M18 12h2.5M6 6l1.8 1.8M16.2 16.2 18 18M6 18l1.8-1.8M16.2 7.8 18 6"/>',
+  };
+  const icon = (key) => `<span class="ic ${esc(key)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[key] || ''}</svg></span>`;
+  const appName = (id) => (SCENES.includes(id) ? t(id) : t('app_' + id));
+  // Tabs whose data file is missing are left out.
+  const tabOk = (key) => ({
+    ledgers: LEDGERS.length > 0, tissues: TISSUES.length > 0, roots: !!ROOTS, extras: (D.extras || []).length > 0,
+  })[key] !== false;
+  // Number keys that bring an app to the front.
+  const appKey = (id) => (SCENES.includes(id) ? SCENES.indexOf(id) + 1 : id === 'library' ? 5 : 0);
+
+  // The taskbar: one button per app, rebuilt only when the language changes. "run" marks a running app,
+  // "cur" the scene app the map is showing, "on" the window in front.
+  let chromeLang = null;
+  function renderTaskbar() {
+    const bar = $('#apps');
+    if (chromeLang !== state.lang) {
+      chromeLang = state.lang;
+      bar.innerHTML = APPS.map((id) => {
+        const key = appKey(id);
+        return (id === 'library' || id === 'inspect' ? `<span class="tb-sep" data-sep="${id}" aria-hidden="true"></span>` : '')
+          + `<button type="button" class="tb-app" data-task="${id}" title="${esc(appName(id))}${key ? ` (${key})` : ''}">`
+          + `${icon(id)}<span>${esc(appName(id))}</span></button>`;
+      }).join('');
+      renderChromeTexts();
+    }
+    const front = topWin();
+    APPS.forEach((id) => {
+      const btn = $(`[data-task="${id}"]`, bar);
+      const running = id === 'inspect' ? !!state.sel : wins[id].open;
+      btn.classList.toggle('run', running);
+      btn.classList.toggle('cur', running && state.mode === id);
+      btn.classList.toggle('on', id === front);
+      btn.setAttribute('aria-pressed', String(id === front));
     });
-    $('#title').textContent = T(D.meta.title);
+    // The inspector is in the taskbar only while something is selected.
+    $('[data-task="inspect"]', bar).hidden = !state.sel;
+    $('[data-sep="inspect"]', bar).hidden = !state.sel;
+  }
+  // Fixed labels of the shell, in the current language.
+  function renderChromeTexts() {
     document.title = T(D.meta.title);
     document.documentElement.lang = state.lang;
+    $('#os-name').textContent = t('osName');
+    $('#start-btn').title = t('startMenu');
     $('#lang').textContent = state.lang === 'zh' ? 'EN' : '中文';
-    $('#search').placeholder = t('search');
+    $('#search').placeholder = t('spotHint');
+    $('#spot-foot').textContent = t('spotFoot');
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('.wc').forEach((b) => {
+      const label = t('win_' + b.getAttribute('data-win'));
+      b.title = label;
+      b.setAttribute('aria-label', label);
+    });
+    renderClock();
+    renderZoom();
+  }
+  function renderClock() {
+    const now = new Date();
+    const loc = state.lang === 'zh' ? 'zh-CN' : 'en-US';
+    $('#clock').innerHTML = esc(now.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }))
+      + `<small>${esc(now.toLocaleDateString(loc, { month: 'short', day: 'numeric' }))}</small>`;
+  }
+  // Zoom in the tray is relative to the whole network fitting the map (= 100%).
+  let fullBox = null;
+  function renderZoom() {
+    const z = document.getElementById('st-zoom');
+    if (!z || !sceneReady || !model.nodes.length) return;
+    if (!fullBox) {
+      fullBox = { x1: Infinity, y1: Infinity, x2: -Infinity, y2: -Infinity };
+      model.nodes.forEach((n) => {
+        fullBox.x1 = Math.min(fullBox.x1, n.x); fullBox.y1 = Math.min(fullBox.y1, n.y);
+        fullBox.x2 = Math.max(fullBox.x2, n.x); fullBox.y2 = Math.max(fullBox.y2, n.y);
+      });
+    }
+    const rect = svg.getBoundingClientRect();
+    const k0 = Math.min(Math.max(rect.width - 210, 80) / Math.max(fullBox.x2 - fullBox.x1, 200),
+      Math.max(rect.height - 192, 80) / Math.max(fullBox.y2 - fullBox.y1, 200));
+    const n = Math.max(1, Math.round((view.k / k0) * 100));
+    z.textContent = n + '%';
+    z.parentNode.title = t('zoomTitle', { n });
+  }
+  // The start menu: every app with one line on what it is for, system actions, and what is loaded.
+  function renderStart() {
+    const st = D.build.stats;
+    $('#start-menu').innerHTML = '<div class="sm-head"><span class="logo-mark" aria-hidden="true"></span>'
+      + `<div><b>${esc(t('osName'))}</b><small>${esc(T(D.meta.title))}</small></div></div>`
+      + `<div class="sm-label">${esc(t('sm_apps'))}</div><div class="sm-apps">`
+      + APPS.filter((id) => id !== 'inspect').map((id) => `<button type="button" data-open="${id}">${icon(id)}`
+        + `<span><b>${esc(appName(id))}</b><small>${esc(t('desc_' + id, { n: D.stages.length - 1 }))}</small></span></button>`).join('')
+      + `</div><div class="sm-label">${esc(t('sm_system'))}</div><div class="sm-sys">`
+      + `<button type="button" data-sys="about">${esc(t('app_about'))}</button>`
+      + `<button type="button" data-sys="tidy">${esc(t('tidy'))}</button>`
+      + `<button type="button" data-sys="lang">${state.lang === 'zh' ? 'English' : '中文'}</button>`
+      + `<button type="button" data-sys="reboot">${esc(t('reboot'))}</button></div>`
+      + `<div class="sm-foot"><span class="led"></span><span>${esc(t('st_modules', { n: st.modules }))} · ${esc(t('st_rx', { n: st.reactions }))}`
+      + ` · ${esc(t('st_met', { n: st.metabolites }))}</span></div>`;
   }
 
   function renderStepper() {
@@ -1777,7 +1972,7 @@
     html += `<p><button type="button" class="tag" data-root-clear>${esc(t('rootClear'))}</button></p></div>`;
     return html;
   }
-  function rootsGlossary() {
+  function rootsGlossary(open) {
     if (!ROOTS) return '';
     const groups = { prefix: [], root: [], suffix: [] };
     Object.keys(ROOTS.morphemes).forEach((id) => {
@@ -1786,7 +1981,7 @@
       const n = rxs.length + mets.length;
       if (n && groups[m.t]) groups[m.t].push({ id, n });
     });
-    let html = `<details class="glossary"${state.root ? ' open' : ''}><summary>${esc(t('rootsTable'))}</summary>`
+    let html = `<details class="glossary"${open || state.root ? ' open' : ''}><summary>${esc(t('rootsTable'))}</summary>`
       + `<p class="sub">${esc(T(ROOTS.about))} ${esc(t('rootsHint'))}</p>`;
     ['prefix', 'root', 'suffix'].forEach((k) => {
       const list = groups[k].sort((a, b) => b.n - a.n || rootForm(a.id).localeCompare(rootForm(b.id)));
@@ -2259,31 +2454,28 @@
     return html;
   }
 
-  function panelAtlas() {
+  // Tabs inside a window (the atlas and the library).
+  function tabsHtml(app, tabs, cur) {
+    return '<div class="apptabs" role="tablist">' + tabs.filter(tabOk).map((key) => (
+      `<button type="button" role="tab" class="${key === cur ? 'on' : ''}" data-tab="${esc(app)}:${esc(key)}">${esc(t('app_' + key))}</button>`)).join('') + '</div>';
+  }
+  // "About this system": what the network holds, counted by tools/build.py.
+  function aboutHtml() {
     const st = D.build.stats;
-    let html = `<div class="eyebrow">${esc(t('atlas'))}</div><h2>${esc(t('overview'))}</h2>`;
-    html += `<p class="sub">${esc(t('clickHint'))}</p>`;
-    html += `<div class="stats"><div><b>${st.reactions}</b><span>${esc(t('reactions'))}</span></div>`
-      + `<div><b>${st.metabolites}</b><span>${esc(t('metabolites'))}</span></div>`
-      + `<div><b>${st.reactions_complete}/${st.reactions}</b><span>${esc(t('annotated'))}</span></div></div>`;
-    html += tissueSwitch();
-    if (state.root && ROOTS && ROOTS.morphemes[state.root]) html += rootCard(state.root);
-    else if (state.ledger && ledgerById.has(state.ledger)) html += ledgerCard(state.ledger);
-    else if (state.tissue && tissueById.has(state.tissue)) html += tissueCard(state.tissue);
-    else if (state.query) {
-      const rxHits = [];
-      model.rxById.forEach((list) => { if (!list[0].ann.hidden && rxMatches(list[0])) rxHits.push(list[0]); });
-      const metHits = Array.from(model.nodesByMet.keys()).filter((uid) => metMatches(uid));
-      html += `<h3>${esc(t('results'))}</h3><p class="sub">${esc(t('enterHint'))}</p>`;
-      if (!rxHits.length && !metHits.length) html += `<p class="sub">${esc(t('noResults'))}</p>`;
-      else {
-        html += '<p>' + metHits.map((uid) => `<button type="button" class="tag" data-sel-met="${esc(uid)}">${esc(metInfo(uid).label || uid)}</button>`).join('')
-          + rxHits.map((rx) => `<button type="button" class="tag" data-sel-rxn="${esc(rx.id)}">${esc((rx.ann.enzyme || {}).short || rx.id)}</button>`).join('') + '</p>';
-      }
-    }
-    html += ledgerList();
-    html += extrasList();
-    html += rootsGlossary();
+    const rows = [
+      ['about_modules', st.modules], ['reactions', `${st.reactions_complete}/${st.reactions}`], ['metabolites', st.metabolites],
+      ['about_struct', st.structures], ['about_stages', D.stages.length - 1], ['about_cases', `${st.cases_ready}/${st.cases_total}`],
+      ['about_trace', st.tracing_maps], ['about_presets', st.tracing_presets], ['about_ledgers', st.ledgers], ['about_tissues', st.tissues],
+      ['about_roots', st.roots_morphemes], ['about_cov', `${st.coverage_covered}/${st.coverage_total}`],
+      ['about_paths', `${st.pathways_covered}/${st.pathways_total}`], ['about_extras', st.extras],
+    ].filter(([, v]) => v != null);
+    const sources = D.modules.map((m) => m.source).filter(Boolean);
+    return `<div class="eyebrow">${esc(t('osName'))}</div><h2>${esc(t('aboutH'))}</h2><p class="sub">${esc(T(D.meta.title))}</p>`
+      + '<table class="about">' + rows.map(([k, v]) => `<tr><td>${esc(t(k))}</td><td class="v">${esc(v)}</td></tr>`).join('') + '</table>'
+      + `<h3>${esc(t('aboutProcs'))}</h3><p class="procs">` + D.modules.map((m) => `<span class="proc">${esc(m.id)}</span>`).join('') + '</p>'
+      + `<footer>${esc(t('source'))}: ${esc(sources.join('; '))}<br>${esc(t('generated'))} ${esc(D.build.generated)}</footer>`;
+  }
+  function coverageHtml() {
     const covList = (items) => '<ul class="plain cov">' + items.map((c) => {
       const mark = { covered: '✓', manual: '·', text: '–' }[c.status] || '○';
       const tip = c.status === 'text' ? t('textOnly') : (c.missing || []).join('; ');
@@ -2291,15 +2483,47 @@
     }).join('') + '</ul>';
     const cov = D.coverage;
     const done = cov.filter((c) => c.status === 'covered').length;
-    html += `<h3>${esc(t('coverage'))} · ${done}/${cov.length}</h3>` + covList(cov);
+    let html = `<h3>${esc(t('coverage'))} · ${done}/${cov.length}</h3>` + covList(cov);
     const paths = D.pathways || [];
     if (paths.length) {
-      const count = (s) => paths.filter((c) => c.status === s).length;
-      html += `<details class="glossary"><summary>${esc(t('pathwaysH'))} · ${count('covered')}/${paths.length}</summary>`
+      const count = (st) => paths.filter((c) => c.status === st).length;
+      html += `<details class="glossary" open><summary>${esc(t('pathwaysH'))} · ${count('covered')}/${paths.length}</summary>`
         + `<p class="sub">${esc(t('pathwaysHint', { c: count('covered'), p: count('pending'), x: count('text') }))}</p>` + covList(paths) + '</details>';
     }
-    const sources = D.modules.map((m) => m.source).filter(Boolean);
-    html += `<footer>${esc(t('source'))}: ${esc(sources.join('; '))}<br>${esc(t('generated'))} ${esc(D.build.generated)}</footer>`;
+    return html;
+  }
+  // The atlas: the whole network, and three ways to look at it (energy ledgers, tissues, word roots).
+  function panelAtlas() {
+    const st = D.build.stats;
+    const tab = ATLAS_TABS.includes(state.atlasTab) && tabOk(state.atlasTab) ? state.atlasTab : 'overview';
+    let html = tabsHtml('atlas', ATLAS_TABS, tab);
+    // A picked morpheme, route or tissue is shown first, whichever tab is open.
+    if (state.root && ROOTS && ROOTS.morphemes[state.root]) html += rootCard(state.root);
+    else if (state.ledger && ledgerById.has(state.ledger)) html += ledgerCard(state.ledger);
+    else if (state.tissue && tissueById.has(state.tissue)) html += tissueCard(state.tissue);
+    if (tab === 'overview') {
+      html += `<div class="eyebrow">${esc(t('atlas'))}</div><h2>${esc(t('overview'))}</h2>`;
+      html += `<p class="sub">${esc(t('clickHint'))}</p>`;
+      html += `<div class="stats"><div><b>${st.reactions}</b><span>${esc(t('reactions'))}</span></div>`
+        + `<div><b>${st.metabolites}</b><span>${esc(t('metabolites'))}</span></div>`
+        + `<div><b>${st.reactions_complete}/${st.reactions}</b><span>${esc(t('annotated'))}</span></div></div>`;
+      const lenses = ATLAS_TABS.filter((key) => key !== 'overview' && tabOk(key));
+      if (lenses.length) {
+        html += `<h3>${esc(t('lensH'))}</h3><div class="caselist">` + lenses.map((key) => (
+          `<button type="button" data-tab="atlas:${key}">${esc(t('app_' + key))}<small>${esc(t('lens_' + key))}</small></button>`)).join('') + '</div>';
+      }
+    } else if (tab === 'ledgers') html += ledgerList();
+    else if (tab === 'tissues') html += tissueSwitch();
+    else if (tab === 'roots') html += rootsGlossary(true);
+    return html;
+  }
+  // The library: what the course asks for and what is on the map, pages by group members, about.
+  function panelLibrary() {
+    const tab = LIB_TABS.includes(state.libTab) && tabOk(state.libTab) ? state.libTab : 'coverage';
+    let html = tabsHtml('library', LIB_TABS, tab);
+    if (tab === 'coverage') html += coverageHtml();
+    else if (tab === 'extras') html += extrasList();
+    else html += aboutHtml();
     return html;
   }
 
@@ -2330,19 +2554,6 @@
     return html;
   }
 
-  function renderPanel() {
-    const panel = $('#panel');
-    let html;
-    if (state.sel && state.sel.type === 'rxn') html = panelReaction(state.sel.id);
-    else if (state.sel && state.sel.type === 'met') html = panelMetabolite(state.sel.id);
-    else if (state.mode === 'build') html = panelBuild();
-    else if (state.mode === 'case') html = panelCase();
-    else if (state.mode === 'trace') html = panelTrace();
-    else html = panelAtlas();
-    panel.innerHTML = html;
-    drawStructures(panel);
-  }
-
   // ------------------------------------------------------------------ actions
   // Panel history: every new selection remembers where it came from, so "back" returns there.
   const navStack = [];
@@ -2366,17 +2577,21 @@
     if (entry.tissue && tissueById.has(entry.tissue)) return tissueName(tissueById.get(entry.tissue));
     return entry.root && ROOTS && ROOTS.morphemes[entry.root] ? rootForm(entry.root) : '';
   }
+  // Nothing to go back to: the window's own close button is enough.
   function backButton() {
     const top = navStack[navStack.length - 1];
-    const label = top && navName(top) ? '← ' + navName(top) : t('back');
+    if (!top) return '';
+    const label = navName(top) ? '← ' + navName(top) : t('back');
     return `<button type="button" class="back" data-back>${esc(label)}</button>`;
   }
   function select(sel, fromPanel) {
     if (!sel) navStack.length = 0;
     else if (!sameSel(sel, state.sel)) pushNav();
     state.sel = sel;
+    // A new selection opens the inspector in front of the other windows.
+    if (sel) { wins.inspect.min = false; raise('inspect'); }
     update();
-    $('#panel').scrollTop = 0;
+    panelOf('inspect').scrollTop = 0;
     if (sel && fromPanel) reveal(sel);
   }
   function goBack() {
@@ -2387,12 +2602,13 @@
     state.ledger = state.mode === 'atlas' ? prev.ledger || null : null;
     state.tissue = state.mode === 'atlas' ? prev.tissue || null : null;
     update();
-    $('#panel').scrollTop = 0;
+    panelOf('inspect').scrollTop = 0;
     if (prev.sel) reveal(prev.sel);
   }
   function setMode(mode) {
     stopPlay();
     state.mode = mode; state.sel = null; state.step = -1;
+    if (mode === 'atlas') state.atlasTab = 'overview';
     navStack.length = 0;
     if (mode !== 'atlas') { state.pathway = null; state.root = null; state.ledger = null; state.tissue = null; }
     let fit = true;
@@ -2409,6 +2625,8 @@
     if (next && next !== state.root) pushNav();
     state.root = next;
     if (state.root) {
+      state.atlasTab = 'roots';
+      showApp('atlas');
       state.query = '';
       $('#search').value = '';
       state.sel = null;
@@ -2427,6 +2645,8 @@
     else if (next && next !== state.ledger) pushNav();
     state.ledger = next;
     if (next) {
+      state.atlasTab = 'ledgers';
+      showApp('atlas');
       state.query = '';
       $('#search').value = '';
       state.sel = null;
@@ -2436,7 +2656,7 @@
       if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
     }
     update({ fit: next ? 'ledger' : false });
-    $('#panel').scrollTop = 0;
+    panelOf('atlas').scrollTop = 0;
   }
   // Show one tissue's profile on the whole map (atlas mode); null or '' goes back to any tissue.
   function setTissue(id) {
@@ -2446,6 +2666,8 @@
     else if (next && next !== state.tissue) pushNav();
     state.tissue = next;
     if (next) {
+      state.atlasTab = 'tissues';
+      showApp('atlas');
       state.query = '';
       $('#search').value = '';
       state.sel = null;
@@ -2455,7 +2677,7 @@
       if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
     }
     update({ fit: next ? 'tissue' : false });
-    $('#panel').scrollTop = 0;
+    panelOf('atlas').scrollTop = 0;
   }
 
   function stopPlay() {
@@ -2505,6 +2727,7 @@
   }
   function startPreset(id) {
     const preset = presetById.get(id);
+    showApp('trace');
     setTrace(id, null, null, { fit: true, fitUpto: preset.focus, play: true, playTo: preset.focus });
   }
   function setTraceStep(step) {
@@ -2536,13 +2759,521 @@
   function setCase(id) {
     state.mode = 'case'; state.caseId = id || null; state.step = -1; state.sel = null;
     navStack.length = 0;
+    showApp('case');
     update({ fit: id ? 'case' : true });
+    panelOf('case').scrollTop = 0;
+  }
+
+  // ------------------------------------------------------------------ window manager
+  // Every app is one window over the map. Only the scene app in front (= state.mode) shows its
+  // window; the others keep running in the taskbar. The library and the inspector float beside it.
+  const narrow = () => window.matchMedia('(max-width: 900px)').matches;
+  const WC_ICONS = {
+    min: '<path d="M1.5 5.5h8"/>', max: '<rect x="1.5" y="1.5" width="8" height="8" rx="1.2"/>', close: '<path d="M1.5 1.5l8 8M9.5 1.5l-8 8"/>',
+  };
+  function buildWindows() {
+    const host = $('#windows');
+    APPS.forEach((id) => {
+      const el = document.createElement('section');
+      el.className = 'win';
+      el.id = 'win-' + id;
+      el.dataset.app = id;
+      el.hidden = true;
+      el.innerHTML = `<header class="win-bar">${icon(id)}<span class="win-title"></span><span class="win-ctl">`
+        + ['min', 'max', 'close'].map((act) => `<button type="button" class="wc ${act}" data-win="${act}"><svg viewBox="0 0 11 11" aria-hidden="true">${WC_ICONS[act]}</svg></button>`).join('')
+        + '</span></header><div class="panel"></div>';
+      host.appendChild(el);
+      wins[id].el = el;
+    });
+  }
+  const panelOf = (id) => $('.panel', wins[id].el);
+  // On screen: not minimised, and for a scene app only while it is the mode; the inspector needs a selection.
+  function winShown(id) {
+    const w = wins[id];
+    if (w.min) return false;
+    if (id === 'inspect') return !!state.sel;
+    if (SCENES.includes(id)) return w.open && state.mode === id;
+    return w.open;
+  }
+  let zTop = 0;
+  function raise(id) { zTop += 1; wins[id].z = zTop; }
+  const topWin = () => APPS.filter(winShown).sort((a, b) => wins[b].z - wins[a].z)[0] || null;
+  function showApp(id) {
+    const w = wins[id];
+    w.open = true;
+    w.min = false;
+    raise(id);
+  }
+  // Where a window goes until the user moves it: scene apps down the right side, the inspector on
+  // the left (so the map stays in the middle), the library in the middle.
+  function defaultPlace(id, box) {
+    const M = 12;
+    if (id === 'inspect') {
+      const w = Math.min(380, box.width - 2 * M);
+      const h = Math.min(box.height - 2 * M, Math.max(360, Math.round(box.height * 0.7)));
+      if (box.width >= 1280) return { x: M, y: M, w, h };
+      // Not wide enough for a window on each side: stack it over the scene app, a little off.
+      return { x: box.width - w - M - 40, y: M + 40, w, h: Math.min(h, box.height - 2 * M - 40) };
+    }
+    if (id === 'library') {
+      const w = Math.min(600, box.width - 2 * M);
+      const h = Math.min(660, box.height - 2 * M);
+      return { x: (box.width - w) / 2, y: (box.height - h) / 2, w, h };
+    }
+    const w = Math.min(400, box.width - 2 * M);
+    return { x: box.width - w - M, y: M, w, h: box.height - 2 * M };
+  }
+  // A window resized by its corner keeps the new size (the browser has written it on the element).
+  function adoptSizes() {
+    if (narrow()) return false;
+    let changed = false;
+    APPS.forEach((id) => {
+      const w = wins[id];
+      if (!w.g || w.el.hidden || w.el.classList.contains('max')) return;
+      const ew = w.el.offsetWidth;
+      const eh = w.el.offsetHeight;
+      if (Math.abs(ew - w.g.w) < 2 && Math.abs(eh - w.g.h) < 2) return;
+      // Only the side that was dragged changes; a height drawn shorter to fit is not a new height.
+      Object.assign(w, {
+        x: w.g.x, y: w.g.y,
+        w: Math.abs(ew - w.g.w) < 2 && w.w != null ? w.w : ew,
+        h: Math.abs(eh - w.g.h) < 2 && w.h != null ? w.h : eh,
+      });
+      changed = true;
+    });
+    return changed;
+  }
+  function saveWins() {
+    const out = {};
+    APPS.forEach((id) => {
+      const w = wins[id];
+      if (w.x != null) out[id] = { x: w.x, y: w.y, w: w.w, h: w.h };
+    });
+    try { localStorage.setItem('mn-wins', JSON.stringify(out)); } catch (e) { /* storage may be unavailable */ }
+  }
+  // Put every window where it belongs. keepSizes: the screen changed, so an element that the
+  // stylesheet squeezed is not a size the user chose.
+  function layoutWins(keepSizes) {
+    if (!keepSizes) adoptSizes();
+    const box = $('#desk').getBoundingClientRect();
+    const small = narrow();
+    const front = topWin();
+    APPS.forEach((id) => {
+      const w = wins[id];
+      const el = w.el;
+      // On a phone the window in front is a sheet under the map; the others wait behind it.
+      el.hidden = !winShown(id) || (small && id !== front);
+      el.classList.toggle('front', id === front);
+      el.classList.toggle('max', w.max && !small);
+      el.style.zIndex = String(w.z);
+      if (small) {
+        w.g = null;
+        ['left', 'top', 'width', 'height'].forEach((k) => { el.style[k] = ''; });
+        return;
+      }
+      const g = w.x == null ? defaultPlace(id, box) : { x: w.x, y: w.y, w: w.w, h: w.h };
+      // A window stays on the desktop. Moved down, it is drawn shorter instead of sliding under the
+      // taskbar; the height the user gave it comes back when there is room again.
+      g.w = Math.round(Math.min(Math.max(g.w, 300), Math.max(300, box.width - 8)));
+      g.x = Math.round(Math.min(Math.max(g.x, 0), Math.max(0, box.width - g.w)));
+      g.y = Math.round(Math.min(Math.max(g.y, 0), Math.max(0, box.height - 204)));
+      g.h = Math.round(Math.min(Math.max(g.h, 200), Math.max(200, box.height - g.y - 4)));
+      w.g = g;
+      el.style.left = g.x + 'px';
+      el.style.top = g.y + 'px';
+      el.style.width = g.w + 'px';
+      el.style.height = g.h + 'px';
+    });
+    const free = freeArea();
+    const desk = $('#desk');
+    desk.style.setProperty('--free-l', Math.round(free.left) + 'px');
+    desk.style.setProperty('--free-r', Math.round(free.width - free.right) + 'px');
+  }
+  function winTitle(id) {
+    if (id === 'inspect') {
+      return state.sel ? `${t(state.sel.type === 'rxn' ? 'enzyme' : 'metabolite')} · ${navName({ sel: state.sel })}` : t('app_inspect');
+    }
+    if (id === 'library') return `${t('app_library')} · ${t('app_' + state.libTab)}`;
+    if (id === 'atlas') return `${t('atlas')} · ${t('app_' + state.atlasTab)}`;
+    if (id === 'case') { const cs = currentCase(); return t('case') + (cs ? ' · ' + T(cs.title) : ''); }
+    if (id === 'trace') {
+      const tr = state.trace;
+      const preset = tr.preset ? presetById.get(tr.preset) : null;
+      return t('trace') + (tr.result ? ' · ' + (preset ? T(preset.title) : t('custom')) : '');
+    }
+    const s = D.stages[state.stage];
+    return `${t('build')} · ${t('step', { n: s.id })} · ${T(s.title)}`;
+  }
+  const APP_VIEWS = {
+    build: panelBuild, atlas: panelAtlas, case: panelCase, trace: panelTrace, library: panelLibrary,
+    inspect: () => (!state.sel ? '' : state.sel.type === 'rxn' ? panelReaction(state.sel.id) : panelMetabolite(state.sel.id)),
+  };
+  // Fill the windows on screen. A window whose content did not change is left alone, so its
+  // scroll position, opened <details> and text selection survive.
+  function renderWins() {
+    APPS.forEach((id) => {
+      const w = wins[id];
+      if (w.el.hidden) return;
+      const html = APP_VIEWS[id]();
+      if (html !== w.html) {
+        const body = panelOf(id);
+        body.innerHTML = html;
+        drawStructures(body);
+        w.html = html;
+      }
+      $('.win-title', w.el).textContent = winTitle(id);
+    });
+  }
+  // The scene app that takes over the map comes to the front, unless the change came from closing a window.
+  let frontMode = null;
+  let quiet = false;
+  function syncWins() {
+    if (state.mode === frontMode) return;
+    frontMode = state.mode;
+    if (!quiet) showApp(state.mode);
+    if (state.sel) raise('inspect');
+  }
+  // Windows, their contents and the taskbar; update() calls it after every change of state.
+  function renderShell() {
+    syncWins();
+    layoutWins();
+    renderWins();
+    renderTaskbar();
+  }
+  // For changes that only concern the windows: nothing on the map has to be redrawn.
+  function refreshShell() {
+    renderShell();
+    writeHash();
+  }
+
+  // From the start menu, the search or a number key: bring an app to the front.
+  function openApp(id) {
+    closePopups();
+    if (!APPS.includes(id) || (id === 'inspect' && !state.sel)) return;
+    showApp(id);
+    if (SCENES.includes(id) && state.mode !== id) setMode(id);
+    else refreshShell();
+  }
+  // From the taskbar: the same, but the window that is in front already is put away instead.
+  function taskClick(id) {
+    if (winShown(id) && topWin() === id) { wins[id].min = true; refreshShell(); } else openApp(id);
+  }
+  // A tab of the atlas or of the library.
+  function openTab(app, key) {
+    closePopups();
+    if (!tabOk(key)) return;
+    if (app === 'library' && LIB_TABS.includes(key)) {
+      state.libTab = key;
+      showApp('library');
+      refreshShell();
+      panelOf('library').scrollTop = 0;
+    } else if (app === 'atlas' && ATLAS_TABS.includes(key)) {
+      stopPlay();
+      const switching = state.mode !== 'atlas';
+      if (switching) { state.mode = 'atlas'; state.step = -1; state.sel = null; navStack.length = 0; }
+      state.atlasTab = key;
+      state.pathway = null;
+      // A highlight that belongs to another tab is cleared; the tab's own highlight stays.
+      if (key !== 'roots') state.root = null;
+      if (key !== 'ledgers') state.ledger = null;
+      if (key !== 'tissues') state.tissue = null;
+      showApp('atlas');
+      update({ fit: switching });
+      panelOf('atlas').scrollTop = 0;
+    }
+  }
+  function closeWin(id) {
+    const w = wins[id];
+    w.min = false;
+    w.max = false;
+    if (id === 'inspect') { select(null); return; }
+    w.open = false;
+    if (id === 'atlas' && state.mode === 'atlas') {
+      // Closing the atlas clears what it highlighted; the map stays as the plain desktop.
+      state.root = null; state.ledger = null; state.tissue = null; state.pathway = null;
+      state.atlasTab = 'overview';
+      update();
+    } else if (SCENES.includes(id) && state.mode === id) {
+      // Closing the scene app in front gives the map back to the whole network.
+      quiet = true;
+      setMode('atlas');
+      quiet = false;
+    } else refreshShell();
+  }
+  function winAction(id, act) {
+    if (!wins[id]) return;
+    if (act === 'close') { closeWin(id); return; }
+    if (act === 'min') wins[id].min = true;
+    else if (act === 'max') { wins[id].max = !wins[id].max; raise(id); }
+    refreshShell();
+  }
+  // Back to the default places and sizes.
+  function tidyWins() {
+    APPS.forEach((id) => Object.assign(wins[id], { x: null, y: null, w: null, h: null, max: false }));
+    saveWins();
+    layoutWins(true);
+    renderTaskbar();
+  }
+
+  // Pressing anywhere in a window brings it to the front; dragging its title bar moves it.
+  let winDrag = null;
+  $('#windows').addEventListener('pointerdown', (ev) => {
+    const el = ev.target.closest('.win');
+    if (!el) return;
+    const id = el.dataset.app;
+    if (topWin() !== id) { raise(id); layoutWins(); renderTaskbar(); }
+    if (ev.button !== 0 || narrow() || wins[id].max || !wins[id].g) return;
+    if (!ev.target.closest('.win-bar') || ev.target.closest('button')) return;
+    const w = wins[id];
+    // A window still at its default place takes the size it is drawn with as its own.
+    winDrag = {
+      id, pid: ev.pointerId, x0: ev.clientX, y0: ev.clientY, gx: w.g.x, gy: w.g.y, moved: false,
+      w: w.w != null ? w.w : w.g.w, h: w.h != null ? w.h : w.g.h,
+    };
+  });
+  window.addEventListener('pointermove', (ev) => {
+    if (!winDrag || ev.pointerId !== winDrag.pid) return;
+    const dx = ev.clientX - winDrag.x0;
+    const dy = ev.clientY - winDrag.y0;
+    if (!winDrag.moved) {
+      if (Math.hypot(dx, dy) < 4) return;
+      winDrag.moved = true;
+      document.body.classList.add('win-dragging');
+    }
+    Object.assign(wins[winDrag.id], { x: Math.round(winDrag.gx + dx), y: Math.round(winDrag.gy + dy), w: winDrag.w, h: winDrag.h });
+    layoutWins(true);
+  });
+  const endWinDrag = (ev) => {
+    if (winDrag && ev.pointerId === winDrag.pid) {
+      const moved = winDrag.moved;
+      winDrag = null;
+      document.body.classList.remove('win-dragging');
+      if (moved) saveWins();
+    } else if (adoptSizes()) {
+      layoutWins(true);
+      saveWins();
+    }
+  };
+  window.addEventListener('pointerup', endWinDrag);
+  window.addEventListener('pointercancel', endWinDrag);
+  $('#windows').addEventListener('dblclick', (ev) => {
+    const bar = ev.target.closest('.win-bar');
+    if (!bar || ev.target.closest('button') || narrow()) return;
+    winAction(bar.parentNode.dataset.app, 'max');
+  });
+
+  // Popups above the taskbar: the start menu and the display settings.
+  function closePopups() {
+    $('#start-menu').hidden = true;
+    $('#tray-view').hidden = true;
+    $('#start-btn').setAttribute('aria-expanded', 'false');
+    $('#tray-view-btn').setAttribute('aria-expanded', 'false');
+  }
+  const popupOpen = () => !$('#start-menu').hidden || !$('#tray-view').hidden;
+  function togglePopup(which) {
+    const menu = $(which === 'start' ? '#start-menu' : '#tray-view');
+    const wasOpen = !menu.hidden;
+    closePopups();
+    if (wasOpen) return;
+    if (which === 'start') renderStart();
+    menu.hidden = false;
+    $(which === 'start' ? '#start-btn' : '#tray-view-btn').setAttribute('aria-expanded', 'true');
+  }
+  document.addEventListener('pointerdown', (ev) => {
+    if (popupOpen() && !ev.target.closest('.popup, #start-btn, #tray-view-btn')) closePopups();
+  });
+  function toggleLang() {
+    state.lang = state.lang === 'zh' ? 'en' : 'zh';
+    try { localStorage.setItem('mn-lang', state.lang); } catch (e) { /* storage may be unavailable */ }
+    renderTexts();
+    update();
+  }
+  function flipToggle(key) {
+    const box = $('#toggle-' + key);
+    box.checked = !box.checked;
+    box.dispatchEvent(new Event('change'));
+  }
+  function sysAction(act) {
+    closePopups();
+    if (act === 'fit') fitTo(visibleBox(), true);
+    else if (act === 'tidy') tidyWins();
+    else if (act === 'lang') toggleLang();
+    else if (act === 'about') openTab('library', 'about');
+    else if (act === 'reboot') boot(true);
+  }
+
+  // Spotlight (⌘K): one search over apps, metabolites, enzymes, cases, tracer experiments,
+  // ledgers, tissues and settings. Exact matches rank first, then prefixes, then substrings.
+  const spot = { items: [], idx: 0 };
+  const spotOpen = () => !$('#spotlight').hidden;
+  const KIND_ORDER = { app: 0, case: 1, met: 2, rxn: 3, ledger: 4, preset: 5, tissue: 6, setting: 7 };
+  function spotApps() {
+    const both = (key) => [UI.zh[key], UI.en[key]];
+    const item = (ic, label, keys, run) => ({ kind: 'app', ic, label, keys, run });
+    return APPS.filter((id) => id !== 'inspect')
+      .map((id) => item(id, appName(id), both(SCENES.includes(id) ? id : 'app_' + id).concat([id]), () => openApp(id)))
+      .concat(ATLAS_TABS.filter((key) => key !== 'overview' && tabOk(key))
+        .map((key) => item(key, `${t('atlas')} · ${t('app_' + key)}`, both('app_' + key).concat([key]), () => openTab('atlas', key))))
+      .concat(LIB_TABS.filter(tabOk)
+        .map((key) => item(key, `${t('app_library')} · ${t('app_' + key)}`, both('app_' + key).concat([key]), () => openTab('library', key))));
+  }
+  function spotSettings() {
+    return [
+      { label: t('set_lang'), keys: [UI.zh.set_lang, UI.en.set_lang, 'language', '语言'], run: toggleLang },
+      { label: t('set_cof'), keys: [UI.zh.set_cof, UI.en.set_cof], run: () => flipToggle('cofactors') },
+      { label: t('set_reg'), keys: [UI.zh.set_reg, UI.en.set_reg], run: () => flipToggle('regulation') },
+      { label: t('set_fml'), keys: [UI.zh.set_fml, UI.en.set_fml], run: () => flipToggle('formula') },
+      { label: t('set_fit'), keys: [UI.zh.set_fit, UI.en.set_fit, 'fit'], run: () => fitTo(visibleBox(), true) },
+      { label: t('set_tidy'), keys: [UI.zh.set_tidy, UI.en.set_tidy, 'window', '窗口'], run: tidyWins },
+    ].map((item) => Object.assign({ kind: 'setting', ic: 'setting' }, item));
+  }
+  function spotIndex() {
+    const out = [];
+    model.nodesByMet.forEach((nodes, uid) => {
+      if (!nodes.some((n) => n.primary)) return;
+      const m = metInfo(uid);
+      const sub = state.lang === 'zh' ? m.zh : m.en;
+      out.push({ kind: 'met', ic: 'met', label: m.label || uid, sub: sub !== m.label ? sub : '', keys: [uid, m.label, m.en, m.zh],
+        run: () => select({ type: 'met', id: uid }, true) });
+    });
+    model.rxById.forEach((list, rid) => {
+      const rx = list[0];
+      if (rx.ann.hidden) return;
+      const e = rx.ann.enzyme || {};
+      out.push({ kind: 'rxn', ic: 'rxn', label: e.short || e.en || rid, sub: (state.lang === 'zh' ? e.zh : e.en) || '',
+        keys: [rid, e.short, e.en, e.zh, rx.ann.ec], run: () => select({ type: 'rxn', id: rid }, true) });
+    });
+    const names = (obj) => (obj ? [obj.zh, obj.en] : []);
+    D.cases.filter((c) => c.status === 'ready').forEach((c) => out.push({
+      kind: 'case', ic: 'case', label: T(c.title), keys: [c.id].concat(names(c.title)), run: () => setCase(c.id) }));
+    TR.presets.forEach((q) => out.push({
+      kind: 'preset', ic: 'trace', label: T(q.title) || q.id, keys: [q.id].concat(names(q.title)), run: () => startPreset(q.id) }));
+    LEDGERS.forEach((r) => out.push({
+      kind: 'ledger', ic: 'ledgers', label: ledgerName(r), keys: [r.id].concat(names(r.title)), run: () => setLedger(r.id) }));
+    TISSUES.forEach((tz) => out.push({
+      kind: 'tissue', ic: 'tissues', label: tissueName(tz), keys: [tz.id].concat(names(tz.title)), run: () => setTissue(tz.id) }));
+    return out;
+  }
+  function spotScore(item, q) {
+    let best = 9;
+    item.keys.forEach((key) => {
+      if (!key) return;
+      const low = String(key).toLowerCase();
+      const sc = low === q ? 0 : low.startsWith(q) ? 1 : low.includes(q) ? 2 : 9;
+      if (sc < best) best = sc;
+    });
+    return best;
+  }
+  function renderSpot() {
+    const q = $('#search').value.trim().toLowerCase();
+    const items = !q ? spotApps().concat(spotSettings()) : spotApps().concat(spotIndex(), spotSettings())
+      .map((item) => ({ item, sc: spotScore(item, q) }))
+      .filter((x) => x.sc < 9)
+      .sort((a, b) => a.sc - b.sc || KIND_ORDER[a.item.kind] - KIND_ORDER[b.item.kind] || a.item.label.length - b.item.label.length)
+      .slice(0, 12)
+      .map((x) => x.item);
+    spot.items = items;
+    spot.idx = Math.min(spot.idx, Math.max(0, items.length - 1));
+    const list = $('#spot-results');
+    if (!items.length) { list.innerHTML = `<li class="empty">${esc(t('spotNone'))}</li>`; return; }
+    list.innerHTML = items.map((item, i) => `<li class="${i === spot.idx ? 'on' : ''}" role="option"><button type="button" data-spot="${i}">`
+      + `${icon(item.ic)}<span class="lbl">${esc(item.label)}${item.sub ? `<small>${esc(item.sub)}</small>` : ''}</span>`
+      + `<span class="kind">${esc(t('kind_' + item.kind))}</span></button></li>`).join('');
+    const on = $('li.on', list);
+    if (on) on.scrollIntoView({ block: 'nearest' });
+  }
+  function openSpot() {
+    closePopups();
+    $('#spotlight').hidden = false;
+    $('#search').value = '';
+    spot.idx = 0;
+    renderSpot();
+    $('#search').focus();
+  }
+  function closeSpot() {
+    $('#spotlight').hidden = true;
+    $('#search').blur();
+    if (state.query) { state.query = ''; update(); }
+  }
+  function runSpot(i) {
+    const item = spot.items[i];
+    if (!item) return;
+    closeSpot();
+    item.run();
+  }
+  // While typing, the map behind the search dims everything that does not match.
+  $('#search').addEventListener('input', () => {
+    spot.idx = 0;
+    renderSpot();
+    state.query = $('#search').value.trim().toLowerCase();
+    update();
+  });
+  $('#search').addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      ev.preventDefault();
+      const n = spot.items.length;
+      if (n) { spot.idx = (spot.idx + (ev.key === 'ArrowDown' ? 1 : n - 1)) % n; renderSpot(); }
+    } else if (ev.key === 'Enter') {
+      ev.preventDefault();
+      runSpot(spot.idx);
+    } else if (ev.key === 'Escape') {
+      ev.preventDefault();
+      closeSpot();
+    }
+  });
+  $('#spotlight').addEventListener('pointerdown', (ev) => { if (ev.target.id === 'spotlight') closeSpot(); });
+  $('#spot-results').addEventListener('mousemove', (ev) => {
+    const btn = ev.target.closest('[data-spot]');
+    if (!btn) return;
+    const i = parseInt(btn.getAttribute('data-spot'), 10);
+    if (i === spot.idx) return;
+    spot.idx = i;
+    document.querySelectorAll('#spot-results li').forEach((li, j) => li.classList.toggle('on', j === i));
+  });
+
+  // A short boot screen, once per browser session (or from the start menu); any click or key skips it.
+  function boot(force) {
+    let seen = true;
+    try { seen = sessionStorage.getItem('mn-booted') === '1'; sessionStorage.setItem('mn-booted', '1'); } catch (e) { seen = true; }
+    if (!force && (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    const el = $('#boot');
+    el.innerHTML = `<span class="logo-mark"></span><h1>${esc(t('osName'))}</h1><div class="bar"><i></i></div><div class="log"></div>`;
+    el.classList.remove('out');
+    el.hidden = false;
+    const ids = D.modules.map((m) => m.id);
+    const log = $('.log', el);
+    let i = 0;
+    const tick = setInterval(() => {
+      if (i < ids.length) log.textContent = `${t('boot')} ${ids[i]} … ✓`;
+      i += 1;
+    }, Math.round(1000 / Math.max(1, ids.length)));
+    let done = false;
+    const end = () => {
+      if (done) return;
+      done = true;
+      clearInterval(tick);
+      el.removeEventListener('click', end);
+      document.removeEventListener('keydown', end);
+      el.classList.add('out');
+      setTimeout(() => { el.hidden = true; el.classList.remove('out'); }, 350);
+    };
+    setTimeout(end, 1150);
+    el.addEventListener('click', end);
+    document.addEventListener('keydown', end);
   }
 
   document.addEventListener('click', (ev) => {
     const el = ev.target.closest('button, [data-pathway], [data-casestep]');
     if (!el || el.closest('#canvas')) return;
-    if (el.hasAttribute('data-mode')) setMode(el.getAttribute('data-mode'));
+    if (el.hasAttribute('data-spot')) runSpot(parseInt(el.getAttribute('data-spot'), 10));
+    else if (el.hasAttribute('data-task')) taskClick(el.getAttribute('data-task'));
+    else if (el.hasAttribute('data-open')) openApp(el.getAttribute('data-open'));
+    else if (el.hasAttribute('data-tab')) openTab(...el.getAttribute('data-tab').split(':'));
+    else if (el.hasAttribute('data-win')) winAction(el.closest('.win').dataset.app, el.getAttribute('data-win'));
+    else if (el.hasAttribute('data-sys')) sysAction(el.getAttribute('data-sys'));
+    else if (el.id === 'spot-open') openSpot();
+    else if (el.id === 'start-btn') togglePopup('start');
+    else if (el.id === 'tray-view-btn') togglePopup('view');
     else if (el.hasAttribute('data-root')) setRoot(el.getAttribute('data-root'));
     else if (el.hasAttribute('data-root-clear')) setRoot(null);
     else if (el.hasAttribute('data-ledger')) setLedger(el.getAttribute('data-ledger'));
@@ -2585,12 +3316,7 @@
       state.tissue = null;
       update();
     } else if (el.id === 'fit') fitTo(visibleBox(), true);
-    else if (el.id === 'lang') {
-      state.lang = state.lang === 'zh' ? 'en' : 'zh';
-      try { localStorage.setItem('mn-lang', state.lang); } catch (e) { /* storage may be unavailable */ }
-      renderTexts();
-      update();
-    }
+    else if (el.id === 'lang') toggleLang();
   });
   document.addEventListener('change', (ev) => {
     if (!ev.target.matches('[data-trace-off]')) return;
@@ -2605,52 +3331,22 @@
   $('#toggle-cofactors').addEventListener('change', (ev) => { state.cofactors = ev.target.checked; update(); });
   $('#toggle-regulation').addEventListener('change', (ev) => { state.regulation = ev.target.checked; update(); });
   $('#toggle-formula').addEventListener('change', (ev) => { state.formula = ev.target.checked; update(); });
-  $('#search').addEventListener('input', (ev) => {
-    state.query = ev.target.value.trim().toLowerCase();
-    state.root = null;
-    state.ledger = null;
-    state.tissue = null;
-    if (state.query && state.mode !== 'atlas') { state.mode = 'atlas'; state.pathway = null; }
-    state.sel = null;
-    update();
-  });
-  // Best search hit: exact match first, then prefix, then substring; metabolites before enzymes on ties.
-  function bestSearchHit() {
-    const q = state.query;
-    const score = (strings) => Math.min(9, ...strings.filter(Boolean).map((str) => {
-      const low = String(str).toLowerCase();
-      if (low === q) return 0;
-      if (low.startsWith(q)) return 1;
-      return low.includes(q) ? 2 : 9;
-    }));
-    let best = null;
-    let bestScore = 9;
-    model.nodesByMet.forEach((nodes, uid) => {
-      if (!nodes.some((n) => n.primary)) return;
-      const m = metInfo(uid);
-      const sc = score([uid, m.label, m.en, m.zh]);
-      if (sc < bestScore) { best = { type: 'met', id: uid }; bestScore = sc; }
-    });
-    model.rxById.forEach((list, rid) => {
-      const rx = list[0];
-      if (rx.ann.hidden) return;
-      const e = rx.ann.enzyme || {};
-      const sc = score([rid, e.short, e.en, e.zh, rx.ann.ec]);
-      if (sc < bestScore) { best = { type: 'rxn', id: rid }; bestScore = sc; }
-    });
-    return best;
-  }
-  $('#search').addEventListener('keydown', (ev) => {
-    if (ev.key !== 'Enter' || !state.query) return;
-    ev.preventDefault();
-    const best = bestSearchHit();
-    if (best) { ev.target.blur(); select(best, true); }
-  });
   document.addEventListener('keydown', (ev) => {
+    if ((ev.metaKey || ev.ctrlKey) && !ev.altKey && ev.key.toLowerCase() === 'k') {
+      ev.preventDefault();
+      if (spotOpen()) closeSpot(); else openSpot();
+      return;
+    }
+    if (spotOpen()) {
+      if (ev.key === 'Escape') closeSpot();
+      return;
+    }
     if (ev.target.matches && ev.target.matches('input, textarea')) {
       if (ev.key === 'Escape') ev.target.blur();
       return;
     }
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (ev.key === 'Escape' && popupOpen()) { closePopups(); return; }
     if (ev.key === 'ArrowRight' && state.mode === 'build') setStage(state.stage + 1);
     else if (ev.key === 'ArrowLeft' && state.mode === 'build') setStage(state.stage - 1);
     else if (ev.key === 'ArrowRight' && state.mode === 'trace') { stopPlay(); setTraceStep(state.trace.step + 1); }
@@ -2661,18 +3357,16 @@
       else if (!state.sel && state.tissue) setTissue(null);
       else select(null);
     }
-    else if (ev.key === '/') { ev.preventDefault(); $('#search').focus(); }
+    else if (ev.key === '/') { ev.preventDefault(); openSpot(); }
     else if (ev.key === '+' || ev.key === '=') zoomBy(1.4);
     else if (ev.key === '-') zoomBy(1 / 1.4);
     else if (ev.key === '0') fitTo(visibleBox(), true);
-    else if (ev.key === '1') setMode('build');
-    else if (ev.key === '2') setMode('atlas');
-    else if (ev.key === '3') setMode('case');
-    else if (ev.key === '4') setMode('trace');
+    else if (['1', '2', '3', '4', '5'].includes(ev.key)) openApp(APPS[parseInt(ev.key, 10) - 1]);
   });
-  window.addEventListener('resize', () => fitTo(visibleBox(), false));
+  window.addEventListener('resize', () => { layoutWins(true); fitTo(visibleBox(), false); });
 
   // ------------------------------------------------------------------ start
+  buildWindows();
   readHash();
   $('#toggle-formula').checked = state.formula;
   if (state.trace.label) {
@@ -2690,5 +3384,7 @@
   if (state.mode === 'atlas' && state.tissue && !state.sel) startFit = 'tissue';
   update({ fit: startFit, animate: false });
   if (state.sel) reveal(state.sel);
-  window.__network = { state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger, setTissue, setTraceDir, goBack };
+  setInterval(renderClock, 20000);
+  boot();
+  window.__network = { state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger, setTissue, setTraceDir, goBack, wins, openApp, openTab, taskClick, winAction, tidyWins, openSpot };
 })();
