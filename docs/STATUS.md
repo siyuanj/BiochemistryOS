@@ -31,7 +31,7 @@
   - 297 个带标记的结构全部画出，并且都有高亮圆点，无失败。
   - 截图看过 TALA、CSm、DUTPDP、MACACI、RPE、GLUSy。
 - 逐个看过 CLI 映射输出（`python3 -I tools/changes.py RID`）的反应：HEX1、GAPD、PGM、ENO、PYK、PDHm、CSm、ACONTm、ICDHxm、AKGDm、SUCOAS1m、SUCD1m、FBA、PGI、RPE、MMEm、NADH2_u10m、TALA、TKT1、TKT2、ALATA_L、CBPS、PEPCK、GMPS2、MACACI、DUTPDP。
-- 代码已本地提交（提交号见 git log），未推送。
+- 已本地提交 `7eb2a86`（代码、文档一起），未推送。
 
 ### 3. 卡在哪
 - 无阻塞。
