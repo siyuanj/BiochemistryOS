@@ -1,5 +1,43 @@
 # STATUS
 
+## 2026-12-06 21:50 EST · 糖异生模块、生成器改进、GitHub Pages 在线发布（Claude）
+
+### 1. 这次做了什么
+- 用户要求：“接着做糖异生”。完成任务清单 A5（issue #5 已由提交关闭）：
+  - `gluconeogenesis` 模块 14 条反应，位置 dx 0、dy 3300（任务清单分配值）。新注释 9 条：`PCm`、`PEPCK`（自定义胞质 PEP 羧激酶）、`GNGREV`（糖酵解 6 个可逆酶反向合并为一步，`kind: lumped`）、`FBP`、`G6Pter`、`G6PPer`、`GLCter`、`PFK26`、`FBP26`；复用主图注释 5 条（`PYRt2m`、`MDHm`、`AKGMALtm`、`MDH`、`PGI`）。新代谢物 `f26bp`（F2,6BP）。
+  - 主图 `MDH` 的说明改为双向：穿梭中还原草酰乙酸，糖异生中氧化苹果酸提供胞质 NADH（p. 571，Fig. 14-20）。
+  - 我的判断：线粒体 PEP 羧激酶途径（以乳酸为原料，Fig. 14-20）只写在 `PEPCK` 说明里，不画；苹果酸出线粒体用苹果酸–α-酮戊二酸转运体，依据 p. 571 指向 Fig. 19-31。
+- 生成器（`tools/new_map.py`、`tools/import_escher.py`，我的判断）：
+  - 环可以只有 2 步（A → B → A 的底物循环），也可以用 `start_at` 从已有节点起画；用来画 PFK-2/FBPase-2。
+  - 转运反应的副底物按自己的区室放到膜的对应一侧。原来反向转运体的对向底物会被画进对面区室（网页上出现一块孤立的线粒体底色）。重跑后修正了 `ATPtm`、`CITtam`、`ORNt3m`、`AKGMALtm` 的画法；呼吸链里细胞色素 c 按 `metabolites.json` 已标的辅因子画成小点。
+  - 重跑生成器时不再把已注释文件按字母重排（内容不变，只是避免无意义的 diff）。
+  - `CONTRIBUTING.md` 的 `cycle` 说明同步更新。
+- 用户要求：“ghpage部署一下 需要public就公开吧”。我的判断：先试私有仓库能否开 Pages——可以（账户支持），所以**仓库保持私有，没有公开**。理由：公开会暴露提交记录里的清华邮箱、老师的作业原文 docx 和规划文档，而这些对网页没有必要。
+  - 新增 `.github/workflows/pages.yml`：推送到 `main` 时跑 `python3 tools/build.py --require-complete all --single --quiet`，只把 `web/` 的 4 个文件和单文件版 `metabolic-network.html` 发布出去。校验不过就不发布。
+  - Pages 设置：build_type = workflow（`gh api -X POST repos/siyuanj/biochem-metabolic-network/pages`）。
+  - `README.md` 加“在线版”一节和网址。
+
+### 2. 现在真实状态
+- 提交：`d5e3cc9`（生成器）、`160af9d`（糖异生，Closes #5）、`9a8026e`（Pages 工作流），已推送；issue #5 状态 CLOSED。
+- `python3 tools/build.py --require-complete all --single --quiet`（本机，21:50 EST）：7 个模块，91 个反应注释全部完整，81 个代谢物，89 个反应配平已核算（其余 2 个是胞外交换），案例 2/10，课件关键词 18/31（此前 16/31；新增“糖异生：反应与调控”和“果糖-2,6-二磷酸互逆调控”）。
+- 调控出处（`tools/textbook_grep.py` 在教材原文中找到）：乙酰辅酶 A 激活丙酮酸羧化酶 p. 570、Fig. 15-22；FBPase-1 受 AMP 抑制 p. 604、Fig. 15-17，受 F2,6BP 抑制 Fig. 15-18b、p. 606；PKA 磷酸化双功能酶、胰岛素经磷蛋白磷酸酶、木酮糖-5-磷酸经 PP2A p. 606；PEPCK 受 cAMP 增加转录、胰岛素相反 p. 608；CREB 开启葡萄糖-6-磷酸酶和 PEPCK p. 610；胰岛素降低两者表达 Table 15-5、Fig. 15-24；葡萄糖-6-磷酸酶在内质网腔侧 p. 573、p. 615、Fig. 15-30。
+- EC：6 个新编号（6.4.1.1、4.1.1.32、3.1.3.11、3.1.3.9、2.7.1.105、3.1.3.46）在 ExPASy 存在且名称对应（`tools/check_ec.py gluconeogenesis`）。
+- 浏览器（内置浏览器，1500×900，本机 `tools/serve.py`）：生长第 8 步、`FBP` 详情面板、全图；糖异生与右侧糖原模块不重叠；α-酮戊二酸的两个节点分别在线粒体和胞质一侧。
+- 发布内容扫描：`web/` 4 个文件里没有邮箱、姓名、学号；只用相对路径，没有外部请求。
+- GitHub Pages：工作流运行 47738273668（`9a8026e`）build、deploy 均 success；同次推送的 check 运行 47738273747 success。线上 <https://siyuanj.github.io/biochem-metabolic-network/> 的 index.html、data.js、metabolic-network.html 均返回 200；线上 data.js 与本机构建只差 `build.generated` 时间戳（CI 用 UTC）。内置浏览器打开线上生长第 8 步正常显示，控制台无报错（21:55 EST 前后）。
+
+### 3. 卡在哪
+- 另一位组员的 GitHub 账号还没有。下一步：拿到后用 `gh api -X PUT repos/siyuanj/biochem-metabolic-network/collaborators/<账号> -f permission=push` 邀请。
+- `quanshengjie604-beep` 的邀请仍需对方接受。
+
+### 4. 还没验证的
+- `GNGREV` 合并 6 步、线粒体 PEP 羧激酶途径不画，这两个简化是否符合老师预期。
+- 调控方式的归类是我的判断：PFK-2 上胰岛素记为 hormonal、胰高血糖素记为 covalent（经 PKA 磷酸化），PEPCK 与葡萄糖-6-磷酸酶记为 transcriptional。
+- 在线页面只在桌面浏览器看过，没在手机上看。
+
+### 5. 要用户定的
+- 无。（Pages 不需要公开仓库，已按私有处理；若以后确实想公开源码，需要先决定提交记录里的邮箱和作业原文怎么处理。）
+
 ## 2026-12-06 21:35 EST · 四个通路模块：呼吸链、β-氧化、脂质合成、糖原（Claude）
 
 ### 1. 这次做了什么
