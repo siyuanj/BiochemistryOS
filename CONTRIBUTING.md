@@ -77,7 +77,7 @@ python3 tools/new_map.py data/specs/urea_cycle.json --stage 6 --pathway aa_catab
 | `pathway` | 是 | 通路编号，决定颜色 |
 | `stage` | 是 | 在第几步“长出来” |
 | `key` | 否 | `true` 表示关键酶或调控点，图上带 ★ |
-| `kind` | 否 | 转运写 `"transport"`，写了之后不要求 `ec` 和 `ref`；把多步合并成一步的反应（例如模型里的“剩下 6 轮 β-氧化”）写 `"lumped"`，不要求 `ec`，仍要求 `ref`，图上画成长虚线 |
+| `kind` | 否 | 转运写 `"transport"`，写了之后不要求 `ec` 和 `ref`；把多步合并成一步的反应（例如模型里的“剩下 6 轮 β-氧化”）写 `"lumped"`，不要求 `ec`，仍要求 `ref`，图上画成长虚线；不需要酶的自发反应（例如谷氨酸半醛自发环化）写 `"spontaneous"`，不要求 `ec`，仍要求 `ref`，图上画成短虚线 |
 | `flip` | 否 | `true` 表示反应式按反方向显示（模型写的方向和通路走向相反时用） |
 | `regulation` | 否 | 调控列表，每条有 `effector`、`effect`（`activate` / `inhibit`）、`mode`，可加双语 `note` |
 | `note` | 否 | 一两句双语说明：`{"en": "...", "zh": "..."}` |

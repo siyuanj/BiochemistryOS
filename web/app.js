@@ -56,7 +56,7 @@
       addedHere: '这一步加入的反应', nothingYet: '这一步的反应数据还没有补充。框架已留好位置，补充数据后会自动出现。',
       refs: '出处', chapters: '章节', enzyme: '酶', equation: '反应式', regulationOf: '调控', notes: '说明',
       pathway: '通路', stage: '生长步骤', keyEnzyme: '关键酶 / 调控点', reversible: '可逆', irreversible: '不可逆',
-      transport: '转运', lumped: '多步合并为一步', incomplete: '注释未完成', noReg: '未记录调控。', back: '← 返回',
+      transport: '转运', lumped: '多步合并为一步', spontaneous: '非酶促（自发）反应', incomplete: '注释未完成', noReg: '未记录调控。', back: '← 返回',
       metabolite: '代谢物', formula: '分子式（带电形式）', produced: '生成它的反应', consumed: '消耗它的反应', bothWays: '可逆反应',
       appearsIn: '所在通路', hub: '枢纽代谢物：连接 {n} 条通路', compartments: '区室',
       overview: '全图概览', reactions: '反应', metabolites: '代谢物', annotated: '注释完成',
@@ -81,7 +81,7 @@
       addedHere: 'Reactions added in this step', nothingYet: 'Reaction data for this step has not been added yet. The slot is ready; it will appear once the data is filled in.',
       refs: 'Sources', chapters: 'Chapters', enzyme: 'Enzyme', equation: 'Equation', regulationOf: 'Regulation', notes: 'Notes',
       pathway: 'Pathway', stage: 'Growth step', keyEnzyme: 'Key enzyme / control point', reversible: 'reversible', irreversible: 'irreversible',
-      transport: 'transport', lumped: 'several steps drawn as one', incomplete: 'annotation incomplete', noReg: 'No regulation recorded.', back: '← Back',
+      transport: 'transport', lumped: 'several steps drawn as one', spontaneous: 'spontaneous (non-enzymatic) step', incomplete: 'annotation incomplete', noReg: 'No regulation recorded.', back: '← Back',
       metabolite: 'Metabolite', formula: 'Formula (charged form)', produced: 'Produced by', consumed: 'Consumed by', bothWays: 'Reversible reactions',
       appearsIn: 'Pathways', hub: 'Hub metabolite: links {n} pathways', compartments: 'Compartments',
       overview: 'Overview', reactions: 'reactions', metabolites: 'metabolites', annotated: 'annotated',
@@ -295,7 +295,7 @@
     model.reactions.forEach((rx) => {
       const pw = pathways[rx.ann.pathway];
       const color = pw ? pw.color : '#8a8f98';
-      const g = svgEl('g', { class: 'rxn' + (rx.ann.kind === 'transport' || rx.ann.kind === 'lumped' ? ' ' + rx.ann.kind : ''), 'data-rxn': rx.id }, layers.reactions);
+      const g = svgEl('g', { class: 'rxn' + (['transport', 'lumped', 'spontaneous'].includes(rx.ann.kind) ? ' ' + rx.ann.kind : ''), 'data-rxn': rx.id }, layers.reactions);
       g.style.color = color;
       rx.el = g;
       rx.cofEls = [];
@@ -403,18 +403,21 @@
       node.textEl = text;
     });
 
-    // One title per pathway, placed above its primary metabolites.
+    // One title per pathway and module, placed above its primary metabolites. Grouping by module
+    // keeps a reaction redrawn on another module (e.g. GLNS on aa_synthesis) from stretching its
+    // pathway's box across the whole atlas.
     const boxes = {};
     model.reactions.forEach((rx) => {
       const pw = pathways[rx.ann.pathway];
       if (!pw || pw.kind === 'transport' || rx.ann.hidden) return;
-      const box = boxes[pw.id] || (boxes[pw.id] = { n: 0, rxs: [] });
+      const key = pw.id + '@' + rx.module;
+      const box = boxes[key] || (boxes[key] = { id: pw.id, n: 0, rxs: [] });
       box.n += 1; box.rxs.push(rx);
     });
-    model.titles = Object.keys(boxes).filter((id) => boxes[id].n >= 3).map((id) => {
+    model.titles = Object.values(boxes).filter((box) => box.n >= 3).map(({ id, rxs }) => {
       const el = svgEl('text', { class: 'ptitle' }, layers.titles);
       el.style.color = pathways[id].color;
-      return { id, el, rxs: boxes[id].rxs };
+      return { id, el, rxs };
     });
   }
 
@@ -1058,7 +1061,7 @@
     const stage = D.stages[ann.stage];
     const comps = Array.from(new Set(rx.mets.map((m) => splitId(m.b).comp))).filter(Boolean);
     let html = `<button type="button" class="back" data-back>${esc(t('back'))}</button>`;
-    html += `<div class="eyebrow">${esc(ann.kind === 'transport' ? t('transport') : ann.kind === 'lumped' ? t('lumped') : t('enzyme'))}</div>`;
+    html += `<div class="eyebrow">${esc(['transport', 'lumped', 'spontaneous'].includes(ann.kind) ? t(ann.kind) : t('enzyme'))}</div>`;
     html += `<h2>${esc(state.lang === 'zh' ? (e.zh || e.en) : (e.en || e.zh))}</h2>`;
     html += `<p class="sub">${esc(state.lang === 'zh' ? e.en : e.zh)}${ann.ec ? ' · EC ' + esc(ann.ec) : ''}</p>`;
     html += '<p>';

@@ -190,8 +190,14 @@ class Builder:
             placements = []
             for i, bigg_id in enumerate(large):
                 placements.append((bigg_id, True, 240.0, math.radians(42 + 34 * i), frame['large_side']))
+            # Up to four small side metabolites fan out on the small side. With more, the fan
+            # would wrap round to the other end of the reaction, so they alternate between the
+            # two sides of the line instead (nitrogenase releases five cofactors).
+            split = len(small) > 4
             for i, bigg_id in enumerate(small):
-                placements.append((bigg_id, False, 125.0 + 14 * i, math.radians(32 + 26 * i), frame['small_side']))
+                j = i // 2 if split else i
+                side_sign = -frame['small_side'] if split and i % 2 else frame['small_side']
+                placements.append((bigg_id, False, 125.0 + 14 * j, math.radians(32 + 26 * j), side_sign))
             for bigg_id, primary, reach, angle, side_sign in placements:
                 px = point[0] + reach * (back[0] * math.cos(angle) + normal[0] * side_sign * math.sin(angle))
                 py = point[1] + reach * (back[1] * math.cos(angle) + normal[1] * side_sign * math.sin(angle))

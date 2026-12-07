@@ -37,7 +37,8 @@ REF_FREE = re.compile(r'^(Slides|Reading): .+')
 EFFECTS = {'activate', 'inhibit'}
 MODES = {'allosteric', 'covalent', 'hormonal', 'transcriptional', 'product', 'substrate', 'sequestration'}
 CASE_EFFECTS = {'up', 'down', 'block'}
-KINDS = {None, 'transport', 'exchange', 'lumped'}   # lumped: several enzymes drawn as one step
+# lumped: several enzymes drawn as one step; spontaneous: a non-enzymatic step (no EC number)
+KINDS = {None, 'transport', 'exchange', 'lumped', 'spontaneous'}
 
 NUCLEOTIDES = {'atp', 'adp', 'amp', 'gtp', 'gdp', 'gmp', 'utp', 'udp', 'ctp', 'cdp', 'itp', 'idp'}
 REDOX = {'nad', 'nadh', 'nadp', 'nadph', 'fad', 'fadh2', 'fmn', 'fmnh2', 'q10', 'q10h2', 'o2'}
@@ -144,7 +145,7 @@ def check_reaction_annotation(rid, entry, where, ctx, report):
     pathways, stage_ids, figures = ctx
     kind = entry.get('kind')
     if kind not in KINDS:
-        report.error(where, f'kind must be one of transport, exchange, lumped or absent, got {kind!r}')
+        report.error(where, f'kind must be one of transport, exchange, lumped, spontaneous or absent, got {kind!r}')
     incomplete = []
     if entry.get('todo'):
         incomplete.append('still marked "todo"')
@@ -167,7 +168,7 @@ def check_reaction_annotation(rid, entry, where, ctx, report):
         report.error(where, f'EC number "{ec}" is malformed')
     if kind is None and not ec:
         incomplete.append('ec is empty')
-    if kind in (None, 'lumped') and not entry.get('ref'):
+    if kind in (None, 'lumped', 'spontaneous') and not entry.get('ref'):
         incomplete.append('ref is empty')
     check_refs(entry.get('ref', []), figures, where, report)
     for i, item in enumerate(entry.get('regulation', [])):
