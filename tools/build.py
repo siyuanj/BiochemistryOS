@@ -22,6 +22,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import ledger
 import roots
 import tracing
 
@@ -431,6 +432,12 @@ def validate(args, report):
         if unused:
             report.warn('data/roots.json', f'morphemes not used by any name: {", ".join(unused)}')
 
+    # ---- net equations and ATP bookkeeping computed from the network ----
+    ledgers_data = read_json(DATA / 'ledgers.json', report) or {}
+    ledger_routes = ledger.validate(ledgers_data, equation, reversible, metabolites, stages, report,
+                                    check_text, check_refs, figures)
+    ledger_bundle = {'about': ledgers_data.get('about'), 'routes': ledger_routes} if ledger_routes else None
+
     stats = {
         'modules': len(maps),
         'reactions': len(equation),
@@ -449,13 +456,15 @@ def validate(args, report):
         'tracing_presets': n_presets,
         'tracing_expectations': n_expect,
         **roots_stats,
+        'ledgers': len(ledger_routes),
+        'ledgers_textbook': sum(1 for r in ledger_routes if (r['expect'] or {}).get('matches') or r['expect_atp']),
     }
     bundle_parts = (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle,
-                    roots_bundle)
+                    roots_bundle, ledger_bundle)
     return stats, bundle_parts, incomplete
 
 
-def referenced_figures(figures, annotations, stages, cases, tracing_bundle, roots_bundle):
+def referenced_figures(figures, annotations, stages, cases, tracing_bundle, roots_bundle, ledger_bundle):
     keys = set()
     def take(refs):
         for ref in refs or []:
@@ -474,6 +483,10 @@ def referenced_figures(figures, annotations, stages, cases, tracing_bundle, root
         take([fact.get('ref') for fact in preset.get('facts', [])])
     for entry in list((roots_bundle or {}).get('morphemes', {}).values()) + list((roots_bundle or {}).get('terms', {}).values()):
         take(entry.get('r'))
+    for route in (ledger_bundle or {}).get('routes', []):
+        take(route.get('ref'))
+        take((route.get('expect') or {}).get('ref'))
+        take((route.get('expect_atp') or {}).get('ref'))
     return {key: figures[key] for key in sorted(keys) if key in figures}
 
 
@@ -510,7 +523,7 @@ def slim_map(body):
 
 
 def write_bundle(stats, parts):
-    meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle, roots_bundle = parts
+    meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle, roots_bundle, ledger_bundle = parts
     modules = []
     for module in meta.get('modules', []):
         if module['id'] in maps:
@@ -524,9 +537,10 @@ def write_bundle(stats, parts):
         'cases': cases,
         'coverage': coverage.get('items', []),
         'pathways': coverage.get('pathways', []),
-        'figures': referenced_figures(figures, annotations, stages, cases, tracing_bundle, roots_bundle),
+        'figures': referenced_figures(figures, annotations, stages, cases, tracing_bundle, roots_bundle, ledger_bundle),
         'tracing': tracing_bundle,
         'roots': roots_bundle,
+        'ledgers': ledger_bundle,
         'build': {'generated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'stats': stats},
     }
     text = 'window.NETWORK_DATA = ' + json.dumps(bundle, ensure_ascii=False, separators=(',', ':')) + ';\n'
@@ -586,6 +600,8 @@ def main():
     print(f'  word roots: {stats["roots_covered"]}/{stats["roots_words"]} name words split into '
           f'{stats["roots_used"]} morphemes; {stats["roots_terms"]} enzyme-name terms; '
           f'{stats["roots_with_ref"]}/{stats["roots_notes"]} notes cite the textbook')
+    print(f'  energy ledgers: {stats["ledgers"]} routes summed from the network; '
+          f'{stats["ledgers_textbook"]} checked against a textbook equation or ATP yield')
     for module_id, items in sorted(incomplete.items()):
         print(f'  module {module_id}: {len(items)} reaction(s) still incomplete')
 

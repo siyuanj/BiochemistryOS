@@ -47,6 +47,9 @@
     return len < 1e-6 ? null : [x / len, y / len];
   };
   const fmt = (n) => String(Math.round(n * 10) / 10);
+  // Display number with a true minus sign; a range collapses to one number when both ends agree.
+  const num = (n) => { const r = Math.round(n * 100) / 100; return (r < 0 ? '−' : '') + String(Math.abs(r)); };
+  const numRange = (lo, hi) => (Math.abs(lo - hi) < 1e-9 ? num(lo) : `${num(lo)} ~ ${num(hi)}`);
   const SUB = '₀₁₂₃₄₅₆₇₈₉';
   const subFormula = (f) => String(f || '').replace(/\d/g, (d) => SUB[d]);
   const parseFormula = (f) => {
@@ -101,6 +104,13 @@
       rootHits: '含这个词素的名称（{n}）', rootNoHits: '当前图上没有含它的名称。', rootClear: '清除高亮',
       type_prefix: '前缀', type_root: '词根', type_suffix: '后缀', termH: '酶名辨析',
       enterHint: '按回车跳到最匹配的一项。',
+      ledgersH: '能量账：由网络算出的总反应式', ledger: '能量账', ledgerClear: '清除高亮',
+      netEq: '网络算出的总反应式', textbookEq: '教材总式', matches: '与教材一致（不计 H⁺、H₂O）',
+      atpH: 'ATP 当量', atpItem: '项目', atpCount: '数量', atpPhos: '底物水平磷酸化（ATP、GTP；ATP→AMP 记 2）',
+      atpNadhM: '线粒体 NADH × 2.5', atpNadhC: '胞质 NADH × 1.5 或 2.5（穿梭）', atpFadh: 'FADH₂ / QH₂ × 1.5',
+      atpNadph: 'NADPH（还原力，另计）', atpTotal: '合计', atpTextbook: '教材：{n} ATP', atpShort: 'ATP 当量 {n}',
+      coefs: '各反应的系数', reverse: '逆向', boundaryH: '允许进出的物质', inLedgers: '所在能量账',
+      cycle: '底物循环', stageLedgers: '这一步的能量账', checkedTextbook: '已与教材核对',
     },
     en: {
       build: 'Grow', atlas: 'Atlas', case: 'Stress-test',
@@ -146,6 +156,13 @@
       rootHits: 'Names containing it ({n})', rootNoHits: 'No name on the map contains it.', rootClear: 'Clear highlight',
       type_prefix: 'prefix', type_root: 'root', type_suffix: 'suffix', termH: 'About this enzyme name',
       enterHint: 'Press Enter to jump to the best match.',
+      ledgersH: 'Energy ledgers: net equations summed from the network', ledger: 'Energy ledger', ledgerClear: 'Clear highlight',
+      netEq: 'Net equation from the network', textbookEq: 'Textbook equation', matches: 'Matches the textbook (H⁺ and H₂O not counted)',
+      atpH: 'ATP equivalents', atpItem: 'Item', atpCount: 'Count', atpPhos: 'Substrate-level (ATP, GTP; ATP→AMP counts 2)',
+      atpNadhM: 'Mitochondrial NADH × 2.5', atpNadhC: 'Cytosolic NADH × 1.5 or 2.5 (shuttle)', atpFadh: 'FADH₂ / QH₂ × 1.5',
+      atpNadph: 'NADPH (reducing power, kept apart)', atpTotal: 'Total', atpTextbook: 'Textbook: {n} ATP', atpShort: '{n} ATP equivalents',
+      coefs: 'Coefficient of each reaction', reverse: 'reverse', boundaryH: 'Allowed in or out', inLedgers: 'Energy ledgers',
+      cycle: 'Substrate cycle', stageLedgers: 'Energy ledgers for this step', checkedTextbook: 'checked against the textbook',
     },
   };
 
@@ -154,7 +171,7 @@
   const state = {
     mode: 'build', stage: 0, caseId: null, step: -1,
     lang: stored || D.meta.defaultLang || 'zh',
-    sel: null, pathway: null, cofactors: true, regulation: true, formula: false, query: '', root: null,
+    sel: null, pathway: null, cofactors: true, regulation: true, formula: false, query: '', root: null, ledger: null,
     trace: { preset: null, label: null, off: [], step: 0, result: null },
   };
   const t = (key, vars) => {
@@ -165,6 +182,11 @@
   const T = (obj) => (obj ? (obj[state.lang] || obj.en || obj.zh || '') : '');
   const other = (obj) => (obj ? (state.lang === 'zh' ? obj.en : obj.zh) || '' : '');
   const ROOTS = D.roots || null;
+  // data/ledgers.json, compiled by tools/ledger.py: per route the solved reaction coefficients,
+  // the net equation and its ATP account.
+  const LEDGERS = (D.ledgers && D.ledgers.routes) || [];
+  const ledgerById = new Map(LEDGERS.map((r) => [r.id, r]));
+  const isCycle = (route) => !route.boundary.length;
 
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
@@ -175,6 +197,7 @@
     if (['zh', 'en'].includes(p.get('lang'))) state.lang = p.get('lang');
     if (p.get('f') === '1') state.formula = true;
     if (p.get('root') && D.roots && D.roots.morphemes[p.get('root')]) state.root = p.get('root');
+    if (state.mode === 'atlas' && !state.root && ledgerById.has(p.get('ledger'))) state.ledger = p.get('ledger');
     const sel = p.get('sel') || '';
     if (sel.startsWith('r.') && model.rxById.has(sel.slice(2))) state.sel = { type: 'rxn', id: sel.slice(2) };
     if (sel.startsWith('m.') && model.nodesByMet.has(sel.slice(2))) state.sel = { type: 'met', id: sel.slice(2) };
@@ -215,6 +238,7 @@
     }
     if (state.formula) p.set('f', '1');
     if (state.root && state.mode === 'atlas') p.set('root', state.root);
+    if (state.ledger && state.mode === 'atlas') p.set('ledger', state.ledger);
     if (state.sel) p.set('sel', (state.sel.type === 'rxn' ? 'r.' : 'm.') + state.sel.id);
     p.set('lang', state.lang);
     history.replaceState(null, '', '#' + p.toString());
@@ -1192,6 +1216,8 @@
     const rootIdx = state.mode === 'atlas' && state.root && ROOTS ? ROOTS.index[state.root] || {} : null;
     const rootRx = new Set(rootIdx ? rootIdx.rxn || [] : []);
     const rootMet = new Set(rootIdx ? rootIdx.met || [] : []);
+    const route = state.mode === 'atlas' && !rootIdx && state.ledger ? ledgerById.get(state.ledger) : null;
+    const routeCoef = new Map(route ? route.reactions : []);
     const tres = state.mode === 'trace' ? state.trace.result : null;
     const tstep = state.trace.step;
     // Selection focus (build and atlas): the selected item and its direct neighbours stay bright.
@@ -1213,6 +1239,7 @@
         else if (cs) dim = !effect;
         else if (querying) dim = !(rxMatches(rx) || rx.mets.some((m) => metMatches(splitId(m.b).uid)));
         else if (rootIdx) dim = !rootRx.has(rx.id);
+        else if (route) dim = !routeCoef.has(rx.id);
         else if (state.mode === 'atlas' && state.pathway) dim = rx.ann.pathway !== state.pathway;
       }
       rx.dim = dim;
@@ -1304,6 +1331,16 @@
         ring.style.r = 'calc(var(--r-primary) * 2)';
       });
     }
+    if (route && !querying) {
+      // Coefficient of each ledger reaction, relative to the direction the map draws it.
+      model.reactions.forEach((rx) => {
+        if (!routeCoef.has(rx.id) || !rx.mid || !rx.vis) return;
+        const c = shownCoef(rx, routeCoef.get(rx.id));
+        if (c === 1) return;
+        const badge = svgEl('text', { class: 'badge ledger', x: fmt(rx.mid.x), y: fmt(rx.mid.y), 'text-anchor': 'middle', 'dominant-baseline': 'central' }, layers.overlay);
+        badge.textContent = (c < 0 ? t('reverse') + ' ' : '') + '×' + num(Math.abs(c));
+      });
+    }
     if (tres) {
       // Rings on the labeled starting metabolites.
       model.nodes.forEach((node) => {
@@ -1332,6 +1369,8 @@
       } else if (options.fit === 'root' && rootIdx) {
         box = boxOf(model.reactions.filter((rx) => rx.vis && rootRx.has(rx.id)),
           model.nodes.filter((n) => n.primary && rootMet.has(n.uid) && !n.el.classList.contains('hidden')));
+      } else if (options.fit === 'ledger' && route) {
+        box = boxOf(ledgerHome(routeCoef), []);
       } else if (options.fit === 'trace' && tres) {
         const upto = options.upto != null ? options.upto : tstep;
         const rxs = model.reactions.filter((rx) => { const first = tres.rxStep.get(rx.id); return first != null && first <= upto; });
@@ -1615,6 +1654,127 @@
     return `<button type="button" class="link" data-sel-rxn="${esc(rx.id)}">${esc(e.short || e.en || rx.id)}</button>`;
   }
 
+  // ------------------------------------------------------------------ energy ledgers
+  // Ledger coefficients follow the model's reaction direction; the map may draw a reaction flipped.
+  function shownCoef(rx, coef) { return rx.ann.flip ? -coef : coef; }
+  // One drawing per ledger reaction (some are drawn on several module maps): the one on the
+  // module that draws most of the route, so "fit" frames the route rather than every copy.
+  function ledgerHome(ids) {
+    const live = model.reactions.filter((rx) => rx.vis && ids.has(rx.id));
+    const count = new Map();
+    live.forEach((rx) => count.set(rx.module, (count.get(rx.module) || 0) + 1));
+    const best = new Map();
+    live.forEach((rx) => {
+      const cur = best.get(rx.id);
+      if (!cur || count.get(rx.module) > count.get(cur.module)) best.set(rx.id, rx);
+    });
+    return Array.from(best.values());
+  }
+  // Order of a net equation: the route's boundary species first, then the currency metabolites
+  // in the order the textbook writes them.
+  const NET_ORDER = ['nad', 'nadh', 'nadp', 'nadph', 'fad', 'fadh2', 'q10', 'q10h2', 'coa', 'atp', 'gtp', 'utp', 'ctp',
+    'adp', 'gdp', 'udp', 'cdp', 'amp', 'pi', 'ppi', 'o2', 'co2', 'hco3', 'h', 'h2o'];
+  function netOrder(route, bigg) {
+    const b = route.boundary.indexOf(bigg);
+    if (b >= 0) return b;
+    const k = NET_ORDER.indexOf(splitId(bigg).uid);
+    return k >= 0 ? 100 + k : 50;
+  }
+  // Short name: the pathway before the colon; for a substrate cycle, the enzyme pair after it.
+  const ledgerName = (route) => {
+    const parts = T(route.title).split(/[:：]\s*/);
+    return (isCycle(route) && parts[1]) || parts[0];
+  };
+  const ledgerAtp = (route) => numRange(route.energy.low, route.energy.high);
+  // Net equation of a route: consumed species on the left, produced on the right.
+  function netEquationHtml(route) {
+    const comps = new Set(route.net.map(([bigg]) => splitId(bigg).comp));
+    const side = (sign) => route.net.filter(([, c]) => Math.sign(c) === sign)
+      .sort((a, b) => netOrder(route, a[0]) - netOrder(route, b[0])).map(([bigg, c]) => {
+      const { uid, comp } = splitId(bigg);
+      const name = esc(metInfo(uid).label || uid) + (comps.size > 1 && comp ? `<sub>${esc(comp)}</sub>` : '');
+      const shown = model.nodesByMet.has(uid) ? `<button type="button" class="eqm" data-sel-met="${esc(uid)}">${name}</button>` : name;
+      return (Math.abs(c) === 1 ? '' : num(Math.abs(c)) + ' ') + shown;
+    }).join(' + ');
+    return `${side(-1)} → ${side(1)}`;
+  }
+  function atpTable(route) {
+    const e = route.energy;
+    const rows = [['atpPhos', e.phos, e.phos, e.phos], ['atpNadhM', e.nadh_m, e.nadh_m * 2.5, e.nadh_m * 2.5],
+      ['atpNadhC', e.nadh_c, e.nadh_c * 1.5, e.nadh_c * 2.5], ['atpFadh', e.fadh2, e.fadh2 * 1.5, e.fadh2 * 1.5]]
+      .filter((row) => row[1]);
+    let html = `<table class="reg atp"><tr><th>${esc(t('atpItem'))}</th><th>${esc(t('atpCount'))}</th><th>ATP</th></tr>`;
+    rows.forEach(([key, n, lo, hi]) => {
+      html += `<tr><td>${esc(t(key))}</td><td>${num(n)}</td><td>${numRange(Math.min(lo, hi), Math.max(lo, hi))}</td></tr>`;
+    });
+    if (e.nadph) html += `<tr class="aside"><td>${esc(t('atpNadph'))}</td><td>${num(e.nadph)}</td><td>–</td></tr>`;
+    html += `<tr class="total"><td>${esc(t('atpTotal'))}</td><td></td><td>${ledgerAtp(route)}</td></tr></table>`;
+    if (route.expect_atp) {
+      html += `<p class="balance"><span class="ok">✓ ${esc(t('atpTextbook', { n: numRange(route.expect_atp.low, route.expect_atp.high) }))}</span></p>`
+        + refsHtml(route.expect_atp.ref);
+    }
+    return html;
+  }
+  function ledgerCard(id) {
+    const route = ledgerById.get(id);
+    const stage = D.stages[route.stage];
+    let html = navStack.length ? backButton() : '';
+    html += `<div class="rootcard ledgercard"><div class="eyebrow">${esc(isCycle(route) ? t('cycle') : t('ledger'))}</div>`;
+    html += `<h3 class="rootform">${esc(T(route.title))}</h3>`;
+    if (stage) html += `<p><button type="button" class="tag" data-goto="${stage.id}">${esc(t('step', { n: stage.id }))} · ${esc(T(stage.title))}</button></p>`;
+    html += `<p>${esc(T(route.summary))}</p>`;
+    html += `<h3>${esc(t('netEq'))}</h3><div class="eq wrap">${netEquationHtml(route)}</div>`;
+    if (route.expect) {
+      html += `<h3>${esc(t('textbookEq'))}</h3><div class="eq wrap fml">${esc(T(route.expect.text))}</div>`
+        + `<p class="balance"><span class="ok">✓ ${esc(t('matches'))}</span></p>` + refsHtml(route.expect.ref);
+    }
+    html += `<h3>${esc(t('atpH'))}</h3>` + atpTable(route);
+    if (route.note) html += `<p class="sub">${esc(T(route.note))}</p>`;
+    html += `<h3>${esc(t('coefs'))} · ${route.reactions.length}</h3><table class="reg coefs">`;
+    route.reactions.forEach(([rid, coef]) => {
+      const rx = (model.rxById.get(rid) || [])[0];
+      if (!rx) return;
+      const c = shownCoef(rx, coef);
+      html += `<tr><td>${rxButton(rx)}</td><td class="n">×${num(Math.abs(c))}</td>`
+        + `<td>${c < 0 ? `<span class="tag">${esc(t('reverse'))}</span>` : ''}</td></tr>`;
+    });
+    html += '</table>';
+    if (route.boundary.length) {
+      html += `<p class="sub">${esc(t('boundaryH'))}: ${route.boundary.map((bigg) => esc(metName(bigg))).join(', ')}</p>`;
+    }
+    html += refsHtml(route.ref);
+    html += `<p><button type="button" class="tag" data-ledger-clear>${esc(t('ledgerClear'))}</button></p></div>`;
+    return html;
+  }
+  function ledgerList() {
+    if (!LEDGERS.length) return '';
+    const checked = LEDGERS.filter((r) => r.expect || r.expect_atp).length;
+    let html = `<details class="glossary" open><summary>${esc(t('ledgersH'))} · ${LEDGERS.length}</summary>`
+      + `<p class="sub">${esc(T(D.ledgers.about))}</p><div class="caselist ledgerlist">`;
+    LEDGERS.forEach((r) => {
+      html += `<button type="button" class="${r.id === state.ledger ? 'on' : ''}" data-ledger="${esc(r.id)}">${isCycle(r) ? '⟳ ' : ''}${esc(T(r.title))}`
+        + `<small>${esc(t('atpShort', { n: ledgerAtp(r) }))}${r.energy.nadph ? ' · NADPH ' + num(r.energy.nadph) : ''}`
+        + `${r.expect || r.expect_atp ? ' · ✓ ' + esc(t('checkedTextbook')) : ''}</small></button>`;
+    });
+    html += `</div><p class="sub">${checked}/${LEDGERS.length} ${esc(t('checkedTextbook'))}</p></details>`;
+    return html;
+  }
+  // Ledgers a reaction belongs to; a substrate cycle is spelled out, since that is the warning.
+  function ledgerChips(rid) {
+    const routes = LEDGERS.filter((r) => r.reactions.some(([id]) => id === rid));
+    if (!routes.length) return '';
+    let html = `<h3>${esc(t('inLedgers'))}</h3>`;
+    routes.filter(isCycle).forEach((r) => {
+      html += `<div class="term"><b>⟳ ${esc(t('cycle'))}</b> · ${esc(T(r.summary))} `
+        + `<button type="button" class="link" data-ledger="${esc(r.id)}">${esc(ledgerName(r))} →</button></div>`;
+    });
+    const rest = routes.filter((r) => !isCycle(r));
+    if (rest.length) {
+      html += '<p>' + rest.map((r) => `<button type="button" class="tag" data-ledger="${esc(r.id)}">${esc(ledgerName(r))} · ${esc(ledgerAtp(r))} ATP</button>`).join('') + '</p>';
+    }
+    return html;
+  }
+
   const ISO = { '13C': '¹³C', '14C': '¹⁴C', '15N': '¹⁵N' };
   const isoTags = (list) => (list || []).map((i) => `<span class="iso">${ISO[i] || esc(i)}</span>`).join('');
   // Metabolite name with its compartment when that is not the cytosol.
@@ -1806,6 +1966,7 @@
       html += `<h3>${esc(t('casesWith'))}</h3><p>` + related.map((c) => (
         `<button type="button" class="tag" data-case="${esc(c.id)}">${esc(T(c.title))}</button>`)).join('') + '</p>';
     }
+    html += ledgerChips(id);
     if (ann.ref && ann.ref.length) html += `<h3>${esc(t('refs'))}</h3>` + refsHtml(ann.ref);
     html += `<footer>BiGG: ${esc(id)}</footer>`;
     return html;
@@ -1871,6 +2032,11 @@
         }).join('') + '</p>';
       }
     }
+    const routes = LEDGERS.filter((r) => r.stage === s.id);
+    if (routes.length) {
+      html += `<h3>${esc(t('stageLedgers'))}</h3><p>` + routes.map((r) => (
+        `<button type="button" class="tag" data-ledger="${esc(r.id)}">${isCycle(r) ? '⟳ ' : ''}${esc(ledgerName(r))} · ${esc(ledgerAtp(r))} ATP</button>`)).join('') + '</p>';
+    }
     html += `<h3>${esc(t('refs'))}</h3>` + refsHtml(s.ref);
     return html;
   }
@@ -1883,6 +2049,7 @@
       + `<div><b>${st.metabolites}</b><span>${esc(t('metabolites'))}</span></div>`
       + `<div><b>${st.reactions_complete}/${st.reactions}</b><span>${esc(t('annotated'))}</span></div></div>`;
     if (state.root && ROOTS && ROOTS.morphemes[state.root]) html += rootCard(state.root);
+    else if (state.ledger && ledgerById.has(state.ledger)) html += ledgerCard(state.ledger);
     else if (state.query) {
       const rxHits = [];
       model.rxById.forEach((list) => { if (!list[0].ann.hidden && rxMatches(list[0])) rxHits.push(list[0]); });
@@ -1894,6 +2061,7 @@
           + rxHits.map((rx) => `<button type="button" class="tag" data-sel-rxn="${esc(rx.id)}">${esc((rx.ann.enzyme || {}).short || rx.id)}</button>`).join('') + '</p>';
       }
     }
+    html += ledgerList();
     html += rootsGlossary();
     const covList = (items) => '<ul class="plain cov">' + items.map((c) => {
       const mark = { covered: '✓', manual: '·', text: '–' }[c.status] || '○';
@@ -1957,10 +2125,10 @@
   const navStack = [];
   const sameSel = (a, b) => (!a && !b) || (!!a && !!b && a.type === b.type && a.id === b.id);
   function pushNav() {
-    if (!state.sel && !state.root) return;
+    if (!state.sel && !state.root && !state.ledger) return;
     const top = navStack[navStack.length - 1];
-    if (top && sameSel(top.sel, state.sel) && top.root === state.root) return;
-    navStack.push({ sel: state.sel, root: state.root });
+    if (top && sameSel(top.sel, state.sel) && top.root === state.root && top.ledger === state.ledger) return;
+    navStack.push({ sel: state.sel, root: state.root, ledger: state.ledger });
     if (navStack.length > 40) navStack.shift();
   }
   function navName(entry) {
@@ -1970,6 +2138,7 @@
       return e.short || (state.lang === 'zh' ? e.zh : e.en) || entry.sel.id;
     }
     if (entry.sel) return metInfo(entry.sel.id).label || entry.sel.id;
+    if (entry.ledger && ledgerById.has(entry.ledger)) return ledgerName(ledgerById.get(entry.ledger));
     return entry.root && ROOTS && ROOTS.morphemes[entry.root] ? rootForm(entry.root) : '';
   }
   function backButton() {
@@ -1990,6 +2159,7 @@
     if (!prev) { select(null); return; }
     state.sel = prev.sel;
     state.root = state.mode === 'atlas' ? prev.root : null;
+    state.ledger = state.mode === 'atlas' ? prev.ledger || null : null;
     update();
     $('#panel').scrollTop = 0;
     if (prev.sel) reveal(prev.sel);
@@ -1998,7 +2168,7 @@
     stopPlay();
     state.mode = mode; state.sel = null; state.step = -1;
     navStack.length = 0;
-    if (mode !== 'atlas') { state.pathway = null; state.root = null; }
+    if (mode !== 'atlas') { state.pathway = null; state.root = null; state.ledger = null; }
     let fit = true;
     if (mode === 'case' && currentCase()) fit = 'case';
     if (mode === 'trace' && state.trace.result) fit = 'trace';
@@ -2017,9 +2187,28 @@
       $('#search').value = '';
       state.sel = null;
       state.pathway = null;
+      state.ledger = null;
       if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
     }
     update({ fit: state.root ? 'root' : false });
+  }
+  // Show one energy ledger on the whole map (atlas mode); null clears it.
+  function setLedger(id) {
+    stopPlay();
+    const next = ledgerById.has(id) ? id : null;
+    if (next && state.mode !== 'atlas') navStack.length = 0;
+    else if (next && next !== state.ledger) pushNav();
+    state.ledger = next;
+    if (next) {
+      state.query = '';
+      $('#search').value = '';
+      state.sel = null;
+      state.pathway = null;
+      state.root = null;
+      if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
+    }
+    update({ fit: next ? 'ledger' : false });
+    $('#panel').scrollTop = 0;
   }
 
   function stopPlay() {
@@ -2101,6 +2290,8 @@
     if (el.hasAttribute('data-mode')) setMode(el.getAttribute('data-mode'));
     else if (el.hasAttribute('data-root')) setRoot(el.getAttribute('data-root'));
     else if (el.hasAttribute('data-root-clear')) setRoot(null);
+    else if (el.hasAttribute('data-ledger')) setLedger(el.getAttribute('data-ledger'));
+    else if (el.hasAttribute('data-ledger-clear')) setLedger(null);
     else if (el.hasAttribute('data-trace-preset')) {
       const id = el.getAttribute('data-trace-preset');
       if (id) startPreset(id); else setTrace(null, null, [], {});
@@ -2131,6 +2322,8 @@
       state.pathway = state.pathway === id ? null : id;
       if (state.mode !== 'atlas') state.mode = 'atlas';
       state.sel = null;
+      state.root = null;
+      state.ledger = null;
       update();
     } else if (el.id === 'fit') fitTo(visibleBox(), true);
     else if (el.id === 'lang') {
@@ -2156,6 +2349,7 @@
   $('#search').addEventListener('input', (ev) => {
     state.query = ev.target.value.trim().toLowerCase();
     state.root = null;
+    state.ledger = null;
     if (state.query && state.mode !== 'atlas') { state.mode = 'atlas'; state.pathway = null; }
     state.sel = null;
     update();
@@ -2201,7 +2395,11 @@
     else if (ev.key === 'ArrowLeft' && state.mode === 'build') setStage(state.stage - 1);
     else if (ev.key === 'ArrowRight' && state.mode === 'trace') { stopPlay(); setTraceStep(state.trace.step + 1); }
     else if (ev.key === 'ArrowLeft' && state.mode === 'trace') { stopPlay(); setTraceStep(state.trace.step - 1); }
-    else if (ev.key === 'Escape') { if (!state.sel && state.root) setRoot(null); else select(null); }
+    else if (ev.key === 'Escape') {
+      if (!state.sel && state.root) setRoot(null);
+      else if (!state.sel && state.ledger) setLedger(null);
+      else select(null);
+    }
     else if (ev.key === '/') { ev.preventDefault(); $('#search').focus(); }
     else if (ev.key === '+' || ev.key === '=') zoomBy(1.4);
     else if (ev.key === '-') zoomBy(1 / 1.4);
@@ -2227,7 +2425,8 @@
   let startFit = true;
   if (state.mode === 'case' && currentCase()) startFit = 'case';
   if (state.mode === 'trace' && state.trace.result) startFit = 'trace';
+  if (state.mode === 'atlas' && state.ledger && !state.sel) startFit = 'ledger';
   update({ fit: startFit, animate: false });
   if (state.sel) reveal(state.sel);
-  window.__network = { state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, goBack };
+  window.__network = { state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger, goBack };
 })();

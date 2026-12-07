@@ -257,6 +257,18 @@ main { flex: 1 1 auto; display: flex; min-height: 0; }
 #panel .caselist button.on { border-color: var(--accent); background: var(--accent-soft); }
 #panel .caselist button:disabled { border-style: dashed; color: var(--ink-soft); cursor: default; }
 #panel .caselist small { color: var(--ink-soft); display: block; }
+
+/* Energy ledgers: coefficient badges on the map, the ledger card and its ATP table. */
+.badge.ledger { fill: var(--accent); font-size: calc(var(--fs-met) * 0.85); }
+#panel .eq.wrap { white-space: normal; line-height: 1.7; }
+#panel .ledgercard .rootform { font-size: 17px; }
+#panel table.atp th { text-align: left; font-size: 11.5px; color: var(--ink-soft); font-weight: 600; padding: 2px 6px 4px 0; white-space: nowrap; }
+#panel table.atp td:nth-child(2), #panel table.atp td:nth-child(3) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#panel table.atp tr.aside td { color: var(--ink-soft); }
+#panel table.atp tr.total td { font-weight: 700; border-top: 2px solid var(--ink-soft); }
+#panel table.coefs td { vertical-align: middle; }
+#panel table.coefs td.n { text-align: right; width: 44px; font-variant-numeric: tabular-nums; }
+#panel .ledgerlist button { padding: 7px 10px; margin-bottom: 5px; font-size: 13px; }
 #panel .legendline { font-size: 12.5px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0; }
 #panel .legendline i { font-style: normal; font-weight: 700; }
 #panel .back { border: 0; background: none; padding: 0; color: var(--ink-soft); font-size: 12.5px; margin-bottom: 8px; }
@@ -288,6 +300,11 @@ main { flex: 1 1 auto; display: flex; min-height: 0; }
 #panel .amap .pair.lab.N { background: var(--trace-n-soft); color: var(--trace-n); }
 #panel table.tatoms td { font-size: 12.5px; }
 @media (max-width: 760px) {
+  /* Phone width: the tools wrap under the mode switch instead of widening the page. */
+  #topbar { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
+  .tools { flex: 1 1 100%; flex-wrap: wrap; margin-left: 0; gap: 6px 10px; }
+  #search { flex: 1 1 140px; width: auto; }
+  #modes button { padding: 6px 10px; }
   #stepper { flex-wrap: wrap; justify-content: center; }
   #stepper input[type=range] { width: 120px; }
   #stepper .tcount { min-width: 0; }

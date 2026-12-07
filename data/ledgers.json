@@ -1,0 +1,566 @@
+{
+ "about": {
+  "zh": "每条路线只列出反应和允许进出的物质；各反应的系数由脚本求解，使所有中间物恰好抵消，再把方程相加得到总反应式，与教材的总式对照。ATP 当量按教材的 P/O 比：线粒体 NADH 2.5，FADH₂ 或 QH₂ 1.5，胞质 NADH 经穿梭 1.5 或 2.5；GTP、UTP 记作 1 ATP，ATP → AMP 记作 2 ATP。比较时不计 H⁺ 和 H₂O（质子数取决于电荷写法），HCO₃⁻ 与 CO₂ 视为同一物质。",
+  "en": "Each route lists only its reactions and the species allowed in or out. The script solves for the coefficient of every reaction so that all intermediates cancel exactly, adds the equations, and compares the result with the textbook overall equation. ATP equivalents use the textbook P/O ratios: 2.5 per mitochondrial NADH, 1.5 per FADH₂ or QH₂, 1.5 or 2.5 per cytosolic NADH depending on the shuttle; GTP and UTP count as 1 ATP and ATP → AMP as 2. H⁺ and H₂O are not compared (proton counts depend on the charge convention), and HCO₃⁻ counts as CO₂."
+ },
+ "routes": [
+  {
+   "id": "glycolysis",
+   "stage": 1,
+   "title": {
+    "zh": "糖酵解：葡萄糖 → 2 丙酮酸",
+    "en": "Glycolysis: glucose → 2 pyruvate"
+   },
+   "summary": {
+    "zh": "醛缩酶之后每步都走两次，所以后半段的系数是 2；净得 2 ATP 和 2 个胞质 NADH。",
+    "en": "Every step after aldolase runs twice, so the second half has coefficient 2; the net gain is 2 ATP and 2 cytosolic NADH."
+   },
+   "reactions": [
+    "HEX1",
+    "PGI",
+    "PFK",
+    "FBA",
+    "TPI",
+    "GAPD",
+    "PGK",
+    "PGM",
+    "ENO",
+    "PYK"
+   ],
+   "boundary": [
+    "glc__D_c",
+    "pyr_c"
+   ],
+   "basis": [
+    "HEX1",
+    1
+   ],
+   "expect": {
+    "text": {
+     "zh": "葡萄糖 + 2NAD⁺ + 2ADP + 2Pi → 2 丙酮酸 + 2NADH + 2H⁺ + 2ATP + 2H₂O（式 14-1）",
+     "en": "Glucose + 2NAD⁺ + 2ADP + 2Pi → 2 pyruvate + 2NADH + 2H⁺ + 2ATP + 2H₂O (Eq. 14-1)"
+    },
+    "species": {
+     "glc__D": -1,
+     "nad": -2,
+     "adp": -2,
+     "pi": -2,
+     "pyr": 2,
+     "nadh": 2,
+     "atp": 2
+    },
+    "ref": [
+     "p. 546"
+    ]
+   }
+  },
+  {
+   "id": "ppp_oxidative",
+   "stage": 2,
+   "title": {
+    "zh": "磷酸戊糖途径氧化阶段：葡萄糖-6-磷酸 → 核糖-5-磷酸",
+    "en": "Oxidative pentose phosphate pathway: glucose 6-phosphate → ribose 5-phosphate"
+   },
+   "summary": {
+    "zh": "不产生 ATP，产物是合成代谢用的 2 NADPH 和造核苷酸用的核糖-5-磷酸。",
+    "en": "No ATP is made; the products are 2 NADPH for biosynthesis and ribose 5-phosphate for nucleotides."
+   },
+   "reactions": [
+    "G6PDH2r",
+    "PGL",
+    "GND",
+    "RPI"
+   ],
+   "boundary": [
+    "g6p_c",
+    "r5p_c"
+   ],
+   "basis": [
+    "G6PDH2r",
+    1
+   ],
+   "expect": {
+    "text": {
+     "zh": "葡萄糖-6-磷酸 + 2NADP⁺ + H₂O → 核糖-5-磷酸 + CO₂ + 2NADPH + 2H⁺",
+     "en": "Glucose 6-phosphate + 2NADP⁺ + H₂O → ribose 5-phosphate + CO₂ + 2NADPH + 2H⁺"
+    },
+    "species": {
+     "g6p": -1,
+     "nadp": -2,
+     "r5p": 1,
+     "co2": 1,
+     "nadph": 2
+    },
+    "ref": [
+     "p. 577",
+     "Fig. 14-22"
+    ]
+   }
+  },
+  {
+   "id": "tca",
+   "stage": 3,
+   "title": {
+    "zh": "三羧酸循环：每个乙酰辅酶 A",
+    "en": "Citric acid cycle: per acetyl-CoA"
+   },
+   "summary": {
+    "zh": "一圈放出 2 CO₂，把电子交给 3 NADH 和 1 FADH₂，另有 1 GTP；按 P/O 比折合 10 ATP。",
+    "en": "One turn releases 2 CO₂, passes electrons to 3 NADH and 1 FADH₂, and makes 1 GTP; at the textbook P/O ratios that is 10 ATP."
+   },
+   "reactions": [
+    "CSm",
+    "ACONTm",
+    "ICDHxm",
+    "AKGDm",
+    "SUCOAS1m",
+    "SUCD1m",
+    "FUMm",
+    "MDHm"
+   ],
+   "boundary": [
+    "accoa_m"
+   ],
+   "basis": [
+    "CSm",
+    1
+   ],
+   "note": {
+    "zh": "琥珀酰辅酶 A 合成酶在图上按合成方向书写，这里算出的系数是 −1，即按循环方向反向运行。",
+    "en": "Succinyl-CoA synthetase is drawn in the synthetic direction, so its coefficient comes out as −1: it runs in reverse, the way the cycle needs."
+   },
+   "expect": {
+    "text": {
+     "zh": "乙酰辅酶 A + 3NAD⁺ + FAD + GDP + Pi + 2H₂O → 2CO₂ + CoA + 3NADH + FADH₂ + GTP + 2H⁺",
+     "en": "Acetyl-CoA + 3NAD⁺ + FAD + GDP + Pi + 2H₂O → 2CO₂ + CoA + 3NADH + FADH₂ + GTP + 2H⁺"
+    },
+    "species": {
+     "accoa": -1,
+     "nad": -3,
+     "fad": -1,
+     "gdp": -1,
+     "pi": -1,
+     "co2": 2,
+     "coa": 1,
+     "nadh": 3,
+     "fadh2": 1,
+     "gtp": 1
+    },
+    "ref": [
+     "Table 16-1"
+    ]
+   },
+   "expect_atp": {
+    "low": 10,
+    "ref": [
+     "p. 649"
+    ]
+   }
+  },
+  {
+   "id": "glucose_oxidation",
+   "stage": 4,
+   "title": {
+    "zh": "葡萄糖彻底氧化：葡萄糖 → 6 CO₂",
+    "en": "Complete oxidation of glucose: glucose → 6 CO₂"
+   },
+   "summary": {
+    "zh": "糖酵解 + 丙酮酸进线粒体 + PDH + 三羧酸循环。胞质 NADH 经甘油-3-磷酸穿梭只得 1.5 ATP，经苹果酸-天冬氨酸穿梭得 2.5 ATP，所以总产量是 30 或 32 ATP。",
+    "en": "Glycolysis + pyruvate import + PDH + citric acid cycle. Cytosolic NADH gives 1.5 ATP via the glycerol 3-phosphate shuttle or 2.5 via the malate–aspartate shuttle, hence 30 or 32 ATP."
+   },
+   "reactions": [
+    "HEX1",
+    "PGI",
+    "PFK",
+    "FBA",
+    "TPI",
+    "GAPD",
+    "PGK",
+    "PGM",
+    "ENO",
+    "PYK",
+    "PYRt2m",
+    "PDHm",
+    "CSm",
+    "ACONTm",
+    "ICDHxm",
+    "AKGDm",
+    "SUCOAS1m",
+    "SUCD1m",
+    "FUMm",
+    "MDHm"
+   ],
+   "boundary": [
+    "glc__D_c"
+   ],
+   "basis": [
+    "HEX1",
+    1
+   ],
+   "expect": {
+    "text": {
+     "zh": "Table 16-1 的合计：每个葡萄糖得到 6 CO₂、10 NADH、2 FADH₂、2 ATP 和 2 GTP",
+     "en": "Totals of Table 16-1: per glucose 6 CO₂, 10 NADH, 2 FADH₂, 2 ATP and 2 GTP"
+    },
+    "species": {
+     "glc__D": -1,
+     "nad": -10,
+     "fad": -2,
+     "adp": -2,
+     "gdp": -2,
+     "pi": -4,
+     "co2": 6,
+     "nadh": 10,
+     "fadh2": 2,
+     "atp": 2,
+     "gtp": 2
+    },
+    "ref": [
+     "Table 16-1"
+    ]
+   },
+   "expect_atp": {
+    "low": 30,
+    "high": 32,
+    "ref": [
+     "Table 19-5",
+     "p. 759"
+    ]
+   }
+  },
+  {
+   "id": "beta_oxidation",
+   "stage": 5,
+   "title": {
+    "zh": "β-氧化：软脂酰辅酶 A → 8 乙酰辅酶 A",
+    "en": "β-Oxidation: palmitoyl-CoA → 8 acetyl-CoA"
+   },
+   "summary": {
+    "zh": "7 轮，每轮产生 1 FADH₂ 和 1 NADH；图上第一轮画了四步，其余 6 轮合并为一步。",
+    "en": "Seven rounds, each yielding 1 FADH₂ and 1 NADH; the map draws the four steps of the first round and lumps the other six."
+   },
+   "reactions": [
+    "ACOAD16m",
+    "ECOAH16m",
+    "HACD16m",
+    "ACAA16m",
+    "FAOXC140"
+   ],
+   "boundary": [
+    "pmtcoa_m",
+    "accoa_m"
+   ],
+   "basis": [
+    "ACOAD16m",
+    1
+   ],
+   "expect": {
+    "text": {
+     "zh": "软脂酰辅酶 A + 7CoA + 7FAD + 7NAD⁺ + 7H₂O → 8 乙酰辅酶 A + 7FADH₂ + 7NADH + 7H⁺",
+     "en": "Palmitoyl-CoA + 7CoA + 7FAD + 7NAD⁺ + 7H₂O → 8 acetyl-CoA + 7FADH₂ + 7NADH + 7H⁺"
+    },
+    "species": {
+     "pmtcoa": -1,
+     "coa": -7,
+     "fad": -7,
+     "nad": -7,
+     "accoa": 8,
+     "fadh2": 7,
+     "nadh": 7
+    },
+    "ref": [
+     "p. 674"
+    ]
+   }
+  },
+  {
+   "id": "palmitate_oxidation",
+   "stage": 5,
+   "title": {
+    "zh": "软脂酸彻底氧化：软脂酸 → 16 CO₂",
+    "en": "Complete oxidation of palmitate: palmitate → 16 CO₂"
+   },
+   "summary": {
+    "zh": "活化（ATP → AMP，相当于 2 ATP）+ 肉碱穿梭 + 7 轮 β-氧化 + 8 圈三羧酸循环，净得 106 ATP。",
+    "en": "Activation (ATP → AMP, worth 2 ATP) + carnitine shuttle + 7 rounds of β-oxidation + 8 turns of the citric acid cycle: a net 106 ATP."
+   },
+   "reactions": [
+    "FACOAL160",
+    "C160CPT1",
+    "C160CRNt",
+    "C160CPT2",
+    "ACOAD16m",
+    "ECOAH16m",
+    "HACD16m",
+    "ACAA16m",
+    "FAOXC140",
+    "CSm",
+    "ACONTm",
+    "ICDHxm",
+    "AKGDm",
+    "SUCOAS1m",
+    "SUCD1m",
+    "FUMm",
+    "MDHm"
+   ],
+   "boundary": [
+    "hdca_c",
+    "crn_c",
+    "crn_m"
+   ],
+   "basis": [
+    "FACOAL160",
+    1
+   ],
+   "note": {
+    "zh": "图上的转运只画了脂酰肉碱进入线粒体；肉碱由同一个转位酶换回胞质，这里不画，所以肉碱作为进出项列出。",
+    "en": "The map draws only acyl-carnitine entering the mitochondrion; carnitine returns to the cytosol through the same translocase, which is not drawn, so carnitine is listed as a boundary species."
+   },
+   "expect_atp": {
+    "low": 106,
+    "ref": [
+     "p. 675",
+     "Table 17-1"
+    ]
+   }
+  },
+  {
+   "id": "gluconeogenesis",
+   "stage": 8,
+   "title": {
+    "zh": "糖异生：2 丙酮酸 → 葡萄糖",
+    "en": "Gluconeogenesis: 2 pyruvate → glucose"
+   },
+   "summary": {
+    "zh": "4 个绕行步骤加上反向的可逆步骤，耗 4 ATP、2 GTP 和 2 NADH；比糖酵解净产的 2 ATP 多花得多，所以两者必须相反调控。",
+    "en": "Four bypasses plus the reversible steps run backwards cost 4 ATP, 2 GTP and 2 NADH, far more than the 2 ATP glycolysis yields, which is why the two must be regulated in opposite directions."
+   },
+   "reactions": [
+    "PYRt2m",
+    "PCm",
+    "MDHm",
+    "AKGMALtm",
+    "MDH",
+    "PEPCK",
+    "GNGREV",
+    "FBP",
+    "PGI",
+    "G6Pter",
+    "G6PPer",
+    "GLCter"
+   ],
+   "boundary": [
+    "pyr_c",
+    "glc__D_c",
+    "akg_c",
+    "akg_m"
+   ],
+   "basis": [
+    "G6PPer",
+    1
+   ],
+   "note": {
+    "zh": "草酰乙酸以苹果酸的形式出线粒体，转运时换进 α-酮戊二酸；α-酮戊二酸的返回途径这里不画，所以它作为进出项列出。",
+    "en": "Oxaloacetate leaves the mitochondrion as malate in exchange for α-ketoglutarate; the return of α-ketoglutarate is not drawn, so it is listed as a boundary species."
+   },
+   "expect": {
+    "text": {
+     "zh": "2 丙酮酸 + 4ATP + 2GTP + 2NADH + 2H⁺ + 4H₂O → 葡萄糖 + 4ADP + 2GDP + 6Pi + 2NAD⁺（式 14-9）",
+     "en": "2 Pyruvate + 4ATP + 2GTP + 2NADH + 2H⁺ + 4H₂O → glucose + 4ADP + 2GDP + 6Pi + 2NAD⁺ (Eq. 14-9)"
+    },
+    "species": {
+     "pyr": -2,
+     "atp": -4,
+     "gtp": -2,
+     "nadh": -2,
+     "glc__D": 1,
+     "adp": 4,
+     "gdp": 2,
+     "pi": 6,
+     "nad": 2
+    },
+    "ref": [
+     "p. 573",
+     "Table 14-3"
+    ]
+   }
+  },
+  {
+   "id": "fa_synthesis",
+   "stage": 10,
+   "title": {
+    "zh": "脂肪酸合成：8 乙酰辅酶 A → 软脂酸",
+    "en": "Fatty acid synthesis: 8 acetyl-CoA → palmitate"
+   },
+   "summary": {
+    "zh": "7 次乙酰辅酶 A 羧化耗 7 ATP，7 轮还原耗 14 NADPH；NADPH 来自磷酸戊糖途径和苹果酸酶。",
+    "en": "Seven carboxylations of acetyl-CoA cost 7 ATP and seven rounds of reduction cost 14 NADPH, supplied by the pentose phosphate pathway and malic enzyme."
+   },
+   "reactions": [
+    "ACCOAC",
+    "KAS8"
+   ],
+   "boundary": [
+    "accoa_c",
+    "hdca_c"
+   ],
+   "basis": [
+    "KAS8",
+    1
+   ],
+   "expect": {
+    "text": {
+     "zh": "8 乙酰辅酶 A + 7ATP + 14NADPH + 14H⁺ → 软脂酸 + 8CoA + 7ADP + 7Pi + 14NADP⁺ + 6H₂O（式 21-3）",
+     "en": "8 Acetyl-CoA + 7ATP + 14NADPH + 14H⁺ → palmitate + 8CoA + 7ADP + 7Pi + 14NADP⁺ + 6H₂O (Eq. 21-3)"
+    },
+    "species": {
+     "accoa": -8,
+     "atp": -7,
+     "nadph": -14,
+     "hdca": 1,
+     "coa": 8,
+     "adp": 7,
+     "pi": 7,
+     "nadp": 14
+    },
+    "ref": [
+     "p. 839"
+    ]
+   }
+  },
+  {
+   "id": "urea_cycle",
+   "stage": 6,
+   "title": {
+    "zh": "尿素循环：每个尿素",
+    "en": "Urea cycle: per molecule of urea"
+   },
+   "summary": {
+    "zh": "一个氮来自 NH₄⁺，另一个来自天冬氨酸；耗 3 ATP，其中一个变成 AMP，共 4 个高能磷酸键。",
+    "en": "One nitrogen comes from NH₄⁺ and the other from aspartate; 3 ATP are used, one of them going to AMP: four high-energy phosphate bonds in all."
+   },
+   "reactions": [
+    "CBPSam",
+    "OCBTm",
+    "CITRtm",
+    "ARGSS",
+    "ARGSL",
+    "ARGN",
+    "ORNt3m"
+   ],
+   "boundary": [
+    "nh4_m",
+    "asp__L_c",
+    "urea_c",
+    "fum_c"
+   ],
+   "basis": [
+    "CBPSam",
+    1
+   ],
+   "note": {
+    "zh": "教材第 709 页的总式把天冬氨酸的氨基也记作 NH₄⁺，并把 PPi 水解成 2Pi：2NH₄⁺ + HCO₃⁻ + 3ATP + H₂O → 尿素 + 2ADP + 4Pi + AMP + 2H⁺。这里保留天冬氨酸和延胡索酸。",
+    "en": "The overall equation on p. 709 counts the amino group of aspartate as a second NH₄⁺ and hydrolyzes PPi to 2Pi: 2NH₄⁺ + HCO₃⁻ + 3ATP + H₂O → urea + 2ADP + 4Pi + AMP + 2H⁺. Aspartate and fumarate are kept here."
+   },
+   "expect": {
+    "text": {
+     "zh": "NH₄⁺ + HCO₃⁻ + 天冬氨酸 + 3ATP → 尿素 + 延胡索酸 + 2ADP + AMP + 2Pi + PPi（按 Fig. 18-10 逐步相加）",
+     "en": "NH₄⁺ + HCO₃⁻ + aspartate + 3ATP → urea + fumarate + 2ADP + AMP + 2Pi + PPi (summed from Fig. 18-10)"
+    },
+    "species": {
+     "nh4": -1,
+     "co2": -1,
+     "asp__L": -1,
+     "atp": -3,
+     "urea": 1,
+     "fum": 1,
+     "adp": 2,
+     "amp": 1,
+     "pi": 2,
+     "ppi": 1
+    },
+    "ref": [
+     "Fig. 18-10"
+    ]
+   },
+   "expect_atp": {
+    "low": -4,
+    "ref": [
+     "p. 708"
+    ]
+   }
+  },
+  {
+   "id": "cycle_pfk_fbp",
+   "stage": 8,
+   "title": {
+    "zh": "底物循环：PFK-1 与 FBPase-1",
+    "en": "Substrate cycle: PFK-1 and FBPase-1"
+   },
+   "summary": {
+    "zh": "两个酶同时开着，每转一圈只是净水解 1 个 ATP、放出热。所以果糖-2,6-二磷酸和 AMP 激活 PFK-1 的同时抑制 FBPase-1。",
+    "en": "With both enzymes on, each turn just hydrolyzes one ATP and releases heat. That is why fructose 2,6-bisphosphate and AMP activate PFK-1 while inhibiting FBPase-1."
+   },
+   "reactions": [
+    "PFK",
+    "FBP"
+   ],
+   "boundary": [],
+   "basis": [
+    "PFK",
+    1
+   ],
+   "expect": {
+    "text": {
+     "zh": "ATP + H₂O → ADP + Pi + 热",
+     "en": "ATP + H₂O → ADP + Pi + heat"
+    },
+    "species": {
+     "atp": -1,
+     "adp": 1,
+     "pi": 1
+    },
+    "ref": [
+     "p. 601"
+    ]
+   }
+  },
+  {
+   "id": "cycle_hk_g6pase",
+   "stage": 8,
+   "title": {
+    "zh": "底物循环：己糖激酶与葡萄糖-6-磷酸酶",
+    "en": "Substrate cycle: hexokinase and glucose 6-phosphatase"
+   },
+   "summary": {
+    "zh": "葡萄糖磷酸化后又在内质网里被水解回去，净结果同样是水解 1 个 ATP。肝细胞靠相反调控（以及葡萄糖激酶的高 Km）避免空转。",
+    "en": "Glucose is phosphorylated and then hydrolyzed back in the ER; the net result is again one ATP hydrolyzed. The liver avoids idling by opposite regulation (and the high Km of glucokinase)."
+   },
+   "reactions": [
+    "HEX1",
+    "G6Pter",
+    "G6PPer",
+    "GLCter"
+   ],
+   "boundary": [],
+   "basis": [
+    "HEX1",
+    1
+   ],
+   "expect": {
+    "text": {
+     "zh": "ATP + H₂O → ADP + Pi + 热",
+     "en": "ATP + H₂O → ADP + Pi + heat"
+    },
+    "species": {
+     "atp": -1,
+     "adp": 1,
+     "pi": 1
+    },
+    "ref": [
+     "p. 601"
+    ]
+   }
+  }
+ ]
+}
