@@ -94,6 +94,9 @@
       traceStats: '{r} 个反应有原子映射，{m} 个代谢物定义了原子', clear: '清除',
       formulas: '分子式', formulaEq: '分子式（带电形式）', balanced: '两边元素守恒（不计电荷）', balanceUnknown: '含未定义基团（R/X），未检查元素守恒',
       unbalanced: '元素不守恒：{d}', compartment: '区室',
+      rootsH: '词根词缀', rootsTable: '词根词缀表', rootsHint: '点任一词素，在图上高亮所有含它的酶和代谢物。',
+      rootHits: '含这个词素的名称（{n}）', rootNoHits: '当前图上没有含它的名称。', rootClear: '清除高亮',
+      type_prefix: '前缀', type_root: '词根', type_suffix: '后缀', termH: '酶名辨析',
     },
     en: {
       build: 'Grow', atlas: 'Atlas', case: 'Stress-test',
@@ -133,6 +136,9 @@
       traceStats: '{r} reactions have atom maps; {m} metabolites have named atoms', clear: 'clear',
       formulas: 'Formulas', formulaEq: 'Formulas (charged forms)', balanced: 'Elements balance on both sides (charge not counted)', balanceUnknown: 'Contains undefined groups (R/X); element balance not checked',
       unbalanced: 'Elements do not balance: {d}', compartment: 'Compartment',
+      rootsH: 'Roots & affixes', rootsTable: 'Root & affix glossary', rootsHint: 'Click a piece to highlight every enzyme and metabolite that contains it.',
+      rootHits: 'Names containing it ({n})', rootNoHits: 'No name on the map contains it.', rootClear: 'Clear highlight',
+      type_prefix: 'prefix', type_root: 'root', type_suffix: 'suffix', termH: 'About this enzyme name',
     },
   };
 
@@ -141,7 +147,7 @@
   const state = {
     mode: 'build', stage: 0, caseId: null, step: -1,
     lang: stored || D.meta.defaultLang || 'zh',
-    sel: null, pathway: null, cofactors: true, regulation: true, formula: false, query: '',
+    sel: null, pathway: null, cofactors: true, regulation: true, formula: false, query: '', root: null,
     trace: { preset: null, label: null, off: [], step: 0, result: null },
   };
   const t = (key, vars) => {
@@ -151,6 +157,7 @@
   };
   const T = (obj) => (obj ? (obj[state.lang] || obj.en || obj.zh || '') : '');
   const other = (obj) => (obj ? (state.lang === 'zh' ? obj.en : obj.zh) || '' : '');
+  const ROOTS = D.roots || null;
 
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
@@ -160,6 +167,7 @@
     if (p.get('case') && D.cases.some((c) => c.id === p.get('case'))) state.caseId = p.get('case');
     if (['zh', 'en'].includes(p.get('lang'))) state.lang = p.get('lang');
     if (p.get('f') === '1') state.formula = true;
+    if (p.get('root') && D.roots && D.roots.morphemes[p.get('root')]) state.root = p.get('root');
     if (state.mode === 'trace') {
       const tr = state.trace;
       const preset = (D.tracing && D.tracing.presets || []).find((q) => q.id === p.get('preset'));
@@ -196,6 +204,7 @@
       p.set('tstep', tr.step);
     }
     if (state.formula) p.set('f', '1');
+    if (state.root && state.mode === 'atlas') p.set('root', state.root);
     p.set('lang', state.lang);
     history.replaceState(null, '', '#' + p.toString());
   }
@@ -1133,6 +1142,9 @@
     const selRx = state.sel && state.sel.type === 'rxn' ? state.sel.id : null;
     const selMet = state.sel && state.sel.type === 'met' ? state.sel.id : null;
     const querying = state.query.length > 0;
+    const rootIdx = state.mode === 'atlas' && state.root && ROOTS ? ROOTS.index[state.root] || {} : null;
+    const rootRx = new Set(rootIdx ? rootIdx.rxn || [] : []);
+    const rootMet = new Set(rootIdx ? rootIdx.met || [] : []);
     const tres = state.mode === 'trace' ? state.trace.result : null;
     const tstep = state.trace.step;
 
@@ -1146,6 +1158,7 @@
         if (tres) { const first = tres.rxStep.get(rx.id); dim = !(first != null && first <= tstep); }
         else if (cs) dim = !effect;
         else if (querying) dim = !(rxMatches(rx) || rx.mets.some((m) => metMatches(splitId(m.b).uid)));
+        else if (rootIdx) dim = !rootRx.has(rx.id);
         else if (state.mode === 'atlas' && state.pathway) dim = rx.ann.pathway !== state.pathway;
       }
       rx.dim = dim;
@@ -1182,7 +1195,7 @@
       const exitStep = tres ? tres.exits.get(node.bigg) : null;
       const tExit = exitStep != null && exitStep <= tstep;
       const dim = vis && (tres ? !(tLab || tExit)
-        : !effect && live.every((rx) => rx.dim) && !(querying && metMatches(node.uid)));
+        : !effect && live.every((rx) => rx.dim) && !(querying && metMatches(node.uid)) && !rootMet.has(node.uid));
       const cl = node.el.classList;
       cl.toggle('t-lab', tLab);
       cl.toggle('t-n', tLab && atoms.every((a) => atomElement(node.bigg, a) === 'N'));
@@ -1431,6 +1444,105 @@
     return `<div class="eq fml">${left} ${rx.rev ? '⇌' : '→'} ${right}</div><p class="balance">${note}</p>`;
   }
 
+  // ------------------------------------------------------------------ word roots
+  // Display form of a morpheme: "phospho-", "kin", "-ase".
+  function rootForm(id) {
+    const m = ROOTS.morphemes[id];
+    if (m.t === 'prefix') return m.f + '-';
+    return m.t === 'suffix' ? '-' + m.f : m.f;
+  }
+  function rootNote(id) {
+    const m = ROOTS.morphemes[id];
+    return T(m.s) + (m.n ? ' — ' + T(m.n) : '');
+  }
+  function rootHits(id) {
+    const hit = (ROOTS && ROOTS.index[id]) || {};
+    const rxs = (hit.rxn || []).map((rid) => (model.rxById.get(rid) || [])[0]).filter((rx) => rx && !rx.ann.hidden);
+    const mets = (hit.met || []).filter((uid) => model.nodesByMet.has(uid));
+    return { rxs, mets };
+  }
+  // English name with the pieces of one morpheme in bold.
+  function markedName(name, id) {
+    const seg = ROOTS.seg[name];
+    if (!seg) return esc(name);
+    return seg.map(([text, mid]) => (mid === id ? `<b>${esc(text)}</b>` : esc(text))).join('');
+  }
+  // Name split into glossed pieces, enzyme-name notes from the textbook, and the morpheme notes folded underneath.
+  function rootsHtml(name) {
+    const seg = ROOTS && name ? ROOTS.seg[name] : null;
+    if (!seg) return '';
+    const colon = state.lang === 'zh' ? '：' : ': ';
+    const ids = [];
+    const row = seg.map(([text, id]) => {
+      if (!id) return `<span class="rp">${esc(text)}</span>`;
+      const m = ROOTS.morphemes[id];
+      if (!m) return `<span class="rl">${esc(text)}</span>`;
+      if (!ids.includes(id)) ids.push(id);
+      return `<button type="button" class="rm ${m.t}${id === state.root ? ' on' : ''}" data-root="${esc(id)}" title="${esc(rootNote(id))}">`
+        + `<ruby>${esc(text)}<rt>${esc(T(m.s))}</rt></ruby></button>`;
+    }).join('');
+    let html = `<div class="roots">${row}</div>`;
+    // Enzyme-class notes: the longest term each word ends with (phosphofructokinase -> kinase).
+    const termKeys = Object.keys(ROOTS.terms);
+    const shown = new Set();
+    (name.toLowerCase().match(/[a-z]+/g) || []).forEach((w) => {
+      const key = termKeys.filter((k) => w.endsWith(k)).sort((a, b) => b.length - a.length)[0];
+      if (!key || shown.has(key)) return;
+      shown.add(key);
+      const term = ROOTS.terms[key];
+      html += `<div class="term"><b>${esc(key)}</b> · ${esc(T(term.n))}${refsHtml(term.r)}</div>`;
+    });
+    html += `<details class="rootnotes"><summary>${esc(t('rootsH'))} · ${ids.length}</summary><dl>`
+      + ids.map((id) => {
+        const m = ROOTS.morphemes[id];
+        return `<dt><button type="button" class="link" data-root="${esc(id)}">${esc(rootForm(id))}</button> <span class="tm">${esc(t('type_' + m.t))}</span></dt>`
+          + `<dd>${esc(T(m.s))}${m.n ? colon + esc(T(m.n)) : ''}${refsHtml(m.r)}</dd>`;
+      }).join('')
+      + `</dl><p class="sub">${esc(t('rootsHint'))}</p></details>`;
+    return html;
+  }
+  function rootCard(id) {
+    const m = ROOTS.morphemes[id];
+    const { rxs, mets } = rootHits(id);
+    const n = rxs.length + mets.length;
+    let html = `<div class="rootcard"><div class="eyebrow">${esc(t('rootsH'))} · ${esc(t('type_' + m.t))}</div>`;
+    html += `<h3 class="rootform">${esc(rootForm(id))} <span>${esc(T(m.s))}</span></h3>`;
+    if (m.n) html += `<p>${esc(T(m.n))}</p>`;
+    html += refsHtml(m.r);
+    html += `<h3>${esc(t('rootHits', { n }))}</h3>`;
+    if (!n) html += `<p class="sub">${esc(t('rootNoHits'))}</p>`;
+    else {
+      const rxName = (rx) => (rx.ann.enzyme || {}).en || rx.id;
+      const count = {};
+      rxs.forEach((rx) => { count[rxName(rx)] = (count[rxName(rx)] || 0) + 1; });
+      // Two reactions can share an enzyme name (e.g. NDP kinase on different substrates): add the model id.
+      html += '<p>' + mets.map((uid) => `<button type="button" class="tag" data-sel-met="${esc(uid)}">${markedName(metInfo(uid).en || uid, id)}</button>`).join('')
+        + rxs.map((rx) => `<button type="button" class="tag" data-sel-rxn="${esc(rx.id)}">${markedName(rxName(rx), id)}`
+          + `${count[rxName(rx)] > 1 ? ` <span class="sub">${esc(rx.id)}</span>` : ''}</button>`).join('') + '</p>';
+    }
+    html += `<p><button type="button" class="tag" data-root-clear>${esc(t('rootClear'))}</button></p></div>`;
+    return html;
+  }
+  function rootsGlossary() {
+    if (!ROOTS) return '';
+    const groups = { prefix: [], root: [], suffix: [] };
+    Object.keys(ROOTS.morphemes).forEach((id) => {
+      const m = ROOTS.morphemes[id];
+      const { rxs, mets } = rootHits(id);
+      const n = rxs.length + mets.length;
+      if (n && groups[m.t]) groups[m.t].push({ id, n });
+    });
+    let html = `<details class="glossary"${state.root ? ' open' : ''}><summary>${esc(t('rootsTable'))}</summary>`
+      + `<p class="sub">${esc(T(ROOTS.about))} ${esc(t('rootsHint'))}</p>`;
+    ['prefix', 'root', 'suffix'].forEach((k) => {
+      const list = groups[k].sort((a, b) => b.n - a.n || rootForm(a.id).localeCompare(rootForm(b.id)));
+      html += `<h4>${esc(t('type_' + k))} · ${list.length}</h4><p>` + list.map(({ id, n }) => (
+        `<button type="button" class="tag rootchip${id === state.root ? ' on' : ''}" data-root="${esc(id)}" title="${esc(rootNote(id))}">`
+        + `<b>${esc(rootForm(id))}</b> ${esc(T(ROOTS.morphemes[id].s))} <span class="n">${n}</span></button>`)).join('') + '</p>';
+    });
+    return html + '</details>';
+  }
+
   function rxButton(rx) {
     const e = rx.ann.enzyme || {};
     return `<button type="button" class="link" data-sel-rxn="${esc(rx.id)}">${esc(e.short || e.en || rx.id)}</button>`;
@@ -1598,6 +1710,7 @@
     html += `<div class="eyebrow">${esc(['transport', 'lumped', 'spontaneous'].includes(ann.kind) ? t(ann.kind) : t('enzyme'))}</div>`;
     html += `<h2>${esc(state.lang === 'zh' ? (e.zh || e.en) : (e.en || e.zh))}</h2>`;
     html += `<p class="sub">${esc(state.lang === 'zh' ? e.en : e.zh)}${ann.ec ? ' · EC ' + esc(ann.ec) : ''}</p>`;
+    html += rootsHtml(e.en);
     html += '<p>';
     if (ann.key) html += `<span class="tag key">${esc(t('keyEnzyme'))}</span>`;
     if (pw) html += `<span class="tag" style="border-color:${esc(pw.color)}">${esc(T(pw))}</span>`;
@@ -1650,7 +1763,8 @@
     let html = `<button type="button" class="back" data-back>${esc(t('back'))}</button>`;
     html += `<div class="eyebrow">${esc(t('metabolite'))}</div>`;
     html += `<h2>${esc(state.lang === 'zh' ? (info.zh || info.en) : info.en)}</h2>`;
-    html += `<p class="sub">${esc(state.lang === 'zh' ? info.en : info.zh)}${info.label ? ' · ' + esc(info.label) : ''}</p><p>`;
+    html += `<p class="sub">${esc(state.lang === 'zh' ? info.en : info.zh)}${info.label ? ' · ' + esc(info.label) : ''}</p>`;
+    html += rootsHtml(info.en) + '<p>';
     if (!info.currency && pws.length >= 3) html += `<span class="tag key">${esc(t('hub', { n: pws.length }))}</span>`;
     pws.forEach((p) => { html += `<span class="tag" style="border-color:${esc(p.color)}">${esc(T(p))}</span>`; });
     comps.forEach((c) => { html += `<span class="tag">${esc(t('comp_' + c))}</span>`; });
@@ -1701,7 +1815,8 @@
     html += `<div class="stats"><div><b>${st.reactions}</b><span>${esc(t('reactions'))}</span></div>`
       + `<div><b>${st.metabolites}</b><span>${esc(t('metabolites'))}</span></div>`
       + `<div><b>${st.reactions_complete}/${st.reactions}</b><span>${esc(t('annotated'))}</span></div></div>`;
-    if (state.query) {
+    if (state.root && ROOTS && ROOTS.morphemes[state.root]) html += rootCard(state.root);
+    else if (state.query) {
       const rxHits = [];
       model.rxById.forEach((list) => { if (!list[0].ann.hidden && rxMatches(list[0])) rxHits.push(list[0]); });
       const metHits = Array.from(model.nodesByMet.keys()).filter((uid) => metMatches(uid));
@@ -1712,6 +1827,7 @@
           + rxHits.map((rx) => `<button type="button" class="tag" data-sel-rxn="${esc(rx.id)}">${esc((rx.ann.enzyme || {}).short || rx.id)}</button>`).join('') + '</p>';
       }
     }
+    html += rootsGlossary();
     const cov = D.coverage;
     const done = cov.filter((c) => c.status === 'covered').length;
     html += `<h3>${esc(t('coverage'))} · ${done}/${cov.length}</h3><ul class="plain cov">`;
@@ -1773,7 +1889,7 @@
   function setMode(mode) {
     stopPlay();
     state.mode = mode; state.sel = null; state.step = -1;
-    if (mode !== 'atlas') state.pathway = null;
+    if (mode !== 'atlas') { state.pathway = null; state.root = null; }
     let fit = true;
     if (mode === 'case' && currentCase()) fit = 'case';
     if (mode === 'trace' && state.trace.result) fit = 'trace';
@@ -1781,6 +1897,20 @@
   }
 
   let playTimer = null;
+  // Highlight every name that contains one morpheme (atlas mode); null clears it.
+  function setRoot(id) {
+    stopPlay();
+    state.root = id && ROOTS && ROOTS.morphemes[id] ? id : null;
+    if (state.root) {
+      state.query = '';
+      $('#search').value = '';
+      state.sel = null;
+      state.pathway = null;
+      if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
+    }
+    update({ fit: !!state.root });
+  }
+
   function stopPlay() {
     if (playTimer) { clearInterval(playTimer); playTimer = null; }
   }
@@ -1856,6 +1986,8 @@
     const el = ev.target.closest('button, [data-pathway], [data-casestep]');
     if (!el || el.closest('#canvas')) return;
     if (el.hasAttribute('data-mode')) setMode(el.getAttribute('data-mode'));
+    else if (el.hasAttribute('data-root')) setRoot(el.getAttribute('data-root'));
+    else if (el.hasAttribute('data-root-clear')) setRoot(null);
     else if (el.hasAttribute('data-trace-preset')) {
       const id = el.getAttribute('data-trace-preset');
       if (id) startPreset(id); else setTrace(null, null, [], {});
@@ -1910,12 +2042,13 @@
   $('#toggle-formula').addEventListener('change', (ev) => { state.formula = ev.target.checked; update(); });
   $('#search').addEventListener('input', (ev) => {
     state.query = ev.target.value.trim().toLowerCase();
+    state.root = null;
     if (state.query && state.mode !== 'atlas') { state.mode = 'atlas'; state.pathway = null; }
     state.sel = null;
     update();
   });
   document.addEventListener('keydown', (ev) => {
-    if (ev.target.matches('input, textarea')) {
+    if (ev.target.matches && ev.target.matches('input, textarea')) {
       if (ev.key === 'Escape') ev.target.blur();
       return;
     }
@@ -1923,7 +2056,7 @@
     else if (ev.key === 'ArrowLeft' && state.mode === 'build') setStage(state.stage - 1);
     else if (ev.key === 'ArrowRight' && state.mode === 'trace') { stopPlay(); setTraceStep(state.trace.step + 1); }
     else if (ev.key === 'ArrowLeft' && state.mode === 'trace') { stopPlay(); setTraceStep(state.trace.step - 1); }
-    else if (ev.key === 'Escape') select(null);
+    else if (ev.key === 'Escape') { if (!state.sel && state.root) setRoot(null); else select(null); }
     else if (ev.key === '/') { ev.preventDefault(); $('#search').focus(); }
     else if (ev.key === '1') setMode('build');
     else if (ev.key === '2') setMode('atlas');

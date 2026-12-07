@@ -22,6 +22,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import roots
 import tracing
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -407,6 +408,21 @@ def validate(args, report):
         n_presets, n_expect = tracing.check_presets(net, tracing_data, report, check_text, check_refs, figures)
         tracing_bundle = tracing.compile_for_web(net, tracing_data)
 
+    # ---- word roots and affixes in metabolite and enzyme names ----
+    roots_data = read_json(DATA / 'roots.json', report) or {}
+    dictionary = roots.validate(roots_data, report, check_text, check_refs, figures)
+    roots_bundle = None
+    roots_stats = {'roots_morphemes': 0, 'roots_used': 0, 'roots_terms': 0, 'roots_words': 0,
+                   'roots_covered': 0, 'roots_with_ref': 0, 'roots_notes': 0}
+    if dictionary is not None:
+        names = roots.collect_names(annotations, metabolites, equation.keys(), used_metabolites)
+        roots_bundle, roots_stats, missing, unused = roots.compile_for_web(dictionary, roots_data, names)
+        for word, count in missing.most_common():
+            report.warn('data/roots.json', f'"{word}" ({count}x in names) is not fully split; add its morphemes '
+                                           f'or list it under "plain"')
+        if unused:
+            report.warn('data/roots.json', f'morphemes not used by any name: {", ".join(unused)}')
+
     stats = {
         'modules': len(maps),
         'reactions': len(equation),
@@ -421,12 +437,14 @@ def validate(args, report):
         'tracing_metabolites': len(net.atoms) if net else 0,
         'tracing_presets': n_presets,
         'tracing_expectations': n_expect,
+        **roots_stats,
     }
-    bundle_parts = (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle)
+    bundle_parts = (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle,
+                    roots_bundle)
     return stats, bundle_parts, incomplete
 
 
-def referenced_figures(figures, annotations, stages, cases, tracing_bundle):
+def referenced_figures(figures, annotations, stages, cases, tracing_bundle, roots_bundle):
     keys = set()
     def take(refs):
         for ref in refs or []:
@@ -443,6 +461,8 @@ def referenced_figures(figures, annotations, stages, cases, tracing_bundle):
     for preset in (tracing_bundle or {}).get('presets', []):
         take(preset.get('ref'))
         take([fact.get('ref') for fact in preset.get('facts', [])])
+    for entry in list((roots_bundle or {}).get('morphemes', {}).values()) + list((roots_bundle or {}).get('terms', {}).values()):
+        take(entry.get('r'))
     return {key: figures[key] for key in sorted(keys) if key in figures}
 
 
@@ -479,7 +499,7 @@ def slim_map(body):
 
 
 def write_bundle(stats, parts):
-    meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle = parts
+    meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle, roots_bundle = parts
     modules = []
     for module in meta.get('modules', []):
         if module['id'] in maps:
@@ -492,8 +512,9 @@ def write_bundle(stats, parts):
         'stages': stages,
         'cases': cases,
         'coverage': coverage.get('items', []),
-        'figures': referenced_figures(figures, annotations, stages, cases, tracing_bundle),
+        'figures': referenced_figures(figures, annotations, stages, cases, tracing_bundle, roots_bundle),
         'tracing': tracing_bundle,
+        'roots': roots_bundle,
         'build': {'generated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'stats': stats},
     }
     text = 'window.NETWORK_DATA = ' + json.dumps(bundle, ensure_ascii=False, separators=(',', ':')) + ';\n'
@@ -548,6 +569,9 @@ def main():
           f'teacher keywords covered {stats["coverage_covered"]}/{stats["coverage_total"]}')
     print(f'  isotope tracing: {stats["tracing_maps"]} reaction maps, {stats["tracing_metabolites"]} metabolites '
           f'with atoms, {stats["tracing_presets"]} presets ({stats["tracing_expectations"]} expectations checked)')
+    print(f'  word roots: {stats["roots_covered"]}/{stats["roots_words"]} name words split into '
+          f'{stats["roots_used"]} morphemes; {stats["roots_terms"]} enzyme-name terms; '
+          f'{stats["roots_with_ref"]}/{stats["roots_notes"]} notes cite the textbook')
     for module_id, items in sorted(incomplete.items()):
         print(f'  module {module_id}: {len(items)} reaction(s) still incomplete')
 
