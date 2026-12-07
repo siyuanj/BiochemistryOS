@@ -275,7 +275,7 @@ main { flex: 1 1 auto; display: flex; min-height: 0; }
 .rxn.x-off, .rlabel.x-off { color: var(--bad) !important; opacity: 0.6; }
 .rxn.x-off path.seg { stroke-dasharray: 5 12; }
 .rlabel.x-off { text-decoration: line-through; }
-#panel .tissues .tag.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+#panel .tissues .tag.on, #panel .dirs .tag.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 #panel .tissuecard .rootform span { font-size: 14px; }
 #panel .tgroup { border-left: 3px solid var(--good); background: var(--bg); border-radius: 0 8px 8px 0; padding: 6px 10px; margin: 6px 0; font-size: 13px; }
 #panel .tgroup.off { border-left-color: var(--bad); }

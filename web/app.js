@@ -104,6 +104,9 @@
       rootHits: '含这个词素的名称（{n}）', rootNoHits: '当前图上没有含它的名称。', rootClear: '清除高亮',
       type_prefix: '前缀', type_root: '词根', type_suffix: '后缀', termH: '酶名辨析',
       enterHint: '按回车跳到最匹配的一项。',
+      dirFwd: '正向：标记去哪里', dirBack: '逆向：原子从哪里来', upAt: '往上游第 {n} 步', origin: '来自没有定义原子的分子',
+      backHint: '逆向示踪：沿原子映射往回追，每一步多追一个反应；可逆反应两个方向都算。图上亮起的是可能的来源。',
+      backChecks: '教材核对只适用于正向示踪。', backIntro: '也可以反过来问“这个原子从哪里来”：选好原子后，在面板里切换到“逆向”。',
       ledgersH: '能量账：由网络算出的总反应式', ledger: '能量账', ledgerClear: '清除高亮',
       netEq: '网络算出的总反应式', textbookEq: '教材总式', matches: '与教材一致（不计 H⁺、H₂O）',
       atpH: 'ATP 当量', atpItem: '项目', atpCount: '数量', atpPhos: '底物水平磷酸化（ATP、GTP；ATP→AMP 记 2）',
@@ -158,6 +161,9 @@
       rootHits: 'Names containing it ({n})', rootNoHits: 'No name on the map contains it.', rootClear: 'Clear highlight',
       type_prefix: 'prefix', type_root: 'root', type_suffix: 'suffix', termH: 'About this enzyme name',
       enterHint: 'Press Enter to jump to the best match.',
+      dirFwd: 'Forward: where the label goes', dirBack: 'Reverse: where the atom comes from', upAt: '{n} steps upstream', origin: 'comes from a molecule without named atoms',
+      backHint: 'Reverse tracing follows the atom maps backwards, one more reaction per step; reversible reactions count both ways. What lights up are the possible sources.',
+      backChecks: 'The textbook checks apply to forward tracing only.', backIntro: 'You can also ask the reverse question, “where does this atom come from”: pick atoms, then switch to “Reverse” in the panel.',
       ledgersH: 'Energy ledgers: net equations summed from the network', ledger: 'Energy ledger', ledgerClear: 'Clear highlight',
       netEq: 'Net equation from the network', textbookEq: 'Textbook equation', matches: 'Matches the textbook (H⁺ and H₂O not counted)',
       atpH: 'ATP equivalents', atpItem: 'Item', atpCount: 'Count', atpPhos: 'Substrate-level (ATP, GTP; ATP→AMP counts 2)',
@@ -176,7 +182,7 @@
     mode: 'build', stage: 0, caseId: null, step: -1,
     lang: stored || D.meta.defaultLang || 'zh',
     sel: null, pathway: null, cofactors: true, regulation: true, formula: false, query: '', root: null, ledger: null, tissue: null,
-    trace: { preset: null, label: null, off: [], step: 0, result: null },
+    trace: { preset: null, label: null, off: [], step: 0, result: null, back: false },
   };
   const t = (key, vars) => {
     let s = (UI[state.lang] && UI[state.lang][key]) || UI.en[key] || key;
@@ -232,6 +238,7 @@
         if (Object.keys(label).length) tr.label = label;
       }
       tr.step = Math.max(0, parseInt(p.get('tstep'), 10) || 0);
+      tr.back = p.get('dir') === 'back';
     }
   }
   function writeHash() {
@@ -249,6 +256,7 @@
         p.set('label', Object.keys(tr.label).map((bigg) => bigg + ':' + tr.label[bigg].join(',')).join(';'));
       }
       p.set('tstep', tr.step);
+      if (tr.back) p.set('dir', 'back');
     }
     if (state.formula) p.set('f', '1');
     if (state.root && state.mode === 'atlas') p.set('root', state.root);
@@ -383,7 +391,10 @@
   // Same rules as propagate() in tools/tracing.py: each step applies every mapped reaction (both
   // directions when reversible) to the atoms that became labeled in the previous step; the atoms
   // a symmetric molecule cannot tell apart are labeled together.
-  function propagate(label, off) {
+  // back = true runs the maps the other way: from a product atom to the substrate atom it came
+  // from, so the steps answer "where can this atom come from". An atom whose source has no
+  // named atoms is then recorded in `exits` (it enters the traced network there).
+  function propagate(label, off, back) {
     const offSet = new Set(off || []);
     const key = (met, atom) => met + '|' + atom;
     const bySource = new Map();
@@ -392,8 +403,9 @@
       if (offSet.has(rid)) return;
       const rx = (model.rxById.get(rid) || [])[0];
       TR.maps[rid].forEach(([sm, sa, dm, da]) => {
-        if (sa != null) add(key(sm, sa), [rid, dm, da]);
-        if (rx && rx.rev && da != null) add(key(dm, da), [rid, sm, sa]);
+        const [a, b] = back ? [[dm, da, sm, sa], [sm, sa, dm, da]] : [[sm, sa, dm, da], [dm, da, sm, sa]];
+        if (a[1] != null) add(key(a[0], a[1]), [rid, a[2], a[3]]);
+        if (rx && rx.rev && b[1] != null) add(key(b[0], b[1]), [rid, b[2], b[3]]);
       });
     });
     const first = new Map();
@@ -1471,8 +1483,8 @@
     $('[data-tstep="-1"]', el).disabled = tr.step <= 0;
     $('[data-tstep="1"]', el).disabled = tr.step >= res.steps;
     const answer = $('.answer', el);
-    answer.hidden = !preset;
-    if (preset) {
+    answer.hidden = !preset || tr.back;
+    if (preset && !tr.back) {
       answer.textContent = t('answer') + ' · ' + preset.focus;
       answer.classList.toggle('on', tr.step === preset.focus);
     }
@@ -1881,7 +1893,7 @@
       TR.presets.forEach((q) => {
         html += `<button type="button" data-trace-preset="${esc(q.id)}">${isoTags(q.isotope)} ${esc(T(q.title))}<small>${esc(T(q.source))}</small></button>`;
       });
-      html += `</div><h3>${esc(t('custom'))}</h3><p class="sub">${esc(t('customHint'))}</p>`;
+      html += `</div><h3>${esc(t('custom'))}</h3><p class="sub">${esc(t('customHint'))}</p><p class="sub">${esc(t('backIntro'))}</p>`;
       html += `<h3>${esc(t('aboutTrace'))}</h3><p class="sub">${esc(T(TR.about))}</p><p class="sub">${esc(T(TR.skipped))}</p>`;
       html += `<footer>${esc(t('traceStats', { r: Object.keys(TR.maps).length, m: Object.keys(TR.atoms).length }))}</footer>`;
       return html;
@@ -1892,12 +1904,15 @@
     html += `<p><b>${esc(t('labelIs'))}</b> ` + Object.keys(tr.label).map((bigg) => (
       `<button type="button" class="tag" data-sel-met="${esc(splitId(bigg).uid)}">${esc(metName(bigg))} ${atomList(bigg, tr.label[bigg])}</button>`)).join('')
       + (preset ? '' : `<button type="button" class="tag" data-trace-preset="">${esc(t('clear'))}</button>`) + '</p>';
+    html += `<p class="dirs"><button type="button" class="tag${tr.back ? '' : ' on'}" data-trace-dir="fwd">→ ${esc(t('dirFwd'))}</button>`
+      + `<button type="button" class="tag${tr.back ? ' on' : ''}" data-trace-dir="back">← ${esc(t('dirBack'))}</button></p>`;
+    if (tr.back) html += `<p class="sub">${esc(t('backHint'))}</p>`;
     if (preset) html += `<p>${esc(T(preset.summary))}</p>`;
     if (preset && preset.off && preset.off.length) {
       html += '<p class="offs">' + preset.off.map((rid) => (
         `<label class="toggle"><input type="checkbox" data-trace-off="${esc(rid)}"${tr.off.includes(rid) ? ' checked' : ''}> ${esc(t('offNote'))}: ${esc(enzymeName(rid))}</label>`)).join('<br>') + '</p>';
     }
-    html += `<h3>${esc(tr.step === 0 ? t('start') : t('newAt', { n: tr.step }))}</h3>`;
+    html += `<h3>${esc(tr.step === 0 ? t('start') : t(tr.back ? 'upAt' : 'newAt', { n: tr.step }))}</h3>`;
     const rows = [];
     res.first.forEach((atoms, bigg) => {
       const fresh = traceAtoms(bigg).filter((a) => atoms.get(a) === tr.step);
@@ -1910,7 +1925,7 @@
     if (!rows.length) html += `<p class="sub">${esc(t('nothingNew'))}</p>`;
     else {
       html += '<ul class="plain tnew">' + rows.map((r) => `<li><button type="button" class="link" data-sel-met="${esc(splitId(r.bigg).uid)}">${esc(metName(r.bigg))}</button> `
-        + (r.exit ? `<span class="sub">${esc(t('leaves'))}</span>` : atomList(r.bigg, r.fresh))
+        + (r.exit ? `<span class="sub">${esc(t(tr.back ? 'origin' : 'leaves'))}</span>` : atomList(r.bigg, r.fresh))
         + (r.rids.length ? ` <span class="sub">${esc(t('via'))}</span> ` + r.rids.map((rid) => `<button type="button" class="link" data-sel-rxn="${esc(rid)}">${esc(enzymeName(rid))}</button>`).join(', ') : '')
         + '</li>').join('') + '</ul>';
     }
@@ -1918,7 +1933,9 @@
       if (preset.facts && preset.facts.length) {
         html += `<h3>${esc(t('facts'))}</h3><ul class="plain facts">` + preset.facts.map((f) => `<li>${esc(T(f))}${f.ref ? refsHtml([f.ref]) : ''}</li>`).join('') + '</ul>';
       }
-      if (preset.expect && preset.expect.length) {
+      if (preset.expect && preset.expect.length && tr.back) {
+        html += `<h3>${esc(t('checks'))}</h3><p class="sub">${esc(t('backChecks'))}</p>`;
+      } else if (preset.expect && preset.expect.length) {
         html += `<h3>${esc(t('checks'))}</h3><ul class="plain checks">` + preset.expect.map((e) => {
           const ok = expectationHolds(res, e);
           return `<li class="${ok ? 'ok' : 'bad'}"><span class="mark">${ok ? '✓' : '✗'}</span><span>${esc(expectationText(e))}</span></li>`;
@@ -2330,13 +2347,21 @@
     tr.preset = preset ? preset.id : null;
     tr.label = preset ? presetLabel(preset) : (label || null);
     tr.off = off || (preset ? (preset.off || []).slice() : []);
-    tr.result = tr.label ? propagate(tr.label, tr.off) : null;
+    if (!tr.label) tr.back = false;
+    tr.result = tr.label ? propagate(tr.label, tr.off, tr.back) : null;
     tr.step = tr.result ? Math.min(o.step || 0, tr.result.steps) : 0;
     state.mode = 'trace';
     state.pathway = null;
     if (!o.keepSel) state.sel = null;
     update(o.fit ? { fit: 'trace', upto: o.fitUpto } : undefined);
     if (o.play && tr.result) startPlay(o.playTo);
+  }
+  // Switch a running trace between forward and reverse; the label and the switched-off reactions stay.
+  function setTraceDir(back) {
+    const tr = state.trace;
+    if (!tr.label || tr.back === back) return;
+    tr.back = back;
+    setTrace(tr.preset, tr.preset ? null : tr.label, tr.off, { keepSel: true, fit: true, play: true });
   }
   function startPreset(id) {
     const preset = presetById.get(id);
@@ -2395,6 +2420,8 @@
       if (v === 'first') setTraceStep(0);
       else if (v === 'focus') setTraceStep(presetById.get(state.trace.preset).focus);
       else setTraceStep(state.trace.step + parseInt(v, 10));
+    } else if (el.hasAttribute('data-trace-dir')) {
+      setTraceDir(el.getAttribute('data-trace-dir') === 'back');
     } else if (el.hasAttribute('data-tplay')) {
       if (playTimer) { stopPlay(); renderStepper(); } else startPlay();
     }
@@ -2509,7 +2536,7 @@
   readHash();
   $('#toggle-formula').checked = state.formula;
   if (state.trace.label) {
-    state.trace.result = propagate(state.trace.label, state.trace.off);
+    state.trace.result = propagate(state.trace.label, state.trace.off, state.trace.back);
     state.trace.step = Math.min(state.trace.step, state.trace.result.steps);
   }
   buildScene();
@@ -2523,5 +2550,5 @@
   if (state.mode === 'atlas' && state.tissue && !state.sel) startFit = 'tissue';
   update({ fit: startFit, animate: false });
   if (state.sel) reveal(state.sel);
-  window.__network = { state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger, setTissue, goBack };
+  window.__network = { state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger, setTissue, setTraceDir, goBack };
 })();
