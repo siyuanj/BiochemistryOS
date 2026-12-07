@@ -58,10 +58,13 @@ kbd {
   /* Height at the bottom of the desktop that windows, the legend and fitting the map leave to the Dock. */
   --dock-res: 84px;
 }
+/* The logo: four arms, one for each class of molecules (carbohydrates, lipids, amino acids, nucleotides),
+   meeting at a hub. A one-colour glyph in the menu bar and on the boot screen, as on a Mac; the logo
+   menu shows it as an app icon with the four arms in colour. */
 .logo-mark {
-  width: 16px; height: 16px; border-radius: 50%; flex: 0 0 auto; display: inline-block;
-  background: conic-gradient(from 200deg, #e07b39, #d6336c, #6c5ce7, #1c64d6, #1f9d6b, #e0b739, #e07b39);
-  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.82);
+  width: 15px; height: 15px; flex: 0 0 auto; display: inline-block; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='rotate(0 12 12)'%3E%3Cpath d='M12 3.2Q17.9 3.9 14.8 9.6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.2' r='2.1' fill='black'/%3E%3C/g%3E%3Cg transform='rotate(90 12 12)'%3E%3Cpath d='M12 3.2Q17.9 3.9 14.8 9.6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.2' r='2.1' fill='black'/%3E%3C/g%3E%3Cg transform='rotate(180 12 12)'%3E%3Cpath d='M12 3.2Q17.9 3.9 14.8 9.6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.2' r='2.1' fill='black'/%3E%3C/g%3E%3Cg transform='rotate(270 12 12)'%3E%3Cpath d='M12 3.2Q17.9 3.9 14.8 9.6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.2' r='2.1' fill='black'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='2.6' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='rotate(0 12 12)'%3E%3Cpath d='M12 3.2Q17.9 3.9 14.8 9.6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.2' r='2.1' fill='black'/%3E%3C/g%3E%3Cg transform='rotate(90 12 12)'%3E%3Cpath d='M12 3.2Q17.9 3.9 14.8 9.6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.2' r='2.1' fill='black'/%3E%3C/g%3E%3Cg transform='rotate(180 12 12)'%3E%3Cpath d='M12 3.2Q17.9 3.9 14.8 9.6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.2' r='2.1' fill='black'/%3E%3C/g%3E%3Cg transform='rotate(270 12 12)'%3E%3Cpath d='M12 3.2Q17.9 3.9 14.8 9.6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.2' r='2.1' fill='black'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='2.6' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .glass { width: 12px; height: 12px; border: 1.8px solid currentColor; border-radius: 50%; position: relative; display: inline-block; flex: 0 0 auto; }
 .glass::after { content: ''; position: absolute; width: 1.8px; height: 5px; background: currentColor; right: -3px; bottom: -4px; transform: rotate(-45deg); border-radius: 1px; }
@@ -230,7 +233,11 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 .menu .mi.app:hover small, .menu .mi.app:focus-visible small { color: rgba(255, 255, 255, 0.85); }
 #start-menu { width: min(310px, calc(100vw - 12px)); }
 .lm-head { display: flex; align-items: center; gap: 11px; padding: 8px 10px 4px; }
-.lm-head .logo-mark { width: 34px; height: 34px; box-shadow: inset 0 0 0 7px rgba(255, 255, 255, 0.85); }
+.lm-head .logo-mark {
+  width: 34px; height: 34px; border-radius: 22.5%; -webkit-mask: none; mask: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='rotate(0 12 12)'%3E%3Cpath d='M12 3.2Q17.9 3.9 14.8 9.6' fill='none' stroke='%235b9bff' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.2' r='2.1' fill='%235b9bff'/%3E%3C/g%3E%3Cg transform='rotate(90 12 12)'%3E%3Cpath d='M12 3.2Q17.9 3.9 14.8 9.6' fill='none' stroke='%23ffb02e' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.2' r='2.1' fill='%23ffb02e'/%3E%3C/g%3E%3Cg transform='rotate(180 12 12)'%3E%3Cpath d='M12 3.2Q17.9 3.9 14.8 9.6' fill='none' stroke='%2334c759' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.2' r='2.1' fill='%2334c759'/%3E%3C/g%3E%3Cg transform='rotate(270 12 12)'%3E%3Cpath d='M12 3.2Q17.9 3.9 14.8 9.6' fill='none' stroke='%23ff5fa2' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='3.2' r='2.1' fill='%23ff5fa2'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='2.6' fill='%23ffffff'/%3E%3C/svg%3E") center / 70% no-repeat, linear-gradient(160deg, #4a4a50, #1c1c1e);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 3px rgba(0, 0, 0, 0.25);
+}
 .lm-head b { display: block; font-size: 14px; }
 .lm-head small { display: block; color: var(--ink-soft); font-size: 11.5px; line-height: 1.35; }
 .lm-stat { display: flex; align-items: center; gap: 8px; padding: 4px 10px 3px 12px; font-size: 11.5px; color: var(--ink-soft); }
@@ -272,7 +279,7 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 }
 #boot[hidden] { display: none; }
 #boot.out { opacity: 0; }
-#boot .logo-mark { width: 72px; height: 72px; box-shadow: inset 0 0 0 13px #000; }
+#boot .logo-mark { width: 68px; height: 68px; color: #f5f5f7; }
 #boot h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: 0.01em; }
 #boot .bar { width: 200px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
 #boot .bar i { display: block; height: 100%; width: 0; background: #f5f5f7; border-radius: 3px; animation: boot-load 1.05s ease forwards; }
