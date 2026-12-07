@@ -100,6 +100,7 @@
       traceStats: '{r} 个反应有原子映射，{m} 个代谢物定义了原子', clear: '清除',
       structure: '结构式', structureEq: '结构式方程', showStructure: '显示结构式', noStructure: '无结构式',
       structureOf: '{name} 的结构式', structNote: '结构取自 ChEBI，按 pH 7 附近的带电形式画出，与上面的分子式一致；辅因子写在箭头上，酰基辅酶 A 简写为 R–CO–S-CoA。点结构看代谢物。',
+      structMarks: '黄色圆点标出变化的原子：成键或断键、键级、H 数或电荷改变、构型翻转，以及来自或去往箭头上辅因子的较小基团（如离去的 PPi、CO₂）。原子对应由“键变化最少”自动推断，不代表反应机理。',
       fullStructure: '显示完整结构（含整个辅酶 A）',
       structSource: '结构来源',
       formulas: '分子式', formulaEq: '分子式（带电形式）', balanced: '两边元素守恒（不计电荷）', balanceUnknown: '含未定义基团（R/X），未检查元素守恒',
@@ -181,6 +182,7 @@
       traceStats: '{r} reactions have atom maps; {m} metabolites have named atoms', clear: 'clear',
       structure: 'Structure', structureEq: 'Equation in structures', showStructure: 'Show structure', noStructure: 'No structure',
       structureOf: 'Structure of {name}', structNote: 'Structures from ChEBI, drawn in the charged form near pH 7 that matches the formula above; cofactors are written on the arrow and acyl-CoAs as R–CO–S-CoA. Click a structure to open the metabolite.',
+      structMarks: 'Yellow dots mark the atoms that change: bonds made or broken, bond order, H count or charge, inverted configuration, and the smaller groups that come from or go to a cofactor on the arrow (such as a leaving PPi or CO₂). Which atom becomes which is inferred automatically as the fewest bond changes, not from the mechanism.',
       fullStructure: 'Show the full structure (all of coenzyme A)',
       structSource: 'Structure source',
       formulas: 'Formulas', formulaEq: 'Formulas (charged forms)', balanced: 'Elements balance on both sides (charge not counted)', balanceUnknown: 'Contains undefined groups (R/X); element balance not checked',
@@ -263,6 +265,9 @@
   const T = (obj) => (obj ? (obj[state.lang] || obj.en || obj.zh || '') : '');
   const other = (obj) => (obj ? (state.lang === 'zh' ? obj.en : obj.zh) || '' : '');
   const ROOTS = D.roots || null;
+  // tools/changes.py: per reaction, the drawn substrates ('s') and products ('p') as SMILES whose
+  // changed atoms carry atom class 1, highlighted in the structural equation.
+  const CHANGES = D.changes || {};
   // data/ledgers.json, compiled by tools/ledger.py: per route the solved reaction coefficients,
   // the net equation and its ATP account.
   const LEDGERS = (D.ledgers && D.ledgers.routes) || [];
@@ -1805,15 +1810,17 @@
     C: '#24292f', O: '#c4323d', N: '#2d5fb4', P: '#c0640f', S: '#9a7d00', F: '#2f8a4c', CL: '#2f8a4c',
     BR: '#9b4a12', I: '#6b3fa0', B: '#c0640f', SI: '#c0640f', H: '#4b5563', BACKGROUND: '#ffffff',
   };
+  const MARK_COLOR = '#ffd84d';   // changed atoms in the structural equation (drawn under the bonds)
   const heavyAtoms = (smiles) => (String(smiles || '').match(/\[[^\]]+\]|Cl|Br|[BCNOPSFIbcnops]/g) || []).length;
   // scale: screen pixels per drawing unit (a bond is 30 units), so all molecules share one bond length.
   // short: draw an acyl-CoA as R-CO-S-CoA (smiles_short, made by tools/build.py) where one exists.
   const shownSmiles = (uid, short) => (short && metInfo(uid).smiles_short) || metInfo(uid).smiles;
-  function structSlot(uid, scale, cls, short) {
+  function structSlot(uid, scale, cls, short, marked) {
     if (!canDraw || !metInfo(uid).smiles) return '';
     const name = metInfo(uid).en || uid;
     // A <span> so the slot may sit inside the clickable <button> of the structural equation.
-    return `<span class="struct${cls ? ' ' + cls : ''}" data-struct="${esc(uid)}" data-scale="${scale}"${short ? ' data-short="1"' : ''} role="img" aria-label="${esc(t('structureOf', { name }))}"></span>`;
+    return `<span class="struct${cls ? ' ' + cls : ''}" data-struct="${esc(uid)}" data-scale="${scale}"${short ? ' data-short="1"' : ''}`
+      + `${marked ? ` data-marked="${esc(marked)}"` : ''} role="img" aria-label="${esc(t('structureOf', { name }))}"></span>`;
   }
   function drawStructures(root) {
     if (!canDraw || !root) return;
@@ -1823,13 +1830,14 @@
       const scale = parseFloat(slot.getAttribute('data-scale')) || 1;
       const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       slot.appendChild(el);
-      SD.parse(shownSmiles(uid, slot.hasAttribute('data-short')), (tree) => {
+      const marked = slot.getAttribute('data-marked');
+      SD.parse(marked || shownSmiles(uid, slot.hasAttribute('data-short')), (tree) => {
         try {
           const drawer = new SD.SvgDrawer({
             scale: 1, bondThickness: 1.1, bondLength: 30, padding: 4, compactDrawing: false,
             fontSizeLarge: 11, fontSizeSmall: 9, themes: { light: STRUCT_THEME },
           });
-          drawer.draw(tree, el, 'light');
+          drawer.draw(tree, el, 'light', null, false, marked ? [[1, MARK_COLOR]] : []);
           const vb = (el.getAttribute('viewBox') || '').split(/\s+/).map(Number);
           // The placeholder atom of a shortened acyl-CoA stands for the rest of coenzyme A.
           // SmilesDrawer sized the drawing for "*", so widen it on the side the label grows to.
@@ -1871,10 +1879,12 @@
       const info = metInfo(uid);
       return info.label || info.en || uid;
     };
+    const marks = CHANGES[rx.id] || {};
     const cards = (ms) => ms.filter(isMain).map((m) => {
       const uid = uidOf(m);
       const big = heavyAtoms(shownSmiles(uid, true)) > 45;
-      const pic = structSlot(uid, big ? 0.45 : 0.7, '', true);
+      const marked = (marks[m.c < 0 ? 's' : 'p'] || {})[uid];
+      const pic = structSlot(uid, big ? 0.45 : 0.7, '', true, marked);
       return `<button type="button" class="smol" data-sel-met="${esc(uid)}">${pic || `<span class="nostruct">${esc(t('noStructure'))}</span>`}`
         + `<span class="cap">${esc(coef(m) + short(m))}</span></button>`;
     }).join('<span class="splus">+</span>');
@@ -1889,7 +1899,7 @@
       + `<div class="sarrow">${cin ? `<span class="co">${esc(cin)}</span>` : ''}<span class="arr">${rx.rev ? '⇌' : '⟶'}</span>`
       + `${cout ? `<span class="co">${esc(cout)}</span>` : ''}</div>`
       + `<div class="sside">${cards(right)}</div></div>`
-      + `<p class="sub">${esc(t('structNote'))}</p>`;
+      + `<p class="sub">${esc(t('structNote'))}${marks.s || marks.p ? ' ' + esc(t('structMarks')) : ''}</p>`;
   }
 
   // ------------------------------------------------------------------ word roots

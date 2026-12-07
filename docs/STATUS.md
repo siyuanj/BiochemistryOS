@@ -1,5 +1,50 @@
 # STATUS
 
+## 2026-12-07 13:35 EST · 结构式方程标出变化的原子（Claude）
+
+### 1. 这次做了什么
+- 用户要求（原话）：“把变化的基团标出来”，接着上一轮的结构式工作（上一轮汇报里列为未做）。
+- 新增 `tools/changes.py`：在画出的底物和产物之间推断原子对应，标出变化的原子。原子算“变化”的条件：
+  - 没有对应原子；
+  - 成键、断键或键级改变（芳香键与单/双键视为相同）；
+  - H 数或电荷改变；
+  - 构型翻转（差向异构酶），或双键顺反改变（马来酰乙酰乙酸异构酶）；
+  - 来自或去往箭头上辅因子，并且属于本分子中较小的那部分（离去的 PPi、CO₂，酰基辅酶 A 的 S-CoA）。占大部分时不标，例如 UDP-葡萄糖的 UMP 部分来自 UTP。
+  - 变化的 P 连同其端位 O 一起标。
+- `tools/structures.py`：`parse_smiles` 新增 `dirs`，记录 `/`、`\` 键方向，供顺反判断；原有字段不变。
+- `tools/build.py`：调用 `changes.network_marks`，`web/data.js` 新增 `changes`（反应 → 底物/产物 → 原子类 `:1` 标注的 SMILES）；摘要多打印一句标记数。结果按反应缓存在 `.cache/changes.json`（键为代码和输入的哈希）。单个反应算失败只给警告，不让校验失败。
+- `web/app.js`：结构式方程里的卡片改用标注过的 SMILES，用 SmilesDrawer 的 `highlight_atoms` 画黄色圆点（`MARK_COLOR = '#ffd84d'`）。有标记时，说明文字追加一句（新增中英键 `structMarks`），并注明对应关系是自动推断的。
+- `README.md`、`CONTRIBUTING.md`：补充用法和规则。
+- 我的判断（算法取舍）：
+  - 先映射碳骨架。每个骨架片段试 24 个种子，各自补全成整套映射，选键变化代价最小的：成键或断键记 1，键级改变记 1/2，C–C 键乘 `CC_WEIGHT = 3`。
+  - 代价相同时，比碳氧化态（连 O/N 的键级减 H 数）变化的总量，再比片段大小。
+  - 理由：只取最大公共片段时，转醛酶会把 s7p 的 6 碳链对到 f6p 上（错）；C–C 权重为 2 时，转氨酶 ALATA_L 会互换两条碳骨架，代价与正确映射相同（错）。改成现在的规则后，TALA、TKT1、TKT2、ALATA_L 都正确。
+  - 箭头上的辅因子参与映射，免得被误判为“凭空出现”，但辅因子本身不画、不标。
+  - 以下反应不标：转运、交换、lumped；画出的物种系数大于 3（`MAX_COPIES`，即 KAS8 脂肪酸合酶净反应）；一侧没有结构。
+  - `_grow` 改成增量候选表，`_fragments` 用预排序的原子对。输出与改前逐字相同（diff 为空）。全量映射从 8.8 s 降到约 4.7 s。
+
+### 2. 现在真实状态
+- 2026-12-07 13:35 EST 本机实测：`python3 tools/build.py --check --require-complete all` 最后一行 `OK`。
+  - 摘要：`mass balance verified for 144 reactions; 117 with the changing atoms marked in their structural equation`。
+  - 无缓存约 4.4 s，有缓存约 0.1 s。
+- 浏览器测试：内置浏览器打开本地 `python3 -m http.server 8766`（测完已关），用脚本逐个打开 117 个有标记的反应。
+  - 297 个带标记的结构全部画出，并且都有高亮圆点，无失败。
+  - 截图看过 TALA、CSm、DUTPDP、MACACI、RPE、GLUSy。
+- 逐个看过 CLI 映射输出（`python3 -I tools/changes.py RID`）的反应：HEX1、GAPD、PGM、ENO、PYK、PDHm、CSm、ACONTm、ICDHxm、AKGDm、SUCOAS1m、SUCD1m、FBA、PGI、RPE、MMEm、NADH2_u10m、TALA、TKT1、TKT2、ALATA_L、CBPS、PEPCK、GMPS2、MACACI、DUTPDP。
+- 代码已本地提交（提交号见 git log），未推送。
+
+### 3. 卡在哪
+- 无阻塞。
+
+### 4. 还没验证的
+- 其余约 90 个反应只看了每个分子的标记数，没有逐个按化学核对。优先看 34HPPOR、HGNTOR（加氧酶重排）、MMMm（碳骨架重排）、PGI/RPI 这类开环反应、ME2、C160CPT1/2（肉碱部分整体被标，因为它来自箭头上的肉碱）。
+- 映射是启发式，O 原子的来源可能与机理不符，例如 GMPS2 里 XMP 的 O 被对到 Glu。画出分子上的标记不受影响，但 `describe` 打印的“去向”不能当机理用。
+- SmilesDrawer 不按 `/`、`\` 画顺反，马来酰乙酰乙酸看上去是反式。标记本身正确（只标双键两端的 C）。
+- 线上 GitHub Pages 未验证（未推送）。
+
+### 5. 要用户定的
+- 是否推送到 GitHub（会触发 Pages 重新发布）。
+
 ## 2026-12-07 11:54 EST · 界面改成桌面系统（Claude）
 
 ### 1. 这次做了什么

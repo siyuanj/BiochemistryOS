@@ -27,6 +27,7 @@ import extras
 import ledger
 import roots
 import structures
+import changes
 import tissues
 import tracing
 
@@ -344,6 +345,13 @@ def validate(args, report):
             report.warn('metabolites.json', f'{uid}: no structure; run python3 tools/structures.py fetch {uid} '
                                             f'or explain with "structure_note"')
 
+    # Atoms that change in each reaction, highlighted in the structural equation (tools/changes.py).
+    reaction_changes, failures = changes.network_marks(
+        equation, metabolites, {rid: (annotations.get(rid) or {}).get('kind') for rid in equation},
+        ROOT / '.cache' / 'changes.json')
+    for rid, message in failures:
+        report.warn(rid, f'could not work out which atoms change ({message}); its structures are drawn unmarked')
+
     # ---- reaction annotations ----
     incomplete = defaultdict(list)   # module -> [(rid, reasons)]
     balance = {'ok': 0, 'unchecked': 0}
@@ -497,6 +505,7 @@ def validate(args, report):
         'reactions_complete': len(complete_reactions),
         'metabolites': len(used_metabolites),
         'structures': n_structures,
+        'changes': len(reaction_changes),
         'balanced': balance['ok'],
         'cases_ready': sum(1 for c in cases if c.get('status') == 'ready'),
         'cases_total': len(cases),
@@ -518,7 +527,7 @@ def validate(args, report):
         'extras': len(extra_list),
     }
     bundle_parts = (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle,
-                    roots_bundle, ledger_bundle, tissue_bundle, extra_list)
+                    roots_bundle, ledger_bundle, tissue_bundle, extra_list, reaction_changes)
     return stats, bundle_parts, incomplete
 
 
@@ -587,7 +596,7 @@ def slim_map(body):
 
 def write_bundle(stats, parts):
     (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle, roots_bundle,
-     ledger_bundle, tissue_bundle, extra_list) = parts
+     ledger_bundle, tissue_bundle, extra_list, reaction_changes) = parts
     modules = []
     for module in meta.get('modules', []):
         if module['id'] in maps:
@@ -600,6 +609,8 @@ def write_bundle(stats, parts):
                               if m.get('smiles') and structures.coa_short(m['smiles']) else m)
                         for uid, m in metabolites.items()},
         'reactions': annotations,
+        # rid -> {'s'|'p': {uid: SMILES with the changed atoms as class :1}} (tools/changes.py)
+        'changes': reaction_changes,
         'stages': stages,
         'cases': cases,
         'coverage': coverage.get('items', []),
@@ -668,7 +679,8 @@ def main():
     print(f'  modules {stats["modules"]}, reactions {stats["reactions"]} '
           f'({stats["reactions_complete"]} fully annotated), metabolites {stats["metabolites"]} '
           f'({stats["structures"]} with structural formulas)')
-    print(f'  mass balance verified for {stats["balanced"]} reactions')
+    print(f'  mass balance verified for {stats["balanced"]} reactions; '
+          f'{stats["changes"]} with the changing atoms marked in their structural equation')
     print(f'  cases ready {stats["cases_ready"]}/{stats["cases_total"]}; '
           f'teacher keywords covered {stats["coverage_covered"]}/{stats["coverage_total"]}')
     print(f'  pathway checklist: {stats["pathways_covered"]}/{stats["pathways_total"]} covered, '

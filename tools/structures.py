@@ -52,7 +52,11 @@ class SmilesError(ValueError):
 
 def parse_smiles(smiles):
     """Atoms of a SMILES string: element, aromatic, hcount (None = implicit), charge,
-    bonds (valence used), nbrs [(index, order)] and span (position in the string).
+    bonds (valence used), nbrs [(index, order)], span (position in the string),
+    chiral ('@', '@@' or ''), prev (the atom it was written after, or None) and
+    order (neighbour indices in SMILES order, ring closures at the digit's place),
+    which is what '@'/'@@' refer to, and dirs {neighbour: +1 above / -1 below},
+    from '/' and '\\' bonds (not on ring closures), for double-bond geometry.
 
     Covers what ChEBI writes for metabolites: organic-subset and bracket atoms,
     branches, ring closures (also %nn), dot-separated parts and aromatic atoms.
@@ -92,22 +96,25 @@ def parse_smiles(smiles):
             if prev is None:
                 raise SmilesError(f'ring bond without an atom near {i}')
             if label in rings:
-                other, other_bond = rings.pop(label)
+                other, other_bond, slot = rings.pop(label)
                 order = _order(bond or other_bond, atoms[prev], atoms[other])
                 _link(atoms, prev, other, order)
+                atoms[other]['order'][slot] = prev
+                atoms[prev]['order'].append(other)
             else:
-                rings[label] = (prev, bond)
+                atoms[prev]['order'].append(None)          # filled in when the ring closes
+                rings[label] = (prev, bond, len(atoms[prev]['order']) - 1)
             bond = None
             continue
         m = BRACKET.match(s, i)
         if ch == '[':
             if not m:
                 raise SmilesError(f'cannot read bracket atom at {i}: {s[i:i + 12]}')
-            _, element, _, hpart, charge, _ = m.groups()
+            _, element, chiral, hpart, charge, _ = m.groups()
             aromatic = element.islower()
             atom = {'element': element.capitalize() if element != '*' else '*', 'aromatic': aromatic,
                     'hcount': int(hpart[1:] or 1) if hpart else 0, 'charge': _charge(charge), 'bonds': 0.0,
-                    'nbrs': [], 'span': (i, m.end())}
+                    'nbrs': [], 'span': (i, m.end()), 'chiral': chiral or '', 'prev': prev, 'order': [], 'dirs': {}}
             i = m.end()
         else:
             m = ORGANIC.match(s, i)
@@ -116,12 +123,18 @@ def parse_smiles(smiles):
             element = m.group(0)
             aromatic = element.islower()
             atom = {'element': element.capitalize(), 'aromatic': aromatic,
-                    'hcount': None, 'charge': 0, 'bonds': 0.0, 'nbrs': [], 'span': (i, m.end())}
+                    'hcount': None, 'charge': 0, 'bonds': 0.0, 'nbrs': [], 'span': (i, m.end()),
+                    'chiral': '', 'prev': prev, 'order': [], 'dirs': {}}
             i = m.end()
         atoms.append(atom)
         index = len(atoms) - 1
         if prev is not None:
             _link(atoms, prev, index, _order(bond, atoms[prev], atom))
+            atoms[prev]['order'].append(index)
+            atom['order'].append(prev)
+            if bond in ('/', '\\'):                       # "a/b": b is above a, a below b
+                up = 1 if bond == '/' else -1
+                atoms[prev]['dirs'][index], atom['dirs'][prev] = up, -up
         prev = index
         bond = None
     if rings:
@@ -141,21 +154,27 @@ def smiles_formula(smiles):
         element = atom['element']
         counts[element] = counts.get(element, 0) + 1
         charge += atom['charge']
-        h = atom['hcount']
-        if h is None:
-            used = atom['bonds']
-            if atom['aromatic']:
-                used = int(used + 0.5)          # two aromatic bonds -> 3, three -> 4 (rounded)
-            else:
-                used = int(round(used))
-            valences = VALENCE.get(element, (0,))
-            if atom['aromatic']:
-                valences = valences[:1]         # aromatic n/p/s: no hypervalent form (adenine N9 has no H)
-            fits = [v for v in valences if v >= used]
-            h = (fits[0] - used) if fits else 0
+        h = own_h(atom)
         if h:
             counts['H'] = counts.get('H', 0) + h
     return counts, charge
+
+
+def own_h(atom):
+    """H written on the atom itself: the bracket count, or the implicit H of the organic subset
+    (explicit [H] atoms are separate atoms and not included)."""
+    if atom['hcount'] is not None:
+        return atom['hcount']
+    used = atom['bonds']
+    if atom['aromatic']:
+        used = int(used + 0.5)          # two aromatic bonds -> 3, three -> 4 (rounded)
+    else:
+        used = int(round(used))
+    valences = VALENCE.get(atom['element'], (0,))
+    if atom['aromatic']:
+        valences = valences[:1]         # aromatic n/p/s: no hypervalent form (adenine N9 has no H)
+    fits = [v for v in valences if v >= used]
+    return (fits[0] - used) if fits else 0
 
 
 def _link(atoms, a, b, order):

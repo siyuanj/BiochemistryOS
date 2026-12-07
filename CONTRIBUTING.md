@@ -101,6 +101,8 @@ python3 tools/new_map.py data/specs/urea_cycle.json --stage 6 --pathway aa_catab
 
 校验会核对每个 SMILES 推出的分子式与 `formula` 完全相同。没有结构式只给警告，不会让校验失败。
 
+结构式方程里变化的原子由 `tools/changes.py` 自动标出，不用手填。加了新反应或改了结构式后，运行 `python3 tools/changes.py 反应编号` 看一眼标记是否合理（每行列出变化的原子及其对应原子）。转运、交换、合并（lumped）反应，以及画出的代谢物系数大于 3 的反应（如脂肪酸合酶的 7 个丙二酰辅酶 A）不标。结果缓存在 `.cache/changes.json`，代码或输入变了会自动重算。
+
 ### 第 4 步：校验
 
 ```bash
