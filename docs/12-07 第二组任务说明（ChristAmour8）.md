@@ -1,6 +1,8 @@
 # 第二组任务说明：案例与核对（2026-12-07）
 
-给 `quanshengjie604-beep`。这份说明写给你和你的 AI agent，可以整份交给 agent 执行；最后一节有现成的提示词。
+给 `ChristAmour8`。这份说明写给你和你的 AI agent，可以整份交给 agent 执行；最后一节有现成的提示词。
+
+> 2026-12-07 更新：本组原先给 `quanshengjie604-beep`，应 `ChristAmour8` 的请求与第一组对调。任务内容不变。
 
 - **截止：2026-12-12 23:59（北京时间）**，最后一个 Pull Request 在此之前发出。作业本身截止 2026-12-14 23:59（北京时间）。
 - **范围：** 你的任务和第一组、siyuanj 的任务互不依赖，只改下面列出的文件。
@@ -193,7 +195,7 @@ python3 tools/check_ec.py central urea_cycle
 AI：用了什么工具和模型
 ```
 
-- **AI 使用记录：** `docs/ai-log/quanshengjie604-beep.md`，格式见 [docs/ai-log/README.md](ai-log/README.md)。每完成一个任务追加一段：用了什么工具和模型、关键提示词、AI 做了什么、你核对和修改了什么。
+- **AI 使用记录：** `docs/ai-log/ChristAmour8.md`，格式见 [docs/ai-log/README.md](ai-log/README.md)。每完成一个任务追加一段：用了什么工具和模型、关键提示词、AI 做了什么、你核对和修改了什么。
 - **开头写一段“我负责的部分”**（3–5 行），报告的“成员与贡献”会直接引用。
 
 ## 5. 给 agent 的提示词
@@ -201,13 +203,13 @@ AI：用了什么工具和模型
 每次开一个任务时，把下面这段发给 agent，把「任务编号」换成 B1–B5、C1 或 C2：
 
 ```text
-请先阅读仓库根目录的 AGENTS.md、README.md、CONTRIBUTING.md，然后阅读 docs/12-07 第二组任务说明（quanshengjie604-beep）.md，完成其中的任务「任务编号」。
+请先阅读仓库根目录的 AGENTS.md、README.md、CONTRIBUTING.md，然后阅读 docs/12-07 第二组任务说明（ChristAmour8）.md，完成其中的任务「任务编号」。
 要求：
 1. 按说明新建分支，只改该任务写明的文件；data/cases.json 只改我负责的那一条；不要改 web/、tools/ 和别的模块。
 2. 内容以 Lehninger 第 6 版为准，每一步都要有教材图号或页码；教材没有讲的不要写，推断的内容写明“推断”。
    有教材索引时用 python3 tools/textbook_grep.py 查原文核对。案例里用到的反应和代谢物必须已经在图上。
 3. 反复运行 python3 tools/build.py --check --require-complete all，直到最后一行是 OK；用 python3 tools/serve.py 在浏览器“检验”模式里逐步点一遍。
-4. 把本次的提示词、你做了什么、我需要人工核对什么，追加到 docs/ai-log/quanshengjie604-beep.md。
+4. 把本次的提示词、你做了什么、我需要人工核对什么，追加到 docs/ai-log/ChristAmour8.md。
 5. 提交并发 Pull Request，正文按说明第 4 节的模板。
 完成后告诉我：写了哪些内容，每一步出自教材哪里，还有哪些地方不确定、需要我对照教材看。
 ```
