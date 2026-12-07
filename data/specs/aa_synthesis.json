@@ -1,0 +1,50 @@
+{
+ "module": "aa_synthesis",
+ "name": "Nitrogen fixation, ammonia assimilation and amino acid biosynthesis",
+ "model": "recon1",
+ "dx": 2200,
+ "dy": -3000,
+ "paths": [
+  {"layout": "line", "start": [250, 300], "direction": "right", "step": 600, "reactions": ["NIT", "GLNS", "GLUSy"]},
+  {"layout": "line", "start": [250, 720], "direction": "right", "reactions": ["PGCD", "PSERT", "PSP_L", "GHMT2r"]},
+  {"layout": "line", "start_at": "ser__L_c", "direction": "down", "reactions": ["CYSTS", "CYSTGL"]},
+  {"layout": "line", "start": [250, 1140], "direction": "right", "reactions": ["ASNS1"]},
+  {"layout": "line", "start": [250, 1980], "direction": "right", "side": "left", "reactions": ["GLU5Km", "G5SDym", "G5SADrm", "P5CRm"]},
+  {"layout": "line", "start_at": "glu5sa_m", "direction": "up", "step": 800, "side": "left", "reactions": ["ORNTArm"]}
+ ],
+ "main": {
+  "NIT": ["n2_c", "nh4_c"],
+  "GLNS": ["nh4_c", "gln__L_c"],
+  "GLUSy": ["gln__L_c", "glu__L_c"],
+  "PGCD": ["3pg_c", "3php_c"],
+  "PSERT": ["3php_c", "pser__L_c"],
+  "PSP_L": ["pser__L_c", "ser__L_c"],
+  "GHMT2r": ["ser__L_c", "gly_c"],
+  "CYSTS": ["ser__L_c", "cyst__L_c"],
+  "CYSTGL": ["cyst__L_c", "cys__L_c"],
+  "ASNS1": ["asp__L_c", "asn__L_c"],
+  "GLU5Km": ["glu__L_m", "glu5p_m"],
+  "G5SDym": ["glu5p_m", "glu5sa_m"],
+  "G5SADrm": ["glu5sa_m", "1pyr5c_m"],
+  "P5CRm": ["1pyr5c_m", "pro__L_m"],
+  "ORNTArm": ["glu5sa_m", "orn_m"]
+ },
+ "reactions": {
+  "NIT": {
+   "name": "Nitrogenase complex (bacteria and archaea)",
+   "reversible": false,
+   "metabolites": {"n2_c": -1, "fdxrd_c": -8, "atp_c": -16, "h2o_c": -16, "nh4_c": 2, "h2_c": 1, "fdxox_c": 8, "adp_c": 16, "pi_c": 16, "h_c": 6}
+  },
+  "GLUSy": {
+   "name": "Glutamate synthase, GOGAT (bacteria and plants)",
+   "reversible": false,
+   "metabolites": {"akg_c": -1, "gln__L_c": -1, "nadph_c": -1, "h_c": -1, "glu__L_c": 2, "nadp_c": 1}
+  }
+ },
+ "metabolites": {
+  "n2_c": {"name": "Dinitrogen", "formula": "N2"},
+  "h2_c": {"name": "Hydrogen", "formula": "H2"},
+  "fdxrd_c": {"name": "Reduced ferredoxin", "formula": "Fe2S2X"},
+  "fdxox_c": {"name": "Oxidized ferredoxin", "formula": "Fe2S2X"}
+ }
+}

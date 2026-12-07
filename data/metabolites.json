@@ -5,6 +5,18 @@
   "zh": "1,3-二磷酸甘油酸",
   "formula": "C3H4O10P2"
  },
+ "1pyr5c": {
+  "en": "1-Pyrroline-5-carboxylate",
+  "zh": "Δ¹-吡咯啉-5-羧酸",
+  "label": "P5C",
+  "formula": "C5H6NO2"
+ },
+ "2obut": {
+  "en": "2-Oxobutanoate",
+  "zh": "α-酮丁酸",
+  "label": "α-Ketobutyrate",
+  "formula": "C4H5O3"
+ },
  "2pg": {
   "label": "2-PG",
   "en": "2-Phosphoglycerate",
@@ -34,6 +46,12 @@
   "en": "3-Phosphoglycerate",
   "zh": "3-磷酸甘油酸",
   "formula": "C3H4O7P"
+ },
+ "3php": {
+  "en": "3-Phosphohydroxypyruvate",
+  "zh": "3-磷酸羟基丙酮酸",
+  "label": "3-PHP",
+  "formula": "C3H2O7P"
  },
  "4fumacac": {
   "en": "Fumarylacetoacetate",
@@ -115,6 +133,12 @@
   "zh": "精氨琥珀酸",
   "formula": "C10H17N4O6"
  },
+ "asn__L": {
+  "en": "L-Asparagine",
+  "zh": "L-天冬酰胺",
+  "label": "Asn",
+  "formula": "C4H8N2O3"
+ },
  "asp__L": {
   "label": "Asp",
   "en": "L-Aspartate",
@@ -167,6 +191,18 @@
   "formula": "C7H15NO3",
   "currency": true
  },
+ "cys__L": {
+  "en": "L-Cysteine",
+  "zh": "L-半胱氨酸",
+  "label": "Cys",
+  "formula": "C3H7NO2S"
+ },
+ "cyst__L": {
+  "en": "L-Cystathionine",
+  "zh": "L-胱硫醚",
+  "label": "Cystathionine",
+  "formula": "C7H14N2O4S"
+ },
  "dhap": {
   "label": "DHAP",
   "en": "Dihydroxyacetone phosphate",
@@ -210,6 +246,20 @@
   "en": "Fructose 1,6-bisphosphate",
   "zh": "果糖-1,6-二磷酸",
   "formula": "C6H10O12P2"
+ },
+ "fdxox": {
+  "label": "Fd(ox)",
+  "en": "Oxidized ferredoxin",
+  "zh": "氧化型铁氧还蛋白",
+  "formula": "Fe2S2X",
+  "currency": true
+ },
+ "fdxrd": {
+  "label": "Fd(red)",
+  "en": "Reduced ferredoxin",
+  "zh": "还原型铁氧还蛋白",
+  "formula": "Fe2S2X",
+  "currency": true
  },
  "ficytC": {
   "en": "Cytochrome c (oxidized)",
@@ -268,11 +318,29 @@
   "label": "Gln",
   "formula": "C5H10N2O3"
  },
+ "glu5p": {
+  "en": "L-Glutamate 5-phosphate",
+  "zh": "γ-谷氨酰磷酸",
+  "label": "γ-Glutamyl-P",
+  "formula": "C5H8NO7P"
+ },
+ "glu5sa": {
+  "en": "L-Glutamate 5-semialdehyde",
+  "zh": "谷氨酸 γ-半醛",
+  "label": "Glu γ-semialdehyde",
+  "formula": "C5H9NO3"
+ },
  "glu__L": {
   "label": "Glu",
   "en": "L-Glutamate",
   "zh": "L-谷氨酸",
   "formula": "C5H8NO4"
+ },
+ "gly": {
+  "en": "Glycine",
+  "zh": "甘氨酸",
+  "label": "Gly",
+  "formula": "C2H5NO2"
  },
  "glyc3p": {
   "en": "Glycerol 3-phosphate",
@@ -300,6 +368,13 @@
   "formula": "H",
   "currency": true
  },
+ "h2": {
+  "label": "H₂",
+  "en": "Hydrogen",
+  "zh": "氢气",
+  "formula": "H2",
+  "currency": true
+ },
  "h2o": {
   "label": "H₂O",
   "en": "H₂O",
@@ -313,6 +388,12 @@
   "zh": "碳酸氢根",
   "formula": "CHO3",
   "currency": true
+ },
+ "hcys__L": {
+  "en": "L-Homocysteine",
+  "zh": "L-同型半胱氨酸",
+  "label": "Hcy",
+  "formula": "C4H9NO2S"
  },
  "hdca": {
   "en": "Palmitate (hexadecanoate, C16:0)",
@@ -368,6 +449,13 @@
   "label": "Mevalonate",
   "formula": "C6H11O4"
  },
+ "mlthf": {
+  "label": "N⁵,N¹⁰-Methylene-THF",
+  "en": "N5,N10-Methylenetetrahydrofolate",
+  "zh": "N⁵,N¹⁰-亚甲基四氢叶酸",
+  "formula": "C20H21N7O6",
+  "currency": true
+ },
  "mmcoa__R": {
   "en": "L-Methylmalonyl-CoA ((R)-methylmalonyl-CoA)",
   "zh": "L-甲基丙二酸单酰辅酶 A",
@@ -379,6 +467,12 @@
   "zh": "D-甲基丙二酸单酰辅酶 A",
   "label": "D-Methylmalonyl-CoA",
   "formula": "C25H35N7O19P3S"
+ },
+ "n2": {
+  "label": "N₂",
+  "en": "Dinitrogen",
+  "zh": "氮气",
+  "formula": "N2"
  },
  "nad": {
   "label": "NAD⁺",
@@ -477,11 +571,23 @@
   "formula": "HO7P2",
   "currency": true
  },
+ "pro__L": {
+  "en": "L-Proline",
+  "zh": "L-脯氨酸",
+  "label": "Pro",
+  "formula": "C5H9NO2"
+ },
  "prpp": {
   "label": "PRPP",
   "en": "5-Phosphoribosyl 1-pyrophosphate",
   "zh": "5-磷酸核糖-1-焦磷酸",
   "formula": "C5H8O14P3"
+ },
+ "pser__L": {
+  "en": "O-Phospho-L-serine",
+  "zh": "O-磷酸-L-丝氨酸",
+  "label": "P-Ser",
+  "formula": "C3H6NO6P"
  },
  "pyr": {
   "label": "Pyruvate",
@@ -527,6 +633,12 @@
   "zh": "景天庚酮糖-7-磷酸",
   "formula": "C7H13O10P"
  },
+ "ser__L": {
+  "en": "L-Serine",
+  "zh": "L-丝氨酸",
+  "label": "Ser",
+  "formula": "C3H7NO3"
+ },
  "succ": {
   "label": "Succinate",
   "en": "Succinate",
@@ -544,6 +656,13 @@
   "zh": "肉豆蔻酰辅酶 A（C14）",
   "label": "Myristoyl-CoA",
   "formula": "C35H58N7O17P3S"
+ },
+ "thf": {
+  "label": "THF",
+  "en": "Tetrahydrofolate",
+  "zh": "四氢叶酸",
+  "formula": "C19H21N7O6",
+  "currency": true
  },
  "tyr__L": {
   "en": "L-Tyrosine",

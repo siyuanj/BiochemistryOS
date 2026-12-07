@@ -1,0 +1,267 @@
+{
+ "ASNS1": {
+  "enzyme": {
+   "short": "Asn synthetase",
+   "en": "Asparagine synthetase",
+   "zh": "天冬酰胺合成酶"
+  },
+  "ec": "6.3.5.4",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "note": {
+   "en": "Amidates aspartate with the amide nitrogen of glutamine, cleaving ATP to AMP + PPi (p. 895). Malignant lymphocytes in childhood acute lymphoblastic leukemia (ALL) need serum asparagine, so chemotherapy is given with bacterial L-asparaginase to deplete it (p. 895-896); inhibitors of human asparagine synthetase are being sought (p. 897).",
+   "zh": "以谷氨酰胺的酰胺氮使天冬氨酸酰胺化，ATP 分解为 AMP + PPi（p. 895）。儿童急性淋巴细胞白血病（ALL）的恶性淋巴细胞依赖血清天冬酰胺，因此化疗时联用细菌来源的 L-天冬酰胺酶耗竭天冬酰胺（p. 895-896）；人天冬酰胺合成酶抑制剂也在研发中（p. 897）。"
+  },
+  "ref": [
+   "p. 895",
+   "p. 897"
+  ],
+  "regulation": []
+ },
+ "CYSTGL": {
+  "enzyme": {
+   "short": "Cystathionine γ-lyase",
+   "en": "Cystathionine γ-lyase",
+   "zh": "胱硫醚 γ-裂解酶"
+  },
+  "ec": "4.4.1.1",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "note": {
+   "en": "PLP enzyme. Cleaves cystathionine into cysteine, NH4+ and α-ketobutyrate (Fig. 22-16). Because the sulfur comes from an essential amino acid, cysteine is listed as conditionally essential (Table 18-1).",
+   "zh": "PLP 依赖酶。把胱硫醚裂解为半胱氨酸、NH₄⁺ 和 α-酮丁酸（Fig. 22-16）。由于硫来自必需氨基酸甲硫氨酸，半胱氨酸被列为条件必需氨基酸（Table 18-1）。"
+  },
+  "ref": [
+   "Fig. 22-16",
+   "Table 18-1"
+  ],
+  "regulation": []
+ },
+ "CYSTS": {
+  "enzyme": {
+   "short": "Cystathionine β-synthase",
+   "en": "Cystathionine β-synthase",
+   "zh": "胱硫醚 β-合酶"
+  },
+  "ec": "4.2.1.22",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "note": {
+   "en": "Mammals make cysteine from methionine and serine: homocysteine (from methionine via S-adenosylmethionine) condenses with serine to cystathionine (Fig. 22-16, p. 894). Methionine supplies the sulfur; serine supplies the carbon skeleton and amino group.",
+   "zh": "哺乳动物用甲硫氨酸和丝氨酸合成半胱氨酸：同型半胱氨酸（由甲硫氨酸经 S-腺苷甲硫氨酸生成）与丝氨酸缩合成胱硫醚（Fig. 22-16，p. 894）。硫来自甲硫氨酸，碳骨架和氨基来自丝氨酸。"
+  },
+  "ref": [
+   "Fig. 22-16",
+   "p. 894"
+  ],
+  "regulation": []
+ },
+ "G5SADrm": {
+  "enzyme": {
+   "short": "Spontaneous cyclization",
+   "en": "Spontaneous cyclization of glutamate γ-semialdehyde",
+   "zh": "谷氨酸 γ-半醛自发环化"
+  },
+  "ec": "",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "kind": "spontaneous",
+  "note": {
+   "en": "No enzyme: the semialdehyde undergoes rapid, reversible cyclization to Δ1-pyrroline-5-carboxylate (P5C), with the equilibrium favoring P5C (p. 892-893). This cyclization is why ornithine cannot simply be made from the semialdehyde in the proline pathway; bacteria avoid it by acetylating glutamate first (Fig. 22-12).",
+   "zh": "无需酶：半醛快速、可逆地环化为 Δ¹-吡咯啉-5-羧酸（P5C），平衡偏向 P5C（p. 892-893）。正因为这一环化，脯氨酸途径中的半醛难以大量转为鸟氨酸；细菌先把谷氨酸乙酰化来避开环化（Fig. 22-12）。"
+  },
+  "ref": [
+   "Fig. 22-12",
+   "p. 892"
+  ],
+  "regulation": []
+ },
+ "G5SDym": {
+  "enzyme": {
+   "short": "Glu-5-semialdehyde DH",
+   "en": "Glutamate-5-semialdehyde dehydrogenase",
+   "zh": "谷氨酸-5-半醛脱氢酶"
+  },
+  "ec": "1.2.1.41",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "note": {
+   "en": "Reduces the acyl phosphate with NADPH or NADH to glutamate γ-semialdehyde (Fig. 22-12, p. 892); drawn with NADPH as in the model.",
+   "zh": "用 NADPH 或 NADH 把酰基磷酸还原为谷氨酸 γ-半醛（Fig. 22-12，p. 892）；按模型画成 NADPH。"
+  },
+  "ref": [
+   "Fig. 22-12",
+   "p. 892"
+  ],
+  "regulation": []
+ },
+ "GHMT2r": {
+  "enzyme": {
+   "short": "Ser hydroxymethyltransferase",
+   "en": "Serine hydroxymethyltransferase",
+   "zh": "丝氨酸羟甲基转移酶"
+  },
+  "ec": "2.1.2.1",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "note": {
+   "en": "PLP enzyme. Removes the β-carbon of serine as a one-carbon unit on tetrahydrofolate (N5,N10-methylene-THF), leaving glycine (Fig. 22-14). This links amino acid metabolism to the folate one-carbon pool.",
+   "zh": "PLP 依赖酶。把丝氨酸的 β-碳作为一碳单位转给四氢叶酸（生成 N⁵,N¹⁰-亚甲基四氢叶酸），余下甘氨酸（Fig. 22-14）。由此把氨基酸代谢与叶酸一碳单位库联系起来。"
+  },
+  "ref": [
+   "Fig. 22-14",
+   "p. 894"
+  ],
+  "regulation": []
+ },
+ "GLU5Km": {
+  "enzyme": {
+   "short": "Glutamate 5-kinase",
+   "en": "γ-Glutamyl kinase (glutamate 5-kinase)",
+   "zh": "γ-谷氨酰激酶（谷氨酸-5-激酶）"
+  },
+  "ec": "2.7.2.11",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "note": {
+   "en": "First step of proline synthesis: ATP reacts with the γ-carboxyl group of glutamate to form an acyl phosphate (Fig. 22-12, p. 892).",
+   "zh": "脯氨酸合成第一步：ATP 与谷氨酸的 γ-羧基反应形成酰基磷酸（Fig. 22-12，p. 892）。"
+  },
+  "ref": [
+   "Fig. 22-12",
+   "p. 892"
+  ],
+  "regulation": []
+ },
+ "GLUSy": {
+  "enzyme": {
+   "short": "Glutamate synthase (GOGAT)",
+   "en": "Glutamate synthase (glutamine:α-ketoglutarate aminotransferase, GOGAT)",
+   "zh": "谷氨酸合酶（GOGAT）"
+  },
+  "ec": "1.4.1.13",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "note": {
+   "en": "Moves the amide nitrogen of glutamine onto α-ketoglutarate, giving two glutamates (Eq. 22-2). With glutamine synthetase it forms the main NH4+ assimilation route of bacteria and plants: α-ketoglutarate + NH4+ + NADPH + ATP → glutamate + NADP+ + ADP + Pi. Glutamate synthase is not present in animals (p. 888).",
+   "zh": "把谷氨酰胺的酰胺氮转给 α-酮戊二酸，生成两分子谷氨酸（Eq. 22-2）。与谷氨酰胺合成酶一起构成细菌和植物同化 NH₄⁺ 的主要途径：α-酮戊二酸 + NH₄⁺ + NADPH + ATP → 谷氨酸 + NADP⁺ + ADP + Pi。动物没有谷氨酸合酶（p. 888）。"
+  },
+  "ref": [
+   "p. 888"
+  ],
+  "regulation": []
+ },
+ "NIT": {
+  "enzyme": {
+   "short": "Nitrogenase",
+   "en": "Nitrogenase complex (dinitrogenase reductase + dinitrogenase)",
+   "zh": "固氮酶复合物（固氮酶还原酶 + 固氮酶）"
+  },
+  "ec": "1.18.6.1",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "note": {
+   "en": "Biological N2 fixation, found only in certain bacteria and archaea (p. 882); drawn here to show where reduced nitrogen enters the biosphere. Overall: N2 + 10H+ + 8e− + 16ATP + 16H2O → 2NH4+ + H2 + 16ADP + 16Pi (p. 883). In the equation drawn here the 16 H+ released by ATP hydrolysis are netted against the 10 H+ consumed, leaving 6 H+ as products. Electrons come from reduced ferredoxin through dinitrogenase reductase (Fig. 22-4). Both proteins are inactivated by O2 (reductase half-life about 30 s in air, dinitrogenase about 10 min), so legume root nodules keep O2 low with leghemoglobin (p. 887).",
+   "zh": "生物固氮，只有部分细菌和古菌能进行（p. 882）；画在这里是为了说明还原态氮从哪里进入生物圈。总反应：N₂ + 10H⁺ + 8e⁻ + 16ATP + 16H₂O → 2NH₄⁺ + H₂ + 16ADP + 16Pi（p. 883）。这里画出的反应式把 ATP 水解释放的 16 个 H⁺ 与消耗的 10 个 H⁺ 相抵，因此产物一侧剩 6 个 H⁺。电子由还原型铁氧还蛋白经固氮酶还原酶传给固氮酶（Fig. 22-4）。两种蛋白都会被 O₂ 失活（空气中还原酶半衰期约 30 s，固氮酶约 10 min），豆科根瘤用豆血红蛋白把 O₂ 维持在低水平（p. 887）。"
+  },
+  "ref": [
+   "p. 883",
+   "Fig. 22-3",
+   "Fig. 22-4",
+   "p. 887"
+  ],
+  "regulation": []
+ },
+ "ORNTArm": {
+  "enzyme": {
+   "short": "Orn δ-aminotransferase",
+   "en": "Ornithine δ-aminotransferase",
+   "zh": "鸟氨酸 δ-转氨酶"
+  },
+  "ec": "2.6.1.13",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "note": {
+   "en": "Mitochondrial matrix of most tissues. Ornithine (from arginine by arginase) transfers its δ-amino group to α-ketoglutarate, giving the semialdehyde and thus proline. The equilibrium favors P5C formation, but the reverse reaction is the only mammalian route to ornithine, and so to arginine, when arginine is insufficient for protein synthesis (Fig. 22-13, p. 892).",
+   "zh": "存在于多数组织的线粒体基质。鸟氨酸（由精氨酸经精氨酸酶生成）把 δ-氨基转给 α-酮戊二酸，生成半醛并进而生成脯氨酸。平衡偏向生成 P5C，但当精氨酸不足以满足蛋白质合成时，逆反应是哺乳动物合成鸟氨酸（从而合成精氨酸）的唯一途径（Fig. 22-13，p. 892）。"
+  },
+  "ref": [
+   "Fig. 22-13",
+   "p. 892"
+  ],
+  "regulation": []
+ },
+ "P5CRm": {
+  "enzyme": {
+   "short": "P5C reductase",
+   "en": "Pyrroline-5-carboxylate reductase",
+   "zh": "吡咯啉-5-羧酸还原酶"
+  },
+  "ec": "1.5.1.2",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "note": {
+   "en": "Reduces P5C to proline, the last step of proline synthesis (Fig. 22-12).",
+   "zh": "把 P5C 还原为脯氨酸，是脯氨酸合成的最后一步（Fig. 22-12）。"
+  },
+  "ref": [
+   "Fig. 22-12"
+  ],
+  "regulation": []
+ },
+ "PGCD": {
+  "enzyme": {
+   "short": "3-PG dehydrogenase",
+   "en": "3-Phosphoglycerate dehydrogenase",
+   "zh": "3-磷酸甘油酸脱氢酶"
+  },
+  "ec": "1.1.1.95",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "note": {
+   "en": "First step of serine synthesis, the same in all organisms: the hydroxyl group of the glycolytic intermediate 3-phosphoglycerate is oxidized (NAD+) to 3-phosphohydroxypyruvate (Fig. 22-14).",
+   "zh": "丝氨酸合成第一步，各种生物相同：糖酵解中间物 3-磷酸甘油酸的羟基被氧化（NAD⁺）为 3-磷酸羟基丙酮酸（Fig. 22-14）。"
+  },
+  "ref": [
+   "Fig. 22-14",
+   "p. 894"
+  ],
+  "regulation": []
+ },
+ "PSERT": {
+  "enzyme": {
+   "short": "Phosphoserine aminotransferase",
+   "en": "Phosphoserine aminotransferase",
+   "zh": "磷酸丝氨酸转氨酶"
+  },
+  "ec": "2.6.1.52",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "note": {
+   "en": "Transamination from glutamate gives 3-phosphoserine and α-ketoglutarate (Fig. 22-14).",
+   "zh": "由谷氨酸转氨生成 3-磷酸丝氨酸和 α-酮戊二酸（Fig. 22-14）。"
+  },
+  "ref": [
+   "Fig. 22-14"
+  ],
+  "regulation": []
+ },
+ "PSP_L": {
+  "enzyme": {
+   "short": "Phosphoserine phosphatase",
+   "en": "Phosphoserine phosphatase",
+   "zh": "磷酸丝氨酸磷酸酶"
+  },
+  "ec": "3.1.3.3",
+  "pathway": "aa_synthesis",
+  "stage": 11,
+  "note": {
+   "en": "Hydrolysis of the phosphate gives free serine (Fig. 22-14).",
+   "zh": "水解磷酸基团得到游离丝氨酸（Fig. 22-14）。"
+  },
+  "ref": [
+   "Fig. 22-14"
+  ],
+  "regulation": []
+ }
+}
