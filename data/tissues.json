@@ -1,0 +1,281 @@
+{
+  "about": {
+    "zh": "组织切换只标出教材明确写到的两类反应：这个组织的主要工作（✓），和教材说它缺少或几乎没有的（✕）。没有标注的反应保持淡色，不代表这个组织没有它。",
+    "en": "The tissue switch marks only what the textbook states: a tissue's main jobs (✓) and what the textbook says it lacks or has very little of (✕). Unmarked reactions stay faint; that is not a claim the tissue lacks them."
+  },
+  "tissues": [
+    {
+      "id": "liver",
+      "title": {"zh": "肝脏", "en": "Liver"},
+      "role": {"zh": "全身的营养分配中心", "en": "The body's distribution center"},
+      "summary": {
+        "zh": "肝处理从肠道来的营养物，合成并向其他组织输送葡萄糖、脂类和酮体，把多余的氮变成尿素。",
+        "en": "The liver processes nutrients arriving from the intestine, makes glucose, lipids and ketone bodies for other tissues, and converts excess nitrogen to urea."
+      },
+      "ref": ["Fig. 23-11", "Table 23-2"],
+      "groups": [
+        {
+          "state": "on",
+          "title": {"zh": "向血液放出葡萄糖", "en": "Releases glucose to the blood"},
+          "reactions": ["G6Pter", "G6PPer", "GLCter"],
+          "why": {
+            "zh": "只有肝和肾有葡萄糖-6-磷酸酶：糖原分解和糖异生得到的葡萄糖-6-磷酸在内质网里水解成葡萄糖，送入血液。",
+            "en": "Only liver and kidney have glucose 6-phosphatase: glucose 6-phosphate from glycogen breakdown and gluconeogenesis is hydrolyzed in the ER and the glucose is exported to the blood."
+          },
+          "ref": ["Fig. 23-12", "Fig. 15-30", "p. 626"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "糖异生", "en": "Gluconeogenesis"},
+          "pathways": ["gluconeogenesis"],
+          "why": {
+            "zh": "糖异生主要在肝进行（其次是肾皮质和小肠上皮），原料有乳酸、丙氨酸和甘油等。",
+            "en": "Gluconeogenesis takes place mainly in the liver (to a lesser extent in renal cortex and intestinal epithelium), from lactate, alanine, glycerol and other precursors."
+          },
+          "ref": ["p. 568", "Fig. 23-13"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "储存和动用糖原", "en": "Stores and mobilizes glycogen"},
+          "pathways": ["glycogen"],
+          "why": {
+            "zh": "肝糖原用来维持血糖：血糖低时分解，经葡萄糖-6-磷酸酶尽量多地放出葡萄糖。",
+            "en": "Liver glycogen serves blood glucose: when glucose is low it is broken down and as much glucose as possible is released."
+          },
+          "ref": ["Fig. 23-12", "p. 626"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "尿素循环", "en": "Urea cycle"},
+          "reactions": ["CBPSam", "OCBTm", "CITRtm", "ARGSS", "ARGSL", "ARGN", "ORNt3m"],
+          "why": {
+            "zh": "氨基酸脱下的氨在肝细胞线粒体里进入尿素循环，以尿素排出。",
+            "en": "Ammonia from amino acid breakdown enters the urea cycle in hepatocyte mitochondria and leaves as urea."
+          },
+          "ref": ["Fig. 23-13", "p. 704"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "合成脂肪酸和胆固醇", "en": "Makes fatty acids and cholesterol"},
+          "pathways": ["lipid_synthesis", "ppp"],
+          "why": {
+            "zh": "乙酰辅酶 A 在肝里合成脂肪酸和胆固醇，磷酸戊糖途径提供 NADPH；合成的脂类经血浆脂蛋白运往其他组织。",
+            "en": "Acetyl-CoA is made into fatty acids and cholesterol, with NADPH from the pentose phosphate pathway; the lipids leave in plasma lipoproteins."
+          },
+          "ref": ["Fig. 23-12", "Fig. 23-14", "p. 575"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "氧化脂肪酸供能", "en": "Burns fatty acids for ATP"},
+          "pathways": ["beta_oxidation"],
+          "why": {
+            "zh": "肝细胞产 ATP 通常首选脂肪酸作燃料。",
+            "en": "Fatty acids are normally the preferred fuel for ATP production in hepatocytes."
+          },
+          "ref": ["p. 941", "Fig. 23-14"]
+        }
+      ]
+    },
+    {
+      "id": "muscle",
+      "title": {"zh": "骨骼肌", "en": "Skeletal muscle"},
+      "role": {"zh": "把 ATP 变成运动", "en": "Turns ATP into motion"},
+      "summary": {
+        "zh": "肌肉按活动强度换燃料：静息时氧化脂肪酸和酮体，剧烈运动时把肌糖原酵解成乳酸。肌糖原只给肌肉自己用。",
+        "en": "Muscle switches fuel with its workload: at rest it oxidizes fatty acids and ketone bodies; in bursts it ferments its own glycogen to lactate. Muscle glycogen serves muscle only."
+      },
+      "ref": ["Fig. 23-17", "Fig. 15-44"],
+      "groups": [
+        {
+          "state": "on",
+          "title": {"zh": "剧烈运动：糖原 → 乳酸", "en": "Bursts: glycogen → lactate"},
+          "pathways": ["glycogen", "glycolysis", "fermentation"],
+          "reactions": ["L_LACt2r", "EX_lac__L_e"],
+          "why": {
+            "zh": "剧烈运动时供氧跟不上，肌糖原经糖酵解变成乳酸来供 ATP；乳酸进入血液，在肝里重新变成葡萄糖（Cori 循环）。",
+            "en": "In bursts of heavy activity oxygen supply cannot keep up, so muscle glycogen is fermented to lactate for ATP; the lactate is carried to the liver and made into glucose again (Cori cycle)."
+          },
+          "ref": ["Fig. 23-17", "Fig. 23-19"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "静息：氧化脂肪酸", "en": "At rest: oxidizes fatty acids"},
+          "pathways": ["beta_oxidation", "pdh_tca", "oxphos"],
+          "why": {
+            "zh": "静息肌肉的主要燃料是脂肪组织来的游离脂肪酸和肝来的酮体，经三羧酸循环和氧化磷酸化彻底氧化。",
+            "en": "In resting muscle the main fuels are free fatty acids from adipose tissue and ketone bodies from the liver, oxidized through the citric acid cycle and oxidative phosphorylation."
+          },
+          "ref": ["Fig. 23-17", "p. 945"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "以丙氨酸把氨送到肝", "en": "Sends nitrogen to the liver as alanine"},
+          "reactions": ["ALATA_L"],
+          "why": {
+            "zh": "肌肉把氨基交给丙酮酸生成丙氨酸，经血液送到肝（葡萄糖-丙氨酸循环）。",
+            "en": "Muscle hands amino groups to pyruvate as alanine, which travels in the blood to the liver (glucose-alanine cycle)."
+          },
+          "ref": ["Fig. 18-9"]
+        },
+        {
+          "state": "off",
+          "title": {"zh": "不向血液放葡萄糖", "en": "Does not release glucose"},
+          "reactions": ["G6PPer"],
+          "why": {
+            "zh": "肌肉缺葡萄糖-6-磷酸酶，糖原分解得到的葡萄糖-6-磷酸只能进入自己的糖酵解。",
+            "en": "Muscle lacks glucose 6-phosphatase, so glucose 6-phosphate from its glycogen can only enter its own glycolysis."
+          },
+          "ref": ["p. 615", "p. 626"]
+        },
+        {
+          "state": "off",
+          "title": {"zh": "不合成尿素", "en": "Does not make urea"},
+          "reactions": ["CBPSam", "OCBTm", "CITRtm", "ARGSS", "ARGSL", "ARGN", "ORNt3m"],
+          "why": {
+            "zh": "肌肉的氨以丙氨酸等形式送到肝，尿素在肝细胞线粒体里合成。",
+            "en": "Muscle sends its nitrogen to the liver (as alanine, for example); urea is made in hepatocyte mitochondria."
+          },
+          "ref": ["Fig. 18-9", "p. 704"]
+        }
+      ]
+    },
+    {
+      "id": "adipose",
+      "title": {"zh": "白色脂肪组织", "en": "White adipose tissue"},
+      "role": {"zh": "储存和分配脂肪", "en": "Stores and hands out fat"},
+      "summary": {
+        "zh": "脂肪细胞以三酰甘油储存燃料：高糖饮食时可以把葡萄糖变成脂肪酸；需要燃料时，脂肪酶水解三酰甘油，放出脂肪酸供肌肉和心脏使用。",
+        "en": "Adipocytes store fuel as triacylglycerols: after high carbohydrate intake they can turn glucose into fatty acids, and when fuel is needed lipases release fatty acids for skeletal muscle and the heart."
+      },
+      "ref": ["Fig. 23-15", "p. 943"],
+      "groups": [
+        {
+          "state": "on",
+          "title": {"zh": "葡萄糖 → 脂肪酸", "en": "Glucose → fatty acids"},
+          "reactions": ["ACITL", "ACCOAC", "KAS8", "G6PDH2r", "PGL", "GND"],
+          "why": {
+            "zh": "高糖饮食时，脂肪组织把葡萄糖经丙酮酸和乙酰辅酶 A 合成脂肪酸，存成三酰甘油（人体内更多的脂肪酸合成在肝里）；所需 NADPH 来自磷酸戊糖途径。",
+            "en": "After high carbohydrate intake adipose tissue converts glucose via pyruvate and acetyl-CoA to fatty acids and stores them as TAGs (in humans more of this happens in hepatocytes); the NADPH comes from the pentose phosphate pathway."
+          },
+          "ref": ["p. 943", "p. 575"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "甘油新生", "en": "Glyceroneogenesis"},
+          "reactions": ["PCm", "PEPCK", "G3PD1"],
+          "why": {
+            "zh": "脂肪细胞缺甘油激酶，脂解放出的甘油不能再用；合成三酰甘油所需的甘油-3-磷酸由丙酮酸经胞质 PEP 羧激酶生成（甘油新生）。",
+            "en": "Adipocytes lack glycerol kinase, so glycerol from lipolysis cannot be reused; the glycerol 3-phosphate for TAG synthesis is made from pyruvate via cytosolic PEP carboxykinase (glyceroneogenesis)."
+          },
+          "ref": ["p. 944", "Fig. 21-22"]
+        },
+        {
+          "state": "off",
+          "title": {"zh": "不向血液放葡萄糖", "en": "Does not release glucose"},
+          "reactions": ["G6PPer"],
+          "why": {
+            "zh": "脂肪组织和肌肉一样缺葡萄糖-6-磷酸酶，不为血糖供应葡萄糖。",
+            "en": "Like muscle, adipose tissue lacks glucose 6-phosphatase and contributes no glucose to the blood."
+          },
+          "ref": ["p. 615"]
+        }
+      ]
+    },
+    {
+      "id": "brain",
+      "title": {"zh": "脑（神经元）", "en": "Brain (neurons)"},
+      "role": {"zh": "靠血糖不间断供能", "en": "Runs on a steady supply of blood glucose"},
+      "summary": {
+        "zh": "神经元要不停地泵离子来维持膜电位，脑的耗氧约占静息时全身的 20%。脑几乎没有糖原，持续依赖血糖；长期饥饿时可以改用肝来的 β-羟丁酸。",
+        "en": "Neurons pump ions continuously to hold their membrane potential, and the brain uses almost 20% of the body's O₂ at rest. With very little glycogen it depends on blood glucose; in prolonged fasting it can use β-hydroxybutyrate from the liver."
+      },
+      "ref": ["Fig. 23-21", "Fig. 23-22", "p. 949"],
+      "groups": [
+        {
+          "state": "on",
+          "title": {"zh": "葡萄糖彻底氧化", "en": "Oxidizes glucose completely"},
+          "pathways": ["glycolysis", "pdh_tca", "oxphos"],
+          "reactions": ["GLCt1", "PYRt2m"],
+          "why": {
+            "zh": "成年脑的神经元通常只用葡萄糖作燃料，经糖酵解、三羧酸循环和呼吸链彻底氧化。",
+            "en": "Neurons of the adult brain normally use only glucose as fuel, oxidized through glycolysis, the citric acid cycle and the respiratory chain."
+          },
+          "ref": ["Fig. 23-21", "p. 949"]
+        },
+        {
+          "state": "off",
+          "title": {"zh": "不用脂肪酸", "en": "Does not use fatty acids"},
+          "pathways": ["beta_oxidation"],
+          "why": {
+            "zh": "神经元不能直接用血中的游离脂肪酸：脂肪酸过不了血脑屏障（星形胶质细胞能氧化脂肪酸）。",
+            "en": "Neurons cannot use free fatty acids from the blood: fatty acids do not cross the blood-brain barrier (astrocytes can oxidize fatty acids)."
+          },
+          "ref": ["p. 949", "p. 558"]
+        },
+        {
+          "state": "off",
+          "title": {"zh": "几乎没有糖原", "en": "Very little glycogen"},
+          "pathways": ["glycogen"],
+          "why": {
+            "zh": "脑的糖原很少，血糖哪怕短时间低于临界值，脑功能也会受到严重损害。",
+            "en": "The brain contains very little glycogen; even a short fall of blood glucose below a critical level can severely damage brain function."
+          },
+          "ref": ["p. 949"]
+        },
+        {
+          "state": "off",
+          "title": {"zh": "不向血液放葡萄糖", "en": "Does not release glucose"},
+          "reactions": ["G6PPer"],
+          "why": {
+            "zh": "肝和肾以外的组织缺葡萄糖-6-磷酸酶。",
+            "en": "Tissues other than liver and kidney lack glucose 6-phosphatase."
+          },
+          "ref": ["p. 626"]
+        }
+      ]
+    },
+    {
+      "id": "erythrocyte",
+      "title": {"zh": "红细胞", "en": "Erythrocyte"},
+      "role": {"zh": "只靠糖酵解", "en": "Glycolysis only"},
+      "summary": {
+        "zh": "成熟红细胞在分化时失去细胞核和线粒体，ATP 全靠糖酵解；产生的乳酸回到肝，经糖异生重新变成葡萄糖。",
+        "en": "The erythrocyte loses its nucleus and mitochondria during differentiation and relies on glycolysis alone for ATP; its lactate returns to the liver and becomes glucose again by gluconeogenesis."
+      },
+      "ref": ["p. 950"],
+      "groups": [
+        {
+          "state": "on",
+          "title": {"zh": "葡萄糖 → 乳酸", "en": "Glucose → lactate"},
+          "pathways": ["glycolysis", "fermentation"],
+          "reactions": ["GLCt1", "L_LACt2r", "EX_lac__L_e"],
+          "why": {
+            "zh": "即使有氧，红细胞也把葡萄糖变成乳酸，因为没有线粒体来氧化丙酮酸。",
+            "en": "Even with oxygen present, erythrocytes turn glucose into lactate, because they have no mitochondria to oxidize pyruvate."
+          },
+          "ref": ["p. 563", "p. 950"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "磷酸戊糖途径产 NADPH", "en": "NADPH from the pentose phosphate pathway"},
+          "reactions": ["G6PDH2r", "PGL", "GND"],
+          "why": {
+            "zh": "NADPH 维持还原型谷胱甘肽，防止氧化损伤；葡萄糖-6-磷酸脱氢酶有遗传缺陷时会发生溶血。",
+            "en": "NADPH keeps glutathione reduced against oxidative damage; a genetic defect in glucose 6-phosphate dehydrogenase can cause hemolysis."
+          },
+          "ref": ["p. 575", "Box 14-4"]
+        },
+        {
+          "state": "off",
+          "title": {"zh": "没有线粒体", "en": "No mitochondria"},
+          "compartments": ["m"],
+          "why": {
+            "zh": "没有线粒体，所以丙酮酸脱氢酶、三羧酸循环、呼吸链、β-氧化和尿素循环都无法进行。",
+            "en": "Without mitochondria there is no pyruvate dehydrogenase, citric acid cycle, respiratory chain, β-oxidation or urea cycle."
+          },
+          "ref": ["p. 950", "p. 563"]
+        }
+      ]
+    }
+  ]
+}

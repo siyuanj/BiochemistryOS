@@ -24,6 +24,7 @@ from pathlib import Path
 
 import ledger
 import roots
+import tissues
 import tracing
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -438,6 +439,13 @@ def validate(args, report):
                                     check_text, check_refs, figures)
     ledger_bundle = {'about': ledgers_data.get('about'), 'routes': ledger_routes} if ledger_routes else None
 
+    # ---- tissue profiles marked on the reactions ----
+    tissues_data = read_json(DATA / 'tissues.json', report) or {}
+    tissue_list = tissues.validate(tissues_data, equation, {rid: a.get('pathway') for rid, a in annotations.items()},
+                                   pathways, {c['id'] for c in meta.get('compartments', [])}, report,
+                                   check_text, check_refs, figures)
+    tissue_bundle = {'about': tissues_data.get('about'), 'tissues': tissue_list} if tissue_list else None
+
     stats = {
         'modules': len(maps),
         'reactions': len(equation),
@@ -458,13 +466,17 @@ def validate(args, report):
         **roots_stats,
         'ledgers': len(ledger_routes),
         'ledgers_textbook': sum(1 for r in ledger_routes if (r['expect'] or {}).get('matches') or r['expect_atp']),
+        'tissues': len(tissue_list),
+        'tissue_marks': sum(len(g['reactions']) for t in tissue_list for g in t['groups']),
+        'tissue_groups': sum(len(t['groups']) for t in tissue_list),
     }
     bundle_parts = (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle,
-                    roots_bundle, ledger_bundle)
+                    roots_bundle, ledger_bundle, tissue_bundle)
     return stats, bundle_parts, incomplete
 
 
-def referenced_figures(figures, annotations, stages, cases, tracing_bundle, roots_bundle, ledger_bundle):
+def referenced_figures(figures, annotations, stages, cases, tracing_bundle, roots_bundle, ledger_bundle,
+                       tissue_bundle):
     keys = set()
     def take(refs):
         for ref in refs or []:
@@ -487,6 +499,10 @@ def referenced_figures(figures, annotations, stages, cases, tracing_bundle, root
         take(route.get('ref'))
         take((route.get('expect') or {}).get('ref'))
         take((route.get('expect_atp') or {}).get('ref'))
+    for tissue in (tissue_bundle or {}).get('tissues', []):
+        take(tissue.get('ref'))
+        for group in tissue.get('groups', []):
+            take(group.get('ref'))
     return {key: figures[key] for key in sorted(keys) if key in figures}
 
 
@@ -523,7 +539,8 @@ def slim_map(body):
 
 
 def write_bundle(stats, parts):
-    meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle, roots_bundle, ledger_bundle = parts
+    (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle, roots_bundle,
+     ledger_bundle, tissue_bundle) = parts
     modules = []
     for module in meta.get('modules', []):
         if module['id'] in maps:
@@ -537,10 +554,12 @@ def write_bundle(stats, parts):
         'cases': cases,
         'coverage': coverage.get('items', []),
         'pathways': coverage.get('pathways', []),
-        'figures': referenced_figures(figures, annotations, stages, cases, tracing_bundle, roots_bundle, ledger_bundle),
+        'figures': referenced_figures(figures, annotations, stages, cases, tracing_bundle, roots_bundle, ledger_bundle,
+                                      tissue_bundle),
         'tracing': tracing_bundle,
         'roots': roots_bundle,
         'ledgers': ledger_bundle,
+        'tissues': tissue_bundle,
         'build': {'generated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'stats': stats},
     }
     text = 'window.NETWORK_DATA = ' + json.dumps(bundle, ensure_ascii=False, separators=(',', ':')) + ';\n'
@@ -602,6 +621,8 @@ def main():
           f'{stats["roots_with_ref"]}/{stats["roots_notes"]} notes cite the textbook')
     print(f'  energy ledgers: {stats["ledgers"]} routes summed from the network; '
           f'{stats["ledgers_textbook"]} checked against a textbook equation or ATP yield')
+    print(f'  tissues: {stats["tissues"]} profiles, {stats["tissue_groups"]} referenced groups marking '
+          f'{stats["tissue_marks"]} reactions')
     for module_id, items in sorted(incomplete.items()):
         print(f'  module {module_id}: {len(items)} reaction(s) still incomplete')
 

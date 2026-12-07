@@ -111,6 +111,8 @@
       atpNadph: 'NADPH（还原力，另计）', atpTotal: '合计', atpTextbook: '教材：{n} ATP', atpShort: 'ATP 当量 {n}',
       coefs: '各反应的系数', reverse: '逆向', boundaryH: '允许进出的物质', inLedgers: '所在能量账',
       cycle: '底物循环', stageLedgers: '这一步的能量账', checkedTextbook: '已与教材核对',
+      tissuesH: '组织切换', tissue: '组织', wholeBody: '不分组织', tissueOn: '主要工作', tissueOff: '缺少或很少',
+      inTissues: '在各组织', tissueClear: '回到不分组织', more: '另 {n} 个',
     },
     en: {
       build: 'Grow', atlas: 'Atlas', case: 'Stress-test',
@@ -163,6 +165,8 @@
       atpNadph: 'NADPH (reducing power, kept apart)', atpTotal: 'Total', atpTextbook: 'Textbook: {n} ATP', atpShort: '{n} ATP equivalents',
       coefs: 'Coefficient of each reaction', reverse: 'reverse', boundaryH: 'Allowed in or out', inLedgers: 'Energy ledgers',
       cycle: 'Substrate cycle', stageLedgers: 'Energy ledgers for this step', checkedTextbook: 'checked against the textbook',
+      tissuesH: 'Tissue switch', tissue: 'Tissue', wholeBody: 'Any tissue', tissueOn: 'Main jobs', tissueOff: 'Lacks or has little',
+      inTissues: 'In tissues', tissueClear: 'Back to any tissue', more: '{n} more',
     },
   };
 
@@ -171,7 +175,7 @@
   const state = {
     mode: 'build', stage: 0, caseId: null, step: -1,
     lang: stored || D.meta.defaultLang || 'zh',
-    sel: null, pathway: null, cofactors: true, regulation: true, formula: false, query: '', root: null, ledger: null,
+    sel: null, pathway: null, cofactors: true, regulation: true, formula: false, query: '', root: null, ledger: null, tissue: null,
     trace: { preset: null, label: null, off: [], step: 0, result: null },
   };
   const t = (key, vars) => {
@@ -187,6 +191,15 @@
   const LEDGERS = (D.ledgers && D.ledgers.routes) || [];
   const ledgerById = new Map(LEDGERS.map((r) => [r.id, r]));
   const isCycle = (route) => !route.boundary.length;
+  // data/tissues.json, compiled by tools/tissues.py: per tissue, groups of reactions marked
+  // "on" (a main job) or "off" (lacking), each with the textbook's reason.
+  const TISSUES = (D.tissues && D.tissues.tissues) || [];
+  const tissueById = new Map(TISSUES.map((tz) => [tz.id, tz]));
+  const tissueMarks = new Map(TISSUES.map((tz) => {
+    const marks = new Map();
+    tz.groups.forEach((g) => g.reactions.forEach((rid) => marks.set(rid, g)));
+    return [tz.id, marks];
+  }));
 
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
@@ -198,6 +211,7 @@
     if (p.get('f') === '1') state.formula = true;
     if (p.get('root') && D.roots && D.roots.morphemes[p.get('root')]) state.root = p.get('root');
     if (state.mode === 'atlas' && !state.root && ledgerById.has(p.get('ledger'))) state.ledger = p.get('ledger');
+    if (state.mode === 'atlas' && !state.root && !state.ledger && tissueById.has(p.get('tissue'))) state.tissue = p.get('tissue');
     const sel = p.get('sel') || '';
     if (sel.startsWith('r.') && model.rxById.has(sel.slice(2))) state.sel = { type: 'rxn', id: sel.slice(2) };
     if (sel.startsWith('m.') && model.nodesByMet.has(sel.slice(2))) state.sel = { type: 'met', id: sel.slice(2) };
@@ -239,6 +253,7 @@
     if (state.formula) p.set('f', '1');
     if (state.root && state.mode === 'atlas') p.set('root', state.root);
     if (state.ledger && state.mode === 'atlas') p.set('ledger', state.ledger);
+    if (state.tissue && state.mode === 'atlas') p.set('tissue', state.tissue);
     if (state.sel) p.set('sel', (state.sel.type === 'rxn' ? 'r.' : 'm.') + state.sel.id);
     p.set('lang', state.lang);
     history.replaceState(null, '', '#' + p.toString());
@@ -1218,6 +1233,7 @@
     const rootMet = new Set(rootIdx ? rootIdx.met || [] : []);
     const route = state.mode === 'atlas' && !rootIdx && state.ledger ? ledgerById.get(state.ledger) : null;
     const routeCoef = new Map(route ? route.reactions : []);
+    const marks = state.mode === 'atlas' && !rootIdx && !route && state.tissue ? tissueMarks.get(state.tissue) : null;
     const tres = state.mode === 'trace' ? state.trace.result : null;
     const tstep = state.trace.step;
     // Selection focus (build and atlas): the selected item and its direct neighbours stay bright.
@@ -1240,6 +1256,7 @@
         else if (querying) dim = !(rxMatches(rx) || rx.mets.some((m) => metMatches(splitId(m.b).uid)));
         else if (rootIdx) dim = !rootRx.has(rx.id);
         else if (route) dim = !routeCoef.has(rx.id);
+        else if (marks) dim = !marks.has(rx.id);
         else if (state.mode === 'atlas' && state.pathway) dim = rx.ann.pathway !== state.pathway;
       }
       rx.dim = dim;
@@ -1259,6 +1276,9 @@
         cl.toggle('c-block', effect === 'block');
         cl.toggle('t-on', !!tres && vis && !dim);
         cl.toggle('t-now', !!tres && tstep > 0 && tres.rxStep.get(rx.id) === tstep);
+        const mark = marks && !querying && vis ? marks.get(rx.id) : null;
+        cl.toggle('x-on', !!mark && mark.state === 'on');
+        cl.toggle('x-off', !!mark && mark.state === 'off');
       });
       rx.cofEls.forEach((el) => el.classList.toggle('hidden', !state.cofactors));
       rx.blobEls.forEach((el) => el.classList.toggle('hidden', !vis));
@@ -1369,6 +1389,8 @@
       } else if (options.fit === 'root' && rootIdx) {
         box = boxOf(model.reactions.filter((rx) => rx.vis && rootRx.has(rx.id)),
           model.nodes.filter((n) => n.primary && rootMet.has(n.uid) && !n.el.classList.contains('hidden')));
+      } else if (options.fit === 'tissue' && marks) {
+        box = boxOf(model.reactions.filter((rx) => rx.vis && marks.has(rx.id)), []);
       } else if (options.fit === 'ledger' && route) {
         box = boxOf(ledgerHome(routeCoef), []);
       } else if (options.fit === 'trace' && tres) {
@@ -1759,6 +1781,47 @@
     html += `</div><p class="sub">${checked}/${LEDGERS.length} ${esc(t('checkedTextbook'))}</p></details>`;
     return html;
   }
+  // ------------------------------------------------------------------ tissues
+  const tissueName = (tz) => T(tz.title);
+  function tissueSwitch() {
+    if (!TISSUES.length) return '';
+    return `<h3>${esc(t('tissuesH'))}</h3><p class="tissues">`
+      + `<button type="button" class="tag${state.tissue ? '' : ' on'}" data-tissue="">${esc(t('wholeBody'))}</button>`
+      + TISSUES.map((tz) => `<button type="button" class="tag${tz.id === state.tissue ? ' on' : ''}" data-tissue="${esc(tz.id)}" title="${esc(T(tz.role))}">${esc(tissueName(tz))}</button>`).join('')
+      + '</p>';
+  }
+  function tissueCard(id) {
+    const tz = tissueById.get(id);
+    const MAX_CHIPS = 12;
+    let html = navStack.length ? backButton() : '';
+    html += `<div class="rootcard tissuecard"><div class="eyebrow">${esc(t('tissue'))}</div>`;
+    html += `<h3 class="rootform">${esc(tissueName(tz))} <span>${esc(T(tz.role))}</span></h3>`;
+    html += `<p>${esc(T(tz.summary))}</p>` + refsHtml(tz.ref);
+    ['on', 'off'].forEach((st) => {
+      const groups = tz.groups.filter((g) => g.state === st);
+      if (!groups.length) return;
+      html += `<h3>${st === 'on' ? '✓' : '✕'} ${esc(t(st === 'on' ? 'tissueOn' : 'tissueOff'))}</h3>`;
+      groups.forEach((g) => {
+        const rxs = g.reactions.map((rid) => (model.rxById.get(rid) || [])[0]).filter((rx) => rx && !rx.ann.hidden);
+        html += `<div class="tgroup ${st}"><b>${esc(T(g.title))}</b><p>${esc(T(g.why))}</p><p>`
+          + rxs.slice(0, MAX_CHIPS).map((rx) => `<button type="button" class="tag" data-sel-rxn="${esc(rx.id)}">${esc((rx.ann.enzyme || {}).short || rx.id)}</button>`).join('')
+          + (rxs.length > MAX_CHIPS ? `<span class="sub">${esc(t('more', { n: rxs.length - MAX_CHIPS }))}</span>` : '')
+          + '</p>' + refsHtml(g.ref) + '</div>';
+      });
+    });
+    html += `<p class="sub">${esc(T(D.tissues.about))}</p>`;
+    html += `<p><button type="button" class="tag" data-tissue="">${esc(t('tissueClear'))}</button></p></div>`;
+    return html;
+  }
+  // Tissues that mark a reaction, with the textbook's reason as the tooltip.
+  function tissueChips(rid) {
+    const hits = TISSUES.map((tz) => [tz, tissueMarks.get(tz.id).get(rid)]).filter(([, g]) => g);
+    if (!hits.length) return '';
+    return `<h3>${esc(t('inTissues'))}</h3><p>` + hits.map(([tz, g]) => (
+      `<button type="button" class="tag x${g.state}" data-tissue="${esc(tz.id)}" title="${esc(T(g.title))}: ${esc(T(g.why))}">`
+      + `${g.state === 'on' ? '✓' : '✕'} ${esc(tissueName(tz))} · ${esc(T(g.title))}</button>`)).join('') + '</p>';
+  }
+
   // Ledgers a reaction belongs to; a substrate cycle is spelled out, since that is the warning.
   function ledgerChips(rid) {
     const routes = LEDGERS.filter((r) => r.reactions.some(([id]) => id === rid));
@@ -1967,6 +2030,7 @@
         `<button type="button" class="tag" data-case="${esc(c.id)}">${esc(T(c.title))}</button>`)).join('') + '</p>';
     }
     html += ledgerChips(id);
+    html += tissueChips(id);
     if (ann.ref && ann.ref.length) html += `<h3>${esc(t('refs'))}</h3>` + refsHtml(ann.ref);
     html += `<footer>BiGG: ${esc(id)}</footer>`;
     return html;
@@ -2048,8 +2112,10 @@
     html += `<div class="stats"><div><b>${st.reactions}</b><span>${esc(t('reactions'))}</span></div>`
       + `<div><b>${st.metabolites}</b><span>${esc(t('metabolites'))}</span></div>`
       + `<div><b>${st.reactions_complete}/${st.reactions}</b><span>${esc(t('annotated'))}</span></div></div>`;
+    html += tissueSwitch();
     if (state.root && ROOTS && ROOTS.morphemes[state.root]) html += rootCard(state.root);
     else if (state.ledger && ledgerById.has(state.ledger)) html += ledgerCard(state.ledger);
+    else if (state.tissue && tissueById.has(state.tissue)) html += tissueCard(state.tissue);
     else if (state.query) {
       const rxHits = [];
       model.rxById.forEach((list) => { if (!list[0].ann.hidden && rxMatches(list[0])) rxHits.push(list[0]); });
@@ -2125,10 +2191,11 @@
   const navStack = [];
   const sameSel = (a, b) => (!a && !b) || (!!a && !!b && a.type === b.type && a.id === b.id);
   function pushNav() {
-    if (!state.sel && !state.root && !state.ledger) return;
+    if (!state.sel && !state.root && !state.ledger && !state.tissue) return;
     const top = navStack[navStack.length - 1];
-    if (top && sameSel(top.sel, state.sel) && top.root === state.root && top.ledger === state.ledger) return;
-    navStack.push({ sel: state.sel, root: state.root, ledger: state.ledger });
+    if (top && sameSel(top.sel, state.sel) && top.root === state.root && top.ledger === state.ledger
+      && top.tissue === state.tissue) return;
+    navStack.push({ sel: state.sel, root: state.root, ledger: state.ledger, tissue: state.tissue });
     if (navStack.length > 40) navStack.shift();
   }
   function navName(entry) {
@@ -2139,6 +2206,7 @@
     }
     if (entry.sel) return metInfo(entry.sel.id).label || entry.sel.id;
     if (entry.ledger && ledgerById.has(entry.ledger)) return ledgerName(ledgerById.get(entry.ledger));
+    if (entry.tissue && tissueById.has(entry.tissue)) return tissueName(tissueById.get(entry.tissue));
     return entry.root && ROOTS && ROOTS.morphemes[entry.root] ? rootForm(entry.root) : '';
   }
   function backButton() {
@@ -2160,6 +2228,7 @@
     state.sel = prev.sel;
     state.root = state.mode === 'atlas' ? prev.root : null;
     state.ledger = state.mode === 'atlas' ? prev.ledger || null : null;
+    state.tissue = state.mode === 'atlas' ? prev.tissue || null : null;
     update();
     $('#panel').scrollTop = 0;
     if (prev.sel) reveal(prev.sel);
@@ -2168,7 +2237,7 @@
     stopPlay();
     state.mode = mode; state.sel = null; state.step = -1;
     navStack.length = 0;
-    if (mode !== 'atlas') { state.pathway = null; state.root = null; state.ledger = null; }
+    if (mode !== 'atlas') { state.pathway = null; state.root = null; state.ledger = null; state.tissue = null; }
     let fit = true;
     if (mode === 'case' && currentCase()) fit = 'case';
     if (mode === 'trace' && state.trace.result) fit = 'trace';
@@ -2188,6 +2257,7 @@
       state.sel = null;
       state.pathway = null;
       state.ledger = null;
+      state.tissue = null;
       if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
     }
     update({ fit: state.root ? 'root' : false });
@@ -2205,9 +2275,29 @@
       state.sel = null;
       state.pathway = null;
       state.root = null;
+      state.tissue = null;
       if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
     }
     update({ fit: next ? 'ledger' : false });
+    $('#panel').scrollTop = 0;
+  }
+  // Show one tissue's profile on the whole map (atlas mode); null or '' goes back to any tissue.
+  function setTissue(id) {
+    stopPlay();
+    const next = tissueById.has(id) ? id : null;
+    if (next && state.mode !== 'atlas') navStack.length = 0;
+    else if (next && next !== state.tissue) pushNav();
+    state.tissue = next;
+    if (next) {
+      state.query = '';
+      $('#search').value = '';
+      state.sel = null;
+      state.pathway = null;
+      state.root = null;
+      state.ledger = null;
+      if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
+    }
+    update({ fit: next ? 'tissue' : false });
     $('#panel').scrollTop = 0;
   }
 
@@ -2292,6 +2382,7 @@
     else if (el.hasAttribute('data-root-clear')) setRoot(null);
     else if (el.hasAttribute('data-ledger')) setLedger(el.getAttribute('data-ledger'));
     else if (el.hasAttribute('data-ledger-clear')) setLedger(null);
+    else if (el.hasAttribute('data-tissue')) setTissue(el.getAttribute('data-tissue'));
     else if (el.hasAttribute('data-trace-preset')) {
       const id = el.getAttribute('data-trace-preset');
       if (id) startPreset(id); else setTrace(null, null, [], {});
@@ -2324,6 +2415,7 @@
       state.sel = null;
       state.root = null;
       state.ledger = null;
+      state.tissue = null;
       update();
     } else if (el.id === 'fit') fitTo(visibleBox(), true);
     else if (el.id === 'lang') {
@@ -2350,6 +2442,7 @@
     state.query = ev.target.value.trim().toLowerCase();
     state.root = null;
     state.ledger = null;
+    state.tissue = null;
     if (state.query && state.mode !== 'atlas') { state.mode = 'atlas'; state.pathway = null; }
     state.sel = null;
     update();
@@ -2398,6 +2491,7 @@
     else if (ev.key === 'Escape') {
       if (!state.sel && state.root) setRoot(null);
       else if (!state.sel && state.ledger) setLedger(null);
+      else if (!state.sel && state.tissue) setTissue(null);
       else select(null);
     }
     else if (ev.key === '/') { ev.preventDefault(); $('#search').focus(); }
@@ -2426,7 +2520,8 @@
   if (state.mode === 'case' && currentCase()) startFit = 'case';
   if (state.mode === 'trace' && state.trace.result) startFit = 'trace';
   if (state.mode === 'atlas' && state.ledger && !state.sel) startFit = 'ledger';
+  if (state.mode === 'atlas' && state.tissue && !state.sel) startFit = 'tissue';
   update({ fit: startFit, animate: false });
   if (state.sel) reveal(state.sel);
-  window.__network = { state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger, goBack };
+  window.__network = { state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger, setTissue, goBack };
 })();

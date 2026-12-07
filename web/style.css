@@ -269,6 +269,19 @@ main { flex: 1 1 auto; display: flex; min-height: 0; }
 #panel table.coefs td { vertical-align: middle; }
 #panel table.coefs td.n { text-align: right; width: 44px; font-variant-numeric: tabular-nums; }
 #panel .ledgerlist button { padding: 7px 10px; margin-bottom: 5px; font-size: 13px; }
+
+/* Tissue switch: main jobs drawn thicker, what the tissue lacks crossed out in red. */
+.rxn.x-on path.seg { stroke-width: calc(var(--sw) * 1.45); }
+.rxn.x-off, .rlabel.x-off { color: var(--bad) !important; opacity: 0.6; }
+.rxn.x-off path.seg { stroke-dasharray: 5 12; }
+.rlabel.x-off { text-decoration: line-through; }
+#panel .tissues .tag.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+#panel .tissuecard .rootform span { font-size: 14px; }
+#panel .tgroup { border-left: 3px solid var(--good); background: var(--bg); border-radius: 0 8px 8px 0; padding: 6px 10px; margin: 6px 0; font-size: 13px; }
+#panel .tgroup.off { border-left-color: var(--bad); }
+#panel .tgroup p { margin: 3px 0; }
+#panel .tag.xon { border-color: var(--good); color: var(--good); }
+#panel .tag.xoff { border-color: var(--bad); color: var(--bad); }
 #panel .legendline { font-size: 12.5px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0; }
 #panel .legendline i { font-style: normal; font-weight: 700; }
 #panel .back { border: 0; background: none; padding: 0; color: var(--ink-soft); font-size: 12.5px; margin-bottom: 8px; }
