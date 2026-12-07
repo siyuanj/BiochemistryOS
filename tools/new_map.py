@@ -179,6 +179,8 @@ class Builder:
                 return compartment(m) == comp_from
             return (c > 0) == (sign_in > 0)
 
+        total_small = sum(1 for m in coefficients if m not in main and self.is_currency(m))
+
         for marker, point, tangent, normal, incoming in (
             (mm1, frame['mm1'], frame['t1'], frame['n1'], True),
             (mm2, frame['mm2'], frame['t2'], frame['n2'], False),
@@ -188,12 +190,20 @@ class Builder:
             large = sorted(m for m in side if not self.is_currency(m))
             back = (-tangent[0], -tangent[1]) if incoming else tangent
             placements = []
+            # More than two large side metabolites at one end alternate between the two
+            # sides of the line, so their arrows do not wrap round (the lumped IMP
+            # synthesis takes in Gly, Gln and Asp).
+            split_large = len(large) > 2
             for i, bigg_id in enumerate(large):
-                placements.append((bigg_id, True, 240.0, math.radians(42 + 34 * i), frame['large_side']))
+                j = i // 2 if split_large else i
+                side_sign = -frame['large_side'] if split_large and i % 2 else frame['large_side']
+                placements.append((bigg_id, True, 240.0, math.radians(42 + 34 * j), side_sign))
             # Up to four small side metabolites fan out on the small side. With more, the fan
             # would wrap round to the other end of the reaction, so they alternate between the
-            # two sides of the line instead (nitrogenase releases five cofactors).
-            split = len(small) > 4
+            # two sides of the line instead (nitrogenase releases five cofactors). The two
+            # end fans also meet in the middle when together they hold more than six (the
+            # lumped IMP synthesis takes in three cofactors and releases four).
+            split = len(small) > 4 or total_small > 6
             for i, bigg_id in enumerate(small):
                 j = i // 2 if split else i
                 side_sign = -frame['small_side'] if split and i % 2 else frame['small_side']
