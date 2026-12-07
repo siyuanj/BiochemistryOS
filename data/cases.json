@@ -908,24 +908,152 @@
  },
  {
   "id": "chemotherapy",
-  "status": "todo",
+  "status": "ready",
   "kind": "drug",
   "title": {
    "zh": "化疗药靶点：dTMP 合成",
    "en": "Chemotherapy targets: dTMP synthesis"
   },
   "summary": {
-   "zh": "待补充。",
-   "en": "To be written."
+   "zh": "癌细胞增殖快、对核苷酸需求高。胸苷酸合酶和二氢叶酸还原酶（DHFR）构成细胞从头合成 dTMP 的唯一途径，是氟尿嘧啶和甲氨蝶呤等经典化疗药的作用靶点。分步查看时每步会高亮对应药物的阻断位点（默认全案标注氟尿嘧啶对胸苷酸合酶的自杀性抑制）。",
+   "en": "Fast-growing cancer cells have a high demand for nucleotides. Thymidylate synthase and dihydrofolate reductase (DHFR) provide the only cellular route for de novo dTMP synthesis and are classic targets of fluorouracil and methotrexate. Stepping through the case highlights each drug's block on the map (the overview marks suicide inhibition of thymidylate synthase by fluorouracil)."
   },
   "effects": {
-   "reactions": {},
-   "metabolites": {}
+   "reactions": {
+    "TMDS": "block"
+   },
+   "metabolites": {
+    "dump": "up",
+    "dtmp": "down"
+   }
   },
-  "steps": [],
+  "steps": [
+   {
+    "text": {
+     "zh": "dTMP 合成与四氢叶酸循环：UDP 经核糖核苷酸还原酶、核苷二磷酸激酶和 dUTPase（维持低 dUTP 防止尿嘧啶掺入 DNA）生成 dUMP。胸苷酸合酶以 N⁵,N¹⁰-亚甲基四氢叶酸为碳和电子供体把 dUMP 转成 dTMP，同时把四氢叶酸氧化为 7,8-二氢叶酸；后者必须由二氢叶酸还原酶（DHFR，消耗 NADPH）再生，再由丝氨酸羟甲基转移酶重新装上一碳单位。这是细胞合成胸腺嘧啶脱氧核苷酸的唯一途径。",
+     "en": "dTMP synthesis and the THF cycle: UDP is converted via ribonucleotide reductase, nucleoside diphosphate kinase and dUTPase (which keeps dUTP low to prevent uracil incorporation into DNA) to dUMP. Thymidylate synthase transfers a one-carbon unit and electrons from N⁵,N¹⁰-methylenetetrahydrofolate to dUMP to form dTMP, oxidizing THF to 7,8-dihydrofolate; DHFR (using NADPH) must regenerate THF and serine hydroxymethyltransferase reloads the methylene group. This is the only cellular pathway for thymine synthesis."
+    },
+    "focus": {
+     "reactions": [
+      "RNDR4",
+      "DUTPDP",
+      "TMDS",
+      "DHFR",
+      "GHMT2r"
+     ],
+     "metabolites": [
+      "dump",
+      "dtmp",
+      "mlthf",
+      "dhf",
+      "thf"
+     ]
+    },
+    "ref": [
+     "Fig. 22-46",
+     "Fig. 22-47",
+     "p. 920"
+    ]
+   },
+   {
+    "text": {
+     "zh": "氟尿嘧啶（fluorouracil）自杀性抑制胸苷酸合酶：氟尿嘧啶本身不是抑制剂，细胞内的补救途径把它转成 FdUMP。FdUMP 是胸苷酸合酶的经典基于机制的（自杀性）灭活剂：反应前两步正常进行，但 C-5 位氟原子不能像质子那样脱去，阻断了第 4 步 1,3-氢负离子转移，把酶、FdUMP 和四氢叶酸锁死在共价死端复合物里，导致 dUMP 堆积、dTMP 合成受阻。",
+     "en": "Suicide inhibition of thymidylate synthase by fluorouracil: fluorouracil itself is not the inhibitor; cellular salvage pathways convert it to FdUMP. FdUMP is a classic mechanism-based (suicide) inactivator of thymidylate synthase: the first two steps proceed normally, but the fluorine at C-5 cannot depart as H⁺, blocking the step 4 1,3-hydride shift and trapping the enzyme in a dead-end covalent complex with FdUMP and tetrahydrofolate, so dUMP accumulates and dTMP synthesis stops."
+    },
+    "focus": {
+     "reactions": [
+      "TMDS"
+     ],
+     "metabolites": [
+      "dump",
+      "dtmp",
+      "mlthf"
+     ]
+    },
+    "ref": [
+     "Fig. 22-52",
+     "Fig. 22-53",
+     "p. 923-924"
+    ]
+   },
+   {
+    "text": {
+     "zh": "甲氨蝶呤（methotrexate）竞争性抑制二氢叶酸还原酶：甲氨蝶呤及结构相近的叶酸类似物氨基蝶呤是二氢叶酸的结构类似物，对 DHFR 的亲和力约为二氢叶酸的 100 倍，竞争性抑制 DHFR。DHFR 受阻使四氢叶酸无法再生，N⁵,N¹⁰-亚甲基四氢叶酸耗竭，从而间接卡住胸苷酸合酶及其他依赖四氢叶酸的一碳转移反应。另一类似物甲氧苄啶对细菌 DHFR 的亲和力比哺乳动物高近 100,000 倍，用作抗菌药（p. 925）。",
+     "en": "Competitive inhibition of dihydrofolate reductase by methotrexate: methotrexate (and the related folate analog aminopterin) is a structural analog of dihydrofolate that binds DHFR with about 100-fold higher affinity, competitively inhibiting the enzyme. Blocking DHFR prevents THF regeneration and depletes N⁵,N¹⁰-methylenetetrahydrofolate, indirectly halting thymidylate synthase and other folate-dependent one-carbon transfers. The related compound trimethoprim binds bacterial DHFR nearly 100,000 times more tightly than mammalian DHFR and is used as an antibiotic (p. 925)."
+    },
+    "effects": {
+     "reactions": {
+      "DHFR": "block",
+      "GHMT2r": "down",
+      "TMDS": "down"
+     },
+     "metabolites": {
+      "dhf": "up",
+      "thf": "down",
+      "mlthf": "down",
+      "dtmp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "DHFR",
+      "GHMT2r",
+      "TMDS"
+     ],
+     "metabolites": [
+      "dhf",
+      "thf",
+      "mlthf",
+      "dtmp"
+     ]
+    },
+    "ref": [
+     "Fig. 22-52",
+     "p. 923-925"
+    ]
+   },
+   {
+    "text": {
+     "zh": "快速分裂细胞的敏感性与副作用：癌细胞增殖不受正常生长调控，对 DNA 和 RNA 前体（核苷酸）的需求远高于多数正常组织，因此对核苷酸合成抑制剂更敏感（p. 923）。但所有快速生长的细胞都可能受影响（p. 925）；正常人体中骨髓、肠黏膜和皮肤等快速分裂、同样大量需要核苷酸的组织（p. 575）也会被累及，因而出现骨髓抑制、胃肠道黏膜损伤和脱发等经典化疗副作用（副作用由快速分裂正常细胞的共同核苷酸需求推断，教材未逐一列出临床不良反应）。",
+     "en": "Sensitivity of rapidly dividing cells and side effects: cancer cells lack normal growth control and have far greater requirements for DNA and RNA nucleotide precursors than most normal tissues, making them more sensitive to inhibitors of nucleotide biosynthesis (p. 923). However, all fast-growing cells are potential targets (p. 925); rapidly dividing normal tissues such as bone marrow, intestinal mucosa and skin (p. 575) are also affected, accounting for classic chemotherapy toxicities such as myelosuppression, mucosal injury and hair loss (side effects on normal fast-dividing tissues inferred from their shared high nucleotide demand; not enumerated individually in the textbook)."
+    },
+    "effects": {
+     "reactions": {
+      "TMDS": "block",
+      "DHFR": "block"
+     },
+     "metabolites": {
+      "dump": "up",
+      "dhf": "up",
+      "thf": "down",
+      "dtmp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "TMDS",
+      "DHFR",
+      "RNDR1",
+      "RNDR4"
+     ],
+     "metabolites": [
+      "dtmp"
+     ]
+    },
+    "ref": [
+     "p. 923",
+     "p. 925",
+     "p. 575"
+    ]
+   }
+  ],
   "ref": [
    "Fig. 22-46",
-   "Fig. 22-52"
+   "Fig. 22-47",
+   "Fig. 22-52",
+   "Fig. 22-53",
+   "p. 920",
+   "p. 923-925"
   ]
  }
 ]
