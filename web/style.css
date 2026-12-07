@@ -110,6 +110,13 @@ main { flex: 1 1 auto; display: flex; min-height: 0; }
 .rxn.fresh path.seg { stroke-width: calc(var(--sw) * 1.45); }
 .rxn.old, .rlabel.old, .rreg.old { opacity: 0.5; }
 .node.old { opacity: 0.62; }
+/* Selection focus: everything not directly connected to the selected item fades (beats .old and .dim). */
+.rxn.unfocus, .rlabel.unfocus, .rreg.unfocus, .node.unfocus, .xlink.unfocus { opacity: 0.18; }
+/* Hover: the hovered item and its direct neighbours. */
+.rxn.hl path.seg { stroke-width: calc(var(--sw) * 1.45); }
+.node.hl circle { stroke: var(--accent); }
+.rlabel.hl { font-weight: 750; }
+.rxn.dim.hl, .rlabel.dim.hl, .node.dim.hl, .rxn.unfocus.hl, .rlabel.unfocus.hl, .node.unfocus.hl { opacity: 0.7; }
 .rxn.sel path.seg { stroke-width: calc(var(--sw) * 1.7); }
 .rlabel.sel { font-weight: 800; text-decoration: underline; }
 .node.sel circle { stroke: var(--accent); stroke-width: 7; fill: var(--accent-soft); }
@@ -332,3 +339,7 @@ main { flex: 1 1 auto; display: flex; min-height: 0; }
 #panel details.glossary h4 { margin: 10px 0 2px; font-size: 12px; color: var(--ink-soft); font-weight: 600; }
 #panel .rootchip .n { font-size: 11px; color: var(--ink-soft); margin-left: 2px; }
 #panel .rootchip.on { background: var(--accent-soft); border-color: var(--accent); }
+
+/* Metabolites inside a panel equation open their own panel. */
+#panel .eq .eqm { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+#panel .eq .eqm:hover { color: var(--accent); text-decoration-color: var(--accent); }

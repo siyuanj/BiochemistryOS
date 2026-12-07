@@ -27,6 +27,7 @@
   const BLOB_EDGE = 7;
   const LINE_STEP = 30;  // spacing of the points sampled along reaction lines, in map units
   const MAX_FIT_ZOOM = 0.75;  // "fit" never zooms in further than this
+  const READ_ZOOM = 0.5;  // jumping to an item from the panel zooms in at least this far
 
   const $ = (sel, root) => (root || document).querySelector(sel);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
@@ -74,7 +75,7 @@
       primary: '主要代谢物', secondary: '辅因子', key: '★ 关键酶', activates: '激活', inhibits: '抑制',
       results: '搜索结果', noResults: '没有匹配项。', introHint: '从一张白纸开始。点“下一步”，或按键盘 → 键。',
       act_prologue: '序', act_catabolism: '第一幕 取能', act_anabolism: '第二幕 建造', act_integration: '第三幕 协调',
-      source: '底图来源', generated: '数据生成于', clickHint: '点击图上的代谢物或酶查看详情；拖动平移，滚轮缩放。',
+      source: '底图来源', generated: '数据生成于', clickHint: '点击代谢物或酶查看详情，与它相连的部分保持高亮；拖动平移，滚轮或双击缩放；/ 搜索，Esc 取消选择。',
       mode_allosteric: '变构', mode_covalent: '共价修饰', mode_hormonal: '激素', mode_transcriptional: '转录',
       mode_product: '产物抑制', mode_substrate: '底物', mode_sequestration: '隔离',
       comp_c: '胞质', comp_m: '线粒体', comp_e: '胞外', comp_x: '过氧化物酶体', comp_r: '内质网', comp_n: '细胞核', comp_g: '高尔基体', comp_l: '溶酶体',
@@ -97,6 +98,7 @@
       rootsH: '词根词缀', rootsTable: '词根词缀表', rootsHint: '点任一词素，在图上高亮所有含它的酶和代谢物。',
       rootHits: '含这个词素的名称（{n}）', rootNoHits: '当前图上没有含它的名称。', rootClear: '清除高亮',
       type_prefix: '前缀', type_root: '词根', type_suffix: '后缀', termH: '酶名辨析',
+      enterHint: '按回车跳到最匹配的一项。',
     },
     en: {
       build: 'Grow', atlas: 'Atlas', case: 'Stress-test',
@@ -116,7 +118,7 @@
       primary: 'main metabolite', secondary: 'cofactor', key: '★ key enzyme', activates: 'activates', inhibits: 'inhibits',
       results: 'Search results', noResults: 'No matches.', introHint: 'Start from a blank page. Click “Next” or press the → key.',
       act_prologue: 'Prologue', act_catabolism: 'Act 1 · Fuel', act_anabolism: 'Act 2 · Build', act_integration: 'Act 3 · Coordinate',
-      source: 'Base map', generated: 'Data built', clickHint: 'Click a metabolite or enzyme for details; drag to pan, scroll to zoom.',
+      source: 'Base map', generated: 'Data built', clickHint: 'Click a metabolite or enzyme for details; what it connects to stays highlighted. Drag to pan, scroll or double-click to zoom; / to search, Esc to deselect.',
       mode_allosteric: 'allosteric', mode_covalent: 'covalent modification', mode_hormonal: 'hormonal', mode_transcriptional: 'transcriptional',
       mode_product: 'product inhibition', mode_substrate: 'substrate', mode_sequestration: 'sequestration',
       comp_c: 'cytosol', comp_m: 'mitochondrion', comp_e: 'extracellular', comp_x: 'peroxisome', comp_r: 'ER', comp_n: 'nucleus', comp_g: 'Golgi', comp_l: 'lysosome',
@@ -139,6 +141,7 @@
       rootsH: 'Roots & affixes', rootsTable: 'Root & affix glossary', rootsHint: 'Click a piece to highlight every enzyme and metabolite that contains it.',
       rootHits: 'Names containing it ({n})', rootNoHits: 'No name on the map contains it.', rootClear: 'Clear highlight',
       type_prefix: 'prefix', type_root: 'root', type_suffix: 'suffix', termH: 'About this enzyme name',
+      enterHint: 'Press Enter to jump to the best match.',
     },
   };
 
@@ -168,6 +171,9 @@
     if (['zh', 'en'].includes(p.get('lang'))) state.lang = p.get('lang');
     if (p.get('f') === '1') state.formula = true;
     if (p.get('root') && D.roots && D.roots.morphemes[p.get('root')]) state.root = p.get('root');
+    const sel = p.get('sel') || '';
+    if (sel.startsWith('r.') && model.rxById.has(sel.slice(2))) state.sel = { type: 'rxn', id: sel.slice(2) };
+    if (sel.startsWith('m.') && model.nodesByMet.has(sel.slice(2))) state.sel = { type: 'met', id: sel.slice(2) };
     if (state.mode === 'trace') {
       const tr = state.trace;
       const preset = (D.tracing && D.tracing.presets || []).find((q) => q.id === p.get('preset'));
@@ -205,6 +211,7 @@
     }
     if (state.formula) p.set('f', '1');
     if (state.root && state.mode === 'atlas') p.set('root', state.root);
+    if (state.sel) p.set('sel', (state.sel.type === 'rxn' ? 'r.' : 'm.') + state.sel.id);
     p.set('lang', state.lang);
     history.replaceState(null, '', '#' + p.toString());
   }
@@ -988,7 +995,7 @@
     anim = requestAnimationFrame(tick);
   }
 
-  // Pan (without zooming) so that a selected item is on screen.
+  // Bring a selected item to the middle of the map, zooming in to a readable level if needed.
   function reveal(sel) {
     let points = [];
     if (sel.type === 'rxn') points = (model.rxById.get(sel.id) || []).filter((rx) => rx.vis && rx.mid).map((rx) => rx.mid);
@@ -1001,8 +1008,19 @@
       const sy = pt.y * view.k + view.y;
       return sx > margin && sx < rect.width - margin && sy > margin && sy < rect.height - margin;
     };
-    if (points.some(onScreen)) return;
-    moveView({ k: view.k, x: rect.width / 2 - points[0].x * view.k, y: rect.height / 2 - points[0].y * view.k }, true);
+    const k = Math.max(view.k, READ_ZOOM);
+    if (k === view.k && points.some(onScreen)) return;
+    const pt = points.find(onScreen) || points[0];
+    moveView({ k, x: rect.width / 2 - pt.x * k, y: rect.height / 2 - pt.y * k }, true);
+  }
+
+  // Zoom around a screen point (defaults to the middle of the map).
+  function zoomBy(factor, mx, my) {
+    const rect = svg.getBoundingClientRect();
+    const cx = mx == null ? rect.width / 2 : mx;
+    const cy = my == null ? rect.height / 2 : my;
+    const k = Math.min(4, Math.max(0.04, view.k * factor));
+    moveView({ k, x: cx - (cx - view.x) * (k / view.k), y: cy - (cy - view.y) * (k / view.k) }, true);
   }
 
   function boxOf(rxs, nodes) {
@@ -1043,6 +1061,11 @@
     else select({ type: 'met', id: hit.getAttribute('data-met') });
   });
   svg.addEventListener('pointercancel', () => { drag = null; svg.classList.remove('dragging'); });
+  svg.addEventListener('dblclick', (ev) => {
+    ev.preventDefault();
+    const rect = svg.getBoundingClientRect();
+    zoomBy(ev.shiftKey ? 1 / 1.8 : 1.8, ev.clientX - rect.left, ev.clientY - rect.top);
+  });
   svg.addEventListener('wheel', (ev) => {
     ev.preventDefault();
     if (anim) { cancelAnimationFrame(anim); anim = null; }
@@ -1063,7 +1086,26 @@
   tip.hidden = true;
   $('#stage').appendChild(tip);
   let tipKey = null;
-  function hideTip() { tip.hidden = true; tipKey = null; }
+  let hoverEls = [];
+  // Hovering an item emphasises what it is directly connected to.
+  function setHover(hit) {
+    hoverEls.forEach((el) => el.classList.remove('hl'));
+    hoverEls = [];
+    if (!hit) return;
+    const add = (el) => { if (el) { el.classList.add('hl'); hoverEls.push(el); } };
+    if (hit.hasAttribute('data-rxn')) {
+      (model.rxById.get(hit.getAttribute('data-rxn')) || []).forEach((rx) => {
+        add(rx.el); add(rx.labelEl);
+        model.nodes.forEach((n) => { if (n.reactions.includes(rx)) add(n.el); });
+      });
+    } else {
+      (model.nodesByMet.get(hit.getAttribute('data-met')) || []).forEach((n) => {
+        add(n.el);
+        n.reactions.forEach((rx) => { if (rx.vis) { add(rx.el); add(rx.labelEl); } });
+      });
+    }
+  }
+  function hideTip() { tip.hidden = true; tipKey = null; setHover(null); }
   function tipHtml(hit) {
     if (hit.hasAttribute('data-rxn')) {
       const rx = (model.rxById.get(hit.getAttribute('data-rxn')) || [])[0];
@@ -1101,6 +1143,7 @@
     if (key !== tipKey) {
       tipKey = key;
       tip.innerHTML = tipHtml(hit);
+      setHover(hit);
     }
     tip.hidden = !tip.innerHTML;
     const box = $('#stage').getBoundingClientRect();
@@ -1147,6 +1190,13 @@
     const rootMet = new Set(rootIdx ? rootIdx.met || [] : []);
     const tres = state.mode === 'trace' ? state.trace.result : null;
     const tstep = state.trace.step;
+    // Selection focus (build and atlas): the selected item and its direct neighbours stay bright.
+    let focusIds = null;
+    if (state.sel && (state.mode === 'atlas' || state.mode === 'build')) {
+      focusIds = new Set();
+      if (state.sel.type === 'rxn') focusIds.add(state.sel.id);
+      else model.reactions.forEach((rx) => { if (rx.mets.some((m) => splitId(m.b).uid === state.sel.id)) focusIds.add(rx.id); });
+    }
 
     svg.classList.toggle('no-reg', !state.regulation);
 
@@ -1164,8 +1214,10 @@
       rx.dim = dim;
       rx.vis = vis;
       const isSel = rx.id === selRx || focusRx.has(rx.id);
+      const unfocus = !!focusIds && vis && !focusIds.has(rx.id);
       [rx.el, rx.labelEl, rx.regEl].forEach((el) => {
         const cl = el.classList;
+        cl.toggle('unfocus', unfocus);
         cl.toggle('hidden', !vis);
         cl.toggle('dim', dim);
         cl.toggle('fresh', state.mode === 'build' && rx.ann.stage === state.stage);
@@ -1197,6 +1249,7 @@
       const dim = vis && (tres ? !(tLab || tExit)
         : !effect && live.every((rx) => rx.dim) && !(querying && metMatches(node.uid)) && !rootMet.has(node.uid));
       const cl = node.el.classList;
+      cl.toggle('unfocus', !!focusIds && vis && node.uid !== selMet && !live.some((rx) => focusIds.has(rx.id)));
       cl.toggle('t-lab', tLab);
       cl.toggle('t-n', tLab && atoms.every((a) => atomElement(node.bigg, a) === 'N'));
       cl.toggle('t-new', !!(fresh && fresh.length));
@@ -1216,6 +1269,7 @@
       const ends = [link.a.el.classList, link.b.el.classList];
       cl.toggle('hidden', ends.some((c) => c.contains('hidden')));
       cl.toggle('dim', ends.every((c) => c.contains('dim')));
+      cl.toggle('unfocus', ends.every((c) => c.contains('unfocus')));
       cl.toggle('sel', link.a.uid === selMet);
     });
 
@@ -1271,6 +1325,9 @@
         box = boxOf(rxs, nodes);
       } else if (options.fit === 'case' && cs) {
         box = boxOf(model.reactions.filter((rx) => effects.reactions[rx.id]), []);
+      } else if (options.fit === 'root' && rootIdx) {
+        box = boxOf(model.reactions.filter((rx) => rx.vis && rootRx.has(rx.id)),
+          model.nodes.filter((n) => n.primary && rootMet.has(n.uid) && !n.el.classList.contains('hidden')));
       } else if (options.fit === 'trace' && tres) {
         const upto = options.upto != null ? options.upto : tstep;
         const rxs = model.reactions.filter((rx) => { const first = tres.rxStep.get(rx.id); return first != null && first <= upto; });
@@ -1403,13 +1460,18 @@
     }).join('') + '</p>';
   }
 
-  function equationHtml(rx) {
+  // Equation in display direction. With links, each metabolite is a button that opens its panel
+  // (the current one, `except`, stays plain text).
+  function equationHtml(rx, links, except) {
     const comps = new Set(rx.mets.map((m) => splitId(m.b).comp));
     const showComp = comps.size > 1;
     const side = (sign) => rx.mets.filter((m) => Math.sign(m.c) === sign).map((m) => {
       const { uid, comp } = splitId(m.b);
       const n = Math.abs(m.c);
-      return (n === 1 ? '' : n + ' ') + esc(metInfo(uid).label || uid) + (showComp && comp ? `<sub>${esc(comp)}</sub>` : '');
+      const name = esc(metInfo(uid).label || uid) + (showComp && comp ? `<sub>${esc(comp)}</sub>` : '');
+      const shown = links && uid !== except && model.nodesByMet.has(uid)
+        ? `<button type="button" class="eqm" data-sel-met="${esc(uid)}">${name}</button>` : name;
+      return (n === 1 ? '' : n + ' ') + shown;
     }).join(' + ');
     const left = side(rx.ann.flip ? 1 : -1);
     const right = side(rx.ann.flip ? -1 : 1);
@@ -1505,7 +1567,8 @@
     const m = ROOTS.morphemes[id];
     const { rxs, mets } = rootHits(id);
     const n = rxs.length + mets.length;
-    let html = `<div class="rootcard"><div class="eyebrow">${esc(t('rootsH'))} · ${esc(t('type_' + m.t))}</div>`;
+    let html = navStack.length ? backButton() : '';
+    html += `<div class="rootcard"><div class="eyebrow">${esc(t('rootsH'))} · ${esc(t('type_' + m.t))}</div>`;
     html += `<h3 class="rootform">${esc(rootForm(id))} <span>${esc(T(m.s))}</span></h3>`;
     if (m.n) html += `<p>${esc(T(m.n))}</p>`;
     html += refsHtml(m.r);
@@ -1706,7 +1769,7 @@
     const pw = pathways[ann.pathway];
     const stage = D.stages[ann.stage];
     const comps = Array.from(new Set(rx.mets.map((m) => splitId(m.b).comp))).filter(Boolean);
-    let html = `<button type="button" class="back" data-back>${esc(t('back'))}</button>`;
+    let html = backButton();
     html += `<div class="eyebrow">${esc(['transport', 'lumped', 'spontaneous'].includes(ann.kind) ? t(ann.kind) : t('enzyme'))}</div>`;
     html += `<h2>${esc(state.lang === 'zh' ? (e.zh || e.en) : (e.en || e.zh))}</h2>`;
     html += `<p class="sub">${esc(state.lang === 'zh' ? e.en : e.zh)}${ann.ec ? ' · EC ' + esc(ann.ec) : ''}</p>`;
@@ -1719,7 +1782,7 @@
     comps.forEach((c) => { html += `<span class="tag">${esc(t('comp_' + c))}</span>`; });
     if (ann.todo || (!ann.kind && !(ann.ref && ann.ref.length))) html += `<span class="tag todo">${esc(t('incomplete'))}</span>`;
     html += '</p>';
-    html += `<h3>${esc(t('equation'))}</h3><div class="eq">${equationHtml(rx)}</div>`;
+    html += `<h3>${esc(t('equation'))}</h3><div class="eq">${equationHtml(rx, true)}</div>`;
     if (ann.kind !== 'exchange') html += formulaHtml(rx);
     if (ann.note) html += `<p>${esc(T(ann.note))}</p>`;
     if (ann.kind !== 'exchange') html += atomMapSection(rx);
@@ -1758,9 +1821,9 @@
     const pws = Array.from(metPathways.get(uid) || []).map((id) => pathways[id]).filter((p) => p && p.kind !== 'transport');
     const comps = Array.from(new Set((model.nodesByMet.get(uid) || []).map((n) => n.comp))).filter(Boolean);
     const list = (title, items) => (items.length
-      ? `<h3>${esc(title)}</h3><ul class="plain">` + items.map((rx) => `<li>${rxButton(rx)}<div class="eq" style="margin-top:4px">${equationHtml(rx)}</div></li>`).join('') + '</ul>'
+      ? `<h3>${esc(title)}</h3><ul class="plain">` + items.map((rx) => `<li>${rxButton(rx)}<div class="eq" style="margin-top:4px">${equationHtml(rx, true, uid)}</div></li>`).join('') + '</ul>'
       : '');
-    let html = `<button type="button" class="back" data-back>${esc(t('back'))}</button>`;
+    let html = backButton();
     html += `<div class="eyebrow">${esc(t('metabolite'))}</div>`;
     html += `<h2>${esc(state.lang === 'zh' ? (info.zh || info.en) : info.en)}</h2>`;
     html += `<p class="sub">${esc(state.lang === 'zh' ? info.en : info.zh)}${info.label ? ' · ' + esc(info.label) : ''}</p>`;
@@ -1820,7 +1883,7 @@
       const rxHits = [];
       model.rxById.forEach((list) => { if (!list[0].ann.hidden && rxMatches(list[0])) rxHits.push(list[0]); });
       const metHits = Array.from(model.nodesByMet.keys()).filter((uid) => metMatches(uid));
-      html += `<h3>${esc(t('results'))}</h3>`;
+      html += `<h3>${esc(t('results'))}</h3><p class="sub">${esc(t('enterHint'))}</p>`;
       if (!rxHits.length && !metHits.length) html += `<p class="sub">${esc(t('noResults'))}</p>`;
       else {
         html += '<p>' + metHits.map((uid) => `<button type="button" class="tag" data-sel-met="${esc(uid)}">${esc(metInfo(uid).label || uid)}</button>`).join('')
@@ -1880,15 +1943,51 @@
   }
 
   // ------------------------------------------------------------------ actions
+  // Panel history: every new selection remembers where it came from, so "back" returns there.
+  const navStack = [];
+  const sameSel = (a, b) => (!a && !b) || (!!a && !!b && a.type === b.type && a.id === b.id);
+  function pushNav() {
+    if (!state.sel && !state.root) return;
+    const top = navStack[navStack.length - 1];
+    if (top && sameSel(top.sel, state.sel) && top.root === state.root) return;
+    navStack.push({ sel: state.sel, root: state.root });
+    if (navStack.length > 40) navStack.shift();
+  }
+  function navName(entry) {
+    if (entry.sel && entry.sel.type === 'rxn') {
+      const rx = (model.rxById.get(entry.sel.id) || [])[0];
+      const e = (rx && rx.ann.enzyme) || {};
+      return e.short || (state.lang === 'zh' ? e.zh : e.en) || entry.sel.id;
+    }
+    if (entry.sel) return metInfo(entry.sel.id).label || entry.sel.id;
+    return entry.root && ROOTS && ROOTS.morphemes[entry.root] ? rootForm(entry.root) : '';
+  }
+  function backButton() {
+    const top = navStack[navStack.length - 1];
+    const label = top && navName(top) ? '← ' + navName(top) : t('back');
+    return `<button type="button" class="back" data-back>${esc(label)}</button>`;
+  }
   function select(sel, fromPanel) {
+    if (!sel) navStack.length = 0;
+    else if (!sameSel(sel, state.sel)) pushNav();
     state.sel = sel;
     update();
     $('#panel').scrollTop = 0;
     if (sel && fromPanel) reveal(sel);
   }
+  function goBack() {
+    const prev = navStack.pop();
+    if (!prev) { select(null); return; }
+    state.sel = prev.sel;
+    state.root = state.mode === 'atlas' ? prev.root : null;
+    update();
+    $('#panel').scrollTop = 0;
+    if (prev.sel) reveal(prev.sel);
+  }
   function setMode(mode) {
     stopPlay();
     state.mode = mode; state.sel = null; state.step = -1;
+    navStack.length = 0;
     if (mode !== 'atlas') { state.pathway = null; state.root = null; }
     let fit = true;
     if (mode === 'case' && currentCase()) fit = 'case';
@@ -1900,7 +1999,9 @@
   // Highlight every name that contains one morpheme (atlas mode); null clears it.
   function setRoot(id) {
     stopPlay();
-    state.root = id && ROOTS && ROOTS.morphemes[id] ? id : null;
+    const next = id && ROOTS && ROOTS.morphemes[id] ? id : null;
+    if (next && next !== state.root) pushNav();
+    state.root = next;
     if (state.root) {
       state.query = '';
       $('#search').value = '';
@@ -1908,7 +2009,7 @@
       state.pathway = null;
       if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
     }
-    update({ fit: !!state.root });
+    update({ fit: state.root ? 'root' : false });
   }
 
   function stopPlay() {
@@ -1975,10 +2076,12 @@
   function setStage(stage) {
     const s = Math.min(D.stages.length - 1, Math.max(0, stage));
     state.mode = 'build'; state.stage = s; state.sel = null;
+    navStack.length = 0;
     update({ fit: true });
   }
   function setCase(id) {
     state.mode = 'case'; state.caseId = id || null; state.step = -1; state.sel = null;
+    navStack.length = 0;
     update({ fit: id ? 'case' : true });
   }
 
@@ -2005,7 +2108,7 @@
     }
     else if (el.hasAttribute('data-step')) setStage(state.stage + parseInt(el.getAttribute('data-step'), 10));
     else if (el.hasAttribute('data-goto')) setStage(parseInt(el.getAttribute('data-goto'), 10));
-    else if (el.hasAttribute('data-back')) select(null);
+    else if (el.hasAttribute('data-back')) goBack();
     else if (el.hasAttribute('data-sel-rxn')) select({ type: 'rxn', id: el.getAttribute('data-sel-rxn') }, true);
     else if (el.hasAttribute('data-sel-met')) select({ type: 'met', id: el.getAttribute('data-sel-met') }, true);
     else if (el.hasAttribute('data-case')) setCase(el.getAttribute('data-case'));
@@ -2047,6 +2150,38 @@
     state.sel = null;
     update();
   });
+  // Best search hit: exact match first, then prefix, then substring; metabolites before enzymes on ties.
+  function bestSearchHit() {
+    const q = state.query;
+    const score = (strings) => Math.min(9, ...strings.filter(Boolean).map((str) => {
+      const low = String(str).toLowerCase();
+      if (low === q) return 0;
+      if (low.startsWith(q)) return 1;
+      return low.includes(q) ? 2 : 9;
+    }));
+    let best = null;
+    let bestScore = 9;
+    model.nodesByMet.forEach((nodes, uid) => {
+      if (!nodes.some((n) => n.primary)) return;
+      const m = metInfo(uid);
+      const sc = score([uid, m.label, m.en, m.zh]);
+      if (sc < bestScore) { best = { type: 'met', id: uid }; bestScore = sc; }
+    });
+    model.rxById.forEach((list, rid) => {
+      const rx = list[0];
+      if (rx.ann.hidden) return;
+      const e = rx.ann.enzyme || {};
+      const sc = score([rid, e.short, e.en, e.zh, rx.ann.ec]);
+      if (sc < bestScore) { best = { type: 'rxn', id: rid }; bestScore = sc; }
+    });
+    return best;
+  }
+  $('#search').addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Enter' || !state.query) return;
+    ev.preventDefault();
+    const best = bestSearchHit();
+    if (best) { ev.target.blur(); select(best, true); }
+  });
   document.addEventListener('keydown', (ev) => {
     if (ev.target.matches && ev.target.matches('input, textarea')) {
       if (ev.key === 'Escape') ev.target.blur();
@@ -2058,6 +2193,9 @@
     else if (ev.key === 'ArrowLeft' && state.mode === 'trace') { stopPlay(); setTraceStep(state.trace.step - 1); }
     else if (ev.key === 'Escape') { if (!state.sel && state.root) setRoot(null); else select(null); }
     else if (ev.key === '/') { ev.preventDefault(); $('#search').focus(); }
+    else if (ev.key === '+' || ev.key === '=') zoomBy(1.4);
+    else if (ev.key === '-') zoomBy(1 / 1.4);
+    else if (ev.key === '0') fitTo(visibleBox(), true);
     else if (ev.key === '1') setMode('build');
     else if (ev.key === '2') setMode('atlas');
     else if (ev.key === '3') setMode('case');
@@ -2080,5 +2218,6 @@
   if (state.mode === 'case' && currentCase()) startFit = 'case';
   if (state.mode === 'trace' && state.trace.result) startFit = 'trace';
   update({ fit: startFit, animate: false });
-  window.__network = { state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate };
+  if (state.sel) reveal(state.sel);
+  window.__network = { state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, goBack };
 })();
