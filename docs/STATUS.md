@@ -1,5 +1,45 @@
 # STATUS
 
+## 2026-12-06 23:30 EST · 核苷酸合成模块 A8（Claude）
+
+### 1. 这次做了什么
+- 用户要求：“接着做 A8 核苷酸合成”。issue #8 已认领，由本次模块提交关闭。
+- `nucleotide` 模块 22 条反应，新注释 21 条（`GHMT2r` 复用 A9 注释），新代谢物 20 个：
+  - 嘌呤：`GLUPRT` → `PURSYN`（自定义，IMP 合成第 2–11 步含真核的 6a 合并为一步，`kind: lumped`，按元素配平）→ `ADSS`、`ADSL1r`（AMP 分支），`IMPD`、`GMPS2`（GMP 分支）。
+  - 嘧啶：`CBPS`、`ASPCT`、`DHORTS`、`DHORD9`、`ORPT`、`OMPDC`、`UMPK`、`NDPK2`、`CTPS2`。
+  - 脱氧核苷酸：`RNDR1`（ADP → dADP）、`RNDR4`（UDP → dUDP）。
+  - dTMP：`NDPK6` → `DUTPDP`（自定义 dUTP 酶，RECON1 没有）→ `TMDS` → `DHFR` → `GHMT2r`。
+- 我的判断：
+  - 关键酶带调控：`GLUPRT`（IMP/AMP/GMP 抑制）、`ASPCT`（CTP 抑制、ATP 激活）、`RNDR1`（ATP 激活、dATP 抑制、dGTP 激活）、`RNDR4`（ATP 激活、dATP 抑制）。`ADSS`（AMP 抑制）、`IMPD`（GMP 抑制）写了调控但不标关键酶。这三组调控教材都以大肠杆菌或细菌的酶为例，说明里已注明。
+  - `DHORD9` 用 RECON1 的线粒体泛醌作电子受体，教材写 NAD⁺（p. 915），说明里写了差别；CTP 合成用谷氨酰胺供氨的 `CTPS2`，不用 NH₄⁺ 型的 `CTPS1`。
+  - N¹⁰-甲酰四氢叶酸、二氢叶酸、硫氧还蛋白（还原/氧化）标为辅因子（`currency: true`），画成小节点。
+  - 腺苷酸激酶 `ADK1` 起初加入，因版面放不下且不是教材本节重点而去掉。
+  - 位置改为 dx -400、dy -3400（任务清单原分配 0、-3000）：模块内坐标 x 200–2166、y -33–2838，高度超出 0–2400，整体左上移 400；浏览器核对与右侧氨基酸合成、下方磷酸戊糖途径和主图都不重叠。
+- `tools/new_map.py`（我的判断，排版时发现的问题）：
+  - 同一端大侧节点超过 2 个时交替放到线两侧（`PURSYN` 吸收 Gly、Gln、Asp）。只加这一条时其余 8 张 spec 地图逐字节不变。
+  - 一条反应两端小辅因子合计超过 6 个时，两端都分到线两侧（`PURSYN` 3 进 4 出，原来 CO₂ 与 THF 相距 5 px 叠在一起）。这一条改动了 3 张已有地图，都是同类重叠的修正：`beta_oxidation` 的 `FAOXC140`（NAD⁺ 与 NADH 原相距 5 px）、`gluconeogenesis` 的 `GNGREV`（NADH 与 Pi 原相距 5 px）、`aa_synthesis` 的 `NIT`（2 个节点改到另一侧）。其余 5 张逐字节不变。
+- 浏览器检查后修正：`ORPT` 的 PRPP 原压在二氢乳清酸 → 乳清酸的线上，改为 `side: "left"` 放到乳清酸右侧；`DHFR` 说明里 SHMT 再生一碳单位的出处由 Fig. 22-52 改为 Fig. 22-47，`TMDS`、`DHFR` 的 `ref` 补上 Fig. 22-52 / 22-53。
+- 任务清单：A8 标为已完成并写明画了什么、没画什么；位置表改为 -400 / -3400；顺序一行改为“A3 先做”；案例 `chemotherapy` 标为现在可以做。
+
+### 2. 现在真实状态
+- `python3 tools/build.py --check --require-complete all`（23:25 EST）：10 个模块，141 个反应注释全部完整，132 个代谢物，136 个反应配平已核算，案例 2/10，课件关键词 25/31（此前 22/31；新增“核苷酸从头合成：原子来源”“核糖核苷酸还原酶：反应与调控”“dTMP 合成”）。
+- 未自动配平的 5 个：2 个胞外交换、`NIT`（同前），`RNDR1`、`RNDR4`（硫氧还蛋白分子式为 XH₂/X）。后两个已手算：C、H、N、O、P 两侧相等，RECON1 中各物种电荷均为 0。
+- EC：`tools/check_ec.py nucleotide` 全部编号在 ExPASy 存在，名称逐行对过；`PURSYN` 为 lumped，无 EC。
+- 出处（`tools/textbook_grep.py` 原文核对）：所引的 14 张图（22-34 至 22-42、22-44、22-46、22-47、22-52、22-53）图题与所引内容一致；dGTP 促进 ADP 还原 p. 919；FdUMP 为机制型失活剂、甲氨蝶呤抑制 DHFR p. 923；dTMP 合成 Fig. 22-46、22-47（p. 920）。
+- 浏览器（内置浏览器，1500×900，本机 8765 端口已有的 `tools/serve.py`）：生长第 11 步嘌呤行、嘧啶行、dTMP 列与叶酸行；`PURSYN`、`DHORD9`、`TMDS`、`NIT`、`GNGREV` 详情面板；全图。
+- 提交与推送：本节写完时尚未提交，结果记在下一节。
+
+### 3. 卡在哪
+- 另一位组员的 GitHub 账号还没有；`quanshengjie604-beep` 的邀请仍需对方接受（同前）。
+
+### 4. 还没验证的
+- 糖异生模块中 `GNGREV` 的 ATP、H⁺ 与 `PEPCK` 的 CO₂、GDP 在 PEP 附近交错（GDP 与 H⁺ 相距 2 px，改动前是 GDP 与 H₂O 相距 2 px），标签目前可读；要彻底分开需调整 `gluconeogenesis` 的 spec。
+- 全图中核苷酸模块的 Gln、Glu、Asp 等与其他模块之间的跨模块虚线较多，默认缩放下是否显得杂乱。
+- 课件对核苷酸调控是否要求哺乳动物版本（教材调控图以大肠杆菌为例）。
+
+### 5. 要用户定的
+- 无。
+
 ## 2026-12-06 22:50 EST · 氨基酸合成模块 A9（Claude）
 
 ### 1. 这次做了什么
