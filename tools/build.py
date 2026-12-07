@@ -378,26 +378,34 @@ def validate(args, report):
                 if uid not in used_metabolites:
                     report.error(spot, f'metabolite "{uid}" is not on any map')
 
-    # ---- coverage of the teacher's keywords ----
+    # ---- coverage of the teacher's keywords and of the group's pathway checklist ----
     complete_reactions = {rid for rid in equation
                           if rid in annotations and not any(rid == r for items in incomplete.values() for r, _ in items)}
-    for item in coverage.get('items', []):
-        needs = item.get('needs', {})
-        missing = []
-        for rid in needs.get('reactions', []):
-            if rid not in complete_reactions:
-                missing.append(f'reaction {rid}')
-        for uid in needs.get('metabolites', []):
-            if uid not in used_metabolites:
-                missing.append(f'metabolite {uid}')
-        for rid in needs.get('regulated', []):
-            if not (rid in complete_reactions and annotations[rid].get('regulation')):
-                missing.append(f'regulation of {rid}')
-        if not any(needs.get(k) for k in ('reactions', 'metabolites', 'regulated')):
-            item['status'] = 'manual'
-        else:
-            item['status'] = 'pending' if missing else 'covered'
-        item['missing'] = missing
+    for where, items in (('coverage.json items', coverage.get('items', [])),
+                         ('coverage.json pathways', coverage.get('pathways', []))):
+        for index, item in enumerate(items):
+            needs = item.get('needs', {})
+            missing = []
+            for rid in needs.get('reactions', []):
+                if rid not in complete_reactions:
+                    missing.append(f'reaction {rid}')
+            for uid in needs.get('metabolites', []):
+                if uid not in used_metabolites:
+                    missing.append(f'metabolite {uid}')
+            for rid in needs.get('regulated', []):
+                if not (rid in complete_reactions and annotations[rid].get('regulation')):
+                    missing.append(f'regulation of {rid}')
+            has_needs = any(needs.get(k) for k in ('reactions', 'metabolites', 'regulated'))
+            if item.get('draw') is False:
+                # Mentioned in the slides only; the map does not plan to draw it.
+                if has_needs:
+                    report.error(f'{where}[{index}]', '"draw": false items must not list needs')
+                item['status'] = 'text'
+            elif not has_needs:
+                item['status'] = 'manual'
+            else:
+                item['status'] = 'pending' if missing else 'covered'
+            item['missing'] = missing
 
     # ---- isotope tracing: atom maps and textbook presets ----
     tracing_data = read_json(DATA / 'tracing.json', report) or {}
@@ -433,6 +441,9 @@ def validate(args, report):
         'cases_total': len(cases),
         'coverage_covered': sum(1 for i in coverage.get('items', []) if i.get('status') == 'covered'),
         'coverage_total': len(coverage.get('items', [])),
+        'pathways_covered': sum(1 for i in coverage.get('pathways', []) if i.get('status') == 'covered'),
+        'pathways_pending': sum(1 for i in coverage.get('pathways', []) if i.get('status') == 'pending'),
+        'pathways_total': len(coverage.get('pathways', [])),
         'tracing_maps': len(net.transfers) if net else 0,
         'tracing_metabolites': len(net.atoms) if net else 0,
         'tracing_presets': n_presets,
@@ -512,6 +523,7 @@ def write_bundle(stats, parts):
         'stages': stages,
         'cases': cases,
         'coverage': coverage.get('items', []),
+        'pathways': coverage.get('pathways', []),
         'figures': referenced_figures(figures, annotations, stages, cases, tracing_bundle, roots_bundle),
         'tracing': tracing_bundle,
         'roots': roots_bundle,
@@ -567,6 +579,8 @@ def main():
     print(f'  mass balance verified for {stats["balanced"]} reactions')
     print(f'  cases ready {stats["cases_ready"]}/{stats["cases_total"]}; '
           f'teacher keywords covered {stats["coverage_covered"]}/{stats["coverage_total"]}')
+    print(f'  pathway checklist: {stats["pathways_covered"]}/{stats["pathways_total"]} covered, '
+          f'{stats["pathways_pending"]} still to draw')
     print(f'  isotope tracing: {stats["tracing_maps"]} reaction maps, {stats["tracing_metabolites"]} metabolites '
           f'with atoms, {stats["tracing_presets"]} presets ({stats["tracing_expectations"]} expectations checked)')
     print(f'  word roots: {stats["roots_covered"]}/{stats["roots_words"]} name words split into '

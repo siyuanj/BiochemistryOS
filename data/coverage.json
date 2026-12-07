@@ -482,5 +482,1115 @@
     ]
    }
   }
+ ],
+ "pathways_note": "Pathway checklist compiled by a group member from the course slides and merged on 2026-12-07: Detailed_Pathway_Summary.xlsx (36 pathways the slides treat in detail, sources T1-1 to T1-36) and Reactions_Not_In_Summary.xlsx (29 further reactions the slides mention, T2-1 to T2-29). Reaction ids are BiGG ids; ids for pathways not yet on the map are provisional. \"draw\": false marks items the slides only mention and the map does not plan to draw. Items with empty needs are narrative-only and are checked by hand.",
+ "pathways": [
+  {
+   "source": "T1-1",
+   "chapter": "Ch13",
+   "keyword": {
+    "zh": "生物能学：ΔG、ATP、氧化还原载体（概念）",
+    "en": "Bioenergetics: ΔG, ATP, redox carriers (concepts)"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-2",
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "糖酵解 10 步与丙酮酸的去向",
+    "en": "Glycolysis (10 steps) and the fates of pyruvate"
+   },
+   "needs": {
+    "reactions": [
+     "HEX1",
+     "PGI",
+     "PFK",
+     "FBA",
+     "TPI",
+     "GAPD",
+     "PGK",
+     "PGM",
+     "ENO",
+     "PYK",
+     "LDH_L",
+     "PDHm"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-3",
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "乳酸发酵与乙醇发酵",
+    "en": "Lactic acid and ethanol fermentation"
+   },
+   "needs": {
+    "reactions": [
+     "LDH_L",
+     "PYRDC",
+     "ALCD2x"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-4",
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "糖原分解（磷酸解）",
+    "en": "Glycogen breakdown (phosphorolysis)"
+   },
+   "needs": {
+    "reactions": [
+     "GLYP",
+     "GLYDB",
+     "PGMT"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-5",
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "磷酸戊糖途径（氧化与非氧化阶段）",
+    "en": "Pentose phosphate pathway (oxidative and nonoxidative phases)"
+   },
+   "needs": {
+    "reactions": [
+     "G6PDH2r",
+     "PGL",
+     "GND",
+     "RPI",
+     "RPE",
+     "TKT1",
+     "TALA",
+     "TKT2"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-6",
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "糖酵解与糖原分解的调控（PFK-1、果糖-2,6-二磷酸、激素级联）",
+    "en": "Regulation of glycolysis and glycogen breakdown (PFK-1, fructose 2,6-bisphosphate, hormone cascades)"
+   },
+   "needs": {
+    "reactions": [
+     "PFK26",
+     "FBP26"
+    ],
+    "metabolites": [],
+    "regulated": [
+     "PFK",
+     "GLYP"
+    ]
+   }
+  },
+  {
+   "source": "T1-7",
+   "chapter": "Ch16",
+   "keyword": {
+    "zh": "丙酮酸脱氢酶复合体（5 种辅酶、磷酸化调控）",
+    "en": "Pyruvate dehydrogenase complex (five cofactors, regulation by phosphorylation)"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": [
+     "PDHm"
+    ]
+   }
+  },
+  {
+   "source": "T1-8",
+   "chapter": "Ch16",
+   "keyword": {
+    "zh": "三羧酸循环 8 步、能量与调控",
+    "en": "Citric acid cycle: eight steps, energy yield and regulation"
+   },
+   "needs": {
+    "reactions": [
+     "CSm",
+     "ACONTm",
+     "ICDHxm",
+     "AKGDm",
+     "SUCOAS1m",
+     "SUCD1m",
+     "FUMm",
+     "MDHm"
+    ],
+    "metabolites": [],
+    "regulated": [
+     "CSm",
+     "ICDHxm",
+     "AKGDm"
+    ]
+   }
+  },
+  {
+   "source": "T1-9",
+   "chapter": "Ch16",
+   "keyword": {
+    "zh": "回补反应（丙酮酸羧化酶等）",
+    "en": "Anaplerotic reactions (pyruvate carboxylase and others)"
+   },
+   "needs": {
+    "reactions": [
+     "PCm"
+    ],
+    "metabolites": [],
+    "regulated": [
+     "PCm"
+    ]
+   }
+  },
+  {
+   "source": "T1-10",
+   "chapter": "Ch16",
+   "keyword": {
+    "zh": "乙醛酸循环：种子把脂肪酸变成糖",
+    "en": "Glyoxylate cycle: seeds turn fatty acids into sugar"
+   },
+   "needs": {
+    "reactions": [
+     "ICL",
+     "MALS"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-11",
+   "chapter": "Ch17",
+   "keyword": {
+    "zh": "β-氧化（活化、肉碱穿梭、4 步、能量）",
+    "en": "β-Oxidation (activation, carnitine shuttle, four steps, energy yield)"
+   },
+   "needs": {
+    "reactions": [
+     "FACOAL160",
+     "C160CPT1",
+     "C160CRNt",
+     "C160CPT2",
+     "ACOAD16m",
+     "ECOAH16m",
+     "HACD16m",
+     "ACAA16m"
+    ],
+    "metabolites": [],
+    "regulated": [
+     "C160CPT1"
+    ]
+   }
+  },
+  {
+   "source": "T1-12",
+   "chapter": "Ch17",
+   "keyword": {
+    "zh": "奇数链脂肪酸：丙酰辅酶 A → 琥珀酰辅酶 A（B₁₂）；不饱和脂肪酸未画",
+    "en": "Odd-chain fatty acids: propionyl-CoA → succinyl-CoA (B₁₂); unsaturated fatty acids not drawn"
+   },
+   "needs": {
+    "reactions": [
+     "PPCOACm",
+     "MMEm",
+     "MMMm"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-13",
+   "chapter": "Ch17",
+   "keyword": {
+    "zh": "酮体的生成与利用",
+    "en": "Formation and use of ketone bodies"
+   },
+   "needs": {
+    "reactions": [
+     "HMGCOASim",
+     "HMGLm",
+     "BDHm",
+     "OCOAT1m"
+    ],
+    "metabolites": [
+     "acac",
+     "bhb"
+    ],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-14",
+   "chapter": "Ch18",
+   "keyword": {
+    "zh": "转氨与 PLP、氨基酸碳骨架的去路",
+    "en": "Transamination and PLP; where amino-acid carbon skeletons go"
+   },
+   "needs": {
+    "reactions": [
+     "ALATA_L",
+     "ASPTAm",
+     "TYRTA"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-15",
+   "chapter": "Ch18",
+   "keyword": {
+    "zh": "氨的运输：谷氨酰胺、丙氨酸（葡萄糖-丙氨酸循环）",
+    "en": "Ammonia transport: glutamine and alanine (glucose–alanine cycle)"
+   },
+   "needs": {
+    "reactions": [
+     "GLNS",
+     "GLUNm",
+     "ALATA_L"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-16",
+   "chapter": "Ch18",
+   "keyword": {
+    "zh": "尿素循环 5 步与调控",
+    "en": "Urea cycle: five steps and regulation"
+   },
+   "needs": {
+    "reactions": [
+     "CBPSam",
+     "OCBTm",
+     "ARGSS",
+     "ARGSL",
+     "ARGN"
+    ],
+    "metabolites": [],
+    "regulated": [
+     "CBPSam"
+    ]
+   }
+  },
+  {
+   "source": "T1-17",
+   "chapter": "Ch19-I",
+   "keyword": {
+    "zh": "呼吸链复合体 I–IV、化学渗透、ATP 合酶",
+    "en": "Respiratory complexes I–IV, chemiosmosis, ATP synthase"
+   },
+   "needs": {
+    "reactions": [
+     "NADH2_u10m",
+     "SUCDQm",
+     "CYOR_u10m",
+     "CYOOm",
+     "ATPS3m"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-18",
+   "chapter": "Ch19-I",
+   "keyword": {
+    "zh": "苹果酸-天冬氨酸穿梭与甘油-3-磷酸穿梭",
+    "en": "Malate–aspartate and glycerol 3-phosphate shuttles"
+   },
+   "needs": {
+    "reactions": [
+     "MDH",
+     "AKGMALtm",
+     "MDHm",
+     "ASPTAm",
+     "ASPGLUm",
+     "ASPTA",
+     "G3PD1",
+     "G3PQm"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-19",
+   "chapter": "Ch19-I",
+   "keyword": {
+    "zh": "细菌呼吸链；棕色脂肪的产热蛋白",
+    "en": "Bacterial respiratory chains; thermogenin in brown fat"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  },
+  {
+   "source": "T1-20",
+   "chapter": "Ch19-II",
+   "keyword": {
+    "zh": "光磷酸化：PSII、PSI、Z 图式、循环电子流",
+    "en": "Photophosphorylation: PSII, PSI, the Z scheme, cyclic electron flow"
+   },
+   "needs": {
+    "reactions": [
+     "PSIIred",
+     "CBFC",
+     "PSIred",
+     "FNORh",
+     "ATPSh"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-21",
+   "chapter": "Ch19-II",
+   "keyword": {
+    "zh": "细菌光合（紫细菌、绿硫细菌）",
+    "en": "Bacterial photosynthesis (purple and green sulfur bacteria)"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  },
+  {
+   "source": "T1-22",
+   "chapter": "Ch20",
+   "keyword": {
+    "zh": "糖异生：4 个绕行步骤、能量与调控",
+    "en": "Gluconeogenesis: four bypasses, energy cost and regulation"
+   },
+   "needs": {
+    "reactions": [
+     "PCm",
+     "PEPCK",
+     "FBP",
+     "G6PPer"
+    ],
+    "metabolites": [],
+    "regulated": [
+     "FBP"
+    ]
+   }
+  },
+  {
+   "source": "T1-23",
+   "chapter": "Ch20",
+   "keyword": {
+    "zh": "糖原合成（UDP-葡萄糖、糖原合酶）",
+    "en": "Glycogen synthesis (UDP-glucose, glycogen synthase)"
+   },
+   "needs": {
+    "reactions": [
+     "GALUi",
+     "GLYS"
+    ],
+    "metabolites": [],
+    "regulated": [
+     "GLYS"
+    ]
+   }
+  },
+  {
+   "source": "T1-24",
+   "chapter": "Ch20",
+   "keyword": {
+    "zh": "淀粉与蔗糖合成",
+    "en": "Starch and sucrose synthesis"
+   },
+   "needs": {
+    "reactions": [
+     "STARCH300S",
+     "SPP"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-25",
+   "chapter": "Ch20",
+   "keyword": {
+    "zh": "Calvin 循环（3 个阶段、rubisco、光调控）",
+    "en": "Calvin cycle (three stages, rubisco, light regulation)"
+   },
+   "needs": {
+    "reactions": [
+     "RBPCh",
+     "PGKh",
+     "GAPDH_nadp_hi",
+     "SBP_1",
+     "PRUK_1"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-26",
+   "chapter": "Ch20",
+   "keyword": {
+    "zh": "光呼吸与 C4 途径",
+    "en": "Photorespiration and the C4 pathway"
+   },
+   "needs": {
+    "reactions": [
+     "RBCh_1",
+     "PGLYCPh"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-27",
+   "chapter": "Ch21",
+   "keyword": {
+    "zh": "脂肪酸合成（ACC、FAS、NADPH 来源）",
+    "en": "Fatty acid synthesis (ACC, FAS, sources of NADPH)"
+   },
+   "needs": {
+    "reactions": [
+     "CITtam",
+     "ACITL",
+     "ACCOAC",
+     "KAS8",
+     "ME2"
+    ],
+    "metabolites": [],
+    "regulated": [
+     "ACCOAC"
+    ]
+   }
+  },
+  {
+   "source": "T1-28",
+   "chapter": "Ch21",
+   "keyword": {
+    "zh": "脂肪酸延伸与去饱和；三酰甘油与磷脂合成",
+    "en": "Fatty acid elongation and desaturation; triacylglycerol and phospholipid synthesis"
+   },
+   "needs": {
+    "reactions": [
+     "AGPAT1",
+     "DGAT"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-29",
+   "chapter": "Ch21",
+   "keyword": {
+    "zh": "胆固醇合成到甲羟戊酸（HMG-CoA 还原酶）",
+    "en": "Cholesterol synthesis up to mevalonate (HMG-CoA reductase)"
+   },
+   "needs": {
+    "reactions": [
+     "ACACT1r_copy1",
+     "HMGCOASi",
+     "HMGCOAR"
+    ],
+    "metabolites": [],
+    "regulated": [
+     "HMGCOAR"
+    ]
+   }
+  },
+  {
+   "source": "T1-30",
+   "chapter": "Ch21",
+   "keyword": {
+    "zh": "脂蛋白、类固醇激素、异戊二烯",
+    "en": "Lipoproteins, steroid hormones, isoprenoids"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  },
+  {
+   "source": "T1-31",
+   "chapter": "Ch22",
+   "keyword": {
+    "zh": "生物固氮（固氮酶）",
+    "en": "Nitrogen fixation (nitrogenase)"
+   },
+   "needs": {
+    "reactions": [
+     "NIT"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-32",
+   "chapter": "Ch22",
+   "keyword": {
+    "zh": "氨同化：谷氨酰胺合成酶—谷氨酸合酶",
+    "en": "Ammonia assimilation: glutamine synthetase–glutamate synthase"
+   },
+   "needs": {
+    "reactions": [
+     "GLNS",
+     "GLUSy"
+    ],
+    "metabolites": [],
+    "regulated": [
+     "GLNS"
+    ]
+   }
+  },
+  {
+   "source": "T1-33",
+   "chapter": "Ch22",
+   "keyword": {
+    "zh": "氨基酸合成（画了丝氨酸、甘氨酸、半胱氨酸、天冬酰胺、脯氨酸）",
+    "en": "Amino acid synthesis (serine, glycine, cysteine, asparagine and proline are drawn)"
+   },
+   "needs": {
+    "reactions": [
+     "PGCD",
+     "PSERT",
+     "PSP_L",
+     "GHMT2r",
+     "CYSTS",
+     "CYSTGL",
+     "ASNS1",
+     "GLU5Km",
+     "G5SDym",
+     "P5CRm"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-34",
+   "chapter": "Ch22",
+   "keyword": {
+    "zh": "嘌呤、嘧啶从头合成，核糖核苷酸还原酶，dTMP（补救途径未画）",
+    "en": "De novo purine and pyrimidine synthesis, ribonucleotide reductase, dTMP (salvage not drawn)"
+   },
+   "needs": {
+    "reactions": [
+     "GLUPRT",
+     "PURSYN",
+     "ADSS",
+     "IMPD",
+     "CBPS",
+     "ASPCT",
+     "OMPDC",
+     "RNDR1",
+     "TMDS"
+    ],
+    "metabolites": [],
+    "regulated": [
+     "GLUPRT",
+     "ASPCT",
+     "RNDR1"
+    ]
+   }
+  },
+  {
+   "source": "T1-35",
+   "chapter": "Ch22",
+   "keyword": {
+    "zh": "尿酸生成与抗代谢药物",
+    "en": "Uric acid formation and antimetabolite drugs"
+   },
+   "needs": {
+    "reactions": [
+     "XAOx",
+     "TMDS",
+     "DHFR"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T1-36",
+   "chapter": "Ch23",
+   "keyword": {
+    "zh": "组织分工、激素、饱食/空腹/糖尿病、棕色脂肪",
+    "en": "Division of labor among tissues, hormones, fed/fasting/diabetes, brown fat"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-1",
+   "chapter": "Ch13",
+   "keyword": {
+    "zh": "磷酸肌酸储存能量（肌酸激酶）",
+    "en": "Phosphocreatine as an energy store (creatine kinase)"
+   },
+   "needs": {
+    "reactions": [
+     "CK"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-2",
+   "chapter": "Ch13",
+   "keyword": {
+    "zh": "用荧光素酶测定 ATP",
+    "en": "Measuring ATP with luciferase"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  },
+  {
+   "source": "T2-3",
+   "chapter": "Ch13",
+   "keyword": {
+    "zh": "烟酸 → NAD/NADP",
+    "en": "Niacin → NAD/NADP"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  },
+  {
+   "source": "T2-4",
+   "chapter": "Ch13",
+   "keyword": {
+    "zh": "核黄素 → FMN → FAD",
+    "en": "Riboflavin → FMN → FAD"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  },
+  {
+   "source": "T2-5",
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "果糖进入糖酵解",
+    "en": "Fructose entering glycolysis"
+   },
+   "needs": {
+    "reactions": [
+     "KHK",
+     "FBA2",
+     "TRIOK"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-6",
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "半乳糖进入糖酵解",
+    "en": "Galactose entering glycolysis"
+   },
+   "needs": {
+    "reactions": [
+     "GALKr",
+     "UGLT",
+     "UDPG4E"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-7",
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "淀粉与糖原的消化",
+    "en": "Digestion of starch and glycogen"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  },
+  {
+   "source": "T2-8",
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "二糖消化（蔗糖酶、乳糖酶）",
+    "en": "Digestion of disaccharides (sucrase, lactase)"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  },
+  {
+   "source": "T2-9",
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "糖原脱支",
+    "en": "Glycogen debranching"
+   },
+   "needs": {
+    "reactions": [
+     "GLYDB"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-10",
+   "chapter": "Ch14",
+   "keyword": {
+    "zh": "红细胞的 2,3-二磷酸甘油酸支路",
+    "en": "The 2,3-bisphosphoglycerate shunt in erythrocytes"
+   },
+   "needs": {
+    "reactions": [
+     "DPGM",
+     "DPGase"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-11",
+   "chapter": "Ch14/Ch23",
+   "keyword": {
+    "zh": "Cori 循环",
+    "en": "The Cori cycle"
+   },
+   "needs": {
+    "reactions": [
+     "LDH_L",
+     "L_LACt2r",
+     "PCm",
+     "PEPCK"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-12",
+   "chapter": "Ch17",
+   "keyword": {
+    "zh": "脂解：动员三酰甘油（ATGL、HSL、MGL）",
+    "en": "Lipolysis: mobilizing triacylglycerols (ATGL, HSL, MGL)"
+   },
+   "needs": {
+    "reactions": [
+     "HSL"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-13",
+   "chapter": "Ch17",
+   "keyword": {
+    "zh": "甘油进入糖酵解",
+    "en": "Glycerol entering glycolysis"
+   },
+   "needs": {
+    "reactions": [
+     "GLYK",
+     "G3PD1"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-14",
+   "chapter": "Ch17/Ch21",
+   "keyword": {
+    "zh": "脂蛋白脂肪酶",
+    "en": "Lipoprotein lipase"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  },
+  {
+   "source": "T2-15",
+   "chapter": "Ch17",
+   "keyword": {
+    "zh": "肠道脂肪酶与三酰甘油吸收",
+    "en": "Intestinal lipases and absorption of triacylglycerols"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  },
+  {
+   "source": "T2-16",
+   "chapter": "Ch17",
+   "keyword": {
+    "zh": "过氧化物酶体中过氧化氢酶分解 H₂O₂",
+    "en": "Catalase removes H₂O₂ in peroxisomes"
+   },
+   "needs": {
+    "reactions": [
+     "CATp"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-17",
+   "chapter": "Ch18",
+   "keyword": {
+    "zh": "苯丙氨酸羟化与苯丙酮尿症",
+    "en": "Phenylalanine hydroxylation and phenylketonuria"
+   },
+   "needs": {
+    "reactions": [
+     "PAH"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-18",
+   "chapter": "Ch18",
+   "keyword": {
+    "zh": "酪氨酸分解与尿黑酸尿症",
+    "en": "Tyrosine degradation and alkaptonuria"
+   },
+   "needs": {
+    "reactions": [
+     "TYRTA",
+     "34HPPOR",
+     "HGNTOR",
+     "MACACI",
+     "FUMAC"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-19",
+   "chapter": "Ch19-I",
+   "keyword": {
+    "zh": "线粒体 ATP/ADP 转位酶与磷酸转运",
+    "en": "Mitochondrial ATP/ADP translocase and phosphate transport"
+   },
+   "needs": {
+    "reactions": [
+     "ATPtm",
+     "PIt2m"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-20",
+   "chapter": "Ch20",
+   "keyword": {
+    "zh": "叶绿体的丙糖磷酸/Pi 转运体",
+    "en": "The chloroplast triose phosphate/Pi translocator"
+   },
+   "needs": {
+    "reactions": [
+     "3PG_pi_thr"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-21",
+   "chapter": "Ch21",
+   "keyword": {
+    "zh": "类花生酸（环加氧酶、脂加氧酶）",
+    "en": "Eicosanoids (cyclooxygenase, lipoxygenase)"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  },
+  {
+   "source": "T2-22",
+   "chapter": "Ch21",
+   "keyword": {
+    "zh": "胆汁酸合成",
+    "en": "Bile acid synthesis"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  },
+  {
+   "source": "T2-23",
+   "chapter": "Ch21",
+   "keyword": {
+    "zh": "胆固醇酯化（ACAT）",
+    "en": "Cholesterol esterification (ACAT)"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  },
+  {
+   "source": "T2-24",
+   "chapter": "Ch21",
+   "keyword": {
+    "zh": "苹果酸酶提供 NADPH",
+    "en": "Malic enzyme supplies NADPH"
+   },
+   "needs": {
+    "reactions": [
+     "ME2"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-25",
+   "chapter": "Ch21",
+   "keyword": {
+    "zh": "ATP-柠檬酸裂解酶",
+    "en": "ATP-citrate lyase"
+   },
+   "needs": {
+    "reactions": [
+     "ACITL"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-26",
+   "chapter": "Ch22",
+   "keyword": {
+    "zh": "一碳单位进入嘌呤环的 C2、C8",
+    "en": "One-carbon units entering purine C2 and C8"
+   },
+   "needs": {
+    "reactions": [
+     "PURSYN",
+     "GHMT2r"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-27",
+   "chapter": "Ch22",
+   "keyword": {
+    "zh": "dTMP 合成与叶酸循环",
+    "en": "dTMP synthesis and the folate cycle"
+   },
+   "needs": {
+    "reactions": [
+     "TMDS",
+     "DHFR",
+     "GHMT2r"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-28",
+   "chapter": "Ch20",
+   "keyword": {
+    "zh": "糖原分支酶",
+    "en": "Glycogen branching enzyme"
+   },
+   "needs": {
+    "reactions": [
+     "GLBRAN"
+    ],
+    "metabolites": [],
+    "regulated": []
+   }
+  },
+  {
+   "source": "T2-29",
+   "chapter": "Ch20",
+   "keyword": {
+    "zh": "淀粉分支酶",
+    "en": "Starch branching enzyme"
+   },
+   "needs": {
+    "reactions": [],
+    "metabolites": [],
+    "regulated": []
+   },
+   "draw": false
+  }
  ]
 }

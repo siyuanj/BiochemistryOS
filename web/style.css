@@ -246,7 +246,7 @@ main { flex: 1 1 auto; display: flex; min-height: 0; }
 #panel .cov li { display: flex; gap: 8px; align-items: baseline; font-size: 13px; }
 #panel .cov .mark { flex: 0 0 16px; text-align: center; font-weight: 700; }
 #panel .cov .covered .mark { color: var(--good); }
-#panel .cov .pending { color: var(--ink-soft); }
+#panel .cov .pending, #panel .cov .text { color: var(--ink-soft); }
 #panel .cov .ch { flex: 0 0 38px; font-size: 11px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 #panel .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 4px; }
 #panel .stats div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }

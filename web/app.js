@@ -70,6 +70,8 @@
       appearsIn: '所在通路', hub: '枢纽代谢物：连接 {n} 条通路', compartments: '区室',
       overview: '全图概览', reactions: '反应', metabolites: '代谢物', annotated: '注释完成',
       coverage: '课件关键词覆盖', covered: '已覆盖', pending: '待补充', manual: '需人工确认',
+      pathwaysH: '课件通路清单（组员整理）', textOnly: '课件只提到，图上不画',
+      pathwaysHint: '组员按课件整理的 36 条通路和 29 条补充反应。✓ 已在图上 {c} 项，○ 待画 {p} 项，– 课件只提到、不画 {x} 项，· 需人工确认。悬停看缺哪些反应。',
       cases: '检验案例', caseHint: '选一个案例，看网络怎样解释它。', todo: '待补充',
       up: '加快 / 增多', down: '减慢 / 减少', block: '受阻', steps: '一步步看', casesWith: '相关案例',
       primary: '主要代谢物', secondary: '辅因子', key: '★ 关键酶', activates: '激活', inhibits: '抑制',
@@ -113,6 +115,8 @@
       appearsIn: 'Pathways', hub: 'Hub metabolite: links {n} pathways', compartments: 'Compartments',
       overview: 'Overview', reactions: 'reactions', metabolites: 'metabolites', annotated: 'annotated',
       coverage: 'Coverage of lecture keywords', covered: 'covered', pending: 'pending', manual: 'check by hand',
+      pathwaysH: 'Lecture pathway checklist (compiled by a group member)', textOnly: 'Only mentioned in the slides; not drawn',
+      pathwaysHint: '36 pathways and 29 further reactions from the slides, listed by a group member. ✓ on the map: {c}; ○ still to draw: {p}; – mentioned only, not drawn: {x}; · check by hand. Hover to see what is missing.',
       cases: 'Cases', caseHint: 'Pick a case and see how the network explains it.', todo: 'to do',
       up: 'faster / more', down: 'slower / less', block: 'blocked', steps: 'Step by step', casesWith: 'Related cases',
       primary: 'main metabolite', secondary: 'cofactor', key: '★ key enzyme', activates: 'activates', inhibits: 'inhibits',
@@ -1891,14 +1895,20 @@
       }
     }
     html += rootsGlossary();
+    const covList = (items) => '<ul class="plain cov">' + items.map((c) => {
+      const mark = { covered: '✓', manual: '·', text: '–' }[c.status] || '○';
+      const tip = c.status === 'text' ? t('textOnly') : (c.missing || []).join('; ');
+      return `<li class="${esc(c.status)}" title="${esc(tip)}"><span class="mark">${mark}</span><span class="ch">${esc(c.chapter)}</span><span>${esc(T(c.keyword))}</span></li>`;
+    }).join('') + '</ul>';
     const cov = D.coverage;
     const done = cov.filter((c) => c.status === 'covered').length;
-    html += `<h3>${esc(t('coverage'))} · ${done}/${cov.length}</h3><ul class="plain cov">`;
-    cov.forEach((c) => {
-      const mark = c.status === 'covered' ? '✓' : (c.status === 'manual' ? '·' : '○');
-      html += `<li class="${esc(c.status)}" title="${esc((c.missing || []).join('; '))}"><span class="mark">${mark}</span><span class="ch">${esc(c.chapter)}</span><span>${esc(T(c.keyword))}</span></li>`;
-    });
-    html += '</ul>';
+    html += `<h3>${esc(t('coverage'))} · ${done}/${cov.length}</h3>` + covList(cov);
+    const paths = D.pathways || [];
+    if (paths.length) {
+      const count = (s) => paths.filter((c) => c.status === s).length;
+      html += `<details class="glossary"><summary>${esc(t('pathwaysH'))} · ${count('covered')}/${paths.length}</summary>`
+        + `<p class="sub">${esc(t('pathwaysHint', { c: count('covered'), p: count('pending'), x: count('text') }))}</p>` + covList(paths) + '</details>';
+    }
     const sources = D.modules.map((m) => m.source).filter(Boolean);
     html += `<footer>${esc(t('source'))}: ${esc(sources.join('; '))}<br>${esc(t('generated'))} ${esc(D.build.generated)}</footer>`;
     return html;
