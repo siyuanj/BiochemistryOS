@@ -122,7 +122,7 @@
       tissuesH: '组织切换', tissue: '组织', wholeBody: '不分组织', tissueOn: '主要工作', tissueOff: '缺少或很少',
       inTissues: '在各组织', tissueClear: '回到不分组织', more: '另 {n} 个',
       extrasH: '独立页面（组员作品）', extrasHint: '每个页面由组员独立完成，在新标签页打开。', by: '作者',
-      osName: '生化 OS', menuView: '显示', searchShort: '搜索',
+      osName: '生化 OS', menuView: '显示', menuGo: '前往', menuWindow: '窗口', searchShort: '搜索', zoomIn: '放大', zoomOut: '缩小',
       spotHint: '搜索代谢物、酶、案例、示踪实验、能量账，或打开应用…', spotFoot: '↑ ↓ 选择 · 回车打开 · Esc 关闭', spotNone: '没有匹配项。',
       kind_app: '应用', kind_met: '代谢物', kind_rxn: '酶 / 反应', kind_case: '案例', kind_preset: '示踪实验',
       kind_ledger: '能量账', kind_tissue: '组织', kind_setting: '设置',
@@ -133,7 +133,7 @@
       lensH: '换个角度看全图', lens_ledgers: '每条路线的总反应式和 ATP 账，由网络算出', lens_tissues: '肝、肌肉、脑等组织各自开着哪些通路',
       lens_roots: '按词根词缀找出名字里含它的酶和代谢物',
       win_min: '最小化', win_max: '最大化 / 还原', win_close: '关闭',
-      startMenu: '开始', sm_apps: '应用', sm_system: '系统', tidy: '重排窗口', reboot: '重新开机', zoomTitle: '缩放 {n}%，点击适应窗口',
+      tidy: '重排窗口', reboot: '重新开机', zoomTitle: '缩放 {n}%，点击适应窗口',
       st_modules: '{n} 个模块运行中', st_rx: '{n} 个反应', st_met: '{n} 个代谢物',
       set_lang: '切换到 English', set_cof: '显示 / 隐藏辅因子', set_reg: '显示 / 隐藏调控', set_fml: '显示 / 隐藏分子式',
       set_fit: '适应窗口', set_tidy: '重排窗口',
@@ -204,7 +204,7 @@
       tissuesH: 'Tissue switch', tissue: 'Tissue', wholeBody: 'Any tissue', tissueOn: 'Main jobs', tissueOff: 'Lacks or has little',
       inTissues: 'In tissues', tissueClear: 'Back to any tissue', more: '{n} more',
       extrasH: 'Standalone pages (by group members)', extrasHint: 'Each page was made on its own by a group member; it opens in a new tab.', by: 'by',
-      osName: 'BioChem OS', menuView: 'Display', searchShort: 'Search',
+      osName: 'BioChem OS', menuView: 'Display', menuGo: 'Go', menuWindow: 'Window', searchShort: 'Search', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
       spotHint: 'Search metabolites, enzymes, cases, tracer experiments, ledgers, or open an app…', spotFoot: '↑ ↓ to choose · Enter to open · Esc to close', spotNone: 'No match.',
       kind_app: 'App', kind_met: 'Metabolite', kind_rxn: 'Enzyme', kind_case: 'Case', kind_preset: 'Tracer',
       kind_ledger: 'Ledger', kind_tissue: 'Tissue', kind_setting: 'Setting',
@@ -215,7 +215,7 @@
       lensH: 'Other ways to look at the map', lens_ledgers: 'Net equation and ATP account of each route, summed from the network', lens_tissues: 'Which pathways liver, muscle, brain and other tissues run',
       lens_roots: 'Find the enzymes and metabolites whose names share a root or affix',
       win_min: 'Minimize', win_max: 'Maximize / restore', win_close: 'Close',
-      startMenu: 'Start', sm_apps: 'Apps', sm_system: 'System', tidy: 'Tidy windows', reboot: 'Restart', zoomTitle: 'Zoom {n}%; click to fit',
+      tidy: 'Tidy windows', reboot: 'Restart', zoomTitle: 'Zoom {n}%; click to fit',
       st_modules: '{n} modules running', st_rx: '{n} reactions', st_met: '{n} metabolites',
       set_lang: '切换到中文', set_cof: 'Show / hide cofactors', set_reg: 'Show / hide regulation', set_fml: 'Show / hide formulas',
       set_fit: 'Fit to window', set_tidy: 'Tidy windows',
@@ -241,7 +241,7 @@
   const APPS = SCENES.concat(['library', 'inspect']);
   const ATLAS_TABS = ['overview', 'ledgers', 'tissues', 'roots'];
   const LIB_TABS = ['coverage', 'extras', 'about'];
-  // One record per window: open (the app is running), min (kept in the taskbar only), max, z (stacking
+  // One record per window: open (the app is running), min (kept in the Dock only), max, z (stacking
   // order), g (where it is drawn now) and x, y, w, h (the place the user gave it; null = the default
   // place for this screen). User-given places are remembered per browser.
   const wins = {};
@@ -1123,10 +1123,11 @@
     if (!box) return;
     const rect = svg.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
-    // Insets are in screen pixels: the windows at the sides, room for labels, the stepper (top) and the legend (bottom).
+    // Insets are in screen pixels: the windows at the sides, room for labels, the stepper (top), and the
+    // legend and the Dock (bottom).
     const free = freeArea();
     const tight = free.right - free.left < 560;
-    const inset = { left: free.left + (tight ? 40 : 70), right: rect.width - free.right + (tight ? 90 : 140), top: 96, bottom: 96 };
+    const inset = { left: free.left + (tight ? 40 : 70), right: rect.width - free.right + (tight ? 90 : 140), top: 96, bottom: 96 + dockReserve() };
     const bw = Math.max(box.x2 - box.x1, 200);
     const bh = Math.max(box.y2 - box.y1, 200);
     const availW = Math.max(rect.width - inset.left - inset.right, 80);
@@ -1169,12 +1170,12 @@
     const onScreen = (pt) => {
       const sx = pt.x * view.k + view.x;
       const sy = pt.y * view.k + view.y;
-      return sx > free.left + margin && sx < free.right - margin && sy > margin && sy < rect.height - margin;
+      return sx > free.left + margin && sx < free.right - margin && sy > margin && sy < rect.height - dockReserve() - margin;
     };
     const k = Math.max(view.k, READ_ZOOM);
     if (k === view.k && points.some(onScreen)) return;
     const pt = points.find(onScreen) || points[0];
-    moveView({ k, x: (free.left + free.right) / 2 - pt.x * k, y: rect.height / 2 - pt.y * k }, true);
+    moveView({ k, x: (free.left + free.right) / 2 - pt.x * k, y: (rect.height - dockReserve()) / 2 - pt.y * k }, true);
   }
 
   // Zoom around a screen point (defaults to the middle of the map).
@@ -1182,7 +1183,7 @@
     const rect = svg.getBoundingClientRect();
     const free = freeArea();
     const cx = mx == null ? (free.left + free.right) / 2 : mx;
-    const cy = my == null ? rect.height / 2 : my;
+    const cy = my == null ? (rect.height - dockReserve()) / 2 : my;
     const k = Math.min(4, Math.max(0.04, view.k * factor));
     moveView({ k, x: cx - (cx - view.x) * (k / view.k), y: cy - (cy - view.y) * (k / view.k) }, true);
   }
@@ -1567,18 +1568,19 @@
   // Number keys that bring an app to the front.
   const appKey = (id) => (SCENES.includes(id) ? SCENES.indexOf(id) + 1 : id === 'library' ? 5 : 0);
 
-  // The taskbar: one button per app, rebuilt only when the language changes. "run" marks a running app,
-  // "cur" the scene app the map is showing, "on" the window in front.
+  // The Dock: one icon per app, rebuilt only when the language changes. "run" marks a running app
+  // (the dot under the icon), "cur" the scene app the map is showing, "on" the window in front.
+  // The menu bar names the app in front, like the bold app name on a Mac.
   let chromeLang = null;
-  function renderTaskbar() {
+  function renderDock() {
     const bar = $('#apps');
     if (chromeLang !== state.lang) {
       chromeLang = state.lang;
       bar.innerHTML = APPS.map((id) => {
         const key = appKey(id);
-        return (id === 'library' || id === 'inspect' ? `<span class="tb-sep" data-sep="${id}" aria-hidden="true"></span>` : '')
-          + `<button type="button" class="tb-app" data-task="${id}" title="${esc(appName(id))}${key ? ` (${key})` : ''}">`
-          + `${icon(id)}<span>${esc(appName(id))}</span></button>`;
+        return (id === 'library' || id === 'inspect' ? `<span class="dock-sep" data-sep="${id}" aria-hidden="true"></span>` : '')
+          + `<button type="button" class="dock-app" data-task="${id}" aria-label="${esc(appName(id))}">`
+          + `<span class="tip" aria-hidden="true">${esc(appName(id))}${key ? `<kbd>${key}</kbd>` : ''}</span>${icon(id)}</button>`;
       }).join('');
       renderChromeTexts();
     }
@@ -1591,16 +1593,19 @@
       btn.classList.toggle('on', id === front);
       btn.setAttribute('aria-pressed', String(id === front));
     });
-    // The inspector is in the taskbar only while something is selected.
+    // The inspector is in the Dock only while something is selected.
     $('[data-task="inspect"]', bar).hidden = !state.sel;
     $('[data-sep="inspect"]', bar).hidden = !state.sel;
+    $('#mb-app').textContent = front ? appName(front) : t('osName');
   }
   // Fixed labels of the shell, in the current language.
   function renderChromeTexts() {
     document.title = T(D.meta.title);
     document.documentElement.lang = state.lang;
-    $('#os-name').textContent = t('osName');
-    $('#start-btn').title = t('startMenu');
+    $('#start-btn').title = t('osName');
+    $('#start-btn').setAttribute('aria-label', t('osName'));
+    $('#spot-open').title = t('searchShort') + ' (⌘K)';
+    $('#spot-open').setAttribute('aria-label', t('searchShort'));
     $('#lang').textContent = state.lang === 'zh' ? 'EN' : '中文';
     $('#search').placeholder = t('spotHint');
     $('#spot-foot').textContent = t('spotFoot');
@@ -1616,8 +1621,9 @@
   function renderClock() {
     const now = new Date();
     const loc = state.lang === 'zh' ? 'zh-CN' : 'en-US';
-    $('#clock').innerHTML = esc(now.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }))
-      + `<small>${esc(now.toLocaleDateString(loc, { month: 'short', day: 'numeric' }))}</small>`;
+    // One line, as in a Mac menu bar: "12月7日周一 17:51" / "Mon, Dec 7 5:51 PM".
+    $('#clock').textContent = now.toLocaleDateString(loc, { weekday: 'short', month: 'short', day: 'numeric' })
+      + ' ' + now.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
   }
   // Zoom in the tray is relative to the whole network fitting the map (= 100%).
   let fullBox = null;
@@ -1633,26 +1639,49 @@
     }
     const rect = svg.getBoundingClientRect();
     const k0 = Math.min(Math.max(rect.width - 210, 80) / Math.max(fullBox.x2 - fullBox.x1, 200),
-      Math.max(rect.height - 192, 80) / Math.max(fullBox.y2 - fullBox.y1, 200));
+      Math.max(rect.height - 192 - dockReserve(), 80) / Math.max(fullBox.y2 - fullBox.y1, 200));
     const n = Math.max(1, Math.round((view.k / k0) * 100));
     z.textContent = n + '%';
     z.parentNode.title = t('zoomTitle', { n });
   }
-  // The start menu: every app with one line on what it is for, system actions, and what is loaded.
+  // Menus of the menu bar. The logo menu: what this system is, what is loaded, and system actions.
+  const menuItem = (attrs, label, extra) => `<button type="button" class="mi" role="menuitem" ${attrs}><span>${esc(label)}</span>${extra || ''}</button>`;
   function renderStart() {
     const st = D.build.stats;
-    $('#start-menu').innerHTML = '<div class="sm-head"><span class="logo-mark" aria-hidden="true"></span>'
+    $('#start-menu').innerHTML = '<div class="lm-head"><span class="logo-mark" aria-hidden="true"></span>'
       + `<div><b>${esc(t('osName'))}</b><small>${esc(T(D.meta.title))}</small></div></div>`
-      + `<div class="sm-label">${esc(t('sm_apps'))}</div><div class="sm-apps">`
-      + APPS.filter((id) => id !== 'inspect').map((id) => `<button type="button" data-open="${id}">${icon(id)}`
-        + `<span><b>${esc(appName(id))}</b><small>${esc(t('desc_' + id, { n: D.stages.length - 1 }))}</small></span></button>`).join('')
-      + `</div><div class="sm-label">${esc(t('sm_system'))}</div><div class="sm-sys">`
-      + `<button type="button" data-sys="about">${esc(t('app_about'))}</button>`
-      + `<button type="button" data-sys="tidy">${esc(t('tidy'))}</button>`
-      + `<button type="button" data-sys="lang">${state.lang === 'zh' ? 'English' : '中文'}</button>`
-      + `<button type="button" data-sys="reboot">${esc(t('reboot'))}</button></div>`
-      + `<div class="sm-foot"><span class="led"></span><span>${esc(t('st_modules', { n: st.modules }))} · ${esc(t('st_rx', { n: st.reactions }))}`
-      + ` · ${esc(t('st_met', { n: st.metabolites }))}</span></div>`;
+      + `<div class="lm-stat"><span class="led"></span><span>${esc(t('st_modules', { n: st.modules }))} · ${esc(t('st_rx', { n: st.reactions }))}`
+      + ` · ${esc(t('st_met', { n: st.metabolites }))}</span></div><hr>`
+      + menuItem('data-sys="about"', t('app_about') + '…')
+      + menuItem('data-sys="lang"', t('set_lang')) + '<hr>'
+      + menuItem('data-sys="tidy"', t('tidy'))
+      + menuItem('data-sys="reboot"', t('reboot') + '…');
+  }
+  // Go: every app with one line on what it is for, then the tabs of the atlas and of the library.
+  function renderGoMenu() {
+    const apps = APPS.filter((id) => id !== 'inspect').map((id) => {
+      const key = appKey(id);
+      return `<button type="button" class="mi app" role="menuitem" data-open="${id}">${icon(id)}`
+        + `<span><b>${esc(appName(id))}</b><small>${esc(t('desc_' + id, { n: D.stages.length - 1 }))}</small></span>${key ? `<kbd>${key}</kbd>` : ''}</button>`;
+    }).join('');
+    const tabs = (app, keys) => keys.filter((key) => key !== 'overview' && tabOk(key))
+      .map((key) => menuItem(`data-tab="${app}:${key}"`, `${appName(app)} · ${t('app_' + key)}`)).join('');
+    $('#go-menu').innerHTML = apps + '<hr>' + tabs('atlas', ATLAS_TABS) + '<hr>' + tabs('library', LIB_TABS);
+  }
+  // Window: act on the window in front, tidy up, and every open window (✓ in front, ◆ minimised).
+  function renderWinMenu() {
+    const front = topWin();
+    const off = front ? '' : 'disabled';
+    const list = APPS.filter((id) => (id === 'inspect' ? !!state.sel : wins[id].open)).map((id) => {
+      const mark = id === front ? '✓' : wins[id].min ? '◆' : '';
+      return `<button type="button" class="mi" role="menuitemradio" aria-checked="${id === front}" data-open="${id}">`
+        + `<span class="chk" aria-hidden="true">${mark}</span><span>${esc(winTitle(id))}</span></button>`;
+    }).join('');
+    $('#win-menu').innerHTML = menuItem(`data-sys="win-min" ${off}`, t('win_min'))
+      + menuItem(`data-sys="win-max" ${off}`, t('win_max'))
+      + menuItem(`data-sys="win-close" ${off}`, t('win_close')) + '<hr>'
+      + menuItem('data-sys="tidy"', t('tidy'))
+      + (list ? '<hr>' + list : '');
   }
 
   function renderStepper() {
@@ -2776,10 +2805,15 @@
 
   // ------------------------------------------------------------------ window manager
   // Every app is one window over the map. Only the scene app in front (= state.mode) shows its
-  // window; the others keep running in the taskbar. The library and the inspector float beside it.
+  // window; the others keep running in the Dock. The library and the inspector float beside it.
   const narrow = () => window.matchMedia('(max-width: 900px)').matches;
+  const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Height at the bottom of the desktop kept free for the floating Dock (0 on a phone, where the Dock
+  // is a bar of its own under the desktop). Set in style.css as --dock-res.
+  const dockReserve = () => (narrow() ? 0 : parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dock-res')) || 0);
+  // The three buttons on the left of a title bar, close / minimise / zoom, with their glyphs drawn on hover.
   const WC_ICONS = {
-    min: '<path d="M1.5 5.5h8"/>', max: '<rect x="1.5" y="1.5" width="8" height="8" rx="1.2"/>', close: '<path d="M1.5 1.5l8 8M9.5 1.5l-8 8"/>',
+    close: '<path d="M3 3l6 6M9 3l-6 6"/>', min: '<path d="M2.5 6h7"/>', max: '<path d="M6 2.5v7M2.5 6h7"/>',
   };
   function buildWindows() {
     const host = $('#windows');
@@ -2789,9 +2823,10 @@
       el.id = 'win-' + id;
       el.dataset.app = id;
       el.hidden = true;
-      el.innerHTML = `<header class="win-bar">${icon(id)}<span class="win-title"></span><span class="win-ctl">`
-        + ['min', 'max', 'close'].map((act) => `<button type="button" class="wc ${act}" data-win="${act}"><svg viewBox="0 0 11 11" aria-hidden="true">${WC_ICONS[act]}</svg></button>`).join('')
-        + '</span></header><div class="panel"></div>';
+      el.innerHTML = '<header class="win-bar"><span class="win-ctl">'
+        + ['close', 'min', 'max'].map((act) => `<button type="button" class="wc ${act}" data-win="${act}"><svg viewBox="0 0 12 12" aria-hidden="true">${WC_ICONS[act]}</svg></button>`).join('')
+        + `</span><span class="win-title">${icon(id)}<span class="win-name"></span></span></header><div class="panel"></div>`;
+      el.addEventListener('animationend', () => el.classList.remove('pop'));
       host.appendChild(el);
       wins[id].el = el;
     });
@@ -2865,14 +2900,23 @@
   // stylesheet squeezed is not a size the user chose.
   function layoutWins(keepSizes) {
     if (!keepSizes) adoptSizes();
-    const box = $('#desk').getBoundingClientRect();
+    // The part of the desktop above the Dock.
+    const rect = $('#desk').getBoundingClientRect();
+    const box = { width: rect.width, height: rect.height - dockReserve() };
     const small = narrow();
     const front = topWin();
     APPS.forEach((id) => {
       const w = wins[id];
       const el = w.el;
       // On a phone the window in front is a sheet under the map; the others wait behind it.
+      const was = el.hidden;
       el.hidden = !winShown(id) || (small && id !== front);
+      // A window that comes onto the screen opens with a short zoom.
+      if (was && !el.hidden && sceneReady && !small && !calm()) {
+        el.classList.remove('pop');
+        void el.offsetWidth;
+        el.classList.add('pop');
+      }
       el.classList.toggle('front', id === front);
       el.classList.toggle('max', w.max && !small);
       el.style.zIndex = String(w.z);
@@ -2883,7 +2927,7 @@
       }
       const g = w.x == null ? defaultPlace(id, box) : { x: w.x, y: w.y, w: w.w, h: w.h };
       // A window stays on the desktop. Moved down, it is drawn shorter instead of sliding under the
-      // taskbar; the height the user gave it comes back when there is room again.
+      // Dock; the height the user gave it comes back when there is room again.
       g.w = Math.round(Math.min(Math.max(g.w, 300), Math.max(300, box.width - 8)));
       g.x = Math.round(Math.min(Math.max(g.x, 0), Math.max(0, box.width - g.w)));
       g.y = Math.round(Math.min(Math.max(g.y, 0), Math.max(0, box.height - 204)));
@@ -2931,7 +2975,7 @@
         drawStructures(body);
         w.html = html;
       }
-      $('.win-title', w.el).textContent = winTitle(id);
+      $('.win-name', w.el).textContent = winTitle(id);
     });
   }
   // The scene app that takes over the map comes to the front, unless the change came from closing a window.
@@ -2943,12 +2987,12 @@
     if (!quiet) showApp(state.mode);
     if (state.sel) raise('inspect');
   }
-  // Windows, their contents and the taskbar; update() calls it after every change of state.
+  // Windows, their contents and the Dock; update() calls it after every change of state.
   function renderShell() {
     syncWins();
     layoutWins();
     renderWins();
-    renderTaskbar();
+    renderDock();
   }
   // For changes that only concern the windows: nothing on the map has to be redrawn.
   function refreshShell() {
@@ -2956,7 +3000,7 @@
     writeHash();
   }
 
-  // From the start menu, the search or a number key: bring an app to the front.
+  // From a menu, the search or a number key: bring an app to the front.
   function openApp(id) {
     closePopups();
     if (!APPS.includes(id) || (id === 'inspect' && !state.sel)) return;
@@ -2964,9 +3008,18 @@
     if (SCENES.includes(id) && state.mode !== id) setMode(id);
     else refreshShell();
   }
-  // From the taskbar: the same, but the window that is in front already is put away instead.
+  // From the Dock: the same, but the window that is in front already is put away instead.
   function taskClick(id) {
-    if (winShown(id) && topWin() === id) { wins[id].min = true; refreshShell(); } else openApp(id);
+    if (winShown(id) && topWin() === id) winAction(id, 'min'); else openApp(id);
+  }
+  // Minimising or closing: the window first shrinks towards the Dock, then the action is done.
+  function leaveThen(id, act) {
+    const el = wins[id].el;
+    if (el.hidden || narrow() || calm()) { act(); return; }
+    if (el.classList.contains('leaving')) return;
+    el.classList.remove('pop');
+    el.classList.add('leaving');
+    setTimeout(() => { el.classList.remove('leaving'); act(); }, 170);
   }
   // A tab of the atlas or of the library.
   function openTab(app, key) {
@@ -3012,9 +3065,9 @@
   }
   function winAction(id, act) {
     if (!wins[id]) return;
-    if (act === 'close') { closeWin(id); return; }
-    if (act === 'min') wins[id].min = true;
-    else if (act === 'max') { wins[id].max = !wins[id].max; raise(id); }
+    if (act === 'close') { leaveThen(id, () => closeWin(id)); return; }
+    if (act === 'min') { leaveThen(id, () => { wins[id].min = true; refreshShell(); }); return; }
+    if (act === 'max') { wins[id].max = !wins[id].max; raise(id); }
     refreshShell();
   }
   // Back to the default places and sizes.
@@ -3022,7 +3075,7 @@
     APPS.forEach((id) => Object.assign(wins[id], { x: null, y: null, w: null, h: null, max: false }));
     saveWins();
     layoutWins(true);
-    renderTaskbar();
+    renderDock();
   }
 
   // Pressing anywhere in a window brings it to the front; dragging its title bar moves it.
@@ -3031,7 +3084,7 @@
     const el = ev.target.closest('.win');
     if (!el) return;
     const id = el.dataset.app;
-    if (topWin() !== id) { raise(id); layoutWins(); renderTaskbar(); }
+    if (topWin() !== id) { raise(id); layoutWins(); renderDock(); }
     if (ev.button !== 0 || narrow() || wins[id].max || !wins[id].g) return;
     if (!ev.target.closest('.win-bar') || ev.target.closest('button')) return;
     const w = wins[id];
@@ -3072,25 +3125,75 @@
     winAction(bar.parentNode.dataset.app, 'max');
   });
 
-  // Popups above the taskbar: the start menu and the display settings.
+  // Menus of the menu bar: [button, menu, how to fill it when it opens].
+  const MENUS = {
+    start: ['#start-btn', '#start-menu', renderStart],
+    view: ['#view-btn', '#view-menu', null],
+    go: ['#go-btn', '#go-menu', renderGoMenu],
+    window: ['#win-btn', '#win-menu', renderWinMenu],
+  };
   function closePopups() {
-    $('#start-menu').hidden = true;
-    $('#tray-view').hidden = true;
-    $('#start-btn').setAttribute('aria-expanded', 'false');
-    $('#tray-view-btn').setAttribute('aria-expanded', 'false');
+    Object.values(MENUS).forEach(([btn, menu]) => {
+      $(menu).hidden = true;
+      $(btn).setAttribute('aria-expanded', 'false');
+    });
   }
-  const popupOpen = () => !$('#start-menu').hidden || !$('#tray-view').hidden;
-  function togglePopup(which) {
-    const menu = $(which === 'start' ? '#start-menu' : '#tray-view');
-    const wasOpen = !menu.hidden;
+  const openMenu = () => Object.keys(MENUS).find((key) => !$(MENUS[key][1]).hidden) || null;
+  const popupOpen = () => !!openMenu();
+  function showMenu(which) {
+    const [btnSel, menuSel, fill] = MENUS[which];
     closePopups();
-    if (wasOpen) return;
-    if (which === 'start') renderStart();
+    if (fill) fill();
+    const btn = $(btnSel);
+    const menu = $(menuSel);
     menu.hidden = false;
-    $(which === 'start' ? '#start-btn' : '#tray-view-btn').setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-expanded', 'true');
+    // Hangs from its title in the menu bar and stays on the screen.
+    const b = btn.getBoundingClientRect();
+    menu.style.left = Math.round(Math.max(6, Math.min(b.left, window.innerWidth - menu.offsetWidth - 6))) + 'px';
   }
+  function togglePopup(which) {
+    if (openMenu() === which) closePopups(); else showMenu(which);
+  }
+  // While a menu is open, moving to another title opens that one instead, as on a Mac.
+  $('#menubar').addEventListener('pointerover', (ev) => {
+    const btn = ev.target.closest('[data-menu]');
+    const open = openMenu();
+    if (btn && open && btn.dataset.menu !== open) showMenu(btn.dataset.menu);
+  });
   document.addEventListener('pointerdown', (ev) => {
-    if (popupOpen() && !ev.target.closest('.popup, #start-btn, #tray-view-btn')) closePopups();
+    if (popupOpen() && !ev.target.closest('.popup, [data-menu]')) closePopups();
+  });
+  // Choosing a check-marked item closes its menu, like any other menu item.
+  $('#view-menu').addEventListener('change', () => closePopups());
+
+  // The Dock magnifies the icons near the pointer (a mouse only, and not when motion is reduced).
+  const DOCK_MAX = 1.55;
+  const DOCK_RANGE = 150;
+  let dockFrame = null;
+  let dockX = null;
+  function magnify() {
+    dockFrame = null;
+    document.querySelectorAll('#apps .dock-app').forEach((btn) => {
+      let s = 1;
+      if (dockX != null && !btn.hidden) {
+        const r = btn.getBoundingClientRect();
+        const d = Math.abs(dockX - (r.left + r.width / 2));
+        if (d < DOCK_RANGE) s = 1 + (DOCK_MAX - 1) * (Math.cos((Math.PI * d) / DOCK_RANGE) + 1) / 2;
+      }
+      btn.style.setProperty('--s', s.toFixed(3));
+    });
+  }
+  $('#dock').addEventListener('pointermove', (ev) => {
+    if (ev.pointerType !== 'mouse' || narrow() || calm()) return;
+    dockX = ev.clientX;
+    $('#dock').classList.add('magnify');
+    if (!dockFrame) dockFrame = requestAnimationFrame(magnify);
+  });
+  $('#dock').addEventListener('pointerleave', () => {
+    dockX = null;
+    $('#dock').classList.remove('magnify');
+    if (!dockFrame) dockFrame = requestAnimationFrame(magnify);
   });
   function toggleLang() {
     state.lang = state.lang === 'zh' ? 'en' : 'zh';
@@ -3105,7 +3208,11 @@
   }
   function sysAction(act) {
     closePopups();
+    const front = topWin();
     if (act === 'fit') fitTo(visibleBox(), true);
+    else if (act === 'zoom-in') zoomBy(1.4);
+    else if (act === 'zoom-out') zoomBy(1 / 1.4);
+    else if (act.startsWith('win-') && front) winAction(front, act.slice(4));
     else if (act === 'tidy') tidyWins();
     else if (act === 'lang') toggleLang();
     else if (act === 'about') openTab('library', 'about');
@@ -3241,7 +3348,7 @@
     document.querySelectorAll('#spot-results li').forEach((li, j) => li.classList.toggle('on', j === i));
   });
 
-  // A short boot screen, once per browser session (or from the start menu); any click or key skips it.
+  // A short boot screen, once per browser session (or from the logo menu); any click or key skips it.
   function boot(force) {
     let seen = true;
     try { seen = sessionStorage.getItem('mn-booted') === '1'; sessionStorage.setItem('mn-booted', '1'); } catch (e) { seen = true; }
@@ -3275,15 +3382,14 @@
   document.addEventListener('click', (ev) => {
     const el = ev.target.closest('button, [data-pathway], [data-casestep]');
     if (!el || el.closest('#canvas')) return;
-    if (el.hasAttribute('data-spot')) runSpot(parseInt(el.getAttribute('data-spot'), 10));
+    if (el.hasAttribute('data-menu')) togglePopup(el.getAttribute('data-menu'));
+    else if (el.hasAttribute('data-spot')) runSpot(parseInt(el.getAttribute('data-spot'), 10));
     else if (el.hasAttribute('data-task')) taskClick(el.getAttribute('data-task'));
     else if (el.hasAttribute('data-open')) openApp(el.getAttribute('data-open'));
     else if (el.hasAttribute('data-tab')) openTab(...el.getAttribute('data-tab').split(':'));
     else if (el.hasAttribute('data-win')) winAction(el.closest('.win').dataset.app, el.getAttribute('data-win'));
     else if (el.hasAttribute('data-sys')) sysAction(el.getAttribute('data-sys'));
     else if (el.id === 'spot-open') openSpot();
-    else if (el.id === 'start-btn') togglePopup('start');
-    else if (el.id === 'tray-view-btn') togglePopup('view');
     else if (el.hasAttribute('data-root')) setRoot(el.getAttribute('data-root'));
     else if (el.hasAttribute('data-root-clear')) setRoot(null);
     else if (el.hasAttribute('data-ledger')) setLedger(el.getAttribute('data-ledger'));

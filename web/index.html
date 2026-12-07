@@ -7,7 +7,22 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- BioChem OS shell: the map is the desktop, apps open as windows over it, one taskbar at the bottom. -->
+<!-- BioChem OS shell: a menu bar at the top, the map as the desktop, apps as windows over it, a Dock at the bottom. -->
+<header id="menubar">
+  <div class="mb-left">
+    <button type="button" id="start-btn" class="mb-menu mb-logo" data-menu="start" aria-haspopup="true" aria-expanded="false"><span class="logo-mark" aria-hidden="true"></span></button>
+    <b id="mb-app" class="mb-app"></b>
+    <button type="button" id="view-btn" class="mb-menu" data-menu="view" aria-haspopup="true" aria-expanded="false" data-i18n="menuView"></button>
+    <button type="button" id="go-btn" class="mb-menu" data-menu="go" aria-haspopup="true" aria-expanded="false" data-i18n="menuGo"></button>
+    <button type="button" id="win-btn" class="mb-menu" data-menu="window" aria-haspopup="true" aria-expanded="false" data-i18n="menuWindow"></button>
+  </div>
+  <div class="mb-right">
+    <button type="button" id="fit" class="mb-item mb-zoom"><span id="st-zoom"></span></button>
+    <button type="button" id="lang" class="mb-item"></button>
+    <button type="button" id="spot-open" class="mb-item"><span class="glass" aria-hidden="true"></span></button>
+    <span id="clock" class="mb-clock"></span>
+  </div>
+</header>
 <main id="desk">
   <section id="stage">
     <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
@@ -27,28 +42,22 @@
   <!-- One window per app; app.js builds them. -->
   <div id="windows"></div>
 </main>
-<footer id="taskbar">
-  <div class="tb-left">
-    <button type="button" id="start-btn" class="tb-start" aria-haspopup="true" aria-expanded="false"><span class="logo-mark" aria-hidden="true"></span><b id="os-name"></b></button>
-    <button type="button" id="spot-open" class="tb-search"><span class="glass" aria-hidden="true"></span><span data-i18n="searchShort"></span><kbd>⌘K</kbd></button>
-  </div>
-  <nav id="apps" class="tb-apps" aria-label="Apps"></nav>
-  <div class="tb-tray">
-    <button type="button" id="tray-view-btn" class="tb-item" aria-haspopup="true" aria-expanded="false"><span class="sliders" aria-hidden="true"></span><span data-i18n="menuView"></span></button>
-    <button type="button" id="fit" class="tb-item tb-zoom"><span id="st-zoom"></span></button>
-    <button type="button" id="lang" class="tb-item"></button>
-    <span id="clock" class="tb-clock"></span>
-  </div>
-</footer>
-<div id="start-menu" class="popup" hidden></div>
-<div id="tray-view" class="popup" hidden>
-  <label class="toggle"><input type="checkbox" id="toggle-cofactors" checked><span data-i18n="cofactors"></span></label>
-  <label class="toggle"><input type="checkbox" id="toggle-regulation" checked><span data-i18n="regulation"></span></label>
-  <label class="toggle"><input type="checkbox" id="toggle-formula"><span data-i18n="formulas"></span></label>
+<nav id="dock" aria-label="Apps"><div id="apps" class="dock-shelf"></div></nav>
+<!-- Menus of the menu bar. The logo, Go and Window menus are filled by app.js when they open. -->
+<div id="start-menu" class="popup menu" role="menu" hidden></div>
+<div id="view-menu" class="popup menu" role="menu" hidden>
+  <label class="mi"><input type="checkbox" id="toggle-cofactors" checked><span class="chk" aria-hidden="true"></span><span data-i18n="cofactors"></span></label>
+  <label class="mi"><input type="checkbox" id="toggle-regulation" checked><span class="chk" aria-hidden="true"></span><span data-i18n="regulation"></span></label>
+  <label class="mi"><input type="checkbox" id="toggle-formula"><span class="chk" aria-hidden="true"></span><span data-i18n="formulas"></span></label>
   <hr>
   <button type="button" class="mi" data-sys="fit"><span data-i18n="fit"></span><kbd>0</kbd></button>
-  <button type="button" class="mi" data-sys="tidy"><span data-i18n="tidy"></span></button>
+  <button type="button" class="mi" data-sys="zoom-in"><span data-i18n="zoomIn"></span><kbd>+</kbd></button>
+  <button type="button" class="mi" data-sys="zoom-out"><span data-i18n="zoomOut"></span><kbd>−</kbd></button>
+  <hr>
+  <button type="button" class="mi" data-sys="lang"><span data-i18n="set_lang"></span></button>
 </div>
+<div id="go-menu" class="popup menu" role="menu" hidden></div>
+<div id="win-menu" class="popup menu" role="menu" hidden></div>
 <div id="spotlight" hidden>
   <div class="spot-box" role="dialog" aria-modal="true">
     <div class="spot-field"><span class="glass" aria-hidden="true"></span><input id="search" type="search" autocomplete="off" spellcheck="false"></div>
