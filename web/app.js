@@ -1215,6 +1215,10 @@
 
   // ------------------------------------------------------------------ state -> classes
   const currentCase = () => D.cases.find((c) => c.id === state.caseId && c.status === 'ready') || null;
+  const stepEffects = (cs, step) => {
+    const e = (step && step.effects) || cs.effects || {};
+    return { reactions: e.reactions || {}, metabolites: e.metabolites || {} };
+  };
   const rxVisible = (rx) => {
     if (rx.ann.hidden) return false;
     if (state.mode === 'build') return rx.ann.stage != null && rx.ann.stage <= state.stage;
@@ -1233,8 +1237,9 @@
   function update(opts) {
     const options = opts || {};
     const cs = state.mode === 'case' ? currentCase() : null;
-    const effects = cs ? cs.effects : null;
     const step = cs && state.step >= 0 ? cs.steps[state.step] : null;
+    // A case told in phases gives a step its own effects; otherwise the case-wide effects apply.
+    const effects = cs ? stepEffects(cs, step) : null;
     const focusRx = new Set(step ? step.focus.reactions || [] : []);
     const focusMet = new Set(step ? step.focus.metabolites || [] : []);
     const stageInfo = D.stages[state.stage];
@@ -2053,7 +2058,8 @@
           + `<td class="mode">${esc(t('mode_' + r.mode))}</td></tr>`)).join('') + '</table>';
       }
     }
-    const related = D.cases.filter((c) => c.status === 'ready' && c.effects.reactions[id]);
+    const related = D.cases.filter((c) => c.status === 'ready'
+      && [c.effects, ...c.steps.map((s) => s.effects)].some((e) => e && e.reactions && e.reactions[id]));
     if (related.length) {
       html += `<h3>${esc(t('casesWith'))}</h3><p>` + related.map((c) => (
         `<button type="button" class="tag" data-case="${esc(c.id)}">${esc(T(c.title))}</button>`)).join('') + '</p>';

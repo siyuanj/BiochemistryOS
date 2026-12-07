@@ -119,6 +119,7 @@ python3 tools/build.py --require-complete urea_cycle
 - `effects.reactions`：受影响的反应，值为 `up`（加快）、`down`（减慢）或 `block`（受阻）
 - `effects.metabolites`：受影响的代谢物，值为 `up` 或 `down`
 - `steps`：一步步的解释，每步有双语 `text`、`focus`（这一步要看的反应和代谢物）和 `ref`
+- 分阶段的案例（例如 `fed_fasting` 的饱食、空腹、长期饥饿）可以给某一步单独写 `effects`，格式同上：选中这一步时图上显示它自己的升降，没写的步骤沿用案例的 `effects`
 - 案例用到的反应必须已经在图上；缺哪个通路，先等那个模块合并
 
 校验命令同上：`python3 tools/build.py`。

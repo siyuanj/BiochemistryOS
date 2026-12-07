@@ -249,47 +249,442 @@
  },
  {
   "id": "fed_fasting",
-  "status": "todo",
+  "status": "ready",
   "kind": "physiology",
   "title": {
    "zh": "饱食 → 空腹 → 长期饥饿",
    "en": "Fed → fasting → prolonged starvation"
   },
   "summary": {
-   "zh": "待补充。",
-   "en": "To be written."
+   "zh": "按三个阶段看肝怎样调度燃料：饱食时胰岛素让肝储存糖原、合成脂肪；空腹几小时后胰高血糖素让肝分解糖原、开始糖异生；长期饥饿时糖原耗尽，肝用氨基酸做糖异生，把脂肪酸转成酮体供脑使用。每一步在图上标出该阶段的升降；不选步骤时显示长期饥饿相对饱食的变化。",
+   "en": "Three phases of how the liver dispatches fuel: after a meal insulin makes it store glycogen and make fat; a few hours later glucagon makes it break down glycogen and start gluconeogenesis; in prolonged fasting glycogen is gone, amino acids feed gluconeogenesis and fatty acids are turned into ketone bodies for the brain. Each step marks the changes of its own phase; with no step picked the map shows prolonged fasting compared with the fed state."
   },
   "effects": {
-   "reactions": {},
-   "metabolites": {}
+   "reactions": {
+    "ALATA_L": "up",
+    "GLUDym": "up",
+    "CBPSam": "up",
+    "ARGN": "up",
+    "PCm": "up",
+    "PEPCK": "up",
+    "FBP": "up",
+    "G6PPer": "up",
+    "C160CPT1": "up",
+    "FAOXC140": "up",
+    "CSm": "down",
+    "ACACT1m": "up",
+    "HMGCOASim": "up",
+    "HMGLm": "up",
+    "BDHm": "up",
+    "BHBt": "up",
+    "GLYS": "down",
+    "PFK26": "down",
+    "PFK": "down",
+    "ACCOAC": "down",
+    "KAS8": "down"
+   },
+   "metabolites": {
+    "glycogen1": "down",
+    "oaa": "down",
+    "accoa": "up",
+    "acac": "up",
+    "bhb": "up",
+    "urea": "up",
+    "f26bp": "down",
+    "malcoa": "down"
+   }
   },
-  "steps": [],
+  "steps": [
+   {
+    "text": {
+     "zh": "饱食：血糖升高，胰岛素分泌。肌肉和脂肪组织经 GLUT4 摄取葡萄糖；肝里糖原合酶被激活、糖原磷酸化酶被抑制，葡萄糖-6-磷酸大量转成糖原。胰岛素还让 PFK-2 生成果糖-2,6-二磷酸、激活 PDH 和乙酰辅酶 A 羧化酶：多余的葡萄糖经乙酰辅酶 A 合成脂肪酸，以 VLDL 送到脂肪组织。新生成的丙二酸单酰辅酶 A 同时抑制肉碱酰基转移酶 I，刚合成的脂肪酸不会马上被氧化。",
+     "en": "Fed: blood glucose rises and insulin is released. Muscle and adipose tissue take up glucose through GLUT4; in the liver glycogen synthase is activated and glycogen phosphorylase inactivated, so much of the glucose 6-phosphate goes into glycogen. Insulin also raises fructose 2,6-bisphosphate through PFK-2 and activates PDH and acetyl-CoA carboxylase: excess glucose becomes fatty acids via acetyl-CoA and leaves the liver in VLDL for adipose tissue. The new malonyl-CoA inhibits carnitine acyltransferase I, so newly made fatty acids are not burned at once."
+    },
+    "focus": {
+     "reactions": [
+      "GLCt1",
+      "GLYS",
+      "GLYP",
+      "PFK",
+      "PDHm",
+      "ACCOAC",
+      "KAS8",
+      "C160CPT1"
+     ],
+     "metabolites": [
+      "glc__D",
+      "glycogen1",
+      "malcoa"
+     ]
+    },
+    "ref": [
+     "Fig. 23-25",
+     "Table 23-3",
+     "p. 951",
+     "Fig. 17-13"
+    ],
+    "effects": {
+     "reactions": {
+      "GLCt1": "up",
+      "HEX1": "up",
+      "GLYS": "up",
+      "GLYP": "down",
+      "PFK26": "up",
+      "FBP26": "down",
+      "PFK": "up",
+      "FBP": "down",
+      "PDHm": "up",
+      "ACCOAC": "up",
+      "KAS8": "up",
+      "C160CPT1": "down"
+     },
+     "metabolites": {
+      "glc__D": "up",
+      "g6p": "up",
+      "glycogen1": "up",
+      "f26bp": "up",
+      "malcoa": "up"
+     }
+    }
+   },
+   {
+    "text": {
+     "zh": "空腹几小时后：血糖略降，胰高血糖素分泌。经 cAMP 和蛋白激酶 A，肝糖原磷酸化酶被激活、糖原合酶被抑制，糖原分解出的葡萄糖-6-磷酸水解成葡萄糖送入血液。果糖-2,6-二磷酸下降，PFK-1 减慢、FBPase-1 加快；丙酮酸激酶被磷酸化抑制，积累的 PEP 流向糖异生，PEP 羧激酶的合成也增加。脂肪组织动员脂肪酸，肝以脂肪酸为主要燃料，多余的乙酰辅酶 A 开始生成酮体。",
+     "en": "A few hours later: blood glucose falls slightly and glucagon is released. Through cAMP and protein kinase A, liver glycogen phosphorylase is activated and glycogen synthase inactivated; glucose 6-phosphate from glycogen is hydrolyzed and the glucose goes to the blood. Fructose 2,6-bisphosphate falls, slowing PFK-1 and relieving FBPase-1; pyruvate kinase is inhibited by phosphorylation, so PEP accumulates and flows into gluconeogenesis, and more PEP carboxykinase is made. Adipose tissue releases fatty acids, the liver burns them as its main fuel, and excess acetyl-CoA begins to form ketone bodies."
+    },
+    "focus": {
+     "reactions": [
+      "GLYP",
+      "G6PPer",
+      "PFK26",
+      "FBP26",
+      "PYK",
+      "PEPCK",
+      "C160CPT1"
+     ],
+     "metabolites": [
+      "glycogen1",
+      "f26bp",
+      "pep"
+     ]
+    },
+    "ref": [
+     "Fig. 23-29",
+     "Table 23-4",
+     "p. 955-956",
+     "Fig. 15-19"
+    ],
+    "effects": {
+     "reactions": {
+      "GLYP": "up",
+      "GLYS": "down",
+      "G6PPer": "up",
+      "GLCter": "up",
+      "PFK26": "down",
+      "FBP26": "up",
+      "PFK": "down",
+      "FBP": "up",
+      "PYK": "down",
+      "PEPCK": "up",
+      "PCm": "up",
+      "ACCOAC": "down",
+      "C160CPT1": "up",
+      "HMGCOASim": "up",
+      "BHBt": "up"
+     },
+     "metabolites": {
+      "glycogen1": "down",
+      "f26bp": "down",
+      "pep": "up",
+      "malcoa": "down"
+     }
+    }
+   },
+   {
+    "text": {
+     "zh": "长期饥饿（几天后）：肝糖原已耗尽，糖异生成为脑所需葡萄糖的主要来源。肝分解一部分蛋白质，氨基酸经转氨、脱氨，氨基变成尿素排出，碳骨架进入糖异生。三羧酸循环的草酰乙酸被糖异生抽走，脂肪酸氧化产生的乙酰辅酶 A 进不了循环而堆积，于是大量转成乙酰乙酸和 β-羟丁酸送进血液。",
+     "en": "Prolonged fasting (days): liver glycogen is gone, and gluconeogenesis becomes the main source of glucose for the brain. The liver degrades some proteins; their amino acids are transaminated and deaminated, the amino groups leave as urea and the carbon skeletons enter gluconeogenesis. Gluconeogenesis draws off oxaloacetate from the citric acid cycle, so acetyl-CoA from fatty acid oxidation cannot enter the cycle and accumulates; it is turned into acetoacetate and β-hydroxybutyrate and exported to the blood."
+    },
+    "focus": {
+     "reactions": [
+      "ALATA_L",
+      "CBPSam",
+      "PEPCK",
+      "CSm",
+      "HMGCOASim",
+      "HMGLm"
+     ],
+     "metabolites": [
+      "oaa",
+      "accoa",
+      "acac",
+      "bhb",
+      "urea"
+     ]
+    },
+    "ref": [
+     "Fig. 23-30",
+     "p. 957"
+    ],
+    "effects": {
+     "reactions": {
+      "ALATA_L": "up",
+      "GLUDym": "up",
+      "CBPSam": "up",
+      "ARGN": "up",
+      "PCm": "up",
+      "PEPCK": "up",
+      "FBP": "up",
+      "G6PPer": "up",
+      "C160CPT1": "up",
+      "FAOXC140": "up",
+      "CSm": "down",
+      "ACACT1m": "up",
+      "HMGCOASim": "up",
+      "HMGLm": "up",
+      "BDHm": "up",
+      "BHBt": "up"
+     },
+     "metabolites": {
+      "glycogen1": "down",
+      "oaa": "down",
+      "accoa": "up",
+      "acac": "up",
+      "bhb": "up",
+      "urea": "up"
+     }
+    }
+   },
+   {
+    "text": {
+     "zh": "脑改用酮体：空腹 2～4 天后血中酮体明显升高，以 β-羟丁酸为主。酮体能通过血脑屏障，脑把 β-羟丁酸氧化回乙酰乙酸、由硫转移酶活化后切成乙酰辅酶 A（这些步骤在脑里逆着图上画的肝的方向进行），长期饥饿时可提供脑能量的 60%～70%。脑少用葡萄糖，肌肉蛋白因此得以节省；丙酮不再代谢，从呼气排出。",
+     "en": "The brain switches to ketone bodies: after 2 to 4 days of fasting blood ketone bodies rise sharply, mostly β-hydroxybutyrate. Ketone bodies cross the blood-brain barrier; the brain oxidizes β-hydroxybutyrate back to acetoacetate, activates it with thiophorase and splits it into acetyl-CoA (in the brain these steps run against the arrows, which are drawn in the liver's direction), covering 60% to 70% of its energy in prolonged fasting. The brain needs less glucose, which spares muscle protein; acetone is not metabolized and is breathed out."
+    },
+    "focus": {
+     "reactions": [
+      "BHBt",
+      "BDHm",
+      "OCOAT1m",
+      "ACACT1m"
+     ],
+     "metabolites": [
+      "bhb",
+      "acac",
+      "acetone"
+     ]
+    },
+    "ref": [
+     "Fig. 23-31",
+     "Fig. 23-21",
+     "p. 942",
+     "p. 949"
+    ],
+    "effects": {
+     "reactions": {
+      "BHBt": "up",
+      "BHBtm": "up",
+      "BDHm": "up",
+      "OCOAT1m": "up",
+      "ACACT1m": "up",
+      "ADCim": "up"
+     },
+     "metabolites": {
+      "bhb": "up",
+      "acac": "up",
+      "acetone": "up",
+      "glc__D": "down"
+     }
+    }
+   }
+  ],
   "ref": [
    "Fig. 23-25",
    "Fig. 23-29",
    "Fig. 23-30",
+   "Fig. 23-31",
+   "Table 23-3",
+   "Table 23-4",
    "Slides: Ch23 p.38-46"
   ]
  },
  {
   "id": "diabetes",
-  "status": "todo",
+  "status": "ready",
   "kind": "disease",
   "title": {
    "zh": "未控制的糖尿病与酮症酸中毒",
    "en": "Uncontrolled diabetes and ketoacidosis"
   },
   "summary": {
-   "zh": "待补充。",
-   "en": "To be written."
+   "zh": "胰岛素缺乏（1 型）或作用不足（2 型）时，肌肉和脂肪组织不能经 GLUT4 摄取葡萄糖，肝仍在糖异生，血糖升高；脂肪酸成为主要燃料，肝里的 β-氧化过度而不完全，乙酰辅酶 A 转成酮体，超过肝外组织的利用能力，导致酮症和酸中毒。图上按未控制的 1 型糖尿病标注。",
+   "en": "Without insulin (type 1) or without a proper response to it (type 2), muscle and adipose tissue cannot take up glucose through GLUT4 while the liver keeps making glucose, so blood glucose rises; fatty acids become the main fuel, the liver oxidizes them excessively but incompletely, and the acetyl-CoA is turned into ketone bodies faster than other tissues can use them: ketosis and acidosis. The map shows uncontrolled type 1 diabetes."
   },
   "effects": {
-   "reactions": {},
-   "metabolites": {}
+   "reactions": {
+    "GLCt1": "down",
+    "GLYS": "down",
+    "PFK26": "down",
+    "PFK": "down",
+    "PCm": "up",
+    "PEPCK": "up",
+    "FBP": "up",
+    "G6PPer": "up",
+    "ACCOAC": "down",
+    "C160CPT1": "up",
+    "FACOAL160": "up",
+    "FAOXC140": "up",
+    "CSm": "down",
+    "HMGCOASim": "up",
+    "HMGLm": "up",
+    "BDHm": "up",
+    "BHBt": "up",
+    "ADCim": "up",
+    "CBPSam": "up"
+   },
+   "metabolites": {
+    "glc__D": "up",
+    "malcoa": "down",
+    "oaa": "down",
+    "accoa": "up",
+    "nadh": "up",
+    "acac": "up",
+    "bhb": "up",
+    "acetone": "up"
+   }
   },
-  "steps": [],
+  "steps": [
+   {
+    "text": {
+     "zh": "两型糖尿病都不能有效摄取血糖：胰岛素本应让 GLUT4 转运体移到肌肉和脂肪细胞的质膜上。1 型是胰岛 β 细胞被自身免疫破坏、胰岛素不足；2 型是胰岛素有、但应答系统有缺陷（胰岛素抵抗）。大量葡萄糖随尿排出（糖尿），带走水分，出现多尿和口渴。",
+     "en": "In both types glucose is not taken up efficiently from the blood: insulin is what moves GLUT4 transporters to the plasma membrane of muscle and adipose cells. In type 1 the pancreatic β cells are destroyed by autoimmunity and insulin is lacking; in type 2 insulin is made but the response to it is defective (insulin resistance). Large amounts of glucose are excreted in the urine (glucosuria), taking water with it: frequent urination and thirst."
+    },
+    "focus": {
+     "reactions": [
+      "GLCt1"
+     ],
+     "metabolites": [
+      "glc__D"
+     ]
+    },
+    "ref": [
+     "p. 959",
+     "Fig. 12-16",
+     "Table 23-3"
+    ]
+   },
+   {
+    "text": {
+     "zh": "没有胰岛素的约束，肝像长期饥饿时一样工作（教材用同一张图说明两者）：糖异生是血糖的主要来源。胰岛素原本激活的糖原合成和肝糖酵解随之减弱（由 Table 23-3 反推）。肌肉和脂肪不吸收葡萄糖，血糖因此持续偏高。",
+     "en": "Without insulin to restrain it, the liver behaves as in prolonged fasting (the textbook uses one figure for both): gluconeogenesis is the main source of blood glucose. Glycogen synthesis and liver glycolysis, which insulin would activate, slow down (inferred from Table 23-3). Since muscle and fat do not take the glucose up, blood glucose stays high."
+    },
+    "focus": {
+     "reactions": [
+      "PEPCK",
+      "FBP",
+      "G6PPer",
+      "GLYS",
+      "PFK"
+     ],
+     "metabolites": [
+      "glc__D"
+     ]
+    },
+    "ref": [
+     "Fig. 23-30",
+     "Table 23-3"
+    ]
+   },
+   {
+    "text": {
+     "zh": "丙二酸单酰辅酶 A 的水平下降，解除了它对肉碱酰基转移酶 I 的抑制，脂肪酸大量进入线粒体做 β-氧化，成为主要燃料。",
+     "en": "Malonyl-CoA levels fall, relieving its inhibition of carnitine acyltransferase I; fatty acids pour into mitochondria for β oxidation and become the main fuel."
+    },
+    "focus": {
+     "reactions": [
+      "ACCOAC",
+      "C160CPT1",
+      "FACOAL160",
+      "FAOXC140"
+     ],
+     "metabolites": [
+      "malcoa"
+     ]
+    },
+    "ref": [
+     "p. 688",
+     "Fig. 17-13"
+    ]
+   },
+   {
+    "text": {
+     "zh": "乙酰辅酶 A 进不了三羧酸循环：草酰乙酸等循环中间物被糖异生抽走，β-氧化产生的高 [NADH]/[NAD⁺] 又抑制循环中三步脱氢反应。乙酰辅酶 A 堆积，加速生成乙酰乙酸和 β-羟丁酸。",
+     "en": "Acetyl-CoA cannot pass through the citric acid cycle: oxaloacetate and other intermediates have been drawn off for gluconeogenesis, and the high [NADH]/[NAD⁺] ratio from β oxidation inhibits the cycle's three NAD⁺-linked steps. Acetyl-CoA accumulates and speeds up the formation of acetoacetate and β-hydroxybutyrate."
+    },
+    "focus": {
+     "reactions": [
+      "CSm",
+      "PCm",
+      "HMGCOASim",
+      "HMGLm",
+      "BDHm"
+     ],
+     "metabolites": [
+      "oaa",
+      "accoa",
+      "nadh"
+     ]
+    },
+    "ref": [
+     "p. 688",
+     "p. 959",
+     "Fig. 17-21"
+    ]
+   },
+   {
+    "text": {
+     "zh": "酮体的生成超过肝外组织的利用能力：血中酮体可达 90 mg/100 mL（正常低于 3），尿中每天排出 5000 mg（正常不超过 125）。乙酰乙酸和 β-羟丁酸降低血液 pH，造成酸中毒，严重时昏迷甚至死亡。乙酰乙酸自发脱羧生成丙酮，从呼气排出，气味有时被误认为酒精。",
+     "en": "Ketone bodies are made faster than other tissues can use them: blood levels can reach 90 mg/100 mL (normally below 3) and urinary excretion 5,000 mg per day (normally at most 125). Acetoacetate and β-hydroxybutyrate lower the blood pH, causing acidosis, which in extreme cases leads to coma and death. Acetoacetate decarboxylates spontaneously to acetone, which is breathed out; the odor is sometimes mistaken for ethanol."
+    },
+    "focus": {
+     "reactions": [
+      "BHBt",
+      "ADCim"
+     ],
+     "metabolites": [
+      "acac",
+      "bhb",
+      "acetone"
+     ]
+    },
+    "ref": [
+     "p. 688",
+     "p. 959"
+    ]
+   },
+   {
+    "text": {
+     "zh": "治疗：1 型需要终身注射胰岛素。2 型靠减重、运动和药物：运动和二甲双胍激活 AMPK（见案例“AMPK 与脂联素”），磺脲类作用于 β 细胞的 ATP 门控 K⁺ 通道、促进胰岛素分泌，噻唑烷二酮类经 PPARγ 提高血中脂联素。",
+     "en": "Treatment: type 1 needs lifelong insulin injections. Type 2 is managed by weight loss, exercise and drugs: exercise and metformin activate AMPK (see the case \"AMPK and adiponectin\"), sulfonylureas act on the ATP-gated K⁺ channels of β cells to stimulate insulin release, and thiazolidinediones act through PPARγ to raise plasma adiponectin."
+    },
+    "focus": {
+     "reactions": [
+      "GLCt1"
+     ],
+     "metabolites": []
+    },
+    "ref": [
+     "p. 959",
+     "Table 23-7",
+     "p. 970"
+    ]
+   }
+  ],
   "ref": [
    "Fig. 23-30",
+   "Fig. 17-21",
+   "p. 688",
+   "p. 959",
+   "Table 23-7",
    "Slides: Ch23 p.45-54"
   ]
  },
@@ -318,23 +713,131 @@
  },
  {
   "id": "ampk",
-  "status": "todo",
+  "status": "ready",
   "kind": "signal",
   "title": {
    "zh": "AMPK 与脂联素",
    "en": "AMPK and adiponectin"
   },
   "summary": {
-   "zh": "待补充。",
-   "en": "To be written."
+   "zh": "AMPK 是细胞的能量感受器：ATP 被消耗、AMP 增多时它被激活，磷酸化一批关键酶，关掉耗能的合成途径（脂肪酸、胆固醇、糖原合成），打开产能的分解途径（脂肪酸氧化、葡萄糖摄取和酵解）。运动、长期饥饿时脂肪组织分泌的脂联素、瘦素和治疗 2 型糖尿病的二甲双胍都通过 AMPK 起作用。",
+   "en": "AMPK is the cell's energy sensor: when ATP is used up and AMP accumulates it is activated and phosphorylates key enzymes, switching off energy-consuming synthesis (of fatty acids, cholesterol and glycogen) and switching on energy-yielding breakdown (fatty acid oxidation, glucose uptake and glycolysis). Exercise, adiponectin released by adipose tissue in a long fast, leptin and the type 2 diabetes drug metformin all act through AMPK."
   },
   "effects": {
-   "reactions": {},
-   "metabolites": {}
+   "reactions": {
+    "ACCOAC": "down",
+    "KAS8": "down",
+    "HMGCOAR": "down",
+    "GLYS": "down",
+    "C160CPT1": "up",
+    "FACOAL160": "up",
+    "FAOXC140": "up",
+    "GLCt1": "up",
+    "PFK26": "up",
+    "PFK": "up",
+    "PEPCK": "down",
+    "G6PPer": "down"
+   },
+   "metabolites": {
+    "amp": "up",
+    "atp": "down",
+    "malcoa": "down",
+    "f26bp": "up"
+   }
   },
-  "steps": [],
+  "steps": [
+   {
+    "text": {
+     "zh": "感受能量：合成反应消耗 ATP 产生 ADP，腺苷酸激酶把 ADP 转成 AMP，AMP 激活 AMPK。运动使 [AMP]/[ATP] 升高，也激活 AMPK。",
+     "en": "Sensing energy: synthetic reactions turn ATP into ADP, adenylate kinase converts ADP to AMP, and AMP activates AMPK. Exercise raises [AMP]/[ATP] and so also activates AMPK."
+    },
+    "focus": {
+     "reactions": [],
+     "metabolites": [
+      "amp",
+      "atp"
+     ]
+    },
+    "ref": [
+     "Fig. 23-38",
+     "Table 23-7"
+    ]
+   },
+   {
+    "text": {
+     "zh": "脂类：AMPK 磷酸化并抑制乙酰辅酶 A 羧化酶，丙二酸单酰辅酶 A 减少，脂肪酸合成停下来；同时解除丙二酸单酰辅酶 A 对肉碱酰基转移酶 I 的抑制，β-氧化加快。AMPK 还抑制脂肪酸合酶和酰基转移酶（三酰甘油合成），并磷酸化抑制 HMG-CoA 还原酶，减少胆固醇合成。",
+     "en": "Lipids: AMPK phosphorylates and inactivates acetyl-CoA carboxylase, so malonyl-CoA falls and fatty acid synthesis stops, while the inhibition of carnitine acyltransferase I by malonyl-CoA is relieved and β oxidation speeds up. AMPK also inhibits fatty acid synthase and acyl transferase (triacylglycerol synthesis) and phosphorylates and inactivates HMG-CoA reductase, reducing cholesterol synthesis."
+    },
+    "focus": {
+     "reactions": [
+      "ACCOAC",
+      "KAS8",
+      "C160CPT1",
+      "FAOXC140",
+      "HMGCOAR"
+     ],
+     "metabolites": [
+      "malcoa"
+     ]
+    },
+    "ref": [
+     "p. 964",
+     "Fig. 23-39",
+     "Fig. 17-13",
+     "Fig. 21-43"
+    ]
+   },
+   {
+    "text": {
+     "zh": "糖类：在骨骼肌，AMPK 让 GLUT1/GLUT4 摄取更多葡萄糖；在心肌，它激活 PFK-2，果糖-2,6-二磷酸增加，糖酵解加快；糖原合酶被抑制。脂联素和二甲双胍还减少肝的葡萄糖输出：教材只说抑制肝糖异生、没有点名哪一步，图上标在糖异生专属的 PEP 羧激酶和葡萄糖-6-磷酸酶上（推断）。",
+     "en": "Carbohydrate: in skeletal muscle AMPK increases glucose uptake through GLUT1 and GLUT4; in heart it activates PFK-2, raising fructose 2,6-bisphosphate and speeding glycolysis; glycogen synthase is inhibited. Adiponectin and metformin also lower glucose output by the liver: the textbook says gluconeogenesis is blocked without naming a step, so the map marks the gluconeogenesis-only enzymes PEP carboxykinase and glucose 6-phosphatase (inferred)."
+    },
+    "focus": {
+     "reactions": [
+      "GLCt1",
+      "PFK26",
+      "PFK",
+      "GLYS",
+      "PEPCK",
+      "G6PPer"
+     ],
+     "metabolites": [
+      "f26bp"
+     ]
+    },
+    "ref": [
+     "Fig. 23-39",
+     "p. 964",
+     "Table 23-7"
+    ]
+   },
+   {
+    "text": {
+     "zh": "脂联素：长期饥饿时脂肪组织的三酰甘油储备减少，脂肪细胞分泌脂联素。它经受体激活肝和肌肉的 AMPK，增加肌肉摄取和氧化脂肪酸，阻断肝的脂肪酸合成和糖异生，使组织对胰岛素更敏感。肥胖和 2 型糖尿病患者血中脂联素偏低；噻唑烷二酮类药物提高脂联素，二甲双胍直接激活 AMPK。瘦素在肝和肌肉中也激活 AMPK。",
+     "en": "Adiponectin: in a long fast the triacylglycerol stores of adipose tissue shrink and adipocytes release adiponectin. Through its receptors it activates AMPK in liver and muscle, increasing fatty acid uptake and oxidation in muscle, blocking fatty acid synthesis and gluconeogenesis in the liver, and making tissues more sensitive to insulin. People with obesity or type 2 diabetes have low blood adiponectin; thiazolidinediones raise it, and metformin activates AMPK directly. Leptin also stimulates AMPK in liver and muscle."
+    },
+    "focus": {
+     "reactions": [
+      "ACCOAC",
+      "C160CPT1",
+      "GLCt1",
+      "PEPCK"
+     ],
+     "metabolites": []
+    },
+    "ref": [
+     "Fig. 23-39",
+     "p. 963",
+     "p. 964",
+     "Table 23-7"
+    ]
+   }
+  ],
   "ref": [
    "Fig. 23-38",
+   "Fig. 23-39",
+   "p. 963-964",
+   "Table 23-7",
    "Slides: Ch23 p.17-22"
   ]
  },

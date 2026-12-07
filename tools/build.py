@@ -241,6 +241,23 @@ def mass_balance(rid, participants, metabolites, report):
     return True
 
 
+def check_case_effects(effects, where, equation, used_metabolites, report):
+    """Check a case's (or a case step's) {"reactions": {rid: effect}, "metabolites": {uid: effect}}."""
+    if not isinstance(effects, dict) or set(effects) - {'reactions', 'metabolites'}:
+        report.error(where, '"effects" must be an object with "reactions" and/or "metabolites"')
+        return
+    for rid, effect in effects.get('reactions', {}).items():
+        if rid not in equation:
+            report.error(where, f'reaction "{rid}" is not on any map')
+        if effect not in CASE_EFFECTS:
+            report.error(where, f'effect of {rid} must be one of {sorted(CASE_EFFECTS)}')
+    for uid, effect in effects.get('metabolites', {}).items():
+        if uid not in used_metabolites:
+            report.error(where, f'metabolite "{uid}" is not on any map')
+        if effect not in {'up', 'down'}:
+            report.error(where, f'effect of {uid} must be "up" or "down"')
+
+
 def validate(args, report):
     (meta, metabolites, stages, cases, coverage, figures,
      annotations, annotation_file, maps) = load_everything(report)
@@ -358,23 +375,16 @@ def validate(args, report):
         if case.get('status') != 'ready':
             continue
         check_text(case.get('summary'), f'{where} summary', report)
-        effects = case.get('effects', {})
-        for rid, effect in effects.get('reactions', {}).items():
-            if rid not in equation:
-                report.error(where, f'reaction "{rid}" is not on any map')
-            if effect not in CASE_EFFECTS:
-                report.error(where, f'effect of {rid} must be one of {sorted(CASE_EFFECTS)}')
-        for uid, effect in effects.get('metabolites', {}).items():
-            if uid not in used_metabolites:
-                report.error(where, f'metabolite "{uid}" is not on any map')
-            if effect not in {'up', 'down'}:
-                report.error(where, f'effect of {uid} must be "up" or "down"')
+        check_case_effects(case.get('effects', {}), where, equation, used_metabolites, report)
         if not case.get('steps'):
             report.error(where, 'a ready case needs at least one step')
         for i, step in enumerate(case.get('steps', [])):
             spot = f'{where} step {i + 1}'
             check_text(step.get('text'), f'{spot} text', report)
             check_refs(step.get('ref', []), figures, spot, report)
+            # A case told in phases gives a step its own effects; the map shows them for that step.
+            if 'effects' in step:
+                check_case_effects(step['effects'], spot, equation, used_metabolites, report)
             focus = step.get('focus', {})
             for rid in focus.get('reactions', []):
                 if rid not in equation:
