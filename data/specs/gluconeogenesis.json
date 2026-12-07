@@ -1,0 +1,45 @@
+{
+ "module": "gluconeogenesis",
+ "name": "Gluconeogenesis",
+ "model": "recon1",
+ "dx": 0,
+ "dy": 3300,
+ "paths": [
+  {"layout": "line", "start": [670, 300], "direction": "right", "reactions": ["PYRt2m", "PCm", "MDHm"]},
+  {"layout": "line", "start_at": "mal__L_m", "direction": "down", "reactions": ["AKGMALtm"]},
+  {"layout": "line", "start_at": "mal__L_c", "direction": "left", "reactions": ["MDH", "PEPCK"]},
+  {"layout": "line", "start_at": "pep_c", "direction": "down", "reactions": ["GNGREV"]},
+  {"layout": "line", "start_at": "fdp_c", "direction": "left", "reactions": ["FBP"]},
+  {"layout": "line", "start_at": "f6p_c", "direction": "down", "reactions": ["PGI"]},
+  {"layout": "line", "start_at": "g6p_c", "direction": "right", "reactions": ["G6Pter", "G6PPer", "GLCter"]},
+  {"layout": "cycle", "start_at": "f6p_c", "start_angle": 45, "radius": 210, "clockwise": true, "reactions": ["PFK26", "FBP26"]}
+ ],
+ "main": {
+  "PYRt2m": ["pyr_c", "pyr_m"],
+  "PCm": ["pyr_m", "oaa_m"],
+  "MDHm": ["oaa_m", "mal__L_m"],
+  "AKGMALtm": ["mal__L_m", "mal__L_c"],
+  "MDH": ["mal__L_c", "oaa_c"],
+  "PEPCK": ["oaa_c", "pep_c"],
+  "GNGREV": ["pep_c", "fdp_c"],
+  "FBP": ["fdp_c", "f6p_c"],
+  "PGI": ["f6p_c", "g6p_c"],
+  "G6Pter": ["g6p_c", "g6p_r"],
+  "G6PPer": ["g6p_r", "glc__D_r"],
+  "GLCter": ["glc__D_r", "glc__D_c"],
+  "PFK26": ["f6p_c", "f26bp_c"],
+  "FBP26": ["f26bp_c", "f6p_c"]
+ },
+ "reactions": {
+  "PEPCK": {
+   "name": "PEP carboxykinase (cytosolic)",
+   "reversible": false,
+   "metabolites": {"oaa_c": -1, "gtp_c": -1, "pep_c": 1, "gdp_c": 1, "co2_c": 1}
+  },
+  "GNGREV": {
+   "name": "Glycolysis run backward: PEP to fructose 1,6-bisphosphate (enolase, phosphoglycerate mutase, PGK, GAPDH, triose phosphate isomerase, aldolase)",
+   "reversible": false,
+   "metabolites": {"pep_c": -2, "atp_c": -2, "nadh_c": -2, "h_c": -2, "h2o_c": -2, "fdp_c": 1, "adp_c": 2, "pi_c": 2, "nad_c": 2}
+  }
+ }
+}

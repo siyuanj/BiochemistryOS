@@ -800,11 +800,12 @@
   "stage": 4,
   "flip": true,
   "note": {
-   "en": "Cytosolic NADH reduces oxaloacetate to malate, which can cross the inner membrane.",
-   "zh": "胞质 NADH 把草酰乙酸还原为苹果酸，苹果酸可穿过内膜。"
+   "en": "Works both ways. In the malate-aspartate shuttle cytosolic NADH reduces oxaloacetate to malate, which crosses the inner membrane. In gluconeogenesis malate exported from mitochondria is reoxidized here, supplying the cytosolic NADH that gluconeogenesis needs (p. 571, Fig. 14-20).",
+   "zh": "双向工作。在苹果酸-天冬氨酸穿梭中，胞质 NADH 把草酰乙酸还原为苹果酸，苹果酸穿过内膜；在糖异生中，从线粒体运出的苹果酸在这里重新氧化为草酰乙酸，提供糖异生所需的胞质 NADH（p. 571，Fig. 14-20）。"
   },
   "ref": [
-   "Fig. 19-31"
+   "Fig. 19-31",
+   "Fig. 14-20"
   ]
  },
  "AKGMALtm": {

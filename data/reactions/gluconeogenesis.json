@@ -1,0 +1,306 @@
+{
+ "FBP": {
+  "enzyme": {
+   "short": "FBPase-1",
+   "en": "Fructose 1,6-bisphosphatase (FBPase-1)",
+   "zh": "果糖-1,6-二磷酸酶（FBPase-1）"
+  },
+  "ec": "3.1.3.11",
+  "pathway": "gluconeogenesis",
+  "stage": 8,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Fructose 2,6-bisphosphate",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "Lowers the affinity of FBPase-1 for its substrate while it activates PFK-1, so one signal switches the F6P/F1,6BP substrate cycle toward glycolysis (Fig. 15-18b, p. 606).",
+     "zh": "降低 FBPase-1 对底物的亲和力，同时激活 PFK-1，一个信号就让 F6P/F1,6BP 底物循环偏向糖酵解（Fig. 15-18b，p. 606）。"
+    }
+   },
+   {
+    "effector": "AMP",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "Strongly inhibited by AMP: when ATP is low, ATP-consuming glucose synthesis slows (p. 604, Fig. 15-17).",
+     "zh": "受 AMP 强烈抑制：ATP 不足时，消耗 ATP 的葡萄糖合成随之减慢（p. 604，Fig. 15-17）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Second bypass step: hydrolysis instead of reversing PFK-1. PFK-1 and FBPase-1 together form a substrate cycle that is kept from idling by reciprocal regulation.",
+   "zh": "第二个绕行步骤：用水解代替 PFK-1 的逆反应。PFK-1 和 FBPase-1 构成底物循环，靠相反方向的调节避免空转。"
+  },
+  "ref": [
+   "Fig. 14-17",
+   "p. 573",
+   "Fig. 15-17",
+   "Fig. 15-18"
+  ]
+ },
+ "FBP26": {
+  "enzyme": {
+   "short": "FBPase-2",
+   "en": "Fructose 2,6-bisphosphatase (FBPase-2, same bifunctional enzyme)",
+   "zh": "果糖-2,6-二磷酸酶（FBPase-2，同一双功能酶）"
+  },
+  "ec": "3.1.3.46",
+  "pathway": "gluconeogenesis",
+  "stage": 8,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Glucagon (cAMP, PKA)",
+    "effect": "activate",
+    "mode": "covalent",
+    "note": {
+     "en": "Phosphorylation by PKA enhances the FBPase-2 activity, lowering F2,6BP: glycolysis slows and gluconeogenesis speeds up (p. 606, Fig. 15-19b).",
+     "zh": "PKA 磷酸化增强 FBPase-2 活性，F2,6BP 下降：糖酵解减慢、糖异生加快（p. 606，Fig. 15-19b）。"
+    }
+   },
+   {
+    "effector": "Insulin",
+    "effect": "inhibit",
+    "mode": "hormonal",
+    "note": {
+     "en": "Dephosphorylation by the insulin-stimulated phosphatase turns FBPase-2 off (p. 606).",
+     "zh": "胰岛素激活的磷酸酶使双功能酶去磷酸化，FBPase-2 失活（p. 606）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Breaks fructose 2,6-bisphosphate down to fructose 6-phosphate, releasing the brake on FBPase-1.",
+   "zh": "把果糖-2,6-二磷酸水解回果糖-6-磷酸，解除对 FBPase-1 的抑制。"
+  },
+  "ref": [
+   "Fig. 15-19",
+   "p. 606"
+  ]
+ },
+ "G6PPer": {
+  "enzyme": {
+   "short": "Glucose 6-phosphatase",
+   "en": "Glucose 6-phosphatase",
+   "zh": "葡萄糖-6-磷酸酶"
+  },
+  "ec": "3.1.3.9",
+  "pathway": "gluconeogenesis",
+  "stage": 8,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Glucagon (cAMP)",
+    "effect": "activate",
+    "mode": "transcriptional",
+    "note": {
+     "en": "CREB turns on synthesis of glucose 6-phosphatase in response to cAMP (p. 610).",
+     "zh": "cAMP 升高时转录因子 CREB 开启葡萄糖-6-磷酸酶的合成（p. 610）。"
+    }
+   },
+   {
+    "effector": "Insulin",
+    "effect": "inhibit",
+    "mode": "transcriptional",
+    "note": {
+     "en": "Insulin slows expression of the catalytic subunit gene (Table 15-5, Fig. 15-24).",
+     "zh": "胰岛素降低其催化亚基基因的表达（Table 15-5，Fig. 15-24）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Third bypass step, on the lumenal side of the ER of liver and kidney (and small intestine). Muscle and brain lack it, so they cannot release glucose to the blood. Deficiency causes type Ia glycogen storage disease (von Gierke, Box 15-4).",
+   "zh": "第三个绕行步骤，位于肝、肾（及小肠上皮）内质网腔一侧。肌肉和脑没有这个酶，所以不能向血液释放葡萄糖。缺乏时导致 Ia 型糖原贮积病（von Gierke 病，Box 15-4）。"
+  },
+  "ref": [
+   "Fig. 14-17",
+   "p. 573",
+   "Fig. 15-30",
+   "Box 15-4"
+  ]
+ },
+ "G6Pter": {
+  "enzyme": {
+   "short": "G6P transporter (T1)",
+   "en": "Glucose 6-phosphate transporter of the ER (T1)",
+   "zh": "内质网葡萄糖-6-磷酸转运蛋白（T1）"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 8,
+  "kind": "transport",
+  "note": {
+   "en": "Carries G6P from the cytosol into the ER lumen, where glucose 6-phosphatase acts. A defect in T1 also causes type I glycogen storage disease (p. 615).",
+   "zh": "把 G6P 从胞质运进内质网腔，葡萄糖-6-磷酸酶在腔内起作用。T1 缺陷同样导致 I 型糖原贮积病（p. 615）。"
+  },
+  "ref": [
+   "Fig. 15-30",
+   "p. 615"
+  ],
+  "regulation": []
+ },
+ "GLCter": {
+  "enzyme": {
+   "short": "Glucose transporter (T2)",
+   "en": "Glucose transporter of the ER (T2)",
+   "zh": "内质网葡萄糖转运蛋白（T2）"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 8,
+  "kind": "transport",
+  "flip": true,
+  "note": {
+   "en": "Returns free glucose from the ER lumen to the cytosol; it then leaves the hepatocyte through GLUT2 in the plasma membrane (p. 615).",
+   "zh": "把内质网腔中的游离葡萄糖运回胞质，再经质膜上的 GLUT2 离开肝细胞进入血液（p. 615）。"
+  },
+  "ref": [
+   "Fig. 15-30",
+   "p. 615"
+  ],
+  "regulation": []
+ },
+ "GNGREV": {
+  "enzyme": {
+   "short": "Glycolysis in reverse",
+   "en": "Reversible glycolytic steps, PEP to fructose 1,6-bisphosphate",
+   "zh": "糖酵解可逆步骤反向进行（PEP → 果糖-1,6-二磷酸）"
+  },
+  "ec": "",
+  "pathway": "gluconeogenesis",
+  "stage": 8,
+  "kind": "lumped",
+  "note": {
+   "en": "Model reaction that lumps six reversible glycolytic enzymes run backward (enolase, phosphoglycerate mutase, phosphoglycerate kinase, glyceraldehyde 3-phosphate dehydrogenase, triose phosphate isomerase, aldolase): 2 PEP + 2 ATP + 2 NADH → fructose 1,6-bisphosphate. Each step is drawn on its own in the central map. The NADH must come from the cytosol, which is why oxaloacetate leaves the mitochondrion as malate (Fig. 14-20).",
+   "zh": "模型里把 6 个可逆的糖酵解酶反向合成一步（烯醇化酶、磷酸甘油酸变位酶、磷酸甘油酸激酶、甘油醛-3-磷酸脱氢酶、磷酸丙糖异构酶、醛缩酶）：2 PEP + 2 ATP + 2 NADH → 果糖-1,6-二磷酸。主图中这些步骤分别画出。所需 NADH 来自胞质，这正是草酰乙酸要以苹果酸形式出线粒体的原因（Fig. 14-20）。"
+  },
+  "ref": [
+   "Fig. 14-17",
+   "Table 14-3"
+  ],
+  "regulation": []
+ },
+ "PCm": {
+  "enzyme": {
+   "short": "Pyruvate carboxylase",
+   "en": "Pyruvate carboxylase",
+   "zh": "丙酮酸羧化酶"
+  },
+  "ec": "6.4.1.1",
+  "pathway": "gluconeogenesis",
+  "stage": 8,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Acetyl-CoA",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "Required positive effector. Acetyl-CoA from fatty acid oxidation signals that fat is available as fuel, so pyruvate is sent to glucose instead of being oxidized; the same signal inhibits the PDH complex (p. 570, Fig. 15-22).",
+     "zh": "必需的正效应物。脂肪酸氧化产生的乙酰辅酶 A 表明脂肪可作燃料，丙酮酸于是转去合成葡萄糖而不是被氧化；同一信号抑制丙酮酸脱氢酶复合体（p. 570，Fig. 15-22）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Biotin-dependent carboxylation in the mitochondrial matrix; first bypass step of gluconeogenesis. It also refills citric acid cycle intermediates (anaplerotic, Fig. 16-16).",
+   "zh": "线粒体基质中依赖生物素的羧化反应，是糖异生第一个绕行步骤；它也给三羧酸循环补充中间物（回补反应，Fig. 16-16）。"
+  },
+  "ref": [
+   "Fig. 14-18",
+   "Fig. 14-19",
+   "p. 570",
+   "Fig. 15-22"
+  ]
+ },
+ "PEPCK": {
+  "enzyme": {
+   "short": "PEPCK",
+   "en": "PEP carboxykinase (cytosolic)",
+   "zh": "磷酸烯醇式丙酮酸羧激酶（胞质）"
+  },
+  "ec": "4.1.1.32",
+  "pathway": "gluconeogenesis",
+  "stage": 8,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Glucagon (cAMP)",
+    "effect": "activate",
+    "mode": "transcriptional",
+    "note": {
+     "en": "Fasting or high glucagon acts through cAMP (transcription factor CREB) to increase transcription of the PEPCK gene and to stabilize its mRNA (p. 608, p. 610, Fig. 15-25).",
+     "zh": "禁食或胰高血糖素升高时经 cAMP（转录因子 CREB）增加 PEPCK 基因转录并稳定其 mRNA（p. 608，p. 610，Fig. 15-25）。"
+    }
+   },
+   {
+    "effector": "Insulin",
+    "effect": "inhibit",
+    "mode": "transcriptional",
+    "note": {
+     "en": "Insulin, or high blood glucose, decreases expression of the PEPCK gene; insulin acts in part through PKB phosphorylating FOXO1, which then leaves the nucleus (Table 15-5, Fig. 15-24).",
+     "zh": "胰岛素或高血糖降低 PEPCK 基因表达；胰岛素部分通过 PKB 磷酸化 FOXO1，使其离开细胞核（Table 15-5，Fig. 15-24）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Uses GTP and releases the CO2 that pyruvate carboxylase added. Regulated mainly by the amount of enzyme, not allosterically. When lactate is the precursor, a mitochondrial isozyme makes PEP inside the mitochondrion instead (Fig. 14-20; not drawn here).",
+   "zh": "消耗 GTP，并放出丙酮酸羧化酶加上的那个 CO₂。主要靠酶的合成量调节，而不是别构调节。以乳酸为原料时，线粒体内的同工酶直接在线粒体里生成 PEP（Fig. 14-20，此处未画）。"
+  },
+  "ref": [
+   "Fig. 14-18",
+   "p. 571",
+   "Fig. 14-20",
+   "p. 608",
+   "Table 15-5"
+  ]
+ },
+ "PFK26": {
+  "enzyme": {
+   "short": "PFK-2",
+   "en": "Phosphofructokinase-2 (PFK-2/FBPase-2 bifunctional enzyme)",
+   "zh": "磷酸果糖激酶-2（PFK-2/FBPase-2 双功能酶）"
+  },
+  "ec": "2.7.1.105",
+  "pathway": "gluconeogenesis",
+  "stage": 8,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Insulin",
+    "effect": "activate",
+    "mode": "hormonal",
+    "note": {
+     "en": "Insulin stimulates a phosphoprotein phosphatase that dephosphorylates the bifunctional enzyme, activating PFK-2 and raising F2,6BP (p. 606, Fig. 15-19b).",
+     "zh": "胰岛素激活磷蛋白磷酸酶，使双功能酶去磷酸化，PFK-2 活性升高，F2,6BP 增加（p. 606，Fig. 15-19b）。"
+    }
+   },
+   {
+    "effector": "Glucagon (cAMP, PKA)",
+    "effect": "inhibit",
+    "mode": "covalent",
+    "note": {
+     "en": "PKA phosphorylates the bifunctional enzyme, which inhibits its PFK-2 activity (p. 606, Fig. 15-19b).",
+     "zh": "PKA 使双功能酶磷酸化，抑制其 PFK-2 活性（p. 606，Fig. 15-19b）。"
+    }
+   },
+   {
+    "effector": "Xylulose 5-phosphate",
+    "effect": "activate",
+    "mode": "covalent",
+    "note": {
+     "en": "After a carbohydrate meal, xylulose 5-phosphate from the pentose phosphate pathway activates PP2A, which dephosphorylates the enzyme and activates PFK-2 (p. 606).",
+     "zh": "高糖饮食后，磷酸戊糖途径产生的木酮糖-5-磷酸激活 PP2A，使双功能酶去磷酸化、PFK-2 被激活（p. 606）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Makes fructose 2,6-bisphosphate, which activates PFK-1 and inhibits FBPase-1. PFK-2 and FBPase-2 are two activities of one polypeptide, so the hormones switch both at once.",
+   "zh": "生成果糖-2,6-二磷酸，后者激活 PFK-1、抑制 FBPase-1。PFK-2 与 FBPase-2 是同一条多肽链的两种活性，激素一次同时切换两者。"
+  },
+  "ref": [
+   "Fig. 15-19",
+   "p. 606"
+  ]
+ }
+}

@@ -149,6 +149,12 @@
   "zh": "赤藓糖-4-磷酸",
   "formula": "C4H7O7P"
  },
+ "f26bp": {
+  "en": "Fructose 2,6-bisphosphate",
+  "zh": "果糖-2,6-二磷酸",
+  "label": "F2,6BP",
+  "formula": "C6H10O12P2"
+ },
  "f6p": {
   "label": "F6P",
   "en": "Fructose 6-phosphate",
