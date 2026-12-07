@@ -37,6 +37,7 @@
     {"id": "amid", "type": "root", "forms": ["amid", "amido"], "short": {"zh": "酰胺", "en": "amide"}, "note": {"zh": "amidotransferase 转移谷氨酰胺的酰胺氮。", "en": "amidotransferases move the amide nitrogen of glutamine."}},
     {"id": "ammon", "type": "root", "forms": ["ammon"], "short": {"zh": "铵", "en": "ammonia"}},
     {"id": "phosph", "type": "root", "forms": ["phosph", "phospho"], "short": {"zh": "磷酸", "en": "phosphate"}},
+    {"id": "phor", "type": "root", "forms": ["phor"], "short": {"zh": "携带", "en": "carrier"}, "note": {"zh": "希腊语 -phoros（携带者）。thiophorase 把辅酶 A 的硫酯从琥珀酰辅酶 A 搬到乙酰乙酸上。", "en": "Greek -phoros, \"bearer\". Thiophorase carries the CoA thioester from succinyl-CoA over to acetoacetate."}},
     {"id": "phosphoryl", "type": "root", "forms": ["phosphoryl"], "short": {"zh": "磷酰", "en": "phosphoryl"}, "note": {"zh": "磷酰基 –PO₃²⁻；kinase、phosphatase、phosphorylase 的区别见 Box 16-2。", "en": "the –PO₃²⁻ group; Box 16-2 sorts out kinase, phosphatase and phosphorylase."}, "ref": ["Box 16-2"]},
     {"id": "thio", "type": "root", "forms": ["thio", "thion"], "short": {"zh": "硫", "en": "sulfur"}},
     {"id": "thiol", "type": "root", "forms": ["thiol"], "short": {"zh": "硫解", "en": "thiol (–SH)"}, "note": {"zh": "thiolase 用 CoA–SH 切断 β-酮脂酰-CoA，叫硫解，类比水解。", "en": "thiolase cleaves a β-ketoacyl-CoA with CoA–SH, called thiolysis by analogy with hydrolysis."}, "ref": ["p. 674"]},
@@ -53,7 +54,7 @@
     {"id": "form", "type": "root", "forms": ["form"], "short": {"zh": "甲", "en": "formic (C1)"}, "note": {"zh": "拉丁语 formica（蚂蚁）：甲酸最早从蚂蚁中蒸馏得到。", "en": "Latin formica, \"ant\": formic acid was first distilled from ants."}},
     {"id": "acet", "type": "root", "forms": ["acet"], "short": {"zh": "乙", "en": "acetic (C2)"}, "note": {"zh": "拉丁语 acetum（醋）：acetate 乙酸根（醋酸），acetyl 乙酰基。", "en": "Latin acetum, \"vinegar\": acetate, acetyl."}},
     {"id": "propion", "type": "root", "forms": ["propion"], "short": {"zh": "丙", "en": "propionic (C3)"}, "note": {"zh": "希腊语 protos（第一）+ pion（脂肪）：被看作最小的脂肪酸。", "en": "Greek protos (first) + pion (fat): the smallest \"fatty\" acid."}},
-    {"id": "but", "type": "root", "forms": ["but", "buty"], "short": {"zh": "丁", "en": "butyric (C4)"}, "note": {"zh": "拉丁语 butyrum（黄油）：丁酸存在于黄油中。", "en": "Latin butyrum, \"butter\": butyric acid occurs in butter."}},
+    {"id": "but", "type": "root", "forms": ["but", "buty", "butyr"], "short": {"zh": "丁", "en": "butyric (C4)"}, "note": {"zh": "拉丁语 butyrum（黄油）：丁酸存在于黄油中。", "en": "Latin butyrum, \"butter\": butyric acid occurs in butter."}},
     {"id": "acyl", "type": "root", "forms": ["acyl"], "short": {"zh": "脂酰", "en": "acyl"}, "note": {"zh": "R–CO–：脂肪酸去掉 –OH 后的部分。", "en": "R–CO–: a fatty acid minus its –OH."}},
     {"id": "acid", "type": "root", "forms": ["acid"], "short": {"zh": "酸", "en": "acid"}},
     {"id": "gluc", "type": "root", "forms": ["gluc", "gluco"], "short": {"zh": "葡萄", "en": "glucose"}, "note": {"zh": "希腊语 glykys（甜）。", "en": "Greek glykys, \"sweet\"."}, "ref": ["p. 544"]},
@@ -146,6 +147,7 @@
     {"word": "epimerase", "note": {"zh": "差向异构酶：只改变一个手性碳的构型。", "en": "changes the configuration at a single chiral carbon."}, "ref": ["p. 245"]},
     {"word": "dehydrogenase", "note": {"zh": "脱氢酶：从底物上取走两个电子和两个 H⁺（脱氢），交给 NAD⁺、FAD 等。", "en": "removes two electrons and two protons from a substrate (a dehydrogenation), passing them to NAD⁺, FAD, etc."}, "ref": ["p. 516"]},
     {"word": "aminotransferase", "note": {"zh": "转氨酶：把 α-氨基转给 α-酮戊二酸等 α-酮酸。", "en": "transfers an α-amino group to α-ketoglutarate or another α-keto acid."}, "ref": ["p. 699"]},
+    {"word": "thiophorase", "note": {"zh": "硫转移酶：β-酮脂酰辅酶 A 转移酶的别名，把辅酶 A 从琥珀酰辅酶 A 转给乙酰乙酸。肝缺少它，所以肝不利用酮体。", "en": "another name for β-ketoacyl-CoA transferase, which moves CoA from succinyl-CoA to acetoacetate. The liver lacks it and so cannot use ketone bodies."}, "ref": ["p. 687"]},
     {"word": "thiolase", "note": {"zh": "硫解酶：用 CoA–SH 切断 β-酮脂酰-CoA，释放乙酰-CoA。", "en": "cleaves a β-ketoacyl-CoA with CoA–SH, releasing acetyl-CoA."}, "ref": ["p. 674"]},
     {"word": "aldolase", "note": {"zh": "醛缩酶：催化醛醇缩合的逆反应，把六碳糖切成两个三碳糖。", "en": "catalyzes a reverse aldol condensation, splitting a hexose into two trioses."}, "ref": ["p. 213", "p. 513"]}
   ]

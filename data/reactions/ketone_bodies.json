@@ -1,0 +1,153 @@
+{
+ "ACACT1m": {
+  "enzyme": {
+   "short": "Thiolase",
+   "en": "Thiolase (acetyl-CoA acetyltransferase)",
+   "zh": "硫解酶（乙酰辅酶 A 乙酰基转移酶）"
+  },
+  "ec": "2.3.1.9",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "regulation": [],
+  "note": {
+   "en": "Liver: two acetyl-CoA condense to acetoacetyl-CoA, the reverse of the last step of β oxidation. Extrahepatic tissues run it the other way, splitting acetoacetyl-CoA into two acetyl-CoA for the citric acid cycle (Fig. 17-20).",
+   "zh": "肝：两分子乙酰辅酶 A 缩合成乙酰乙酰辅酶 A，即 β-氧化最后一步的逆反应。肝外组织反方向进行，把乙酰乙酰辅酶 A 切成两分子乙酰辅酶 A 进入三羧酸循环（Fig. 17-20）。"
+  },
+  "ref": [
+   "Fig. 17-19",
+   "Fig. 17-20",
+   "p. 686-687"
+  ]
+ },
+ "ADCim": {
+  "enzyme": {
+   "short": "AcAc decarboxylase",
+   "en": "Acetoacetate decarboxylase",
+   "zh": "乙酰乙酸脱羧酶"
+  },
+  "ec": "4.1.1.4",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "regulation": [],
+  "note": {
+   "en": "Acetoacetate loses CO₂ easily, spontaneously or by this enzyme. Acetone is not metabolized further and is exhaled; in untreated diabetes there is enough of it to smell on the breath.",
+   "zh": "乙酰乙酸容易脱羧，可自发进行，也可由此酶催化。丙酮不再代谢，经呼气排出；未治疗的糖尿病患者丙酮多到呼气里能闻出来。"
+  },
+  "ref": [
+   "Fig. 17-19",
+   "p. 687",
+   "Fig. 23-31"
+  ]
+ },
+ "BDHm": {
+  "enzyme": {
+   "short": "β-HB dehydrogenase",
+   "en": "D-β-Hydroxybutyrate dehydrogenase",
+   "zh": "D-β-羟丁酸脱氢酶"
+  },
+  "ec": "1.1.1.30",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "flip": true,
+  "regulation": [],
+  "note": {
+   "en": "Reversible. The liver reduces acetoacetate to D-β-hydroxybutyrate (as drawn); extrahepatic tissues oxidize it back to acetoacetate. Specific for the D isomer, unlike L-β-hydroxyacyl-CoA dehydrogenase of β oxidation.",
+   "zh": "可逆。肝把乙酰乙酸还原成 D-β-羟丁酸（图中方向）；肝外组织再把它氧化回乙酰乙酸。只作用于 D 型，与 β-氧化中的 L-β-羟脂酰辅酶 A 脱氢酶不同。"
+  },
+  "ref": [
+   "Fig. 17-19",
+   "Fig. 17-20",
+   "p. 687"
+  ]
+ },
+ "BHBt": {
+  "enzyme": {
+   "short": "β-HB to blood",
+   "en": "D-β-Hydroxybutyrate transport across the plasma membrane",
+   "zh": "D-β-羟丁酸跨质膜转运"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 5,
+  "kind": "transport",
+  "flip": true,
+  "note": {
+   "en": "Drawn as export from the liver; the blood carries it to heart, skeletal muscle, kidney and brain, which take it up.",
+   "zh": "图中画的是肝向外输出；血液把它运到心脏、骨骼肌、肾和脑，由这些组织摄取。"
+  },
+  "ref": [
+   "Fig. 17-21"
+  ]
+ },
+ "BHBtm": {
+  "enzyme": {
+   "short": "β-HB out of mito",
+   "en": "D-β-Hydroxybutyrate transport out of the mitochondrion",
+   "zh": "D-β-羟丁酸转运出线粒体"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 5,
+  "kind": "transport",
+  "flip": true,
+  "ref": [
+   "Fig. 17-21"
+  ]
+ },
+ "HMGCOASim": {
+  "enzyme": {
+   "short": "HMG-CoA synthase (mito)",
+   "en": "HMG-CoA synthase (mitochondrial)",
+   "zh": "HMG-CoA 合酶（线粒体）"
+  },
+  "ec": "2.3.3.10",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "regulation": [],
+  "note": {
+   "en": "Acetoacetyl-CoA takes up a third acetyl-CoA. This mitochondrial isozyme is distinct from the cytosolic one that makes HMG-CoA for cholesterol (p. 860).",
+   "zh": "乙酰乙酰辅酶 A 再接上第三个乙酰辅酶 A。这是线粒体同工酶，与合成胆固醇用的胞质 HMG-CoA 合酶不同（p. 860）。"
+  },
+  "ref": [
+   "Fig. 17-19",
+   "p. 860"
+  ]
+ },
+ "HMGLm": {
+  "enzyme": {
+   "short": "HMG-CoA lyase",
+   "en": "HMG-CoA lyase",
+   "zh": "HMG-CoA 裂解酶"
+  },
+  "ec": "4.1.3.4",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "regulation": [],
+  "note": {
+   "en": "Cleaves HMG-CoA to free acetoacetate and acetyl-CoA. Found only in the mitochondrial matrix.",
+   "zh": "把 HMG-CoA 裂解成游离的乙酰乙酸和乙酰辅酶 A。只存在于线粒体基质。"
+  },
+  "ref": [
+   "Fig. 17-19"
+  ]
+ },
+ "OCOAT1m": {
+  "enzyme": {
+   "short": "Thiophorase",
+   "en": "β-Ketoacyl-CoA transferase (thiophorase)",
+   "zh": "β-酮脂酰辅酶 A 转移酶（琥珀酰辅酶 A 转硫酶）"
+  },
+  "ec": "2.8.3.5",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "regulation": [],
+  "note": {
+   "en": "Extrahepatic tissues activate acetoacetate by taking CoA from succinyl-CoA. The liver lacks this enzyme, so it makes ketone bodies but cannot use them.",
+   "zh": "肝外组织从琥珀酰辅酶 A 拿来辅酶 A，把乙酰乙酸活化成乙酰乙酰辅酶 A。肝缺少这个酶，所以肝只生成酮体、不利用酮体。"
+  },
+  "ref": [
+   "Fig. 17-20",
+   "p. 687"
+  ]
+ }
+}

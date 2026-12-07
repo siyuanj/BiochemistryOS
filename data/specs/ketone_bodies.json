@@ -1,0 +1,24 @@
+{
+ "module": "ketone_bodies",
+ "name": "Ketone bodies",
+ "model": "recon1",
+ "dx": 4400,
+ "dy": 6000,
+ "paths": [
+  {"layout": "line", "start": [250, 700], "direction": "right", "reactions": ["ACACT1m"]},
+  {"layout": "cycle", "start_at": "aacoa_m", "start_angle": 180, "radius": 430, "clockwise": true,
+   "reactions": ["HMGCOASim", "HMGLm", "OCOAT1m"]},
+  {"layout": "line", "start_at": "acac_m", "direction": "down", "step": 380, "reactions": ["BDHm", "BHBtm", "BHBt"]},
+  {"layout": "line", "start_at": "acac_m", "direction": "right", "reactions": ["ADCim"]}
+ ],
+ "main": {
+  "ACACT1m": ["accoa_m", "aacoa_m"],
+  "HMGCOASim": ["aacoa_m", "hmgcoa_m"],
+  "HMGLm": ["hmgcoa_m", "acac_m"],
+  "OCOAT1m": ["acac_m", "aacoa_m"],
+  "BDHm": ["acac_m", "bhb_m"],
+  "BHBtm": ["bhb_m", "bhb_c"],
+  "BHBt": ["bhb_c", "bhb_e"],
+  "ADCim": ["acac_m", "acetone_m"]
+ }
+}

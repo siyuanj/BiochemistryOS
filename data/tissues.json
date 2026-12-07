@@ -73,6 +73,26 @@
             "en": "Fatty acids are normally the preferred fuel for ATP production in hepatocytes."
           },
           "ref": ["p. 941", "Fig. 23-14"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "生成并输出酮体", "en": "Makes and exports ketone bodies"},
+          "reactions": ["ACACT1m", "HMGCOASim", "HMGLm", "BDHm", "ADCim", "BHBtm", "BHBt"],
+          "why": {
+            "zh": "饥饿或未治疗的糖尿病时，草酰乙酸被糖异生抽走，乙酰辅酶 A 进不了三羧酸循环，肝就把它转成乙酰乙酸和 β-羟丁酸送进血液；这样还放出辅酶 A，让 β-氧化继续进行。",
+            "en": "In starvation or untreated diabetes, gluconeogenesis draws off oxaloacetate, so acetyl-CoA cannot enter the citric acid cycle; the liver turns it into acetoacetate and β-hydroxybutyrate for the blood, which also frees coenzyme A so β oxidation can continue."
+          },
+          "ref": ["Fig. 17-19", "Fig. 17-21", "p. 688"]
+        },
+        {
+          "state": "off",
+          "title": {"zh": "不利用酮体", "en": "Cannot use ketone bodies"},
+          "reactions": ["OCOAT1m"],
+          "why": {
+            "zh": "肝缺少硫转移酶（β-酮脂酰辅酶 A 转移酶），不能把乙酰乙酸活化成乙酰乙酰辅酶 A，所以肝只生成、不消耗酮体。",
+            "en": "The liver lacks thiophorase (β-ketoacyl-CoA transferase), so it cannot activate acetoacetate to acetoacetyl-CoA: it produces ketone bodies but does not consume them."
+          },
+          "ref": ["Fig. 17-20", "p. 687"]
         }
       ]
     },
@@ -106,6 +126,26 @@
             "en": "In resting muscle the main fuels are free fatty acids from adipose tissue and ketone bodies from the liver, oxidized through the citric acid cycle and oxidative phosphorylation."
           },
           "ref": ["Fig. 23-17", "p. 945"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "利用肝来的酮体", "en": "Uses ketone bodies from the liver"},
+          "reactions": ["BHBt", "BHBtm", "BDHm", "OCOAT1m", "ACACT1m"],
+          "why": {
+            "zh": "静息的骨骼肌把 β-羟丁酸氧化成乙酰乙酸，由硫转移酶从琥珀酰辅酶 A 接上辅酶 A，再被硫解酶切成两分子乙酰辅酶 A 进入三羧酸循环。β-羟丁酸脱氢酶、硫解酶和两步转运在这里逆着图上画的（肝的）方向进行。",
+            "en": "Resting skeletal muscle oxidizes β-hydroxybutyrate to acetoacetate, which thiophorase activates with CoA from succinyl-CoA; thiolase then splits it into two acetyl-CoA for the citric acid cycle. β-hydroxybutyrate dehydrogenase, thiolase and the two transport steps run against the arrows, which are drawn in the liver's direction."
+          },
+          "ref": ["Fig. 17-20", "Fig. 23-17", "p. 945"]
+        },
+        {
+          "state": "off",
+          "title": {"zh": "不生成酮体", "en": "Does not make ketone bodies"},
+          "reactions": ["HMGCOASim", "HMGLm", "ADCim"],
+          "why": {
+            "zh": "酮体（乙酰乙酸、β-羟丁酸、丙酮）在肝细胞线粒体里生成；其他组织只消耗酮体。",
+            "en": "Ketone bodies (acetoacetate, β-hydroxybutyrate, acetone) are formed in liver mitochondria; other tissues only consume them."
+          },
+          "ref": ["Fig. 17-19", "p. 687", "p. 688"]
         },
         {
           "state": "on",
@@ -211,6 +251,26 @@
             "en": "Neurons cannot use free fatty acids from the blood: fatty acids do not cross the blood-brain barrier (astrocytes can oxidize fatty acids)."
           },
           "ref": ["p. 949", "p. 558"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "长期饥饿：改用 β-羟丁酸", "en": "Prolonged fasting: switches to β-hydroxybutyrate"},
+          "reactions": ["BHBt", "BHBtm", "BDHm", "OCOAT1m", "ACACT1m"],
+          "why": {
+            "zh": "酮体能通过血脑屏障。肝糖原耗尽后，脑把 β-羟丁酸经乙酰辅酶 A 氧化，长期饥饿时可占脑能量的 60%～70%，从而节省肌肉蛋白。β-羟丁酸脱氢酶、硫解酶和两步转运在这里逆着图上画的（肝的）方向进行。",
+            "en": "Ketone bodies cross the blood-brain barrier. Once liver glycogen is gone, the brain oxidizes β-hydroxybutyrate via acetyl-CoA, up to 60% to 70% of its energy in prolonged fasting, which spares muscle protein. β-hydroxybutyrate dehydrogenase, thiolase and the two transport steps run against the arrows, which are drawn in the liver's direction."
+          },
+          "ref": ["Fig. 23-21", "Fig. 17-20", "p. 942", "p. 949"]
+        },
+        {
+          "state": "off",
+          "title": {"zh": "不生成酮体", "en": "Does not make ketone bodies"},
+          "reactions": ["HMGCOASim", "HMGLm", "ADCim"],
+          "why": {
+            "zh": "酮体（乙酰乙酸、β-羟丁酸、丙酮）在肝细胞线粒体里生成；其他组织只消耗酮体。",
+            "en": "Ketone bodies (acetoacetate, β-hydroxybutyrate, acetone) are formed in liver mitochondria; other tissues only consume them."
+          },
+          "ref": ["Fig. 17-19", "p. 687", "p. 688"]
         },
         {
           "state": "off",

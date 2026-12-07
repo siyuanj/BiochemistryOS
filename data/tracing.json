@@ -76,6 +76,9 @@
   "aacoa": {"C": 4, "partial": true},
   "hmgcoa": {"C": 6, "partial": true, "note": {"en": "C1 is the thioester carbonyl, C5 the free carboxyl, C6 the 3-methyl.", "zh": "C1 为硫酯羰基，C5 为游离羧基，C6 为 3-甲基。"}},
   "mev__R": {"C": 6, "note": {"en": "Numbered as in Fig. 21-34: C1 carboxyl, C5 CH2OH, C6 the 3-methyl.", "zh": "按图 21-34 编号：C1 羧基，C5 为 CH2OH，C6 为 3-甲基。"}},
+  "acac": {"C": 4, "note": {"en": "C1 is the carboxyl, C3 the keto carbon, C4 the methyl.", "zh": "C1 为羧基碳，C3 为酮基碳，C4 为甲基。"}},
+  "bhb": {"C": 4, "note": {"en": "C1 is the carboxyl, C3 carries the hydroxyl, C4 the methyl.", "zh": "C1 为羧基碳，C3 带羟基，C4 为甲基。"}},
+  "acetone": {"C": 3, "sym": [["C1", "C3"]], "note": {"en": "Symmetric: the two methyl carbons C1 and C3 cannot be told apart; C2 is the carbonyl.", "zh": "对称分子：两个甲基碳 C1 与 C3 无法区分；C2 为羰基碳。"}},
   "ppcoa": {"C": 3, "partial": true},
   "mmcoa__S": {"C": ["C1", "C2", "C3", "CH3"], "partial": true, "note": {"en": "C1 thioester carbonyl, C3 the carboxyl added by propionyl-CoA carboxylase, CH3 the former propionyl C3.", "zh": "C1 为硫酯羰基，C3 为丙酰 CoA 羧化酶加上的羧基，CH3 为原丙酰基 C3。"}},
   "mmcoa__R": {"C": ["C1", "C2", "C3", "CH3"], "partial": true},
@@ -197,6 +200,14 @@
   "ACACT1r_copy1": "accoa_c(ab) + accoa_c(cd) -> aacoa_c(abcd)",
   "HMGCOASi": "aacoa_c(abcd) + accoa_c(ef) -> hmgcoa_c(abcfed)",
   "HMGCOAR": "hmgcoa_c(abcdef) -> mev__R_c(edcbaf)",
+  "ACACT1m": "accoa_m(ab) + accoa_m(cd) -> aacoa_m(abcd)",
+  "HMGCOASim": "aacoa_m(abcd) + accoa_m(ef) -> hmgcoa_m(abcfed)",
+  "HMGLm": "hmgcoa_m(abcdef) -> accoa_m(ab) + acac_m(edcf)",
+  "BDHm": "acac_m(abcd) -> bhb_m(abcd)",
+  "BHBtm": "bhb_m(abcd) -> bhb_c(abcd)",
+  "BHBt": "bhb_c(abcd) -> bhb_e(abcd)",
+  "OCOAT1m": "succoa_m(abcd) + acac_m(efgh) -> succ_m(abcd) + aacoa_m(efgh)",
+  "ADCim": "acac_m(abcd) -> acetone_m(bcd) + co2_m(a)",
 
   "ASNS1": "asp__L_c(abcd:e) + gln__L_c(fghij:kl) -> asn__L_c(abcd:el) + glu__L_c(fghij:k)",
   "CYSTS": "hcys__L_c(abcd:e) + ser__L_c(fgh:i) -> cyst__L_c(abcdfgh:ei)",
@@ -357,6 +368,7 @@
    "title": {"en": "[1-¹⁴C]Acetyl-CoA and the citrate puzzle", "zh": "[1-¹⁴C]乙酰 CoA 与“柠檬酸之谜”"},
    "source": {"en": "Box 16-3", "zh": "Box 16-3"},
    "label": [{"met": "accoa_m", "atoms": ["C1"]}],
+   "off": ["ACACT1m", "HMGCOASim"],
    "summary": {
     "en": "The acetyl carboxyl ends up only in the carboxyl of α-ketoglutarate that is far from the ketone (C5), so the first CO2 released carries no label. Early workers expected half the label in each carboxyl, because citrate looks symmetric; aconitase tells its two arms apart.",
     "zh": "乙酰羧基只进入 α-酮戊二酸远离酮基的羧基（C5），所以第一个释放的 CO2 不带标记。早期研究者以为柠檬酸对称、两个羧基应各占一半标记；实际上顺乌头酸酶能区分柠檬酸的两臂。"

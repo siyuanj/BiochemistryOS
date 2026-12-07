@@ -102,6 +102,12 @@
   "zh": "乙酰辅酶 A",
   "formula": "C23H34N7O17P3S"
  },
+ "acetone": {
+  "en": "Acetone",
+  "zh": "丙酮",
+  "label": "Acetone",
+  "formula": "C3H6O"
+ },
  "adp": {
   "label": "ADP",
   "en": "ADP",
@@ -158,6 +164,12 @@
   "zh": "腺苷三磷酸",
   "formula": "C10H12N5O13P3",
   "currency": true
+ },
+ "bhb": {
+  "en": "D-β-Hydroxybutyrate",
+  "zh": "D-β-羟丁酸",
+  "label": "β-Hydroxybutyrate",
+  "formula": "C4H7O3"
  },
  "cbasp": {
   "en": "N-Carbamoylaspartate",
