@@ -887,23 +887,212 @@
  },
  {
   "id": "inborn_errors",
-  "status": "todo",
+  "status": "ready",
   "kind": "enzyme_deficiency",
   "title": {
    "zh": "遗传病一组：单个酶缺陷",
    "en": "Inborn errors: single enzyme defects"
   },
   "summary": {
-   "zh": "待补充。",
-   "en": "To be written."
+   "zh": "氨基酸分解与尿素循环中单个酶的遗传缺陷会使上游底物或有毒副产物堆积，引起神经发育障碍、酸中毒或高氨血症。本案例涵盖苯丙酮尿症、尿黑酸尿症、I 型酪氨酸血症、甲基丙二酸血症与尿素循环障碍；分步查看时每步会高亮对应缺陷酶（全案总览按苯丙酮尿症标注）。",
+   "en": "A genetic defect in a single enzyme of amino acid catabolism or the urea cycle causes substrates or toxic byproducts to accumulate, leading to neurological deficits, acidemia or hyperammonemia. This case covers PKU, alkaptonuria, tyrosinemia I, methylmalonic acidemia and urea cycle defects; stepping through the case highlights each defective enzyme on the map (the overview marks phenylketonuria)."
   },
   "effects": {
-   "reactions": {},
-   "metabolites": {}
+   "reactions": {
+    "PAH": "block"
+   },
+   "metabolites": {
+    "phe__L": "up",
+    "tyr__L": "down"
+   }
   },
-  "steps": [],
+  "steps": [
+   {
+    "text": {
+     "zh": "苯丙酮尿症（PKU）：苯丙氨酸羟化酶或再生四氢生物蝶呤（BH₄）的二氢生物蝶呤还原酶缺陷（Fig. 18-24），使苯丙氨酸不能正常羟化为酪氨酸（图上按苯丙氨酸羟化酶缺陷标注）。过量苯丙氨酸经一条平时很少使用的转氨旁路生成苯丙酮酸，并进一步生成苯乙酸（使尿带特殊气味）和苯乳酸（Fig. 18-25），损害婴儿脑发育。新生儿筛查及严格限制苯丙氨酸摄入（避免阿斯巴甜）可预防智力障碍；BH₄ 再生缺陷型还需补充 L-多巴和 5-羟色氨酸前体。",
+     "en": "Phenylketonuria (PKU): deficiency of phenylalanine hydroxylase or of dihydrobiopterin reductase, which regenerates tetrahydrobiopterin (BH₄, Fig. 18-24), blocks conversion of phenylalanine to tyrosine (marked here as phenylalanine hydroxylase deficiency). Excess phenylalanine enters a minor transamination shunt to phenylpyruvate, phenylacetate (giving urine a characteristic odor) and phenyllactate (Fig. 18-25), impairing infant brain development. Newborn screening and strict dietary phenylalanine restriction (avoiding aspartame) prevent intellectual disability; BH₄-regeneration defects also require dietary L-dopa and 5-hydroxytryptophan."
+    },
+    "effects": {
+     "reactions": {
+      "PAH": "block"
+     },
+     "metabolites": {
+      "phe__L": "up",
+      "tyr__L": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "PAH"
+     ],
+     "metabolites": [
+      "phe__L",
+      "tyr__L"
+     ]
+    },
+    "ref": [
+     "Table 18-2",
+     "Fig. 18-23",
+     "Fig. 18-24",
+     "Fig. 18-25",
+     "p. 717",
+     "p. 719-721"
+    ]
+   },
+   {
+    "text": {
+     "zh": "尿黑酸尿症：酪氨酸降解中尿黑酸 1,2-双加氧酶缺陷，使芳香环无法开环（Fig. 18-23）。大量尿黑酸随尿排出，氧化后使尿液变黑，患者年长后还易发生关节炎（Table 18-2）。该病具有里程碑意义：Archibald Garrod 在 20 世纪初首次由此把人类遗传性状与单个酶的缺失联系起来（p. 721）。",
+     "en": "Alkaptonuria: deficiency of homogentisate 1,2-dioxygenase prevents cleavage of the aromatic ring in tyrosine catabolism (Fig. 18-23). Large amounts of homogentisate are excreted in urine and oxidize to turn the urine black, with late-developing arthritis (Table 18-2). Historically, Archibald Garrod first linked a human inherited trait to the absence of a single enzyme through alkaptonuria (p. 721)."
+    },
+    "effects": {
+     "reactions": {
+      "HGNTOR": "block"
+     },
+     "metabolites": {
+      "hgentis": "up"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "HGNTOR"
+     ],
+     "metabolites": [
+      "hgentis"
+     ]
+    },
+    "ref": [
+     "Table 18-2",
+     "Fig. 18-23",
+     "p. 717",
+     "p. 721"
+    ]
+   },
+   {
+    "text": {
+     "zh": "I 型酪氨酸血症：延胡索酰乙酰乙酸酶催化酪氨酸分解的最后一步，把延胡索酰乙酰乙酸裂解为生糖的延胡索酸和生酮的乙酰乙酸；该酶缺陷导致 I 型酪氨酸血症（Fig. 18-23）。同通路中上游的酪氨酸转氨酶和对羟苯丙酮酸双加氧酶缺陷则分别引起 II 型和 III 型酪氨酸血症。",
+     "en": "Tyrosinemia I: fumarylacetoacetase catalyzes the final step splitting fumarylacetoacetate into glucogenic fumarate and ketogenic acetoacetate; its deficiency causes tyrosinemia I (Fig. 18-23). Upstream defects in tyrosine aminotransferase and p-hydroxyphenylpyruvate dioxygenase cause tyrosinemia II and III, respectively."
+    },
+    "effects": {
+     "reactions": {
+      "FUMAC": "block"
+     },
+     "metabolites": {
+      "4fumacac": "up",
+      "fum": "down",
+      "acac": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "FUMAC",
+      "TYRTA",
+      "34HPPOR",
+      "MACACI"
+     ],
+     "metabolites": [
+      "tyr__L",
+      "4fumacac",
+      "fum",
+      "acac"
+     ]
+    },
+    "ref": [
+     "Fig. 18-23",
+     "p. 719"
+    ]
+   },
+   {
+    "text": {
+     "zh": "甲基丙二酸血症（MMA）：奇数碳脂肪酸及支链氨基酸（异亮氨酸、缬氨酸）分解产生丙酰辅酶 A，经羧化和差向异构生成 L-甲基丙二酸单酰辅酶 A，再由依赖辅酶 B₁₂（5′-脱氧腺苷钴胺素）的甲基丙二酸单酰辅酶 A 变位酶重排为琥珀酰辅酶 A 进入三羧酸循环（Fig. 17-12、Box 17-2）。该酶缺陷导致甲基丙二酸堆积，引起呕吐、惊厥、智力障碍及早夭，症状极似乙二醇中毒（Box 18-2 Patricia Stallings 案）。",
+     "en": "Methylmalonic acidemia (MMA): propionyl-CoA from odd-chain fatty acids and branched-chain amino acids (Ile, Val) is carboxylated and epimerized to L-methylmalonyl-CoA, then rearranged to succinyl-CoA for the citric acid cycle by coenzyme B₁₂ (5′-deoxyadenosylcobalamin)-dependent methylmalonyl-CoA mutase (Fig. 17-12, Box 17-2). Deficiency causes methylmalonic acid buildup, vomiting, convulsions, mental retardation and early death, closely mimicking ethylene glycol poisoning (Box 18-2, the Patricia Stallings case)."
+    },
+    "effects": {
+     "reactions": {
+      "MMMm": "block"
+     },
+     "metabolites": {
+      "mmcoa__R": "up",
+      "succoa": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "MMMm",
+      "PPCOACm",
+      "MMEm"
+     ],
+     "metabolites": [
+      "ppcoa",
+      "mmcoa__R",
+      "succoa"
+     ]
+    },
+    "ref": [
+     "Table 18-2",
+     "Fig. 17-12",
+     "Box 17-2",
+     "Box 18-2",
+     "p. 678",
+     "p. 717",
+     "p. 724"
+    ]
+   },
+   {
+    "text": {
+     "zh": "尿素循环酶缺陷与高氨血症：尿素循环任一酶（如 Table 18-2 所列的氨甲酰磷酸合成酶 I、精氨琥珀酸裂解酶、精氨酸酶；图上以第一步氨甲酰磷酸合成酶 I 阻断为例）缺陷都会使肝脏无法将有毒的 NH₄⁺ 转化为尿素，导致高氨血症、呕吐、嗜睡、惊厥甚至早夭，并使对应步骤上游的循环中间物在血和尿中升高（p. 709）。因人体不能缺少必需氨基酸而无法完全无蛋白饮食，临床可用芳香酸排氮：苯甲酸转成苯甲酰辅酶 A 后与甘氨酸结合为马尿酸排出，苯丁酸经 β-氧化后与谷氨酰胺结合为苯乙酰谷氨酰胺排出（Fig. 18-14）；N-乙酰谷氨酸合酶缺陷则可用氨甲酰谷氨酸激活 CPS I（p. 710）。",
+     "en": "Urea cycle defects and hyperammonemia: a genetic defect in any urea cycle enzyme (such as carbamoyl phosphate synthetase I, argininosuccinase or arginase in Table 18-2; illustrated here by blocking the entry step CPS I) prevents conversion of toxic NH₄⁺ into urea, causing hyperammonemia, vomiting, lethargy, convulsions or early death and elevating upstream cycle intermediates in blood and urine (p. 709). Since essential amino acids forbid a protein-free diet, treatment uses aromatic acids to scavenge nitrogen: benzoate forms benzoyl-CoA and exits as hippurate with glycine, and phenylbutyrate undergoes β oxidation and exits as phenylacetylglutamine with glutamine (Fig. 18-14); N-acetylglutamate synthase deficiency is treated with carbamoyl glutamate to activate CPS I (p. 710)."
+    },
+    "effects": {
+     "reactions": {
+      "CBPSam": "block",
+      "OCBTm": "down",
+      "ARGSS": "down",
+      "ARGSL": "down",
+      "ARGN": "down"
+     },
+     "metabolites": {
+      "nh4": "up",
+      "urea": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "CBPSam",
+      "OCBTm",
+      "ARGSS",
+      "ARGSL",
+      "ARGN"
+     ],
+     "metabolites": [
+      "nh4",
+      "urea"
+     ]
+    },
+    "ref": [
+     "Table 18-2",
+     "Fig. 18-10",
+     "Fig. 18-13",
+     "Fig. 18-14",
+     "p. 709-710",
+     "p. 717"
+    ]
+   }
+  ],
   "ref": [
-   "Table 18-2"
+   "Table 18-2",
+   "Fig. 18-23",
+   "Fig. 18-24",
+   "Fig. 18-25",
+   "Fig. 17-12",
+   "Box 17-2",
+   "Box 18-2",
+   "Fig. 18-10",
+   "Fig. 18-13",
+   "Fig. 18-14",
+   "p. 678",
+   "p. 709-710",
+   "p. 717-721",
+   "p. 724"
   ]
  },
  {
