@@ -690,24 +690,134 @@
  },
  {
   "id": "statins",
-  "status": "todo",
+  "status": "ready",
   "kind": "drug",
   "title": {
    "zh": "他汀：抑制 HMG-CoA 还原酶",
    "en": "Statins: inhibition of HMG-CoA reductase"
   },
   "summary": {
-   "zh": "待补充。",
-   "en": "To be written."
+   "zh": "他汀类药物模拟甲羟戊酸结构，竞争性抑制胆固醇合成的限速酶 HMG-CoA 还原酶；胞内胆固醇下降后经 SREBP 激活 LDL 受体转录，加速清除血浆 LDL-胆固醇。图中仅画到甲羟戊酸，下游胆固醇未画出。",
+   "en": "Statins mimic mevalonate to competitively inhibit HMG-CoA reductase, the committed step of cholesterol synthesis; lower cellular cholesterol activates SREBP, increasing LDL receptor expression and clearing plasma LDL-cholesterol. The map stops at mevalonate; downstream cholesterol is not drawn."
   },
   "effects": {
-   "reactions": {},
-   "metabolites": {}
+   "reactions": {
+    "HMGCOAR": "block"
+   },
+   "metabolites": {
+    "hmgcoa": "up",
+    "mev__R": "down"
+   }
   },
-  "steps": [],
+  "steps": [
+   {
+    "text": {
+     "zh": "胆固醇合成的限速步骤与主要调控点：胞质中 3 分子乙酰辅酶 A 经硫解酶和 HMG-CoA 合酶缩合为 HMG-CoA，再由 HMG-CoA 还原酶（消耗 2 NADPH）还原为甲羟戊酸，随后经活化异戊二烯和鲨烯等多步反应生成胆固醇（图中仅画到甲羟戊酸）。HMG-CoA 还原酶是胆固醇合成的定向限速步骤及主要调控点（受 SREBP、Insig 介导蛋白降解、AMPK、胰岛素和胰高血糖素调控）。",
+     "en": "Rate-limiting and main regulatory step of cholesterol synthesis: three cytosolic acetyl-CoA molecules condense via thiolase and HMG-CoA synthase to HMG-CoA, which HMG-CoA reductase (using 2 NADPH) reduces to mevalonate; further steps through activated isoprenes and squalene produce cholesterol (not drawn on the map). HMG-CoA reductase is the committed, rate-limiting step and major control point (regulated by SREBP, Insig-mediated proteolysis, AMPK, insulin and glucagon)."
+    },
+    "focus": {
+     "reactions": [
+      "ACACT1r_copy1",
+      "HMGCOASi",
+      "HMGCOAR"
+     ],
+     "metabolites": [
+      "accoa",
+      "hmgcoa",
+      "mev__R"
+     ]
+    },
+    "ref": [
+     "Fig. 21-34",
+     "Fig. 21-43",
+     "p. 861",
+     "p. 869-870"
+    ]
+   },
+   {
+    "text": {
+     "zh": "竞争性抑制机制：他汀类药物（如紧凑霉素 compactin、洛伐他汀 lovastatin、辛伐他汀 simvastatin、普伐他汀 pravastatin）在结构上模拟甲羟戊酸（Box 21-3），作为 HMG-CoA 还原酶的竞争性抑制剂，阻断内源甲羟戊酸及胆固醇合成。",
+     "en": "Competitive inhibition mechanism: statins (such as compactin, lovastatin, simvastatin and pravastatin) structurally resemble mevalonate (Box 21-3) and act as competitive inhibitors of HMG-CoA reductase, blocking endogenous mevalonate and cholesterol synthesis."
+    },
+    "focus": {
+     "reactions": [
+      "HMGCOAR"
+     ],
+     "metabolites": [
+      "hmgcoa",
+      "mev__R"
+     ]
+    },
+    "ref": [
+     "Box 21-3",
+     "p. 872-873"
+    ]
+   },
+   {
+    "text": {
+     "zh": "降低血浆 LDL 的关键机制（SREBP 与 LDL 受体）：细胞内固醇下降时，内质网膜上的 SCAP–SREBP 复合物脱离 Insig 被送往高尔基体，经蛋白酶切释放 SREBP 调控域进入细胞核，同时上调 HMG-CoA 还原酶与 LDL 受体的转录。细胞表面增多的 LDL 受体通过受体介导的内吞作用加速摄取血浆 LDL，使血浆胆固醇下降（在杂合子家族性高胆固醇血症患者中洛伐他汀可降血浆胆固醇约 30%，与胆汁酸结合树脂联用效果更强；Box 21-3）。",
+     "en": "How statins lower plasma LDL (SREBP and LDL receptors): when cellular sterols fall, the SCAP–SREBP complex separates from Insig in the ER and moves to the Golgi, where proteolysis releases the SREBP regulatory domain into the nucleus to activate transcription of both HMG-CoA reductase and the LDL receptor. More surface LDL receptors speed receptor-mediated endocytosis of plasma LDL, lowering serum cholesterol (by as much as 30% with lovastatin in heterozygous familial hypercholesterolemia, and further with a bile-acid-binding resin; Box 21-3)."
+    },
+    "focus": {
+     "reactions": [
+      "HMGCOAR"
+     ],
+     "metabolites": [
+      "mev__R"
+     ]
+    },
+    "ref": [
+     "Fig. 21-43",
+     "Fig. 21-44",
+     "p. 870-871",
+     "p. 873"
+    ]
+   },
+   {
+    "text": {
+     "zh": "他汀的发现史：日本三共公司的远藤章（Akira Endo）受抗生素筛选启发，自 1971 年起筛选了 6,000 余株真菌培养物，于 1976 年报道从橘青霉（Penicillium citrinum）分离出第一个他汀——紧凑霉素（compactin），并与 Michael Brown 和 Joseph Goldstein 合作证实其降胆固醇作用；随后 Merck 公司的 Alfred Alberts 与 P. Roy Vagelos 团队从土曲霉（Aspergillus terreus）发现洛伐他汀（lovastatin）。经长期安全性研究排除早期致癌疑虑后，洛伐他汀于 1987 年获批上市。",
+     "en": "Discovery of statins: inspired by fungal antibiotic screening, Akira Endo at Sankyo screened over 6,000 fungal cultures starting in 1971 and reported the first statin, compactin (isolated from Penicillium citrinum), in 1976; collaboration with Michael Brown and Joseph Goldstein confirmed its cholesterol-lowering effect. A Merck team led by Alfred Alberts and P. Roy Vagelos then isolated lovastatin (from Aspergillus terreus), and after rigorous testing dispelled early carcinogenicity concerns, lovastatin became the first approved statin in 1987."
+    },
+    "focus": {
+     "reactions": [
+      "HMGCOAR"
+     ],
+     "metabolites": [
+      "mev__R"
+     ]
+    },
+    "ref": [
+     "Box 21-3",
+     "p. 872-873",
+     "Reading: The origin of the statins"
+    ]
+   },
+   {
+    "text": {
+     "zh": "多效获益与不良反应：除显著降低冠心病风险外，他汀还能改善血流、稳定动脉粥样硬化斑块、减少血小板聚集并减轻血管炎症——其中部分效应在血浆胆固醇下降前即出现，可能与他汀次级抑制异戊二烯类物质合成有关。少数患者（多见于与其他降脂药联用时）会出现肌肉疼痛或无力。",
+     "en": "Pleiotropic benefits and side effects: besides dramatically lowering coronary heart disease risk, statins improve blood flow, stabilize atherosclerotic plaques, reduce platelet aggregation and lower vascular inflammation—some of these effects precede the drop in serum cholesterol and may stem from secondary inhibition of isoprenoid synthesis. A few patients (usually when combining statins with other lipid-lowering drugs) experience muscle pain or weakness."
+    },
+    "focus": {
+     "reactions": [
+      "HMGCOAR"
+     ],
+     "metabolites": [
+      "mev__R"
+     ]
+    },
+    "ref": [
+     "Box 21-3",
+     "p. 873"
+    ]
+   }
+  ],
   "ref": [
    "Box 21-3",
+   "Fig. 21-34",
    "Fig. 21-43",
+   "Fig. 21-44",
+   "p. 861",
+   "p. 869-873",
    "Reading: The origin of the statins"
   ]
  },
