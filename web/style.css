@@ -388,12 +388,14 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 #legend .dot.small { width: 7px; height: 7px; border-color: #9a968c; background: #eceae4; }
 #legend .area { width: 16px; height: 10px; border-radius: 4px; border: 1px solid; display: inline-block; }
 
+/* Centred in the part of the desktop the side windows leave free. Both edges are pinned and the
+   margins are auto, so the bar may use the whole free width (a left: 50% bar only gets half). */
 #stepper {
-  position: absolute; left: calc(var(--free-l) + (100% - var(--free-l) - var(--free-r)) / 2); top: 12px; transform: translateX(-50%);
+  position: absolute; left: calc(var(--free-l) + 12px); right: calc(var(--free-r) + 12px); top: 12px;
+  width: fit-content; margin: 0 auto;
   background: rgba(255, 253, 249, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border: 1px solid var(--chrome-line); border-radius: 14px;
   padding: 6px 8px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; box-shadow: 0 8px 24px rgba(40, 30, 10, 0.1);
-  max-width: calc(100% - var(--free-l) - var(--free-r) - 24px);
 }
 #stepper[hidden] { display: none; }
 #stepper .nav { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 4px 10px; font-size: 13px; white-space: nowrap; }
@@ -536,6 +538,10 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 @media (max-width: 760px) {
   #stepper input[type=range] { width: 120px; }
   #stepper .tcount { min-width: 0; }
+  /* Previous and next share the first row; the stage dots get a row of their own. */
+  #stepper .dots { order: 3; flex-basis: 100%; gap: 2px; }
+  #stepper .dot { width: 22px; height: 22px; }
+  #stepper .sep { margin: 0 2px; }
 }
 
 /* ---------- formulas and tooltip ---------- */
