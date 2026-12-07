@@ -1,0 +1,59 @@
+{
+ "module": "nucleotide",
+ "name": "De novo nucleotide synthesis, ribonucleotide reductase and dTMP",
+ "model": "recon1",
+ "dx": -400,
+ "dy": -3400,
+ "paths": [
+  {"layout": "line", "start": [200, 200], "direction": "right", "side": "left", "reactions": ["GLUPRT"]},
+  {"layout": "line", "start_at": "pram_c", "direction": "right", "step": 640, "side": "left", "reactions": ["PURSYN"]},
+  {"layout": "line", "start_at": "imp_c", "direction": "right", "side": "left", "reactions": ["ADSS", "ADSL1r"]},
+  {"layout": "line", "start_at": "imp_c", "direction": "down", "reactions": ["IMPD", "GMPS2"]},
+  {"layout": "line", "start": [200, 1460], "direction": "right", "step": 640, "side": "left", "reactions": ["CBPS"]},
+  {"layout": "line", "start_at": "cbp_c", "direction": "right", "side": "left", "reactions": ["ASPCT", "DHORTS", "DHORD9"]},
+  {"layout": "line", "start_at": "orot_c", "direction": "down", "side": "left", "reactions": ["ORPT"]},
+  {"layout": "line", "start_at": "orot5p_c", "direction": "left", "reactions": ["OMPDC", "UMPK", "NDPK2", "CTPS2"]},
+  {"layout": "line", "start_at": "udp_c", "direction": "down", "reactions": ["RNDR4"]},
+  {"layout": "line", "start_at": "dudp_c", "direction": "right", "reactions": ["NDPK6", "DUTPDP"]},
+  {"layout": "line", "start_at": "dump_c", "direction": "down", "reactions": ["TMDS"]},
+  {"layout": "line", "start": [1680, 2720], "direction": "left", "reactions": ["DHFR", "GHMT2r"]},
+  {"layout": "line", "start": [200, 2300], "direction": "right", "reactions": ["RNDR1"]}
+ ],
+ "main": {
+  "GLUPRT": ["prpp_c", "pram_c"],
+  "PURSYN": ["pram_c", "imp_c"],
+  "ADSS": ["imp_c", "dcamp_c"],
+  "ADSL1r": ["dcamp_c", "amp_c"],
+  "IMPD": ["imp_c", "xmp_c"],
+  "GMPS2": ["xmp_c", "gmp_c"],
+  "RNDR1": ["adp_c", "dadp_c"],
+  "CBPS": ["gln__L_c", "cbp_c"],
+  "ASPCT": ["cbp_c", "cbasp_c"],
+  "DHORTS": ["cbasp_c", "dhor__S_c"],
+  "DHORD9": ["dhor__S_c", "orot_c"],
+  "ORPT": ["orot_c", "orot5p_c"],
+  "OMPDC": ["orot5p_c", "ump_c"],
+  "UMPK": ["ump_c", "udp_c"],
+  "NDPK2": ["udp_c", "utp_c"],
+  "CTPS2": ["utp_c", "ctp_c"],
+  "RNDR4": ["udp_c", "dudp_c"],
+  "NDPK6": ["dudp_c", "dutp_c"],
+  "DUTPDP": ["dutp_c", "dump_c"],
+  "TMDS": ["dump_c", "dtmp_c"],
+  "DHFR": ["dhf_c", "thf_c"],
+  "GHMT2r": ["thf_c", "mlthf_c"]
+ },
+ "reactions": {
+  "PURSYN": {
+   "name": "IMP synthesis from 5-phosphoribosylamine (steps 2-11 of Fig. 22-35 with step 6a, lumped)",
+   "reversible": false,
+   "metabolites": {"pram_c": -1, "atp_c": -4, "gly_c": -1, "10fthf_c": -2, "gln__L_c": -1, "co2_c": -1, "asp__L_c": -1,
+                   "imp_c": 1, "adp_c": 4, "pi_c": 4, "thf_c": 2, "glu__L_c": 1, "fum_c": 1, "h_c": 7}
+  },
+  "DUTPDP": {
+   "name": "dUTP diphosphatase (dUTPase)",
+   "reversible": false,
+   "metabolites": {"dutp_c": -1, "h2o_c": -1, "dump_c": 1, "ppi_c": 1, "h_c": 1}
+  }
+ }
+}

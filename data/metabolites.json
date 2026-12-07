@@ -1,4 +1,11 @@
 {
+ "10fthf": {
+  "en": "N10-Formyltetrahydrofolate",
+  "zh": "N¹⁰-甲酰四氢叶酸",
+  "label": "N¹⁰-Formyl-THF",
+  "formula": "C20H21N7O7",
+  "currency": true
+ },
  "13dpg": {
   "label": "1,3-BPG",
   "en": "1,3-Bisphosphoglycerate",
@@ -152,6 +159,12 @@
   "formula": "C10H12N5O13P3",
   "currency": true
  },
+ "cbasp": {
+  "en": "N-Carbamoylaspartate",
+  "zh": "N-氨甲酰天冬氨酸",
+  "label": "N-Carbamoyl-Asp",
+  "formula": "C5H6N2O5"
+ },
  "cbp": {
   "label": "Carbamoyl-P",
   "en": "Carbamoyl phosphate",
@@ -191,6 +204,12 @@
   "formula": "C7H15NO3",
   "currency": true
  },
+ "ctp": {
+  "en": "CTP",
+  "zh": "胞苷三磷酸",
+  "label": "CTP",
+  "formula": "C9H12N3O14P3"
+ },
  "cys__L": {
   "en": "L-Cysteine",
   "zh": "L-半胱氨酸",
@@ -203,11 +222,60 @@
   "label": "Cystathionine",
   "formula": "C7H14N2O4S"
  },
+ "dadp": {
+  "en": "dADP",
+  "zh": "脱氧腺苷二磷酸",
+  "label": "dADP",
+  "formula": "C10H12N5O9P2"
+ },
+ "dcamp": {
+  "en": "Adenylosuccinate",
+  "zh": "腺苷酸代琥珀酸",
+  "label": "Adenylosuccinate",
+  "formula": "C14H14N5O11P"
+ },
  "dhap": {
   "label": "DHAP",
   "en": "Dihydroxyacetone phosphate",
   "zh": "磷酸二羟丙酮",
   "formula": "C3H5O6P"
+ },
+ "dhf": {
+  "en": "7,8-Dihydrofolate",
+  "zh": "二氢叶酸",
+  "label": "DHF",
+  "formula": "C19H19N7O6",
+  "currency": true
+ },
+ "dhor__S": {
+  "en": "L-Dihydroorotate",
+  "zh": "L-二氢乳清酸",
+  "label": "Dihydroorotate",
+  "formula": "C5H5N2O4"
+ },
+ "dtmp": {
+  "en": "Thymidylate (dTMP)",
+  "zh": "胸苷酸（dTMP）",
+  "label": "dTMP",
+  "formula": "C10H13N2O8P"
+ },
+ "dudp": {
+  "en": "dUDP",
+  "zh": "脱氧尿苷二磷酸",
+  "label": "dUDP",
+  "formula": "C9H11N2O11P2"
+ },
+ "dump": {
+  "en": "dUMP",
+  "zh": "脱氧尿苷酸（dUMP）",
+  "label": "dUMP",
+  "formula": "C9H11N2O8P"
+ },
+ "dutp": {
+  "en": "dUTP",
+  "zh": "脱氧尿苷三磷酸",
+  "label": "dUTP",
+  "formula": "C9H11N2O14P3"
  },
  "e4p": {
   "label": "E4P",
@@ -354,6 +422,12 @@
   "label": "Glycogen",
   "formula": "C6H10O5"
  },
+ "gmp": {
+  "en": "Guanylate (GMP)",
+  "zh": "鸟苷酸（GMP）",
+  "label": "GMP",
+  "formula": "C10H12N5O8P"
+ },
  "gtp": {
   "label": "GTP",
   "en": "GTP",
@@ -424,6 +498,12 @@
   "en": "Isocitrate",
   "zh": "异柠檬酸",
   "formula": "C6H5O7"
+ },
+ "imp": {
+  "en": "Inosinate (IMP)",
+  "zh": "肌苷酸（IMP）",
+  "label": "IMP",
+  "formula": "C10H11N4O8P"
  },
  "lac__L": {
   "label": "Lactate",
@@ -527,6 +607,18 @@
   "zh": "鸟氨酸",
   "formula": "C5H13N2O2"
  },
+ "orot": {
+  "en": "Orotate",
+  "zh": "乳清酸",
+  "label": "Orotate",
+  "formula": "C5H3N2O4"
+ },
+ "orot5p": {
+  "en": "Orotidylate (OMP)",
+  "zh": "乳清苷酸（OMP）",
+  "label": "OMP",
+  "formula": "C10H10N2O11P"
+ },
  "pep": {
   "label": "PEP",
   "en": "Phosphoenolpyruvate",
@@ -570,6 +662,12 @@
   "zh": "焦磷酸",
   "formula": "HO7P2",
   "currency": true
+ },
+ "pram": {
+  "en": "5-Phosphoribosylamine",
+  "zh": "5-磷酸核糖胺",
+  "label": "PRA",
+  "formula": "C5H11NO7P"
  },
  "pro__L": {
   "en": "L-Proline",
@@ -664,6 +762,20 @@
   "formula": "C19H21N7O6",
   "currency": true
  },
+ "trdox": {
+  "en": "Oxidized thioredoxin",
+  "zh": "氧化型硫氧还蛋白",
+  "label": "Trx(ox)",
+  "formula": "X",
+  "currency": true
+ },
+ "trdrd": {
+  "en": "Reduced thioredoxin",
+  "zh": "还原型硫氧还蛋白",
+  "label": "Trx(red)",
+  "formula": "XH2",
+  "currency": true
+ },
  "tyr__L": {
   "en": "L-Tyrosine",
   "zh": "L-酪氨酸",
@@ -683,6 +795,12 @@
   "label": "UDP-glucose",
   "formula": "C15H22N2O17P2"
  },
+ "ump": {
+  "en": "Uridylate (UMP)",
+  "zh": "尿苷酸（UMP）",
+  "label": "UMP",
+  "formula": "C9H11N2O9P"
+ },
  "urea": {
   "label": "Urea",
   "en": "Urea",
@@ -695,6 +813,12 @@
   "label": "UTP",
   "formula": "C9H11N2O15P3",
   "currency": true
+ },
+ "xmp": {
+  "en": "Xanthylate (XMP)",
+  "zh": "黄苷酸（XMP）",
+  "label": "XMP",
+  "formula": "C10H11N4O9P"
  },
  "xu5p__D": {
   "label": "Xu5P",

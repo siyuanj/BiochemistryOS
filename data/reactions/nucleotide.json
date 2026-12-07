@@ -1,0 +1,532 @@
+{
+ "ADSL1r": {
+  "enzyme": {
+   "short": "Adenylosuccinate lyase",
+   "en": "Adenylosuccinate lyase",
+   "zh": "腺苷酸代琥珀酸裂解酶"
+  },
+  "ec": "4.3.2.2",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "Releases fumarate, leaving the amino group on the ring: AMP (Fig. 22-36). The reaction parallels step 9 of IMP synthesis, SAICAR lyase (Fig. 22-35, p. 914).",
+   "zh": "放出延胡索酸，氨基留在环上，生成 AMP（Fig. 22-36）。这一步与 IMP 合成的第 9 步（SAICAR 裂解酶）相似（Fig. 22-35，p. 914）。"
+  },
+  "ref": [
+   "Fig. 22-36"
+  ],
+  "regulation": []
+ },
+ "ADSS": {
+  "enzyme": {
+   "short": "Adenylosuccinate synthetase",
+   "en": "Adenylosuccinate synthetase",
+   "zh": "腺苷酸代琥珀酸合成酶"
+  },
+  "ec": "6.3.4.4",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "IMP takes the amino group of aspartate. GTP, not ATP, supplies the energy, while GMP synthesis needs ATP: this reciprocal arrangement helps balance AMP and GMP (Fig. 22-36, p. 914-915).",
+   "zh": "IMP 从天冬氨酸获得氨基。供能的是 GTP 而不是 ATP；而 GMP 的合成需要 ATP，这种交叉供能有助于平衡 AMP 与 GMP（Fig. 22-36，p. 914–915）。"
+  },
+  "ref": [
+   "Fig. 22-36",
+   "Fig. 22-37",
+   "p. 914"
+  ],
+  "regulation": [
+   {
+    "effector": "AMP",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "Excess AMP inhibits its own branch without affecting GMP synthesis (p. 914). Fig. 22-37 shows the E. coli enzymes; regulation differs in other organisms.",
+     "zh": "AMP 过多时抑制自身分支，不影响 GMP 合成（p. 914）。Fig. 22-37 画的是大肠杆菌的酶，其他生物的调控有所不同。"
+    }
+   }
+  ]
+ },
+ "ASPCT": {
+  "enzyme": {
+   "short": "Aspartate transcarbamoylase",
+   "en": "Aspartate transcarbamoylase (ATCase)",
+   "zh": "天冬氨酸转氨甲酰酶（ATCase）"
+  },
+  "ec": "2.1.3.2",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "key": true,
+  "note": {
+   "en": "First committed step of pyrimidine synthesis: carbamoyl phosphate + aspartate → N-carbamoylaspartate (p. 915, Fig. 22-38). The bacterial enzyme (six catalytic and six regulatory subunits) is one of the best-studied allosteric enzymes (p. 916).",
+   "zh": "嘧啶合成的第一个定向步骤：氨甲酰磷酸 + 天冬氨酸 → N-氨甲酰天冬氨酸（p. 915，Fig. 22-38）。细菌的这个酶（6 个催化亚基 + 6 个调节亚基）是研究最透彻的别构酶之一（p. 916）。"
+  },
+  "ref": [
+   "Fig. 22-38",
+   "p. 915",
+   "Fig. 22-40",
+   "p. 916"
+  ],
+  "regulation": [
+   {
+    "effector": "CTP",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "End product of the pathway; raises K0.5 for aspartate. Described for the bacterial enzyme (Fig. 22-40, p. 916).",
+     "zh": "途径的终产物；提高对天冬氨酸的 K0.5。教材描述的是细菌的酶（Fig. 22-40，p. 916）。"
+    }
+   },
+   {
+    "effector": "ATP",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "Reverses the inhibition by CTP (Fig. 22-40).",
+     "zh": "解除 CTP 的抑制（Fig. 22-40）。"
+    }
+   }
+  ]
+ },
+ "CBPS": {
+  "enzyme": {
+   "short": "Carbamoyl-P synthetase II",
+   "en": "Carbamoyl phosphate synthetase II (glutamine-dependent)",
+   "zh": "氨甲酰磷酸合成酶 II（谷氨酰胺依赖型）"
+  },
+  "ec": "6.3.5.5",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "Cytosolic carbamoyl phosphate for pyrimidines, made from HCO3-, 2 ATP and the amide N of glutamine; urea synthesis uses the mitochondrial carbamoyl phosphate synthetase I instead (p. 915). In eukaryotes this enzyme, aspartate transcarbamoylase and dihydroorotase form one trifunctional protein, CAD (p. 915). In the bacterial enzyme intermediates are channeled through a 100 Å tunnel (Fig. 22-39).",
+   "zh": "胞质中为嘧啶合成提供氨甲酰磷酸，原料是 HCO₃⁻、2 ATP 和谷氨酰胺的酰胺氮；尿素合成用的则是线粒体中的氨甲酰磷酸合成酶 I（p. 915）。真核生物中它与天冬氨酸转氨甲酰酶、二氢乳清酸酶组成一条三功能多肽 CAD（p. 915）。细菌的这个酶通过约 100 Å 的通道传递中间物（Fig. 22-39）。"
+  },
+  "ref": [
+   "p. 915",
+   "Fig. 22-39"
+  ],
+  "regulation": []
+ },
+ "CTPS2": {
+  "enzyme": {
+   "short": "CTP synthetase",
+   "en": "CTP synthetase (cytidylate synthetase)",
+   "zh": "CTP 合成酶"
+  },
+  "ec": "6.3.4.2",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "UTP is aminated to CTP via an acyl phosphate intermediate, using one ATP; the N donor is normally glutamine (p. 916, Fig. 22-38). CTP is the feedback inhibitor of aspartate transcarbamoylase.",
+   "zh": "UTP 经酰基磷酸中间物被氨基化为 CTP，消耗 1 个 ATP；氮供体通常是谷氨酰胺（p. 916，Fig. 22-38）。CTP 是天冬氨酸转氨甲酰酶的反馈抑制剂。"
+  },
+  "ref": [
+   "Fig. 22-38",
+   "p. 916"
+  ],
+  "regulation": []
+ },
+ "DHFR": {
+  "enzyme": {
+   "short": "Dihydrofolate reductase",
+   "en": "Dihydrofolate reductase",
+   "zh": "二氢叶酸还原酶"
+  },
+  "ec": "1.5.1.3",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "Regenerates tetrahydrofolate from the dihydrofolate made by thymidylate synthase; serine hydroxymethyltransferase then reloads the one-carbon unit (Fig. 22-47, p. 920). Drug target: methotrexate inhibits this enzyme (p. 923, Fig. 22-52).",
+   "zh": "把胸苷酸合酶生成的二氢叶酸还原为四氢叶酸；之后丝氨酸羟甲基转移酶重新装上一碳单位（Fig. 22-47，p. 920）。药物靶点：甲氨蝶呤抑制这个酶（p. 923，Fig. 22-52）。"
+  },
+  "ref": [
+   "Fig. 22-47",
+   "p. 920",
+   "Fig. 22-52",
+   "p. 923"
+  ],
+  "regulation": []
+ },
+ "DHORD9": {
+  "enzyme": {
+   "short": "Dihydroorotate DH",
+   "en": "Dihydroorotate dehydrogenase",
+   "zh": "二氢乳清酸脱氢酶"
+  },
+  "ec": "1.3.5.2",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "Oxidizes dihydroorotate to orotate (Fig. 22-38). The textbook names NAD+ as the ultimate electron acceptor (p. 915); the RECON1 model draws the human enzyme passing electrons to mitochondrial ubiquinone, which is shown here.",
+   "zh": "把二氢乳清酸氧化为乳清酸（Fig. 22-38）。教材写的最终电子受体是 NAD⁺（p. 915）；RECON1 模型中人体的这个酶把电子交给线粒体的泛醌，这里按模型画。"
+  },
+  "ref": [
+   "Fig. 22-38",
+   "p. 915"
+  ],
+  "regulation": []
+ },
+ "DHORTS": {
+  "enzyme": {
+   "short": "Dihydroorotase",
+   "en": "Dihydroorotase",
+   "zh": "二氢乳清酸酶"
+  },
+  "ec": "3.5.2.3",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "flip": true,
+  "note": {
+   "en": "Removal of water closes the pyrimidine ring, giving L-dihydroorotate (p. 915, Fig. 22-38). The model writes the reaction in reverse.",
+   "zh": "脱水使嘧啶环闭合，生成 L-二氢乳清酸（p. 915，Fig. 22-38）。模型把反应写成反方向。"
+  },
+  "ref": [
+   "Fig. 22-38",
+   "p. 915"
+  ],
+  "regulation": []
+ },
+ "DUTPDP": {
+  "enzyme": {
+   "short": "dUTPase",
+   "en": "dUTP diphosphatase (dUTPase)",
+   "zh": "dUTP 焦磷酸酶（dUTPase）"
+  },
+  "ec": "3.6.1.23",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "Converts dUTP to dUMP, the immediate precursor of thymidylate. It must be efficient to keep dUTP low so that uracil is not incorporated into DNA (p. 920, Fig. 22-46). Not in RECON1; written here from the textbook.",
+   "zh": "把 dUTP 水解为 dUMP（胸苷酸的直接前体）。这一步必须高效，使 dUTP 保持低水平，避免尿嘧啶掺入 DNA（p. 920，Fig. 22-46）。RECON1 没有这个反应，按教材自定义。"
+  },
+  "ref": [
+   "Fig. 22-46",
+   "p. 920"
+  ],
+  "regulation": []
+ },
+ "GLUPRT": {
+  "enzyme": {
+   "short": "Gln-PRPP amidotransferase",
+   "en": "Glutamine-PRPP amidotransferase",
+   "zh": "谷氨酰胺-PRPP 酰胺转移酶"
+  },
+  "ec": "2.4.2.14",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "key": true,
+  "note": {
+   "en": "First committed step of purine synthesis: the amide N of glutamine is attached at C-1 of PRPP, giving 5-phosphoribosylamine (half-life about 30 s at pH 7.5); the purine ring is then built on this ribose phosphate (p. 912, Fig. 22-35). Like other glutamine amidotransferases it is inhibited by the glutamine analogs azaserine and acivicin (Fig. 22-51, p. 923).",
+   "zh": "嘌呤合成的第一个定向步骤：谷氨酰胺的酰胺氮连到 PRPP 的 C-1，生成 5-磷酸核糖胺（pH 7.5 时半衰期约 30 s），嘌呤环随后在这个磷酸核糖上逐步搭建（p. 912，Fig. 22-35）。和其他谷氨酰胺酰胺转移酶一样，可被谷氨酰胺类似物重氮丝氨酸、阿西维辛抑制（Fig. 22-51，p. 923）。"
+  },
+  "ref": [
+   "Fig. 22-35",
+   "p. 912",
+   "Fig. 22-37",
+   "p. 914"
+  ],
+  "regulation": [
+   {
+    "effector": "IMP",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "End-product feedback inhibition (p. 914). Fig. 22-37 shows the E. coli enzymes; regulation differs in other organisms.",
+     "zh": "终产物反馈抑制（p. 914）。Fig. 22-37 画的是大肠杆菌的酶，其他生物的调控有所不同。"
+    }
+   },
+   {
+    "effector": "AMP",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "End product; acts synergistically with GMP (concerted inhibition, p. 914).",
+     "zh": "终产物；与 GMP 协同抑制（协同抑制，p. 914）。"
+    }
+   },
+   {
+    "effector": "GMP",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "End product; acts synergistically with AMP (p. 914).",
+     "zh": "终产物；与 AMP 协同抑制（p. 914）。"
+    }
+   }
+  ]
+ },
+ "GMPS2": {
+  "enzyme": {
+   "short": "GMP synthetase",
+   "en": "GMP synthetase (XMP-glutamine amidotransferase)",
+   "zh": "GMP 合成酶（XMP-谷氨酰胺酰胺转移酶）"
+  },
+  "ec": "6.3.5.2",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "Adds the amide N of glutamine to XMP; ATP is cleaved to AMP + PPi (Fig. 22-36).",
+   "zh": "把谷氨酰胺的酰胺氮加到 XMP 上；ATP 分解为 AMP + PPi（Fig. 22-36）。"
+  },
+  "ref": [
+   "Fig. 22-36"
+  ],
+  "regulation": []
+ },
+ "IMPD": {
+  "enzyme": {
+   "short": "IMP dehydrogenase",
+   "en": "IMP dehydrogenase",
+   "zh": "IMP 脱氢酶"
+  },
+  "ec": "1.1.1.205",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "NAD+-dependent oxidation of IMP at C-2 gives xanthylate (XMP) (Fig. 22-36).",
+   "zh": "依赖 NAD⁺ 在 C-2 氧化 IMP，生成黄苷酸（XMP）（Fig. 22-36）。"
+  },
+  "ref": [
+   "Fig. 22-36",
+   "Fig. 22-37",
+   "p. 914"
+  ],
+  "regulation": [
+   {
+    "effector": "GMP",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "Excess GMP inhibits its own branch without affecting AMP synthesis (p. 914). Fig. 22-37 shows the E. coli enzymes; regulation differs in other organisms.",
+     "zh": "GMP 过多时抑制自身分支，不影响 AMP 合成（p. 914）。Fig. 22-37 画的是大肠杆菌的酶，其他生物的调控有所不同。"
+    }
+   }
+  ]
+ },
+ "NDPK2": {
+  "enzyme": {
+   "short": "NDP kinase",
+   "en": "Nucleoside diphosphate kinase",
+   "zh": "核苷二磷酸激酶"
+  },
+  "ec": "2.7.4.6",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "A ubiquitous, nonspecific enzyme that converts NDPs to NTPs (p. 916).",
+   "zh": "广泛存在、底物专一性低，把 NDP 转为 NTP（p. 916）。"
+  },
+  "ref": [
+   "p. 916"
+  ],
+  "regulation": []
+ },
+ "NDPK6": {
+  "enzyme": {
+   "short": "NDP kinase",
+   "en": "Nucleoside diphosphate kinase (dUDP)",
+   "zh": "核苷二磷酸激酶（dUDP）"
+  },
+  "ec": "2.7.4.6",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "Phosphorylation of dUDP to dUTP (Fig. 22-46).",
+   "zh": "把 dUDP 磷酸化为 dUTP（Fig. 22-46）。"
+  },
+  "ref": [
+   "Fig. 22-46"
+  ],
+  "regulation": []
+ },
+ "OMPDC": {
+  "enzyme": {
+   "short": "OMP decarboxylase",
+   "en": "Orotidylate decarboxylase",
+   "zh": "乳清苷酸脱羧酶"
+  },
+  "ec": "4.1.1.23",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "Decarboxylation gives uridylate (UMP) (Fig. 22-38).",
+   "zh": "脱羧生成尿苷酸（UMP）（Fig. 22-38）。"
+  },
+  "ref": [
+   "Fig. 22-38"
+  ],
+  "regulation": []
+ },
+ "ORPT": {
+  "enzyme": {
+   "short": "Orotate PRTase",
+   "en": "Orotate phosphoribosyltransferase",
+   "zh": "乳清酸磷酸核糖转移酶"
+  },
+  "ec": "2.4.2.10",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "flip": true,
+  "note": {
+   "en": "The finished pyrimidine ring receives its ribose 5-phosphate from PRPP, giving orotidylate (OMP); unlike purines, the ring is made first (p. 915, Fig. 22-38). The model writes the reaction in reverse.",
+   "zh": "已闭合的嘧啶环从 PRPP 接上 5-磷酸核糖，生成乳清苷酸（OMP）；与嘌呤不同，嘧啶是先成环再接核糖（p. 915，Fig. 22-38）。模型把反应写成反方向。"
+  },
+  "ref": [
+   "Fig. 22-38",
+   "p. 915"
+  ],
+  "regulation": []
+ },
+ "PURSYN": {
+  "enzyme": {
+   "short": "IMP synthesis (9 steps)",
+   "en": "Steps 2-11 of de novo purine synthesis, 5-phosphoribosylamine to IMP (eukaryotic route with step 6a, lumped)",
+   "zh": "嘌呤从头合成第 2–11 步（5-磷酸核糖胺 → IMP，真核途径含步骤 6a，合并为一步）"
+  },
+  "ec": "",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "kind": "lumped",
+  "note": {
+   "en": "Nine model reactions drawn as one step. The side substrates are the ring-atom sources of Fig. 22-34: glycine (C-4, C-5, N-7), two formyl groups from N10-formyltetrahydrofolate (C-2, C-8), the amide N of a second glutamine (N-3), CO2 (C-6) and aspartate (N-1, released carbon skeleton as fumarate); N-9 came from glutamine in the previous step. Four ATP are used here (Fig. 22-35); in higher eukaryotes AIR is carboxylated directly (step 6a), as in the model.",
+   "zh": "模型里 9 个反应合成一步画。侧底物就是 Fig. 22-34 中嘌呤环原子的来源：甘氨酸（C-4、C-5、N-7）、N¹⁰-甲酰四氢叶酸提供的两个甲酰基（C-2、C-8）、第二个谷氨酰胺的酰胺氮（N-3）、CO₂（C-6）和天冬氨酸（N-1，碳骨架以延胡索酸放出）；N-9 在上一步来自谷氨酰胺。这一段消耗 4 个 ATP（Fig. 22-35）；高等真核生物中 AIR 直接羧化（步骤 6a），与模型一致。"
+  },
+  "ref": [
+   "Fig. 22-34",
+   "Fig. 22-35",
+   "p. 912"
+  ],
+  "regulation": []
+ },
+ "RNDR1": {
+  "enzyme": {
+   "short": "Ribonucleotide reductase",
+   "en": "Ribonucleotide reductase (ADP)",
+   "zh": "核糖核苷酸还原酶（ADP）"
+  },
+  "ec": "1.17.4.1",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "key": true,
+  "note": {
+   "en": "Deoxyribonucleotides are made from the corresponding ribonucleoside diphosphates by direct reduction at the 2'-carbon of ribose, e.g. ADP to dADP (p. 917). Electrons come from NADPH via thioredoxin (thioredoxin reductase) or glutaredoxin (Fig. 22-41); a tyrosyl radical and a binuclear iron center take part in the mechanism (Fig. 22-42, 22-43).",
+   "zh": "脱氧核苷酸由相应的核糖核苷二磷酸在核糖 2′ 碳上直接还原而来，例如 ADP → dADP（p. 917）。电子来自 NADPH，经硫氧还蛋白（由硫氧还蛋白还原酶还原）或谷氧还蛋白传入（Fig. 22-41）；反应机制涉及酪氨酰自由基和双核铁中心（Fig. 22-42、22-43）。"
+  },
+  "ref": [
+   "Fig. 22-41",
+   "Fig. 22-42",
+   "Fig. 22-44",
+   "p. 918"
+  ],
+  "regulation": [
+   {
+    "effector": "ATP",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "Binds the primary regulation (activity) site and activates the enzyme (Fig. 22-44, p. 919). Described for E. coli.",
+     "zh": "结合主要调节（活性）位点，激活酶（Fig. 22-44，p. 919）。教材描述的是大肠杆菌的酶。"
+    }
+   },
+   {
+    "effector": "dATP",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "At the activity site dATP inactivates the enzyme (Fig. 22-44, p. 919).",
+     "zh": "dATP 结合活性位点使酶失活（Fig. 22-44，p. 919）。"
+    }
+   },
+   {
+    "effector": "dGTP",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "At the substrate-specificity site dGTP favors reduction of ADP, keeping the dNTP pools balanced (Fig. 22-44, p. 919).",
+     "zh": "dGTP 结合底物专一性位点，促进 ADP 的还原，使各 dNTP 保持平衡（Fig. 22-44，p. 919）。"
+    }
+   }
+  ]
+ },
+ "RNDR4": {
+  "enzyme": {
+   "short": "Ribonucleotide reductase",
+   "en": "Ribonucleotide reductase (UDP)",
+   "zh": "核糖核苷酸还原酶（UDP）"
+  },
+  "ec": "1.17.4.1",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "key": true,
+  "note": {
+   "en": "The same enzyme acting on UDP, the start of the dTMP pathway (Fig. 22-46).",
+   "zh": "同一个酶作用于 UDP，这是 dTMP 合成途径的起点（Fig. 22-46）。"
+  },
+  "ref": [
+   "Fig. 22-44",
+   "Fig. 22-46",
+   "p. 919"
+  ],
+  "regulation": [
+   {
+    "effector": "ATP",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "Activity site (Fig. 22-44).",
+     "zh": "活性位点（Fig. 22-44）。"
+    }
+   },
+   {
+    "effector": "dATP",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "Activity site: inactivates the enzyme (Fig. 22-44).",
+     "zh": "活性位点：使酶失活（Fig. 22-44）。"
+    }
+   }
+  ]
+ },
+ "TMDS": {
+  "enzyme": {
+   "short": "Thymidylate synthase",
+   "en": "Thymidylate synthase",
+   "zh": "胸苷酸合酶"
+  },
+  "ec": "2.1.1.45",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "A one-carbon unit from N5,N10-methylene-THF is transferred to dUMP and reduced to a methyl group; THF is oxidized to dihydrofolate in the process (Fig. 22-47, p. 920). Drug target: fluorouracil is converted in cells to FdUMP, a mechanism-based inactivator of this enzyme (p. 923; Figs. 22-52 and 22-53).",
+   "zh": "N⁵,N¹⁰-亚甲基四氢叶酸的一碳单位转到 dUMP 上并被还原为甲基，四氢叶酸同时被氧化为二氢叶酸（Fig. 22-47，p. 920）。药物靶点：氟尿嘧啶在细胞内转化为 FdUMP，后者是这个酶的机制型失活剂（p. 923；Fig. 22-52、22-53）。"
+  },
+  "ref": [
+   "Fig. 22-47",
+   "p. 920",
+   "Fig. 22-52",
+   "Fig. 22-53",
+   "p. 923"
+  ],
+  "regulation": []
+ },
+ "UMPK": {
+  "enzyme": {
+   "short": "UMP kinase",
+   "en": "UMP kinase (nucleoside monophosphate kinase)",
+   "zh": "UMP 激酶（核苷一磷酸激酶）"
+  },
+  "ec": "2.7.4.14",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "note": {
+   "en": "Nucleoside monophosphate kinases, specific for the base but not the sugar, convert NMPs to NDPs at the expense of ATP (p. 916).",
+   "zh": "核苷一磷酸激酶对碱基专一、对糖不专一，消耗 ATP 把 NMP 转为 NDP（p. 916）。"
+  },
+  "ref": [
+   "p. 916",
+   "Fig. 22-38"
+  ],
+  "regulation": []
+ }
+}
