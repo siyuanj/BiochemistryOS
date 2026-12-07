@@ -151,3 +151,52 @@ python3 tools/build.py --require-complete urea_cycle
 5. 把本次用到的提示词和你做的事情，追加到 docs/ai-log/<我的名字>.md。
 完成后告诉我：新增了哪些反应、哪些调控分别出自教材哪张图、还有哪些地方你不确定。
 ```
+
+## 7. 加同位素示踪的原子映射或预设
+
+示踪数据都在 [data/tracing.json](data/tracing.json)，脚本是 `tools/tracing.py`，网页里的传播算法和它一致。
+
+**原子编号**（`atoms`）：键是去掉区室后缀的代谢物编号。`"C": 6` 表示碳依次叫 C1…C6；也可以写名字列表，例如谷氨酰胺 `"N": ["Nα", "Nε"]`。只追踪一部分原子时加 `"partial": true`（如乙酰 CoA 只编号乙酰基）。对称分子用 `"sym"` 列出等价原子（琥珀酸 `[["C1","C4"],["C2","C3"]]`）。编号约定写在 `note` 里并给出教材出处。
+
+**原子映射**（`maps`）：每个字母代表一个原子，先写碳，`:` 后写氮：
+
+```text
+"CSm": "oaa_m(abcd) + accoa_m(ef) -> cit_m(efbcda)"
+"OCBTm": "cbp_m(a:b) + orn_m(cdefg:hi) -> citr__L_m(cdefga:hib)"
+```
+
+- 方向可以按反应式或按地图显示方向写，脚本会自动对齐；系数为 2 的代谢物写两次。
+- 每个字母在两边各出现一次，而且元素相同；没有定义原子的代谢物（如 AMP）只能作为标记的来源或出口。
+- 原子数必须等于分子式里的 C、N 数（`partial` 的除外）。没写映射的反应列在 `skipped` 里并说明原因。
+
+**预设**（`presets`）：`label` 是起始标记，`off` 是默认关掉的反应，`expect` 是要自动核对的教材结论：
+
+| 写法 | 意思 |
+|---|---|
+| `{"met": "akg_m", "first": ["C4"]}` | 第一次被标记时，被标记的恰好是这些原子 |
+| `"via": "PCm"` | 第一次标记由这个反应带来 |
+| `{"met": "urea_c", "labeled": true}` / `"never": true` | 最终会 / 不会被标记 |
+| `{"met": "mev__R_c", "atoms": {"equal": ["C1","C3","C5"]}, "by": 10}` | 到第 10 步为止被标记的原子；也可用 `include`、`exclude` |
+| `{"before": ["oaa_m", "co2_m"]}` | 前者比后者先被标记 |
+
+糖异生、磷酸戊糖途径会把标记慢慢打散到所有碳上，所以教材答案一般用 `first` 或带 `by` 的写法，不要用最终状态。每条 `facts` 都要有 `ref`。
+
+```bash
+python3 tools/tracing.py
+```
+
+```bash
+python3 tools/tracing.py glc1
+```
+
+第一条逐个检查预设，第二条打印某个预设每一步新标记的原子；也可以 `--label glc__D_c:C1 --off PCm` 做临时实验。
+
+## 8. 补词根词缀
+
+[data/roots.json](data/roots.json) 有三部分：`morphemes`（词素：`forms` 是拼写，`short` 是图上注音用的中英文短释义，`note` 是词源或用法，`ref` 是教材出处）、`terms`（酶名辨析，必须有教材出处）、`plain`（普通英文词，不拆）。
+
+```bash
+python3 tools/roots.py
+```
+
+它列出地图上还拆不开的词。新加通路后如果出现这样的词，补上缺的词素或把普通词放进 `plain`。同一个拼写只能属于一个词素，否则校验报错。没有 `ref` 的词源说明是 AI 起草的，核对时以词典或教材为准，核对后可以补上出处。
