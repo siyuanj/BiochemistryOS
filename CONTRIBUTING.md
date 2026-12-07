@@ -200,3 +200,30 @@ python3 tools/roots.py
 ```
 
 它列出地图上还拆不开的词。新加通路后如果出现这样的词，补上缺的词素或把普通词放进 `plain`。同一个拼写只能属于一个词素，否则校验报错。没有 `ref` 的词源说明是 AI 起草的，核对时以词典或教材为准，核对后可以补上出处。
+
+## 9. 加一条能量账
+
+在 [data/ledgers.json](data/ledgers.json) 的 `routes` 里加一项：
+
+- `reactions`：路线用到的反应 id；
+- `boundary`：允许进出的物质（BiGG id，带区室），例如糖酵解是 `glc__D_c` 和 `pyr_c`；
+- `basis`：系数取 1 的那个反应；
+- `expect`：教材总式里的物质和系数，并在 `text`、`ref` 里写原文和页码；`expect_atp`：教材的 ATP 产量。
+
+系数不用自己写：脚本求出让其他中间物全部抵消的系数（货币分子 ATP、NAD(H)、CoA、H₂O 等除外）。
+
+```bash
+python3 tools/ledger.py 路线id
+```
+
+它打印系数、总式和 ATP 当量。报“中间物消不掉”时，通常是漏了一个反应，或要把某个物质列为边界；报“不唯一”时，是多加了只交换货币分子的反应。比较总式时不计 H⁺ 和 H₂O，HCO₃⁻ 与 CO₂ 视为同一物质。
+
+## 10. 补组织标注
+
+[data/tissues.json](data/tissues.json) 每个组织有若干组，每组：
+
+- `state`：`on`（教材写明的主要工作）或 `off`（教材写明缺少或很少）；
+- 用 `pathways`、`compartments` 或 `reactions` 选反应；
+- `why` 写原因，`ref` 写出处（必填）。
+
+按 id 点名的反应优先于通路级标注，例如脂肪组织整体不做糖异生，但保留 PEPCK（甘油新生）。同一反应在通路级既 on 又 off 会报错。只写教材明说的：没有标注的反应在网页上淡化，不表示这个组织没有它。
