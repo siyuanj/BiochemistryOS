@@ -1292,23 +1292,87 @@
   let anim = null;
   let sceneReady = false;
 
-  function applyView() {
-    viewport.setAttribute('transform', `translate(${fmt(view.x)},${fmt(view.y)}) scale(${view.k.toFixed(4)})`);
+  // The map's box on screen (the stage it fills), read once and kept until it changes size: reading it
+  // after the map has moved would force a layout in the middle of a gesture. On a phone the map shares
+  // the screen with the window sheet, so there it is read every time. The stage, not the <svg>: during
+  // a zoom the <svg> carries a transform (applyView), and its box with it.
+  const stageEl = $('#stage');
+  let svgRect = null;
+  const svgBox = () => {
+    if (narrow()) return stageEl.getBoundingClientRect();
+    if (!svgRect) svgRect = stageEl.getBoundingClientRect();
+    return svgRect;
+  };
+  window.addEventListener('resize', () => { svgRect = null; });
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { svgRect = null; }).observe(stageEl);
+
+  // The map moves by a CSS transform on #viewport: unlike the transform attribute, changing it does not
+  // lay out the whole SVG again. (Making #viewport a compositor layer while dragging, with will-change,
+  // measured slower in Chrome: tools/perf.mjs.)
+  // What depends on the zoom is costly to redo: label sizes, line widths and where the labels go mean
+  // restyling the whole SVG, and Chrome lays out every SVG label again whenever the scale inside the
+  // SVG changes. So during a zoom #viewport keeps the scale the labels were last styled for, and the
+  // rest of the zoom is a CSS transform on the <svg> element itself, which leaves the labels as laid
+  // out (they simply scale with the map). The labels are restyled, and the scale moved back into
+  // #viewport, once they are off by more than ZOOM_DRIFT (25 % in size) and ZOOM_STYLE_MS have passed
+  // since the last time, and ZOOM_SETTLE_MS after the zoom stops.
+  const ZOOM_STYLE_MS = 150;
+  const ZOOM_SETTLE_MS = 140;
+  const ZOOM_DRIFT = Math.log(1.25);
+  let styledK = null;
+  let styledAt = -Infinity;
+  let zoomTimer = null;
+  let viewFrame = 0;
+  let based = null;      // the view #viewport shows while the <svg> carries the rest of a zoom
+  let zooming = false;   // the <svg> has a transform of its own
+  const shownVars = {};
+  const setVar = (name, value) => {
+    if (shownVars[name] === value) return;
+    shownVars[name] = value;
+    svg.style.setProperty(name, value);
+  };
+  function applyZoomStyle() {
     const k = view.k;
+    styledK = k;
+    styledAt = performance.now();
     const fs = fontSizes(k);
-    const style = svg.style;
-    style.setProperty('--fs-met', fs.met.toFixed(1) + 'px');
-    style.setProperty('--fs-sec', fs.sec.toFixed(1) + 'px');
-    style.setProperty('--fs-rxn', fs.rxn.toFixed(1) + 'px');
-    style.setProperty('--fs-title', fs.title.toFixed(1) + 'px');
-    style.setProperty('--sw', fs.sw.toFixed(2) + 'px');
-    style.setProperty('--r-primary', fs.rPrimary.toFixed(1) + 'px');
-    style.setProperty('--r-secondary', fs.rSecondary.toFixed(1) + 'px');
-    style.setProperty('--ls', (fs.rPrimary / R_PRIMARY).toFixed(3));
+    setVar('--fs-met', fs.met.toFixed(1) + 'px');
+    setVar('--fs-sec', fs.sec.toFixed(1) + 'px');
+    setVar('--fs-rxn', fs.rxn.toFixed(1) + 'px');
+    setVar('--fs-title', fs.title.toFixed(1) + 'px');
+    setVar('--sw', fs.sw.toFixed(2) + 'px');
+    setVar('--r-primary', fs.rPrimary.toFixed(1) + 'px');
+    setVar('--r-secondary', fs.rSecondary.toFixed(1) + 'px');
+    setVar('--ls', (fs.rPrimary / R_PRIMARY).toFixed(3));
     svg.classList.toggle('lod-far', k < FAR_ZOOM);
     // Panning keeps the zoom, so labels are re-placed only when the zoom has changed.
     if (sceneReady && Math.abs(k - placedK) > placedK * 0.02) placeLabels();
+  }
+  // now: style for the new zoom at once (a jump, the last frame of an animation), not throttled.
+  function applyView(now) {
+    if (viewFrame) { cancelAnimationFrame(viewFrame); viewFrame = 0; }
+    if (view.k !== styledK) {
+      clearTimeout(zoomTimer);
+      zoomTimer = null;
+      const drift = styledK ? Math.abs(Math.log(view.k / styledK)) : Infinity;
+      if (now || !sceneReady || !based || (drift > ZOOM_DRIFT && performance.now() - styledAt > ZOOM_STYLE_MS)) applyZoomStyle();
+      else zoomTimer = setTimeout(() => applyView(true), ZOOM_SETTLE_MS);
+    }
+    if (view.k === styledK) {
+      viewport.style.transform = `translate(${fmt(view.x)}px,${fmt(view.y)}px) scale(${view.k.toFixed(4)})`;
+      based = { k: view.k, x: view.x, y: view.y };
+      if (zooming) { zooming = false; svg.style.transform = ''; svg.classList.remove('zooming'); }
+    } else {
+      // screen = s * (based view of p) + t must equal the present view of p.
+      const s = view.k / based.k;
+      svg.style.transform = `translate(${fmt(view.x - s * based.x)}px,${fmt(view.y - s * based.y)}px) scale(${s.toFixed(5)})`;
+      if (!zooming) { zooming = true; svg.classList.add('zooming'); }
+    }
     renderZoom();
+  }
+  // Pointer and wheel handlers change the view as often as events arrive; the map is moved once a frame.
+  function requestView() {
+    if (!viewFrame) viewFrame = requestAnimationFrame(() => { viewFrame = 0; applyView(); });
   }
 
   function visibleBox() {
@@ -1321,7 +1385,7 @@
 
   // The part of the map no window covers: a window on the left or the right side narrows it.
   function freeArea() {
-    const rect = svg.getBoundingClientRect();
+    const rect = svgBox();
     let left = 0;
     let right = rect.width;
     if (!narrow()) {
@@ -1341,7 +1405,7 @@
 
   function fitTo(box, animate) {
     if (!box) return;
-    const rect = svg.getBoundingClientRect();
+    const rect = svgBox();
     if (rect.width < 10 || rect.height < 10) return;
     // Insets are in screen pixels: the windows at the sides, room for labels, the stepper (top), and the
     // legend and the Dock (bottom).
@@ -1363,7 +1427,8 @@
 
   function moveView(target, animate) {
     if (anim) cancelAnimationFrame(anim);
-    if (!animate) { Object.assign(view, target); applyView(); return; }
+    anim = null;
+    if (!animate) { Object.assign(view, target); applyView(true); return; }
     const from = { ...view };
     const t0 = performance.now();
     const tick = (now) => {
@@ -1372,7 +1437,7 @@
       view.k = from.k + (target.k - from.k) * e;
       view.x = from.x + (target.x - from.x) * e;
       view.y = from.y + (target.y - from.y) * e;
-      applyView();
+      applyView(u >= 1);
       anim = u < 1 ? requestAnimationFrame(tick) : null;
     };
     anim = requestAnimationFrame(tick);
@@ -1384,7 +1449,7 @@
     if (sel.type === 'rxn') points = (model.rxById.get(sel.id) || []).filter((rx) => rx.vis && rx.mid).map((rx) => rx.mid);
     else points = (model.nodesByMet.get(sel.id) || []).filter((n) => n.primary && !n.el.classList.contains('hidden'));
     if (!points.length) return;
-    const rect = svg.getBoundingClientRect();
+    const rect = svgBox();
     const free = freeArea();
     const margin = 90;
     const onScreen = (pt) => {
@@ -1400,7 +1465,7 @@
 
   // Zoom around a screen point (defaults to the middle of the map).
   function zoomBy(factor, mx, my) {
-    const rect = svg.getBoundingClientRect();
+    const rect = svgBox();
     const free = freeArea();
     const cx = mx == null ? (free.left + free.right) / 2 : mx;
     const cy = my == null ? (rect.height - dockReserve()) / 2 : my;
@@ -1432,7 +1497,7 @@
     svg.classList.add('dragging');
     if (anim) { cancelAnimationFrame(anim); anim = null; }
     view.x = drag.vx + dx; view.y = drag.vy + dy;
-    applyView();
+    requestView();
   });
   svg.addEventListener('pointerup', (ev) => {
     if (!drag) return;
@@ -1451,13 +1516,13 @@
   svg.addEventListener('pointercancel', () => { drag = null; svg.classList.remove('dragging'); });
   svg.addEventListener('dblclick', (ev) => {
     ev.preventDefault();
-    const rect = svg.getBoundingClientRect();
+    const rect = svgBox();
     zoomBy(ev.shiftKey ? 1 / 1.8 : 1.8, ev.clientX - rect.left, ev.clientY - rect.top);
   });
   svg.addEventListener('wheel', (ev) => {
     ev.preventDefault();
     if (anim) { cancelAnimationFrame(anim); anim = null; }
-    const rect = svg.getBoundingClientRect();
+    const rect = svgBox();
     const mx = ev.clientX - rect.left;
     const my = ev.clientY - rect.top;
     const factor = Math.exp(-ev.deltaY * (ev.ctrlKey ? 0.01 : 0.0016));
@@ -1465,7 +1530,7 @@
     view.x = mx - (mx - view.x) * (k / view.k);
     view.y = my - (my - view.y) * (k / view.k);
     view.k = k;
-    applyView();
+    requestView();
   }, { passive: false });
 
   // ------------------------------------------------------------------ hover tooltip
@@ -1474,6 +1539,7 @@
   tip.hidden = true;
   $('#stage').appendChild(tip);
   let tipKey = null;
+  let tipSize = [0, 0];
   let hoverEls = [];
   // Hovering an item emphasises what it is directly connected to.
   function setHover(hit) {
@@ -1484,7 +1550,7 @@
     if (hit.hasAttribute('data-rxn')) {
       (model.rxById.get(hit.getAttribute('data-rxn')) || []).forEach((rx) => {
         add(rx.el); add(rx.labelEl);
-        model.nodes.forEach((n) => { if (n.reactions.includes(rx)) add(n.el); });
+        rx.nodes.forEach((n) => add(n.el));
       });
     } else {
       (model.nodesByMet.get(hit.getAttribute('data-met')) || []).forEach((n) => {
@@ -1534,13 +1600,17 @@
       tip.innerHTML = tipHtml(hit);
       drawStructures(tip);
       setHover(hit);
+      tip.hidden = !tip.innerHTML;
+      // Measured once per item, not on every move.
+      tipSize = [tip.offsetWidth, tip.offsetHeight];
     }
     tip.hidden = !tip.innerHTML;
-    const box = $('#stage').getBoundingClientRect();
+    // The stage fills the map's box (svgBox), which is kept between moves.
+    const box = svgBox();
     const x = ev.clientX - box.left + 16;
     const y = ev.clientY - box.top + 18;
-    tip.style.left = Math.min(x, box.width - tip.offsetWidth - 8) + 'px';
-    tip.style.top = (y + tip.offsetHeight > box.height - 8 ? y - tip.offsetHeight - 30 : y) + 'px';
+    tip.style.left = Math.min(x, box.width - tipSize[0] - 8) + 'px';
+    tip.style.top = (y + tipSize[1] > box.height - 8 ? y - tipSize[1] - 30 : y) + 'px';
   });
   svg.addEventListener('pointerleave', hideTip);
   svg.addEventListener('pointerdown', hideTip);
@@ -1890,6 +1960,7 @@
   }
   // Zoom in the tray is relative to the whole network fitting the map (= 100%).
   let fullBox = null;
+  let zoomShown = '';
   function renderZoom() {
     const z = document.getElementById('st-zoom');
     if (!z || !sceneReady || !model.nodes.length) return;
@@ -1900,10 +1971,14 @@
         fullBox.x2 = Math.max(fullBox.x2, n.x); fullBox.y2 = Math.max(fullBox.y2, n.y);
       });
     }
-    const rect = svg.getBoundingClientRect();
+    const rect = svgBox();
     const k0 = Math.min(Math.max(rect.width - 210, 80) / Math.max(fullBox.x2 - fullBox.x1, 200),
       Math.max(rect.height - 192 - dockReserve(), 80) / Math.max(fullBox.y2 - fullBox.y1, 200));
     const n = Math.max(1, Math.round((view.k / k0) * 100));
+    // Called on every frame of a gesture: the text is only touched when the number changes.
+    const key = n + '|' + state.lang;
+    if (key === zoomShown) return;
+    zoomShown = key;
     z.textContent = n + '%';
     z.parentNode.title = t('zoomTitle', { n });
   }
@@ -2133,16 +2208,29 @@
     return `<span class="struct${cls ? ' ' + cls : ''}" data-struct="${esc(uid)}" data-scale="${scale}"${short ? ' data-short="1"' : ''}`
       + `${marked ? ` data-marked="${esc(marked)}"` : ''} role="img" aria-label="${esc(t('structureOf', { name }))}"></span>`;
   }
+  // Finished drawings by SMILES and scale, most recently used last. Hovering and reselecting draw the
+  // same molecules again and again; SmilesDrawer's layout is the costly part, a copy is cheap.
+  const structCache = new Map();
+  const STRUCT_CACHE_MAX = 150;
   function drawStructures(root) {
     if (!canDraw || !root) return;
     root.querySelectorAll('[data-struct]').forEach((slot) => {
       if (slot.firstChild) return;
       const uid = slot.getAttribute('data-struct');
       const scale = parseFloat(slot.getAttribute('data-scale')) || 1;
+      const marked = slot.getAttribute('data-marked');
+      const smiles = marked || shownSmiles(uid, slot.hasAttribute('data-short'));
+      const key = scale + '|' + (marked ? 'm' : '') + '|' + smiles;
+      const done = structCache.get(key);
+      if (done) {
+        structCache.delete(key);
+        structCache.set(key, done);
+        slot.innerHTML = done;
+        return;
+      }
       const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       slot.appendChild(el);
-      const marked = slot.getAttribute('data-marked');
-      SD.parse(marked || shownSmiles(uid, slot.hasAttribute('data-short')), (tree) => {
+      SD.parse(smiles, (tree) => {
         try {
           const drawer = new SD.SvgDrawer({
             scale: 1, bondThickness: 1.1, bondLength: 30, padding: 4, compactDrawing: false,
@@ -2168,6 +2256,8 @@
             el.setAttribute('width', String(Math.round(vb[2] * scale)));
             el.setAttribute('height', String(Math.round(vb[3] * scale)));
           }
+          structCache.set(key, el.outerHTML);
+          if (structCache.size > STRUCT_CACHE_MAX) structCache.delete(structCache.keys().next().value);
         } catch (err) {
           slot.remove();
         }
@@ -3332,7 +3422,7 @@
     ];
   }
   function ctxDesktop(x, y) {
-    const rect = svg.getBoundingClientRect();
+    const rect = svgBox();
     const at = [x - rect.left, y - rect.top];
     return [
       { label: t('fit'), kbd: '0', run: () => fitTo(visibleBox(), true) },
@@ -3597,7 +3687,6 @@
     document.body.classList.remove('dragging-item');
     document.querySelectorAll('.drop-ok').forEach((el) => el.classList.remove('drop-ok'));
   });
-  const stageEl = $('#stage');
   stageEl.addEventListener('dragover', (ev) => {
     const kind = dragKind(ev.dataTransfer);
     const types = Array.from(ev.dataTransfer.types || []);
@@ -3764,11 +3853,20 @@
   // ------------------------------------------------------------------ window manager
   // Every app is one window over the map. Only the scene app in front (= state.mode) shows its
   // window; the others keep running in the Dock. The library and the inspector float beside it.
-  const narrow = () => window.matchMedia('(max-width: 900px)').matches;
+  const narrowMq = window.matchMedia('(max-width: 900px)');
+  const narrow = () => narrowMq.matches;
   const calm = () => prefs.calm || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Height at the bottom of the desktop kept free for the floating Dock (0 on a phone, where the Dock
   // is a bar of its own under the desktop). Set in style.css as --dock-res.
-  const dockReserve = () => (narrow() ? 0 : parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dock-res')) || 0);
+  // It only changes with the window size, so it is read again only then (reading it forces a style update).
+  let dockRes = null;
+  const dockReserve = () => {
+    const key = innerWidth + 'x' + innerHeight;
+    if (!dockRes || dockRes[0] !== key) {
+      dockRes = [key, narrow() ? 0 : parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dock-res')) || 0];
+    }
+    return dockRes[1];
+  };
   // The three buttons on the left of a title bar, close / minimise / zoom, with their glyphs drawn on hover.
   const WC_ICONS = {
     close: '<path d="M3 3l6 6M9 3l-6 6"/>', min: '<path d="M2.5 6h7"/>', max: '<path d="M6 2.5v7M2.5 6h7"/>',
@@ -3864,10 +3962,15 @@
   }
   // Put every window where it belongs. keepSizes: the screen changed, so an element that the
   // stylesheet squeezed is not a size the user chose.
+  let deskRect = null;
+  let freeShown = '';
   function layoutWins(keepSizes) {
     if (!keepSizes) adoptSizes();
-    // The part of the desktop above the Dock.
-    const rect = $('#desk').getBoundingClientRect();
+    // The part of the desktop above the Dock. The desktop fills the window under the menu bar, so its
+    // size is read again only when the window size changes (dragging a window calls this on every move).
+    const vkey = innerWidth + 'x' + innerHeight;
+    if (!deskRect || deskRect[0] !== vkey || narrow()) deskRect = [vkey, $('#desk').getBoundingClientRect()];
+    const rect = deskRect[1];
     const box = { width: rect.width, height: rect.height - dockReserve() };
     const small = narrow();
     const front = topWin();
@@ -3904,10 +4007,19 @@
       el.style.width = g.w + 'px';
       el.style.height = g.h + 'px';
     });
+    // How much of each side the windows cover, for the controls that keep clear of them. Set on those
+    // controls only: set on the desktop, a change would restyle every element of the map.
     const free = freeArea();
-    const desk = $('#desk');
-    desk.style.setProperty('--free-l', Math.round(free.left) + 'px');
-    desk.style.setProperty('--free-r', Math.round(free.width - free.right) + 'px');
+    const fl = Math.round(free.left) + 'px';
+    const fr = Math.round(free.width - free.right) + 'px';
+    if (fl + fr !== freeShown) {
+      freeShown = fl + fr;
+      ['#legend', '#stepper', '#intro'].forEach((sel) => {
+        const el = $(sel);
+        el.style.setProperty('--free-l', fl);
+        el.style.setProperty('--free-r', fr);
+      });
+    }
   }
   function winTitle(id) {
     if (id === 'inspect') {
@@ -4931,10 +5043,53 @@
     const r = cv.getBoundingClientRect();
     return [Math.round(((ev.clientX - r.left) / r.width) * SK_W), Math.round(((ev.clientY - r.top) / r.height) * SK_H)];
   };
+  // Small copies of the pictures. A picture is drawn small in the list (40 px) and in the tiles (about
+  // 200 px), but an <img> keeps the whole picture decoded (a 1600 px photo takes about 7 MB), and its
+  // data URL goes through the HTML parser whenever the window is redrawn. So each picture gets two
+  // copies, scaled so the short side has NB_PREVIEW pixels (enough for a 2x screen), made once in the
+  // background; until they are ready the picture itself is shown. Opened large, it is the original.
+  const NB_PREVIEW = { list: 80, tile: 400 };
+  const NB_PREVIEW_KEEP = 300;
+  const nbPreviews = new Map();   // picture data URL -> { list, tile }, or 'busy'
+  function nbPreview(src, size) {
+    const have = nbPreviews.get(src);
+    if (have && have !== 'busy') return have[size];
+    if (!have) nbMakePreviews(src);
+    return src;
+  }
+  function nbMakePreviews(src) {
+    nbPreviews.set(src, 'busy');
+    const img = new Image();
+    img.onload = () => {
+      const out = {};
+      Object.keys(NB_PREVIEW).forEach((size) => {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        const sc = NB_PREVIEW[size] / Math.max(1, Math.min(w, h));
+        if (sc >= 0.8) { out[size] = src; return; }
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(w * sc));
+        cv.height = Math.max(1, Math.round(h * sc));
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        // WebP keeps transparency and stays small; browsers that cannot write it give a PNG.
+        out[size] = cv.toDataURL('image/webp', 0.86);
+      });
+      nbPreviews.set(src, out);
+      if (nbPreviews.size > NB_PREVIEW_KEEP) nbPreviews.delete(nbPreviews.keys().next().value);
+      // Swap the copies in where the picture is shown, without redrawing the window (typing goes on).
+      if (nbLive()) {
+        nb.host.querySelectorAll('img[data-nb-pv]').forEach((el) => {
+          if (el.getAttribute('src') === src) el.setAttribute('src', out[el.getAttribute('data-nb-pv')]);
+        });
+      }
+    };
+    img.onerror = () => nbPreviews.set(src, { list: src, tile: src });
+    img.src = src;
+  }
   // Small pictures for the list: the first picture of a note, or its sketch drawn small.
   const nbThumbs = new Map();
   function nbThumb(n) {
-    if (n.images.length && (n.kind === 'image' || n.kind === 'text')) return n.images[0].src;
+    if (n.images.length && (n.kind === 'image' || n.kind === 'text')) return nbPreview(n.images[0].src, 'list');
     if (n.kind !== 'sketch' || !n.strokes.length) return null;
     const have = nbThumbs.get(n.id);
     if (have && have.at === n.updated) return have.src;
@@ -4974,7 +5129,7 @@
     return `<button type="button" class="nb-row nb-c-${n.color}${n.id === nb.cur && attr === 'data-nb-pick' ? ' on' : ''}" ${attr}="${esc(n.id)}">${icon('nb_' + n.kind)}`
       + `<span class="nb-rt"><b>${esc(nbTitle(n))}</b><small>${esc(nbWhen(n.updated))}${snip ? ' · ' + esc(snip) : ''}</small>`
       + (n.link && attr === 'data-nb-pick' ? `<small class="nb-at">${NB_PIN_SVG}${esc(nbLinkName(n.link))}</small>` : '') + '</span>'
-      + (thumb ? `<img class="nb-thumb" src="${esc(thumb)}" alt="">` : '') + '</button>';
+      + (thumb ? `<img class="nb-thumb" src="${esc(thumb)}" alt=""${n.kind === 'sketch' ? '' : ' data-nb-pv="list"'}>` : '') + '</button>';
   }
   function nbRenderList() {
     if (!nbLive()) return;
@@ -5047,7 +5202,7 @@
     if (row.nbHtml !== html) { row.innerHTML = html; row.nbHtml = html; }
   }
   function nbImagesHtml(n, adder) {
-    return '<div class="nb-imgs">' + n.images.map((im, i) => `<figure><img src="${esc(im.src)}" alt="" data-nb-zoom="${i}">`
+    return '<div class="nb-imgs">' + n.images.map((im, i) => `<figure><img src="${esc(nbPreview(im.src, 'tile'))}" alt="" data-nb-pv="tile" data-nb-zoom="${i}">`
       + `<button type="button" class="nb-x" data-nb-imgdel="${i}" aria-label="${esc(t('nb_delete'))}">×</button></figure>`).join('')
       + (adder ? `<button type="button" class="nb-addimg" data-nb-addimg>${icon('nb_image')}<span>${esc(t('nb_addImage'))}</span><small>${esc(t('nb_dropHint'))}</small></button>` : '')
       + '</div>';

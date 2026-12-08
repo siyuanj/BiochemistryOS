@@ -101,6 +101,7 @@ python3 tools/build.py --single
 | `tools/import_escher.py` | 导入手工画好的 Escher 地图 |
 | `tools/models.py` | 下载并缓存代谢模型（化学计量和分子式的来源） |
 | `tools/serve.py` | 本机预览 |
+| `tools/perf.mjs` | 渲染基准：用无头 Chrome 重放拖动、缩放、选中等手势，报帧时间、主线程耗时和内存；`node tools/perf.mjs --throttle 4 --web <旧版 web/>` 对比两个版本（需要 Node 22+ 和 Chrome） |
 | `tools/check_ec.py` | 到 ExPASy 酶数据库查 EC 编号对应的正式名称 |
 | `tools/textbook_grep.py` | 在本机的教材全文里搜索，结果带印刷页码（需要教材 PDF） |
 | `web/` | 网页本体（原生 JavaScript，无依赖）；`web/data.js` 由 `build.py` 生成 |
