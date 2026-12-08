@@ -1,8 +1,8 @@
 """Cell view: the network's reactions written into the compartments of a drawn cell.
 
-data/cells.json lists cell types. Each cell has a background picture (web/img/cells/, drawn on a
-frame of "frame" pixels) and regions on it. A region takes the reactions of one or more
-compartment keys and has a shape:
+data/cells.json lists cell types on a frame of "frame" pixels. Each cell has a drawing ("art", see
+below) and regions on it. A region takes the reactions of one or more compartment keys and has a
+shape:
 
     "rects": [[x0, y0, x1, y1], ...]   boxes inside a compartment; reactions are written there
     "line":  [[x0, y0], [x1, y1]]      a stretch of membrane; transporters sit on it as badges
@@ -19,16 +19,39 @@ reference), or keep "only" some pathways and reactions (one entry). "absent" pan
 compartments the cell does not have (the erythrocyte's mitochondria); their reactions are drawn
 crossed out in a panel beside the cell. A reaction left without a
 region is a warning, so a new compartment cannot slip out of the view unnoticed.
+
+"art" is a list of shapes the page draws under the text, in order, the cell itself first:
+
+    {"kind": "cell", "outline": [[x, y], ...]}   smooth outline through the points ("style":
+        "animal"; "plant" draws a wall round a polygon with rounded corners, "rbc" an erythrocyte;
+        "ellipse": [cx, cy, rx, ry] instead of an outline; "tubes": processes such as dendrites,
+        each a centre line of [x, y, width] points, joined to the cell)
+    {"kind": "organelle", "type": "mito", "on": "cm"}   drawn on the membrane region holding "cm";
+        or with its own "rrect" or "ellipse". Types: mito (outer membrane and cristae round the
+        inner membrane), chloroplast, er, nucleus, peroxisome, lysosome, vacuole, lipid
+    {"kind": "golgi", "at": [x, y], "size": 120, "angle": 0}
+    {"kind": "granules", "box": [x0, y0, x1, y1], "n": 14}   glycogen rosettes
+    {"kind": "myofibril", "box": [x0, y0, x1, y1], "period": 120}   a striated band
+
+Any shape may carry a "label" ({"zh", "en"}) for a structure that holds no reactions.
 """
 
-import hashlib
-
 KEYS = {'about', 'frame', 'cells'}
-CELL_KEYS = {'id', 'title', 'role', 'summary', 'ref', 'tissue', 'image', 'hide', 'only', 'regions', 'absent'}
+CELL_KEYS = {'id', 'title', 'role', 'summary', 'ref', 'tissue', 'art', 'hide', 'only', 'regions', 'absent'}
 REGION_KEYS = {'comps', 'rects', 'line', 'rrect', 'arc', 'label'}
 SHAPES = ('rects', 'line', 'rrect', 'arc')
 FILTER_KEYS = {'pathways', 'reactions', 'why', 'ref'}
 ABSENT_KEYS = {'comps', 'rect', 'title', 'why', 'ref'}
+LABEL_KEYS = {'label', 'labelAt', 'labelSize'}
+ART_KINDS = {
+    'cell': {'outline', 'ellipse', 'style', 'corner', 'tubes'},
+    'organelle': {'type', 'on', 'rrect', 'ellipse', 'cristae'} | LABEL_KEYS,
+    'golgi': {'at', 'size', 'angle'} | LABEL_KEYS,
+    'granules': {'box', 'n'} | LABEL_KEYS,
+    'myofibril': {'box', 'period', 'phase'} | LABEL_KEYS,
+}
+ORGANELLES = {'mito', 'chloroplast', 'er', 'nucleus', 'peroxisome', 'lysosome', 'vacuole', 'lipid'}
+CELL_STYLES = {'animal', 'plant', 'rbc'}
 
 
 def compartment_key(participants, order):
@@ -83,6 +106,75 @@ def check_shape(region, frame, where, report):
     return shape
 
 
+def is_points(value, n, least):
+    return isinstance(value, list) and len(value) >= least and all(is_number_list(p, n) for p in value)
+
+
+def check_art(items, membranes, where, report, check_text):
+    """Validate a cell's "art" list; membranes maps a compartment key to its membrane region."""
+    if not isinstance(items, list) or not items:
+        report.error(where, 'needs "art": the list of shapes to draw')
+        return
+    for k, item in enumerate(items):
+        aw = f'{where} art {k + 1}'
+        kind = item.get('kind') if isinstance(item, dict) else None
+        if kind not in ART_KINDS:
+            report.error(aw, f'"kind" must be one of {", ".join(ART_KINDS)}')
+            continue
+        if (kind == 'cell') != (k == 0):
+            report.error(aw, 'the first shape, and only the first, is the cell ("kind": "cell")')
+        for key in item:
+            if key != 'kind' and key not in ART_KINDS[kind]:
+                report.error(aw, f'unknown key "{key}" for a {kind}')
+        if 'label' in item:
+            check_text(item['label'], f'{aw} label', report)
+        if 'labelAt' in item and not is_number_list(item['labelAt'], 2):
+            report.error(aw, '"labelAt" must be [x, y]')
+        if kind == 'cell':
+            if item.get('style', 'animal') not in CELL_STYLES:
+                report.error(aw, f'"style" must be one of {", ".join(sorted(CELL_STYLES))}')
+            if ('outline' in item) == ('ellipse' in item):
+                report.error(aw, 'give "outline" or "ellipse"')
+            elif 'outline' in item and not is_points(item['outline'], 2, 3):
+                report.error(aw, '"outline" must be at least three [x, y] points')
+            elif 'ellipse' in item and not (is_number_list(item['ellipse'], 4) and min(item['ellipse'][2:]) > 0):
+                report.error(aw, '"ellipse" must be [cx, cy, rx, ry]')
+            tubes = item.get('tubes', [])
+            if not (isinstance(tubes, list) and all(is_points(line, 3, 2) and all(p[2] > 0 for p in line) for line in tubes)):
+                report.error(aw, '"tubes" must be centre lines of [x, y, width] points')
+        elif kind == 'organelle':
+            if item.get('type') not in ORGANELLES:
+                report.error(aw, f'"type" must be one of {", ".join(sorted(ORGANELLES))}')
+            given = [key for key in ('on', 'rrect', 'ellipse') if key in item]
+            if len(given) != 1:
+                report.error(aw, 'give one of "on", "rrect" or "ellipse"')
+            elif 'on' in item:
+                reg = membranes.get(item['on'])
+                if not reg or reg['shape'] not in ('rrect', 'arc') or (reg['shape'] == 'arc' and reg['geom'][4] - reg['geom'][3] < 360):
+                    report.error(aw, f'"on": "{item["on"]}" names no rounded-rectangle or full-circle membrane region')
+                elif item.get('type') in ('mito', 'chloroplast') and reg['shape'] != 'rrect':
+                    report.error(aw, f'a {item["type"]} is drawn on a rounded-rectangle membrane')
+            elif 'rrect' in item and not (is_number_list(item['rrect'], 5) and item['rrect'][0] < item['rrect'][2]
+                                          and item['rrect'][1] < item['rrect'][3] and item['rrect'][4] >= 0):
+                report.error(aw, '"rrect" must be [x0, y0, x1, y1, r]')
+            elif 'ellipse' in item and not (is_number_list(item['ellipse'], 4) and min(item['ellipse'][2:]) > 0):
+                report.error(aw, '"ellipse" must be [cx, cy, rx, ry]')
+            cristae = item.get('cristae')
+            if cristae is not None and not (item.get('type') == 'mito' and isinstance(cristae, list) and len(cristae) == 4
+                                            and all(isinstance(n, int) and not isinstance(n, bool) and 0 <= n <= 6 for n in cristae)):
+                report.error(aw, '"cristae" is for a mito: folds on the top, right, bottom and left sides, e.g. [2, 0, 2, 0]')
+        elif kind == 'golgi':
+            if not is_number_list(item.get('at'), 2):
+                report.error(aw, '"at" must be [x, y]')
+        else:
+            box = item.get('box')
+            if not (is_number_list(box, 4) and box[0] < box[2] and box[1] < box[3]):
+                report.error(aw, '"box" must be [x0, y0, x1, y1]')
+        for key in ('size', 'angle', 'n', 'period', 'phase', 'corner', 'labelSize'):
+            if key in item and not is_number_list([item[key]], 1):
+                report.error(aw, f'"{key}" must be a number')
+
+
 def check_filter(entry, kind, pathway_ids, equation, where, report, check_text, check_refs, figures):
     """Validate "hide" or "only"; return (pathways, reactions) as sets."""
     if entry is None:
@@ -126,7 +218,7 @@ def check_keys(comps, order, where, report):
     return good
 
 
-def validate(data, equation, pathway_of, skip, pathway_order, compartment_order, tissue_ids, image_dir,
+def validate(data, equation, pathway_of, skip, pathway_order, compartment_order, tissue_ids,
              report, check_text, check_refs, figures):
     """Check every cell; return the bundle for the web page (or None when there are no cells).
 
@@ -177,12 +269,6 @@ def validate(data, equation, pathway_of, skip, pathway_order, compartment_order,
         tissue = cell.get('tissue')
         if tissue is not None and tissue not in tissue_ids:
             report.error(cw, f'tissue "{tissue}" is not in data/tissues.json')
-        image = cell.get('image')
-        version = None
-        if not isinstance(image, str) or '/' in image or not (image_dir / image).is_file():
-            report.error(cw, f'image "{image}" is not a file in web/img/cells/')
-        else:
-            version = hashlib.sha256((image_dir / image).read_bytes()).hexdigest()[:10]
         if 'hide' in cell and 'only' in cell:
             report.error(cw, 'give "hide" or "only", not both')
         hides = cell.get('hide') or []
@@ -234,6 +320,8 @@ def validate(data, equation, pathway_of, skip, pathway_order, compartment_order,
                                 'reactions': [rid for rid in members if key_of[rid] in keys]})
         if not regions:
             report.error(cw, 'needs at least one region')
+        check_art(cell.get('art'), {key: r for r in regions if r['shape'] != 'rects' for key in r['comps']},
+                  cw, report, check_text)
         absent = []
         for j, panel in enumerate(cell.get('absent') or []):
             aw = f'{cw} absent {j + 1}'
@@ -264,23 +352,10 @@ def validate(data, equation, pathway_of, skip, pathway_order, compartment_order,
             report.warn(cw, f'{len(unplaced)} reaction(s) in compartments {", ".join(keys)} have no region: '
                             f'{", ".join(unplaced[:6])}{" ..." if len(unplaced) > 6 else ""}')
         out.append({'id': cid, 'title': cell.get('title'), 'role': cell.get('role'), 'summary': cell.get('summary'),
-                    'ref': cell.get('ref', []), 'tissue': tissue,
-                    'image': f'img/cells/{image}' + (f'?v={version}' if version else ''), 'file': image,
+                    'ref': cell.get('ref', []), 'tissue': tissue, 'art': cell.get('art', []),
                     'filters': filters, 'regions': regions, 'absent': absent,
                     'placed': sum(len(r['reactions']) for r in regions)})
     if not out:
         return None
     return {'about': data.get('about'), 'frame': frame, 'cells': out}
 
-
-def inline_images(bundle, image_dir):
-    """{cell id: data: URL} so the single-file page needs no image files next to it."""
-    import base64
-    types = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'}
-    out = {}
-    for cell in (bundle or {}).get('cells', []):
-        path = image_dir / cell['file']
-        kind = types.get(path.suffix.lower())
-        if kind and path.is_file():
-            out[cell['id']] = f'data:{kind};base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
-    return out

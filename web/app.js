@@ -175,7 +175,7 @@
       cellRegions: '区室', cellCount: '{n} 个反应', cellEmpty: '网络里还没有画这里的反应', cellShow: '在图上看',
       cellHide: '不写在这种细胞里', cellOnly: '只写这些', cellFaint: '其余淡色：教材没有明说', cellOnMap: '在全图上看{name}的分工',
       cellWhere: '在细胞里', cellNotHere: '不在这种细胞里', cellInTissue: '在{name}里看',
-      cellChip: '区室里的反应', cellBadge: '膜上的转运蛋白和复合体',
+      cellChip: '区室里的反应（底物 → 产物）', cellBadge: '膜上的转运蛋白和复合体',
       lensH: '换个角度看全图', lens_ledgers: '每条路线的总反应式和 ATP 账，由网络算出', lens_tissues: '肝、肌肉、脑等组织各自开着哪些通路',
       lens_roots: '按词根词缀找出名字里含它的酶和代谢物',
       win_min: '最小化', win_max: '最大化 / 还原', win_close: '关闭',
@@ -335,7 +335,7 @@
       cellRegions: 'Compartments', cellCount: '{n} reactions', cellEmpty: 'No reaction of the network is drawn here yet', cellShow: 'Show',
       cellHide: 'Left out of this cell', cellOnly: 'Only these are written', cellFaint: 'Faint: the textbook says neither', cellOnMap: 'The {name} profile on the whole map',
       cellWhere: 'In the cell', cellNotHere: 'Not in this cell', cellInTissue: 'See it in a {name}',
-      cellChip: 'Reaction in a compartment', cellBadge: 'Transporter or complex in a membrane',
+      cellChip: 'Reaction in a compartment (substrate → product)', cellBadge: 'Transporter or complex in a membrane',
       lensH: 'Other ways to look at the map', lens_ledgers: 'Net equation and ATP account of each route, summed from the network', lens_tissues: 'Which pathways liver, muscle, brain and other tissues run',
       lens_roots: 'Find the enzymes and metabolites whose names share a root or affix',
       win_min: 'Minimize', win_max: 'Maximize / restore', win_close: 'Close',
@@ -2128,7 +2128,7 @@
       const cell = curCell();
       const tz = cell && cell.tissue ? tissueById.get(cell.tissue) : null;
       $('#legend').innerHTML = '<div class="lg-row">'
-        + `<span class="key"><span class="ckey"></span>${esc(t('cellChip'))}</span>`
+        + `<span class="key"><svg class="ckey" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5H18"/><path class="h" d="M17 1.8L23 5L17 8.2Z"/></svg>${esc(t('cellChip'))}</span>`
         + `<span class="key"><span class="ckey badge"></span>${esc(t('cellBadge'))}</span>`
         + (tz ? `<span class="key"><b style="color:var(--good)">✓</b> ${esc(t('tissueOn'))}</span>`
           + `<span class="key"><b style="color:var(--bad)">✕</b> ${esc(t('tissueOff'))}</span>` : '')
@@ -2597,17 +2597,16 @@
   }
 
   // ------------------------------------------------------------------ cell view
-  // data/cells.json, compiled by tools/cells.py: per cell type a background picture drawn on a frame of
-  // CELL_FRAME pixels, and regions on it. A region is either boxes inside a compartment, where its
-  // reactions are written as chips grouped by pathway, or a stretch of membrane (a line, a rounded
-  // rectangle or an arc), where transporters and respiratory complexes sit as badges. The layout is
-  // worked out here, where text can be measured: the largest font at which everything fits.
+  // data/cells.json, compiled by tools/cells.py: per cell type a drawing ("art": the cell and its
+  // organelles, drawn here as vector shapes) on a frame of CELL_FRAME pixels, and regions on it. A
+  // region is either boxes inside a compartment, where its reactions are written as equations grouped
+  // by pathway, or a stretch of membrane (a line, a rounded rectangle or an arc), where transporters
+  // and respiratory complexes sit as badges. The layout is worked out here, where text can be
+  // measured: the largest font at which everything fits.
   const CELL_DATA = D.cells || null;
   const CELLS = (CELL_DATA && CELL_DATA.cells) || [];
   const cellById = new Map(CELLS.map((c) => [c.id, c]));
   const CELL_FRAME = (CELL_DATA && CELL_DATA.frame) || [1536, 1024];
-  // The single-file page carries the pictures as data: URLs (tools/build.py).
-  const CELL_IMAGES = window.CELL_IMAGES || {};
   const cellLayer = svgEl('g', { id: 'layer-cell' }, viewport);
   const curCell = () => cellById.get(state.cell) || CELLS[0] || null;
   const cellOfTissue = (id) => CELLS.find((c) => c.tissue === id) || null;
@@ -2616,9 +2615,8 @@
   const regionName = (reg) => (reg.label ? T(reg.label) : reg.comps.map((key) => key.split('').map(compName).join(' / ')).join(' · '));
   const rxShort = (rx) => (rx.ann.enzyme || {}).short || (rx.ann.enzyme || {}).en || rx.id;
   const listSep = () => (state.lang === 'zh' ? '、' : ', ');
-  // Sizes in em of the name font: padding, gap between chips, equation font, line height, wrap widths.
-  // fShort: below this font a crowded region drops the equations (the tooltip and the inspector keep them).
-  const CC = { pad: 0.42, gap: 0.34, eq: 0.8, line: 1.18, nameMax: 10, eqMax: 13, fMax: 13, fShort: 7, fMin: 4.5 };
+  // Flow of the text in a region, in em of its font: gap between items, line height, font range.
+  const CC = { gap: 0.5, line: 1.18, fMax: 13, fMin: 4.5 };
   const CB = { pad: 0.45, gap: 0.5, line: 1.15, max: 7.5, fMax: 11, fMin: 4 };
 
   // Text is measured at a small size, as it is drawn: the system font spaces its small sizes wider
@@ -2660,28 +2658,84 @@
     if (cur) lines.push(cur);
     return lines;
   }
-  // The primary metabolites of a reaction as pieces of "A + B → C + D" that a line may break between.
-  function eqPieces(rx) {
+  // ---- reactions written as equations: substrates, an arrow with the enzyme over it, products.
+  // Steps that follow on (one's products are the next one's substrates) join into a chain, as in a
+  // pathway drawing; every metabolite name can be clicked. Sizes in em of the metabolite font.
+  const CQ = { enz: 0.72, side: 0.66, gap: 0.26, arrow: 2.4, rowM: 1.22, rowS: 0.86, pad: 0.12, enzMax: 9 };
+  function sideOf(rx, sign) {
     const primary = new Set(rx.nodes.filter((n) => n.primary).map((n) => n.bigg));
     const mets = primary.size ? rx.mets.filter((m) => primary.has(m.b)) : rx.mets;
-    const side = (sign) => mets.filter((m) => Math.sign(m.c) === sign).map((m) => {
+    return mets.filter((m) => Math.sign(m.c) === sign).map((m) => {
       const uid = splitId(m.b).uid;
-      return (Math.abs(m.c) === 1 ? '' : num(Math.abs(m.c)) + ' ') + (metInfo(uid).label || uid);
+      return { uid, label: (Math.abs(m.c) === 1 ? '' : num(Math.abs(m.c)) + ' ') + (metInfo(uid).label || uid) };
     });
-    const left = side(rx.ann.flip ? 1 : -1);
-    const right = side(rx.ann.flip ? -1 : 1);
-    const arrow = rx.rev ? '⇌' : '→';
-    const pieces = left.map((s, i) => (i ? '+ ' : '') + s);
-    right.forEach((s, i) => pieces.push((i ? '+ ' : arrow + ' ') + s));
-    if (!right.length) pieces.push(arrow);
-    return pieces;
   }
-  function chipItem(rx, nameOnly) {
-    const name = wrapPieces(rxShort(rx).split(' '), 600, CC.nameMax);
-    const eq = nameOnly ? [] : wrapPieces(eqPieces(rx), 400, CC.eqMax);
-    const w = Math.max(...name.map((s) => cellTextWidth(s, 600)), ...eq.map((s) => cellTextWidth(s, 400) * CC.eq)) + 2 * CC.pad;
-    const h = CC.pad * 1.3 + name.length * CC.line + eq.length * CC.line * CC.eq;
-    return { rx, name, eq, w, h };
+  // Steps in chain order. A chain starts with a step whose substrates no other step makes and goes
+  // on through one product at a time (a reversible step may be read backwards); each step's other
+  // substrates and products are written small under its arrow.
+  function chainsOf(rxs) {
+    const steps = rxs.map((rx) => ({ rx, left: sideOf(rx, rx.ann.flip ? 1 : -1), right: sideOf(rx, rx.ann.flip ? -1 : 1), rev: !!rx.rev }));
+    const made = new Set(steps.flatMap((s) => s.right.map((m) => m.uid)));
+    const used = new Set();
+    const takes = (s, uid) => s.left.some((m) => m.uid === uid);
+    const chains = [];
+    steps.filter((s) => !s.left.some((m) => made.has(m.uid))).concat(steps).forEach((first) => {
+      if (used.has(first)) return;
+      used.add(first);
+      first.in = first.left[0] ? first.left[0].uid : null;
+      const chain = [first];
+      for (let cur = first; ;) {
+        let next = null;
+        for (const m of cur.right) {
+          next = steps.find((s) => !used.has(s) && takes(s, m.uid));
+          if (!next) {
+            next = steps.find((s) => !used.has(s) && s.rev && s.right.some((r) => r.uid === m.uid));
+            if (next) [next.left, next.right] = [next.right, next.left];
+          }
+          if (next) { cur.out = m.uid; next.in = m.uid; break; }
+        }
+        if (!next) break;
+        used.add(next);
+        chain.push(next);
+        cur = next;
+      }
+      chain.forEach((st) => {
+        if (st.out === undefined) st.out = st.right[0] ? st.right[0].uid : null;
+        st.inMet = st.left.find((m) => m.uid === st.in) || null;
+        st.outMet = st.right.find((m) => m.uid === st.out) || null;
+        st.extra = st.left.filter((m) => m !== st.inMet).map((m) => '+ ' + m.label)
+          .concat(st.right.filter((m) => m !== st.outMet).map((m) => '→ ' + m.label)).join('  ');
+      });
+      chains.push(chain);
+    });
+    return chains;
+  }
+  // Flow items: each a stretch of a chain no wider than maxW em; a chain that goes on starts its
+  // next stretch with the metabolite it stopped at.
+  function chainItems(rxs, maxW) {
+    const items = [];
+    const metW = (m) => (m ? cellTextWidth(m.label, 500) : 0);
+    const item = (parts, w) => {
+      const steps = parts.filter((q) => q.st);
+      const lines = Math.max(...steps.map((q) => q.enz.length));
+      const side = steps.some((q) => q.st.extra);
+      return { parts, w, lines, side, h: CQ.pad * 2 + lines * CQ.enz * 1.12 + CQ.rowM + (side ? CQ.rowS : 0) };
+    };
+    chainsOf(rxs).forEach((chain) => {
+      let parts = [{ met: chain[0].inMet }];
+      let w = metW(chain[0].inMet);
+      chain.forEach((st) => {
+        const enz = wrapPieces(rxShort(st.rx).split(' '), 700, CQ.enzMax);
+        const len = Math.max(Math.max(...enz.map((s) => cellTextWidth(s, 700))) * CQ.enz, cellTextWidth(st.extra, 500) * CQ.side) + 0.6;
+        const step = { st, enz, len: Math.max(len, CQ.arrow) };
+        const add = step.len + 2 * CQ.gap + metW(st.outMet);
+        if (parts.length > 1 && w + add > maxW) { items.push(item(parts, w)); parts = [{ met: st.inMet }]; w = metW(st.inMet); }
+        parts.push(step, { met: st.outMet });
+        w += add;
+      });
+      items.push(item(parts, w));
+    });
+    return items;
   }
 
   // Items flow left to right in rows, rows top to bottom, box after box; a group's header stays on the
@@ -2715,13 +2769,11 @@
     return out;
   }
   // The largest font (fMax down to fMin) at which the items fit; below that they overflow the last box.
-  // With `short` (chips without their equations) the chips give way to it below fShort.
-  function fitItems(boxes, items, fMax, fMin, short) {
-    for (let f = fMax; f >= (short ? CC.fShort : fMin); f *= 0.95) {
+  function fitItems(boxes, items, fMax, fMin) {
+    for (let f = fMax; f >= fMin; f *= 0.95) {
       const pos = flowItems(boxes, items, f);
       if (pos) return pos;
     }
-    if (short) return fitItems(boxes, short, fMax, fMin);
     const last = boxes[boxes.length - 1];
     console.warn('cell view: reactions overflow their region', boxes);
     return flowItems(boxes.slice(0, -1).concat([[last[0], last[1], last[2], Infinity]]), items, fMin) || [];
@@ -2745,7 +2797,8 @@
     }
     const [x0, y0, x1, y1, r] = g;
     return [[[x0 + r, y0], [x1 - r, y0]], [[x1, y0 + r], [x1, y1 - r]], [[x1 - r, y1], [x0 + r, y1]], [[x0, y1 - r], [x0, y0 + r]]]
-      .filter(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1]) > 1).map((pts) => edgePath(pts, false));
+      .map((pts, side) => Object.assign(edgePath(pts, false), { side }))
+      .filter((e) => e.total > 1);
   }
   function edgePath(pts, closed) {
     const len = [0];
@@ -2766,7 +2819,8 @@
   // Share the badges out over the edges in proportion to the room on each (across an edge a badge
   // takes its width, down one its height), in order; null when they do not all fit at font b.
   function placeOnEdges(edges, items, b, avoid) {
-    if (!items.length) return [];
+    edges.forEach((edge) => { edge.foldAt = []; });
+    if (!items.length) { spreadFolds(edges, []); return []; }
     const gap = CB.gap * b;
     const avgW = (items.reduce((a, it) => a + it.w, 0) / items.length) * b;
     const avgH = (items.reduce((a, it) => a + it.h, 0) / items.length) * b;
@@ -2787,6 +2841,7 @@
       if (got) { out.push(...got); i += n; }
     });
     if (i < items.length) return null;
+    spreadFolds(edges, out);
     for (let a = 0; a < out.length; a += 1) {
       for (let c = a + 1; c < out.length; c += 1) {
         const A = out[a]; const C = out[c];
@@ -2794,6 +2849,15 @@
       }
     }
     return out;
+  }
+  // An edge left without badges still gets its folds, spread evenly.
+  function spreadFolds(edges, placed) {
+    edges.forEach((edge) => {
+      if (edge.folds && !placed.some((p) => p.edge === edge)) {
+        const n = Math.min(edge.folds, Math.floor(edge.total / FOLD_ROOM));
+        edge.foldAt = Array.from({ length: n }, (_, j) => (edge.total * (j + 1)) / (n + 1));
+      }
+    });
   }
   function badgeItem(rx) {
     const name = wrapPieces(rxShort(rx).split(' '), 600, CB.max);
@@ -2806,6 +2870,8 @@
   // length is shared out between them. Returns null when they do not fit at font b, or when a badge
   // would overlap another one (round a corner) or one of the boxes in `avoid`.
   const overlaps = (a, b, m) => a[0] < b[0] + b[2] + m && b[0] < a[0] + a[2] + m && a[1] < b[1] + b[3] + m && b[1] < a[1] + a[3] + m;
+  // An inner membrane (path.folds > 0) turns the room its badges leave over into stretches for up
+  // to that many cristae, spaced among the badges; their positions go in path.foldAt.
   function placeBadges(path, items, b, avoid) {
     const gap = CB.gap * b;
     const foot = (it, s) => { const p = path.at(s); return Math.abs(p.tx) * it.w * b + Math.abs(p.ty) * it.h * b; };
@@ -2813,49 +2879,94 @@
     items.forEach((it) => { used += foot(it, used + it.w * b / 2) + gap; });
     const room = path.closed ? path.total : path.total + gap;
     if (!items.length || used > room) return null;
-    const extra = (room - used) / items.length;
+    const nf = Math.max(0, Math.min(path.folds || 0, Math.floor((room - used) / FOLD_ROOM)));
+    // Fold j comes after the first round((j + 1) n / (nf + 1)) badges.
+    const after = Array.from({ length: nf }, (_, j) => Math.round(((j + 1) * items.length) / (nf + 1)));
+    const extra = (room - used - nf * FOLD_ROOM) / (items.length + nf);
     let s = extra / 2;
-    const out = items.map((it) => {
+    const out = [];
+    const foldAt = [];
+    items.forEach((it, k) => {
+      after.filter((a) => a === k).forEach(() => { foldAt.push(s + FOLD_ROOM / 2 - extra / 2); s += FOLD_ROOM + extra; });
       const fp = foot(it, s + it.w * b / 2);
       const p = path.at(s + fp / 2);
       s += fp + gap + extra;
-      return { it, cx: p.x, cy: p.y, w: it.w * b, h: it.h * b, f: b };
+      out.push({ it, cx: p.x, cy: p.y, w: it.w * b, h: it.h * b, f: b, edge: path });
     });
+    after.filter((a) => a === items.length).forEach(() => foldAt.push(s + FOLD_ROOM / 2 - extra / 2));
     const boxes = out.map((p) => [p.cx - p.w / 2, p.cy - p.h / 2, p.w, p.h]);
     for (let i = 0; i < boxes.length; i += 1) {
       for (let j = i + 1; j < boxes.length; j += 1) if (overlaps(boxes[i], boxes[j], gap * 0.3)) return null;
       if ((avoid || []).some((a) => overlaps(boxes[i], a, 2))) return null;
     }
+    path.foldAt = foldAt;
     return out;
   }
 
-  function drawChip(parent, p, cls) {
-    const { it, x, y, w, h, f } = p;
-    const color = lineColor(it.rx.color);
-    const g = svgEl('g', { class: 'cchip' + (cls ? ' ' + cls : ''), 'data-rxn': it.rx.id, transform: `translate(${fmt(x)},${fmt(y)})` }, parent);
-    svgEl('rect', { class: 'cc-bg', width: fmt(w), height: fmt(h), rx: fmt(f * 0.36) }, g).style.stroke = color;
-    let ty = f * (CC.pad * 0.65 + 0.92);
-    it.name.forEach((s) => {
-      const el = svgEl('text', { class: 'cc-name', x: fmt(f * CC.pad), y: fmt(ty), 'font-size': fmt(f) }, g);
-      el.textContent = s;
-      el.style.fill = color;
-      ty += f * CC.line;
+  // One stretch of a chain; returns its metabolite names and its steps (one per reaction).
+  function drawChain(parent, p, gone) {
+    const { it, x, y, f } = p;
+    const g = svgEl('g', { class: 'cchain' }, parent);
+    const top = y + f * CQ.pad;
+    const rowE = it.lines * CQ.enz * 1.12;
+    const yM = top + f * (rowE + CQ.rowM * 0.8);
+    const yA = top + f * (rowE + CQ.rowM * 0.44);
+    const yS = top + f * (rowE + CQ.rowM + CQ.rowS * 0.72);
+    const h = it.h * f;
+    const mets = [];
+    const steps = [];
+    let cx = x;
+    it.parts.forEach((part) => {
+      if (!part.st) {
+        if (!part.met) return;
+        const el = svgEl('text', { class: 'cq-met', x: fmt(cx), y: fmt(yM), 'font-size': fmt(f), 'data-met': part.met.uid }, g);
+        el.textContent = part.met.label;
+        mets.push({ el, uid: part.met.uid });
+        cx += cellTextWidth(part.met.label, 500) * f;
+        return;
+      }
+      const { st, enz, len } = part;
+      const color = lineColor(st.rx.color);
+      const x0 = cx + CQ.gap * f;
+      const x1 = x0 + len * f;
+      const s = svgEl('g', { class: 'cstep' + (gone ? ' gone' : ''), 'data-rxn': st.rx.id }, g);
+      s.style.setProperty('--sw', fmt(f * 0.09) + 'px');
+      svgEl('rect', { class: 'cq-hit', x: fmt(cx), y: fmt(y), width: fmt(x1 - cx + CQ.gap * f), height: fmt(h), rx: fmt(f * 0.3) }, s);
+      const hd = f * 0.34;
+      const d = st.rev
+        ? `M${fmt(x0)} ${fmt(yA - f * 0.13)}H${fmt(x1)}l${fmt(-hd)} ${fmt(-hd * 0.55)}M${fmt(x1)} ${fmt(yA + f * 0.13)}H${fmt(x0)}l${fmt(hd)} ${fmt(hd * 0.55)}`
+        : `M${fmt(x0)} ${fmt(yA)}H${fmt(x1 - hd * 0.5)}`;
+      svgEl('path', { class: 'cq-arrow', d }, s).style.stroke = color;
+      if (!st.rev) svgEl('path', { class: 'cq-head', d: `M${fmt(x1)} ${fmt(yA)}l${fmt(-hd)} ${fmt(-hd * 0.5)}v${fmt(hd)}Z` }, s).style.fill = color;
+      const fe = f * CQ.enz;
+      enz.forEach((line, i) => {
+        const te = svgEl('text', { class: 'cq-enz', x: fmt((x0 + x1) / 2), y: fmt(yA - f * 0.3 - (enz.length - 1 - i) * fe * 1.12), 'font-size': fmt(fe), 'text-anchor': 'middle' }, s);
+        te.textContent = line;
+        te.style.fill = color;
+      });
+      if (st.extra) {
+        svgEl('text', { class: 'cq-side', x: fmt((x0 + x1) / 2), y: fmt(yS), 'font-size': fmt(f * CQ.side), 'text-anchor': 'middle' }, s).textContent = st.extra;
+      }
+      steps.push({ el: s, rx: st.rx, box: [cx, y, x1 - cx + CQ.gap * f, h] });
+      cx = x1 + CQ.gap * f;
     });
-    it.eq.forEach((s) => {
-      svgEl('text', { class: 'cc-eq', x: fmt(f * CC.pad), y: fmt(ty), 'font-size': fmt(f * CC.eq) }, g).textContent = s;
-      ty += f * CC.line * CC.eq;
-    });
-    return g;
+    return { mets, steps };
   }
+
   function drawBadge(parent, p) {
     const { it, cx, cy, w, h, f } = p;
     const color = lineColor(it.rx.color);
+    // A membrane protein: a capsule tinted with its pathway's colour, its name inside.
+    const base = hexRgb(it.rx.color) || [128, 128, 128];
     const g = svgEl('g', { class: 'cbadge', 'data-rxn': it.rx.id, transform: `translate(${fmt(cx - w / 2)},${fmt(cy - h / 2)})` }, parent);
-    svgEl('rect', { class: 'cb-bg', width: fmt(w), height: fmt(h), rx: fmt(Math.min(h / 2, f * 0.7)) }, g).style.stroke = color;
+    const bg = svgEl('rect', { class: 'cb-bg', width: fmt(w), height: fmt(h), rx: fmt(Math.min(h / 2, f * 0.9)) }, g);
+    bg.style.stroke = color;
+    bg.style.fill = rgbHex(mixRgb(dark ? DARK_BG : [255, 255, 255], base, dark ? 0.34 : 0.22));
+    const ink = dark ? color : rgbHex(mixRgb(base, [24, 20, 16], 0.38));
     it.name.forEach((s, i) => {
       const el = svgEl('text', { class: 'cb-name', x: fmt(w / 2), y: fmt(f * (CB.pad * 0.45 + 0.88 + i * CB.line)), 'font-size': fmt(f), 'text-anchor': 'middle' }, g);
       el.textContent = s;
-      el.style.fill = color;
+      el.style.fill = ink;
     });
     return g;
   }
@@ -2869,21 +2980,329 @@
   // (tissue, search, selection) are set on it by markCell after every update.
   let cellBuilt = '';
   let cellEls = [];     // { el, rx, box: [x, y, w, h], f, gone }
+  let cellMets = [];    // { el, uid, steps }: the metabolite names of the chains
   let cellBoxes = {};   // per region (and absent panel "a0", "a1" ...): the box to zoom to
+  // ---- cell art: the cell and its organelles drawn as soft, flat shapes (data/cells.json "art").
+  // Each material is one hue. Its fills, membrane band, edge and highlight are that hue mixed with
+  // white (light appearance) or with the dark page (dark appearance), so both stay in one family.
+  const ART_BASE = {
+    animal: '#f2c246', plant: '#a5cf74', wall: '#7dad52', rbc: '#e8695e', mito: '#ec7a64', matrix: '#f08f7a',
+    er: '#7f9de0', nucleus: '#9893dc', golgi: '#ecb24a', peroxisome: '#53b5a8', lysosome: '#c784c2',
+    vacuole: '#9c8fd8', lipid: '#f3d25a', chloroplast: '#62ad4c', granule: '#a8814f', myofibril: '#e07c7a',
+    ribosome: '#dc6a62',
+  };
+  const ART_MIX = {
+    light: { fill0: 0.06, fill1: 0.2, band: 0.5, edge: 0.7, hi: 0.18, ink: 0.9 },
+    dark: { fill0: 0.12, fill1: 0.2, band: 0.46, edge: 0.32, hi: 0.66, ink: 0.85 },
+  };
+  // Materials whose fill is stronger than the default (the erythrocyte is red through and through).
+  const ART_TUNE = { animal: { fill0: 0.1, fill1: 0.3 }, rbc: { fill0: 0.14, fill1: 0.36 }, lipid: { fill0: 0.08, fill1: 0.3 },
+    plant: { fill0: 0.08, fill1: 0.24 }, myofibril: { fill0: 0.16, fill1: 0.3 } };
+  function artColor(mat, role) {
+    const base = hexRgb(ART_BASE[mat] || ART_BASE.animal);
+    if (role === 'ink' && !dark) return rgbHex(mixRgb(base, [40, 32, 24], 0.45));
+    const w = ((ART_TUNE[mat] || {})[role] != null && !dark) ? ART_TUNE[mat][role] : ART_MIX[dark ? 'dark' : 'light'][role];
+    return rgbHex(mixRgb(dark ? DARK_BG : [255, 255, 255], base, w));
+  }
+  const P = (pt) => fmt(pt[0]) + ' ' + fmt(pt[1]);
+  // Closed smooth curve through the points (Catmull-Rom turned into cubic Béziers).
+  function smoothPath(pts) {
+    const n = pts.length;
+    let d = 'M' + P(pts[0]);
+    for (let i = 0; i < n; i += 1) {
+      const p0 = pts[(i - 1 + n) % n]; const p1 = pts[i]; const p2 = pts[(i + 1) % n]; const p3 = pts[(i + 2) % n];
+      d += 'C' + P([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]) + ' '
+        + P([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]) + ' ' + P(p2);
+    }
+    return d + 'Z';
+  }
+  // Polygon with rounded corners (a plant cell's wall).
+  function polygonPath(pts, r) {
+    const n = pts.length;
+    let d = '';
+    for (let i = 0; i < n; i += 1) {
+      const a = pts[(i - 1 + n) % n]; const b = pts[i]; const c = pts[(i + 1) % n];
+      const la = Math.hypot(a[0] - b[0], a[1] - b[1]); const lc = Math.hypot(c[0] - b[0], c[1] - b[1]);
+      const k = Math.min(r, la / 2, lc / 2);
+      d += (i ? 'L' : 'M') + P([b[0] + ((a[0] - b[0]) * k) / la, b[1] + ((a[1] - b[1]) * k) / la])
+        + 'Q' + P(b) + ' ' + P([b[0] + ((c[0] - b[0]) * k) / lc, b[1] + ((c[1] - b[1]) * k) / lc]);
+    }
+    return d + 'Z';
+  }
+  const rrectPath = (x0, y0, x1, y1, r) => `M${fmt(x0 + r)} ${fmt(y0)}H${fmt(x1 - r)}A${fmt(r)} ${fmt(r)} 0 0 1 ${fmt(x1)} ${fmt(y0 + r)}`
+    + `V${fmt(y1 - r)}A${fmt(r)} ${fmt(r)} 0 0 1 ${fmt(x1 - r)} ${fmt(y1)}H${fmt(x0 + r)}A${fmt(r)} ${fmt(r)} 0 0 1 ${fmt(x0)} ${fmt(y1 - r)}`
+    + `V${fmt(y0 + r)}A${fmt(r)} ${fmt(r)} 0 0 1 ${fmt(x0 + r)} ${fmt(y0)}Z`;
+  const ellipsePath = (cx, cy, rx, ry) => `M${fmt(cx - rx)} ${fmt(cy)}A${fmt(rx)} ${fmt(ry)} 0 1 1 ${fmt(cx + rx)} ${fmt(cy)}`
+    + `A${fmt(rx)} ${fmt(ry)} 0 1 1 ${fmt(cx - rx)} ${fmt(cy)}Z`;
+  // A process (dendrite, axon) as a closed outline round a centre line of [x, y, width] points.
+  function tubeOutline(line) {
+    const left = []; const right = [];
+    line.forEach((p, i) => {
+      const a = line[Math.max(0, i - 1)]; const b = line[Math.min(line.length - 1, i + 1)];
+      const t = norm(b[0] - a[0], b[1] - a[1]) || [1, 0];
+      left.push([p[0] - (t[1] * p[2]) / 2, p[1] + (t[0] * p[2]) / 2]);
+      right.push([p[0] + (t[1] * p[2]) / 2, p[1] - (t[0] * p[2]) / 2]);
+    });
+    return left.concat(right.reverse());
+  }
+  // Points every `step` along a shape's outline, clockwise, with the outward normal.
+  function outlineSamples(shape, step) {
+    const pts = [];
+    if (shape.ellipse) {
+      const [cx, cy, rx, ry] = shape.ellipse;
+      const n = Math.max(12, Math.round((Math.PI * (rx + ry)) / step));
+      for (let i = 0; i < n; i += 1) {
+        const a = (i / n) * 2 * Math.PI;
+        const nn = norm(Math.cos(a) / rx, Math.sin(a) / ry) || [1, 0];
+        pts.push({ x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a), nx: nn[0], ny: nn[1] });
+      }
+      return pts;
+    }
+    const [x0, y0, x1, y1, r] = shape.rrect;
+    const sides = [[x0 + r, y0, x1 - r, y0, 0, -1], [x1, y0 + r, x1, y1 - r, 1, 0], [x1 - r, y1, x0 + r, y1, 0, 1], [x0, y1 - r, x0, y0 + r, -1, 0]];
+    const corners = [[x1 - r, y0 + r, -90], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90], [x0 + r, y0 + r, 180]];
+    sides.forEach(([ax, ay, bx, by, nx, ny], i) => {
+      const len = Math.hypot(bx - ax, by - ay);
+      for (let s = step / 2; s < len; s += step) pts.push({ x: ax + ((bx - ax) * s) / len, y: ay + ((by - ay) * s) / len, nx, ny });
+      const [cx, cy, a0] = corners[i];
+      const n = Math.max(1, Math.round((r * Math.PI) / 2 / step));
+      for (let j = 0; j < n; j += 1) {
+        const a = ((a0 + (90 * (j + 0.5)) / n) * Math.PI) / 180;
+        pts.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a), nx: Math.cos(a), ny: Math.sin(a) });
+      }
+    });
+    return pts;
+  }
+  const shapePath = (shape) => (shape.ellipse ? ellipsePath(...shape.ellipse) : rrectPath(...shape.rrect));
+  // Small deterministic noise, so the scattered granules sit in the same places on every draw.
+  const artRand = (seed) => { let s = Math.abs(Math.floor(seed)) % 2147483647 || 1; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; };
+
+  // A membrane-bounded body. The band shows outside the path (the fill covers its inner half), so
+  // shapes drawn together join into one: all edges, then all bands, then all fills.
+  function artBody(g, ds, mat, band, fillMat, opts) {
+    const o = opts || {};
+    const cap = { fill: 'none', 'stroke-linejoin': 'round' };
+    if (o.shadow) ds.forEach((d) => svgEl('path', { d, fill: artColor(mat, 'band'), filter: 'url(#cell-shadow)' }, g));
+    ds.forEach((d) => svgEl('path', { d, ...cap, stroke: artColor(mat, 'edge'), 'stroke-width': fmt(band * 2 + 2.2) }, g));
+    ds.forEach((d) => svgEl('path', { d, ...cap, stroke: artColor(mat, 'band'), 'stroke-width': fmt(band * 2) }, g));
+    ds.forEach((d) => svgEl('path', { d, ...cap, stroke: artColor(mat, 'hi'), 'stroke-width': fmt(band * 0.85) }, g));
+    ds.forEach((d) => svgEl('path', { d, fill: `url(#cg-${fillMat || mat})` }, g));
+    if (o.line) ds.forEach((d) => svgEl('path', { d, ...cap, stroke: artColor(o.line, 'band'), 'stroke-width': '3' }, g));
+  }
+  function artLabel(g, item, x, y, mat) {
+    if (!item.label) return;
+    const el = svgEl('text', { class: 'cart-label', x: fmt(x), y: fmt(y), 'text-anchor': 'middle', 'font-size': fmt(item.labelSize || 20) }, g);
+    el.textContent = T(item.label);
+    el.style.fill = artColor(mat, 'ink');
+  }
+
+  // Cristae: folds of the inner membrane into the matrix, in the stretches its badges leave free,
+  // as deep as the room before the first chip allows.
+  const RR_EDGES = (x0, y0, x1, y1, r) => [
+    { a: [x0 + r, y0], t: [1, 0], len: x1 - x0 - 2 * r }, { a: [x1, y0 + r], t: [0, 1], len: y1 - y0 - 2 * r },
+    { a: [x1 - r, y1], t: [-1, 0], len: x1 - x0 - 2 * r }, { a: [x0, y1 - r], t: [0, -1], len: y1 - y0 - 2 * r }];
+  // "cristae" on a mitochondrion: at most how many folds go on each side of its inner membrane
+  // (top, right, bottom, left); the badges there leave the room (FOLD_ROOM each) if they can.
+  const FOLD_W = 16; const FOLD_K = 9; const FOLD_ROOM = 2 * (FOLD_W + FOLD_K) + 22;
+  function foldCounts(cell, reg) {
+    const item = (cell.art || []).find((a) => a.kind === 'organelle' && a.type === 'mito' && reg.comps.includes(a.on));
+    return item && reg.shape === 'rrect' ? item.cristae || [2, 0, 2, 0] : [];
+  }
+  function cristaeFolds(reg, slots, avoid, maxDepth) {
+    const out = [];
+    RR_EDGES(...reg.geom).forEach((e, side) => {
+      const n = [-e.t[1], e.t[0]];
+      const at = (u, v) => [e.a[0] + e.t[0] * u + n[0] * v, e.a[1] + e.t[1] * u + n[1] * v];
+      (slots[side] || []).forEach((u) => {
+        for (let d = maxDepth; d >= 2 * FOLD_W + 8; d -= 6) {
+          const a = at(u - FOLD_W - FOLD_K, 0); const b = at(u + FOLD_W + FOLD_K, d + 8);
+          const box = [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])];
+          if (!avoid.some((c) => overlaps(box, c, 3))) { out.push({ edge: side, u, w: FOLD_W, k: FOLD_K, d }); break; }
+        }
+      });
+    });
+    return out;
+  }
+  function foldedRrect(geom, folds) {
+    const r = geom[4];
+    const edges = RR_EDGES(...geom);
+    let d = 'M' + P(edges[0].a);
+    edges.forEach((e, i) => {
+      const n = [-e.t[1], e.t[0]];
+      const at = (u, v) => [e.a[0] + e.t[0] * u + n[0] * v, e.a[1] + e.t[1] * u + n[1] * v];
+      folds.filter((f) => f.edge === i).sort((p, q) => p.u - q.u).forEach((f) => {
+        d += 'L' + P(at(f.u - f.w - f.k, 0)) + 'Q' + P(at(f.u - f.w, 0)) + ' ' + P(at(f.u - f.w, f.k))
+          + 'L' + P(at(f.u - f.w, f.d - f.w)) + `A${fmt(f.w)} ${fmt(f.w)} 0 0 0 ` + P(at(f.u + f.w, f.d - f.w))
+          + 'L' + P(at(f.u + f.w, f.k)) + 'Q' + P(at(f.u + f.w, 0)) + ' ' + P(at(f.u + f.w + f.k, 0));
+      });
+      d += 'L' + P(at(e.len, 0)) + `A${fmt(r)} ${fmt(r)} 0 0 1 ` + P(edges[(i + 1) % 4].a);
+    });
+    return d + 'Z';
+  }
+  // Spots for small decorations (grana, glycogen) inside a box, kept clear of the text and of each other.
+  function freeSpots(box, w, h, avoid, max, minDist, seed) {
+    const rand = artRand(seed);
+    const spots = [];
+    for (let tries = 0; tries < 400 && spots.length < max; tries += 1) {
+      const x = box[0] + rand() * Math.max(0, box[2] - box[0] - w);
+      const y = box[1] + rand() * Math.max(0, box[3] - box[1] - h);
+      const b = [x, y, w, h];
+      if (avoid.some((c) => overlaps(b, c, 6))) continue;
+      if (spots.some((s) => Math.hypot(s[0] - x, s[1] - y) < minDist)) continue;
+      spots.push(b);
+    }
+    return spots;
+  }
+
+  // The geometry an organelle is drawn on: its own, or that of the membrane region it names ("on").
+  function artShape(cell, item) {
+    if (item.rrect || item.ellipse) return item;
+    const reg = cell.regions.find((r) => r.comps.includes(item.on));
+    if (!reg) return null;
+    if (reg.shape === 'rrect') return { rrect: reg.geom, reg };
+    if (reg.shape === 'arc') return { ellipse: [reg.geom[0], reg.geom[1], reg.geom[2], reg.geom[2]], reg };
+    return null;
+  }
+  function drawArt(cell, layer, avoid, foldsOf) {
+    const mats = new Set(['animal', 'plant', 'wall', 'rbc', 'mito', 'matrix', 'er', 'nucleus', 'peroxisome', 'lysosome',
+      'vacuole', 'lipid', 'chloroplast', 'myofibril']);
+    const defs = svgEl('defs', {}, layer);
+    mats.forEach((mat) => {
+      const gr = svgEl('radialGradient', { id: 'cg-' + mat, cx: '0.42', cy: '0.36', r: '0.78' }, defs);
+      svgEl('stop', { offset: '0', 'stop-color': artColor(mat, 'fill0') }, gr);
+      svgEl('stop', { offset: '1', 'stop-color': artColor(mat, 'fill1') }, gr);
+    });
+    const sh = svgEl('filter', { id: 'cell-shadow', x: '-8%', y: '-8%', width: '116%', height: '116%' }, defs);
+    svgEl('feDropShadow', { dx: '0', dy: '8', stdDeviation: '12', 'flood-color': dark ? '#000000' : '#6b5420', 'flood-opacity': dark ? '0.55' : '0.14' }, sh);
+    (cell.art || []).forEach((item, i) => {
+      const g = svgEl('g', { class: 'cart cart-' + item.kind + (item.type ? '-' + item.type : '') }, layer);
+      if (item.kind === 'cell') {
+        const style = item.style || 'animal';
+        const ds = [item.outline ? (style === 'plant' ? polygonPath(item.outline, item.corner || 40) : smoothPath(item.outline))
+          : ellipsePath(...item.ellipse)].concat((item.tubes || []).map((line) => smoothPath(tubeOutline(line))));
+        if (style === 'plant') artBody(g, ds, 'wall', 15, 'plant', { shadow: true, line: 'plant' });
+        else artBody(g, ds, style, style === 'rbc' ? 11 : 13, style, { shadow: true });
+        return;
+      }
+      if (item.kind === 'golgi') {
+        const [x, y] = item.at; const s = item.size || 120;
+        const t = svgEl('g', { transform: `translate(${fmt(x)},${fmt(y)}) rotate(${fmt(item.angle || 0)})` }, g);
+        for (let j = 0; j < 5; j += 1) {
+          const half = s * (0.5 - j * 0.06); const yy = j * s * 0.13; const bow = s * 0.16;
+          const d = `M${fmt(-half)} ${fmt(yy + bow * 0.2)}Q0 ${fmt(yy - bow)} ${fmt(half)} ${fmt(yy + bow * 0.2)}`;
+          svgEl('path', { d, fill: 'none', stroke: artColor('golgi', 'edge'), 'stroke-width': fmt(s * 0.085 + 2), 'stroke-linecap': 'round' }, t);
+          svgEl('path', { d, fill: 'none', stroke: artColor('golgi', 'band'), 'stroke-width': fmt(s * 0.085), 'stroke-linecap': 'round' }, t);
+          svgEl('path', { d, fill: 'none', stroke: artColor('golgi', 'hi'), 'stroke-width': fmt(s * 0.028), 'stroke-linecap': 'round' }, t);
+        }
+        [[-0.62, 0.05, 0.05], [0.64, 0.12, 0.045], [0.58, 0.42, 0.04], [-0.5, 0.48, 0.035]].forEach(([vx, vy, vr]) => {
+          svgEl('circle', { cx: fmt(vx * s), cy: fmt(vy * s), r: fmt(vr * s), fill: artColor('golgi', 'band'), stroke: artColor('golgi', 'edge'), 'stroke-width': '1.5' }, t);
+        });
+        artLabel(g, item, x, y + s * 0.85, 'golgi');
+        return;
+      }
+      if (item.kind === 'granules') {
+        const [x0, y0, x1, y1] = item.box;
+        freeSpots([x0, y0, x1, y1], 24, 24, avoid, item.n || 14, 34, x0 * 7 + y0).forEach(([x, y]) => {
+          for (let j = 0; j < 6; j += 1) {
+            const a = (j / 6) * 2 * Math.PI;
+            svgEl('circle', { cx: fmt(x + 12 + 7 * Math.cos(a)), cy: fmt(y + 12 + 7 * Math.sin(a)), r: '4.2', fill: artColor('granule', 'band'), stroke: artColor('granule', 'edge'), 'stroke-width': '1' }, g);
+          }
+        });
+        artLabel(g, item, (x0 + x1) / 2, y1 + 22, 'granule');
+        return;
+      }
+      if (item.kind === 'myofibril') {
+        const [x0, y0, x1, y1] = item.box; const h = y1 - y0; const period = item.period || 120;
+        const clip = svgEl('clipPath', { id: `cmf-${i}` }, defs);
+        svgEl('rect', { x: x0, y: y0, width: x1 - x0, height: h, rx: fmt(h / 2) }, clip);
+        svgEl('rect', { x: fmt(x0 - 1.5), y: fmt(y0 - 1.5), width: fmt(x1 - x0 + 3), height: fmt(h + 3), rx: fmt(h / 2 + 1.5), fill: artColor('myofibril', 'edge') }, g);
+        const inner = svgEl('g', { 'clip-path': `url(#cmf-${i})` }, g);
+        svgEl('rect', { x: x0, y: y0, width: x1 - x0, height: h, fill: artColor('myofibril', 'fill0') }, inner);
+        for (let x = x0 + ((item.phase || 0) % period); x < x1 + period; x += period) {
+          svgEl('rect', { x: fmt(x - period * 0.27), y: y0, width: fmt(period * 0.54), height: h, fill: artColor('myofibril', 'band') }, inner);
+          svgEl('rect', { x: fmt(x - period * 0.04), y: y0, width: fmt(period * 0.08), height: h, fill: artColor('myofibril', 'hi') }, inner);
+          svgEl('rect', { x: fmt(x + period / 2 - 1.5), y: y0, width: '3', height: h, fill: artColor('myofibril', 'edge') }, inner);
+        }
+        svgEl('rect', { x: x0, y: fmt(y0 + h * 0.12), width: x1 - x0, height: fmt(h * 0.16), fill: '#ffffff', opacity: dark ? '0.06' : '0.28' }, inner);
+        artLabel(g, item, (x0 + x1) / 2, y1 + 22, 'myofibril');
+        return;
+      }
+      if (item.kind !== 'organelle') return;
+      const shape = artShape(cell, item);
+      if (!shape) return;
+      const type = item.type;
+      const bb = shape.ellipse
+        ? [shape.ellipse[0] - shape.ellipse[2], shape.ellipse[1] - shape.ellipse[3], shape.ellipse[0] + shape.ellipse[2], shape.ellipse[1] + shape.ellipse[3]]
+        : shape.rrect.slice(0, 4);
+      if (type === 'mito' && shape.rrect) {
+        // Outer membrane and intermembrane space round the inner membrane, which folds into cristae.
+        const [x0, y0, x1, y1, r] = shape.rrect; const gap = 24;
+        artBody(g, [rrectPath(x0 - gap, y0 - gap, x1 + gap, y1 + gap, r + gap)], 'mito', 6, 'mito');
+        const folds = shape.reg ? cristaeFolds(shape.reg, foldsOf.get(shape.reg) || {}, avoid, Math.min(120, (y1 - y0) / 3)) : [];
+        artBody(g, [foldedRrect(shape.rrect, folds)], 'mito', 7, 'matrix');
+        return;
+      }
+      if (type === 'chloroplast' && shape.rrect) {
+        // Double envelope; grana (stacks of thylakoids) wherever the text leaves room.
+        const [x0, y0, x1, y1, r] = shape.rrect; const gap = 12;
+        artBody(g, [rrectPath(x0 - gap, y0 - gap, x1 + gap, y1 + gap, r + gap)], 'chloroplast', 4, 'chloroplast');
+        artBody(g, [rrectPath(x0, y0, x1, y1, r)], 'chloroplast', 5, 'chloroplast');
+        const inset = r * 0.45;
+        freeSpots([x0 + inset, y0 + inset * 0.6, x1 - inset, y1 - inset * 0.6], 70, 50, avoid, 7, 92, x0 + y1).forEach(([x, y]) => {
+          for (let j = 0; j < 5; j += 1) {
+            svgEl('rect', { x: fmt(x), y: fmt(y + j * 10), width: '70', height: '8', rx: '4', fill: artColor('chloroplast', 'band'), stroke: artColor('chloroplast', 'edge'), 'stroke-width': '1.2' }, g);
+          }
+        });
+        return;
+      }
+      const band = { nucleus: 7, er: 6, vacuole: 5, lipid: 2.5, peroxisome: 5, lysosome: 5 }[type] || 5;
+      const d = shapePath(shape);
+      if (type === 'nucleus') {
+        // The envelope is double: a thin outer membrane round the band.
+        const grow = band + 5;
+        const outer = shape.ellipse ? ellipsePath(shape.ellipse[0], shape.ellipse[1], shape.ellipse[2] + grow, shape.ellipse[3] + grow)
+          : rrectPath(bb[0] - grow, bb[1] - grow, bb[2] + grow, bb[3] + grow, shape.rrect[4] + grow);
+        svgEl('path', { d: outer, fill: 'none', stroke: artColor('nucleus', 'band'), 'stroke-width': '2.2' }, g);
+      }
+      artBody(g, [d], type, band, type);
+      if (type === 'er') {
+        outlineSamples(shape, 21).forEach((p) => {
+          svgEl('circle', { cx: fmt(p.x + p.nx * (band + 4.5)), cy: fmt(p.y + p.ny * (band + 4.5)), r: '3.4', fill: artColor('ribosome', 'band'), stroke: artColor('ribosome', 'edge'), 'stroke-width': '0.8' }, g);
+        });
+      }
+      if (type === 'nucleus') {
+        // The nucleolus sits low and to the right, clear of a label written in the middle.
+        const cx = bb[0] + (bb[2] - bb[0]) * 0.68; const cy = bb[1] + (bb[3] - bb[1]) * 0.64;
+        const rr = Math.min(bb[2] - bb[0], bb[3] - bb[1]) * 0.16;
+        svgEl('ellipse', { cx: fmt(cx), cy: fmt(cy), rx: fmt(rr * 1.15), ry: fmt(rr), fill: artColor('nucleus', 'hi'), stroke: artColor('nucleus', 'band'), 'stroke-width': '2' }, g);
+      }
+      if (type === 'lipid') {
+        svgEl('ellipse', { cx: fmt(bb[0] + (bb[2] - bb[0]) * 0.33), cy: fmt(bb[1] + (bb[3] - bb[1]) * 0.26), rx: fmt((bb[2] - bb[0]) * 0.16), ry: fmt((bb[3] - bb[1]) * 0.07), fill: '#ffffff', opacity: dark ? '0.07' : '0.55' }, g);
+      }
+      if (type === 'lysosome') {
+        const rand = artRand(bb[0] + bb[1]);
+        for (let j = 0; j < 6; j += 1) svgEl('circle', { cx: fmt(bb[0] + (bb[2] - bb[0]) * (0.25 + rand() * 0.5)), cy: fmt(bb[1] + (bb[3] - bb[1]) * (0.25 + rand() * 0.5)), r: '3.2', fill: artColor('lysosome', 'band') }, g);
+      }
+      const [lx, ly] = item.labelAt || [bb[0] + (bb[2] - bb[0]) * (type === 'nucleus' ? 0.4 : 0.5), (bb[1] + bb[3]) / 2 + 7];
+      artLabel(g, item, lx, ly, type);
+    });
+  }
+
   function buildCell(cell) {
     cellLayer.textContent = '';
     cellEls = [];
+    cellMets = [];
     cellBoxes = {};
     const [W, H] = CELL_FRAME;
     const clip = svgEl('clipPath', { id: 'cell-clip' }, cellLayer);
     svgEl('rect', { width: W, height: H, rx: 26 }, clip);
     svgEl('rect', { class: 'cell-card', width: W, height: H, rx: 26 }, cellLayer);
-    svgEl('image', {
-      class: 'cell-img', href: CELL_IMAGES[cell.id] || cell.image, width: W, height: H,
-      preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#cell-clip)',
-    }, cellLayer);
+    // The drawing goes under the text but is drawn last: the cristae and grana fit round the text.
+    const artLayer = svgEl('g', { class: 'cell-art', 'clip-path': 'url(#cell-clip)' }, cellLayer);
     const regLayer = svgEl('g', { class: 'cell-regions' }, cellLayer);
     const register = (el, rx, box, f, gone) => cellEls.push({ el, rx, box, f, gone: !!gone });
+    const textBoxes = [];
+    const foldsOf = new Map();
     cell.regions.forEach((reg, ri) => {
       const rxs = reg.reactions.map(cellRx).filter(Boolean);
       if (reg.shape === 'rects') {
@@ -2893,16 +3312,17 @@
         cellBoxes[ri] = { x1: Math.min(...xs), y1: Math.min(...ys), x2: Math.max(...xs), y2: Math.max(...ys) };
         const title = regionName(reg) + (rxs.length ? ' · ' + rxs.length : '');
         const items = [{ brk: true, title, w: cellTextWidth(title, 700) * 1.1, h: 1.3 }];
-        let pw = null;
-        rxs.forEach((rx) => {
-          if (rx.ann.pathway !== pw) {
-            pw = rx.ann.pathway;
-            const text = pathways[pw] ? T(pathways[pw]) : '';
-            if (text) items.push({ head: true, text, color: rx.color, w: cellTextWidth(text, 700) * 0.86, h: CC.line * 0.86 });
-          }
-          items.push(chipItem(rx));
-        });
-        const short = items.map((it) => (it.rx ? chipItem(it.rx, true) : it));
+        // A stretch of chain fits the narrowest box at font 12.
+        const maxW = Math.max(12, Math.min(44, Math.min(...boxes.map((b) => b[2] - b[0])) / 12));
+        for (let i = 0; i < rxs.length;) {
+          const pw = rxs[i].ann.pathway;
+          let j = i;
+          while (j < rxs.length && rxs[j].ann.pathway === pw) j += 1;
+          const text = pathways[pw] ? T(pathways[pw]) : '';
+          if (text) items.push({ head: true, text, color: rxs[i].color, w: cellTextWidth(text, 700) * 0.86, h: CC.line * 0.86 });
+          items.push(...chainItems(rxs.slice(i, j), maxW));
+          i = j;
+        }
         const g = svgEl('g', { class: 'cregion' }, regLayer);
         if (!rxs.length) {
           // Nothing drawn here yet: the title and a note instead of chips.
@@ -2911,9 +3331,12 @@
           drawLines(g, [title], b[0], b[1] + size, size, 'cr-title');
           const note = wrapText(t('cellEmpty'), 500, (b[2] - b[0]) / (size * 0.75));
           drawLines(g, note, b[0], b[1] + size * 2.3, size * 0.75, 'cr-empty');
+          const noteW = Math.max(...note.map((line) => cellTextWidth(line, 500))) * size * 0.75;
+          textBoxes.push([b[0], b[1], Math.min(b[2] - b[0], Math.max(cellTextWidth(title, 700) * size, noteW)), size * (2.6 + note.length)]);
           return;
         }
-        fitItems(boxes, items, CC.fMax, CC.fMin, short).forEach((p) => {
+        fitItems(boxes, items, CC.fMax, CC.fMin).forEach((p) => {
+          textBoxes.push([p.x, p.y, p.w, p.h]);
           if (p.it.brk) {
             drawLines(g, [p.it.title], p.x, p.y + p.f * 1.1 * 0.92, p.f * 1.1, 'cr-title');
           } else if (p.it.head) {
@@ -2921,17 +3344,21 @@
             el.textContent = p.it.text;
             el.style.fill = lineColor(p.it.color);
           } else {
-            register(drawChip(g, p), p.it.rx, [p.x, p.y, p.w, p.h], p.f);
+            const r = drawChain(g, p);
+            r.steps.forEach((st) => register(st.el, st.rx, st.box, p.f));
+            r.mets.forEach((m) => cellMets.push({ ...m, steps: r.steps.map((st) => st.el) }));
           }
         });
       } else {
         const edges = membraneEdges(reg);
+        const counts = foldCounts(cell, reg);
+        edges.forEach((e) => { e.folds = counts[e.side] || 0; });
         const g = svgEl('g', { class: 'cmembrane' }, regLayer);
         const items = rxs.map(badgeItem);
         let placed = null;
         // Badges keep clear of the chips already written (regions are drawn in data order).
         const avoid = cellEls.map((e) => e.box);
-        for (let b = CB.fMax; b >= CB.fMin && items.length && !placed; b *= 0.95) placed = placeOnEdges(edges, items, b, avoid);
+        for (let b = CB.fMax; b >= CB.fMin && !placed; b *= 0.95) placed = placeOnEdges(edges, items, b, avoid);
         if (!placed && items.length) {
           console.warn('cell view: badges do not fit on their membrane', reg.label && reg.label.en);
           for (let b = CB.fMax; b >= CB.fMin && !placed; b *= 0.95) placed = placeOnEdges(edges, items, b, []);
@@ -2944,6 +3371,7 @@
           }
         });
         cellBoxes[ri] = { x1: x1 - 40, y1: y1 - 40, x2: x2 + 40, y2: y2 + 40 };
+        foldsOf.set(reg, Object.fromEntries(edges.map((e) => [e.side, e.foldAt || []])));
         (placed || []).forEach((p) => register(drawBadge(g, p), p.it.rx, [p.cx - p.w / 2, p.cy - p.h / 2, p.w, p.h], p.f));
       }
     });
@@ -2964,10 +3392,13 @@
       y += why.length * wsize * 1.35 + 6;
       const rxs = panel.reactions.map(cellRx).filter(Boolean);
       if (!rxs.length || y > y1 - pad - 10) return;
-      fitItems([[x0 + pad, y, x1 - pad, y1 - pad]], rxs.map((rx) => chipItem(rx, true)), 10, 4).forEach((p) => {
-        register(drawChip(g, p, 'gone'), p.it.rx, [p.x, p.y, p.w, p.h], p.f, true);
+      fitItems([[x0 + pad, y, x1 - pad, y1 - pad]], chainItems(rxs, (x1 - x0 - 2 * pad) / 7), 10, 4).forEach((p) => {
+        const r = drawChain(g, p, true);
+        r.steps.forEach((st) => register(st.el, st.rx, st.box, p.f, true));
+        r.mets.forEach((m) => cellMets.push({ ...m, steps: r.steps.map((st) => st.el) }));
       });
     });
+    drawArt(cell, artLayer, cellEls.map((e) => e.box).concat(textBoxes), foldsOf);
   }
   function markCell() {
     const cell = curCell();
@@ -2984,6 +3415,11 @@
       cl.toggle('dim', !gone && (!match || (!!marks && !querying && !mark)));
       cl.toggle('sel', rx.id === selRx);
       cl.toggle('unfocus', !!selMet && !rx.mets.some((m) => splitId(m.b).uid === selMet));
+    });
+    // A metabolite name fades with the steps round it.
+    cellMets.forEach(({ el, uid, steps }) => {
+      el.classList.toggle('sel', uid === selMet);
+      el.classList.toggle('dim', steps.every((s) => s.classList.contains('dim') || s.classList.contains('unfocus')));
     });
   }
   function renderCell() {

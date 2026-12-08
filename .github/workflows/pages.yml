@@ -34,8 +34,6 @@ jobs:
           mkdir _site
           cp web/index.html web/app.js web/style.css web/data.js _site/
           cp -R web/vendor _site/vendor
-          # Cell view pictures (data/cells.json); their URLs carry a content-hash ?v= from build.py.
-          cp -R web/img _site/img
           cp dist/metabolic-network.html _site/
           # Standalone pages, copied into dist/ by build.py after they passed validation.
           if [ -d dist/extras ]; then cp -R dist/extras _site/extras; fi

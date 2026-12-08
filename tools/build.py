@@ -37,7 +37,6 @@ DATA = ROOT / 'data'
 WEB = ROOT / 'web'
 DIST = ROOT / 'dist'
 EXTRAS = ROOT / 'extras'
-CELL_IMAGES = WEB / 'img' / 'cells'
 
 COMPARTMENT = re.compile(r'^(.*)_([a-z])$')
 ELEMENT = re.compile(r'([A-Z][a-z]?)(\d*)')
@@ -504,7 +503,7 @@ def validate(args, report):
                                  {rid for rid, a in annotations.items() if a.get('kind') == 'exchange' or a.get('hidden')},
                                  [p['id'] for p in meta.get('pathways', [])],
                                  [c['id'] for c in meta.get('compartments', [])], {t['id'] for t in tissue_list},
-                                 CELL_IMAGES, report, check_text, check_refs, figures)
+                                 report, check_text, check_refs, figures)
 
     # ---- standalone pages under extras/ ----
     extra_list = extras.validate(EXTRAS, {c.get('id') for c in cases}, report, check_text)
@@ -648,16 +647,14 @@ def write_bundle(stats, parts):
     return text
 
 
-def write_single_file(data_js, cell_bundle):
+def write_single_file(data_js):
     html = (WEB / 'index.html').read_text(encoding='utf-8')
     css = (WEB / 'style.css').read_text(encoding='utf-8')
     app = (WEB / 'app.js').read_text(encoding='utf-8')
     drawer = (WEB / 'vendor' / 'smiles-drawer.min.js').read_text(encoding='utf-8')
     replacements = {
         '<link rel="stylesheet" href="style.css">': f'<style>\n{css}\n</style>',
-        # The cell pictures go in as data: URLs, so the one file needs nothing next to it.
-        '<script src="data.js"></script>': f'<script>\n{data_js}window.CELL_IMAGES = '
-                                           f'{json.dumps(cells.inline_images(cell_bundle, CELL_IMAGES))};\n</script>',
+        '<script src="data.js"></script>': f'<script>\n{data_js}\n</script>',
         '<script src="vendor/smiles-drawer.min.js"></script>': f'<script>\n{drawer}\n</script>',
         '<script src="app.js"></script>': f'<script>\n{app}\n</script>',
     }
@@ -727,7 +724,7 @@ def main():
         data_js = write_bundle(stats, parts)
         print(f'wrote web/data.js ({len(data_js) // 1024} KB)')
         if args.single:
-            out = write_single_file(data_js, parts[12])   # parts[12] is the cell bundle
+            out = write_single_file(data_js)
             print(f'wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)')
     print('OK')
     return 0

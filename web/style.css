@@ -613,32 +613,51 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 #canvas.cell-mode #layer-nodes, #canvas.cell-mode #layer-labels, #canvas.cell-mode #layer-overlay,
 #canvas.cell-mode #layer-notes { display: none; }
 .cell-card { fill: var(--surface); stroke: var(--line); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-.cell-img { pointer-events: none; }
-/* The pictures are drawn for a light page; turned over for the dark appearance, hues kept. */
-:root[data-theme="dark"] .cell-img { filter: invert(0.9) hue-rotate(180deg) saturate(0.8); }
-.cchip, .cbadge { cursor: pointer; }
-.cc-bg { fill: var(--surface); fill-opacity: 0.9; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
-.cc-name { font-weight: 600; }
-.cc-eq { font-weight: 400; fill: var(--ink-soft); }
-.cc-group { font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; stroke-opacity: 0.85; }
+/* The drawing of the cell (app.js "cell art") sits under the text and takes no clicks. */
+.cell-art { pointer-events: none; }
+.cart-label { font-weight: 600; letter-spacing: 0.03em; opacity: 0.75; }
+.cstep, .cbadge, .cq-met { cursor: pointer; }
+/* Reactions as equations: metabolite names, an arrow per step with the enzyme over it. The text
+   gets a halo so it reads over the drawing. */
+.cq-hit { fill: transparent; }
+.cq-arrow { fill: none; stroke-width: var(--sw); stroke-linecap: round; stroke-linejoin: round; }
+.cq-met, .cq-enz, .cq-side, .cc-group { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; stroke-opacity: 0.8; }
+.cq-met { font-weight: 500; fill: var(--ink); }
+.cq-side { fill: var(--ink-soft); font-weight: 500; }
+.cq-enz { font-weight: 700; }
+.cq-met:hover { fill: var(--accent); }
+.cq-met.sel { fill: var(--accent); font-weight: 700; }
+.cstep:hover .cq-hit { fill: var(--accent-soft); fill-opacity: 0.6; }
+.cstep.sel .cq-hit { fill: var(--accent-soft); fill-opacity: 1; stroke: var(--accent); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.cstep.sel .cq-enz { fill: var(--accent) !important; }
+.cstep.sel .cq-arrow { stroke: var(--accent) !important; }
+.cstep.sel .cq-head { fill: var(--accent) !important; }
+.cc-group { font-weight: 700; }
 .cr-title { font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; stroke-opacity: 0.85; }
 .cr-empty { font-weight: 500; fill: var(--ink-soft); font-style: italic; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
-.cb-bg { fill: var(--surface); stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
-.cb-name { font-weight: 600; }
-.cchip:hover .cc-bg, .cbadge:hover .cb-bg { stroke-width: 2.6px; }
-.cchip.sel .cc-bg, .cbadge.sel .cb-bg { stroke: var(--accent) !important; stroke-width: 3px; fill: var(--accent-soft); fill-opacity: 1; }
-.cchip.dim, .cbadge.dim { opacity: 0.3; }
-.cchip.unfocus, .cbadge.unfocus { opacity: 0.2; }
-.cchip.x-on .cc-bg, .cbadge.x-on .cb-bg { stroke-width: 3px; }
-.cchip.x-off, .cbadge.x-off, .cchip.gone { opacity: 0.62; }
-.cchip.x-off .cc-bg, .cbadge.x-off .cb-bg, .cchip.gone .cc-bg { stroke: var(--bad) !important; stroke-dasharray: 4 3; }
-.cchip.x-off text, .cbadge.x-off text, .cchip.gone text { text-decoration: line-through; }
-.cchip.x-off .cc-name, .cbadge.x-off .cb-name, .cchip.gone .cc-name { fill: var(--bad) !important; }
+/* Membrane proteins: capsules on the membrane, tinted with their pathway's colour (app.js). */
+.cb-bg { stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+.cb-name { font-weight: 650; }
+.cbadge:hover .cb-bg { stroke-width: 2.4px; }
+.cbadge.sel .cb-bg { stroke: var(--accent) !important; stroke-width: 3px; fill: var(--accent-soft) !important; }
+.cstep.dim, .cbadge.dim, .cq-met.dim { opacity: 0.3; }
+.cstep.unfocus, .cbadge.unfocus { opacity: 0.2; }
+/* Tissue marks: main jobs drawn heavier; what the cell lacks crossed out in red, dashed. */
+.cstep.x-on .cq-arrow { stroke-width: calc(var(--sw) * 2); }
+.cstep.x-on .cq-enz { text-decoration: underline; }
+.cbadge.x-on .cb-bg { stroke-width: 3px; }
+.cstep.x-off, .cbadge.x-off, .cstep.gone { opacity: 0.66; }
+.cstep.x-off .cq-arrow, .cstep.gone .cq-arrow { stroke: var(--bad) !important; stroke-dasharray: calc(var(--sw) * 3) calc(var(--sw) * 2.5); }
+.cstep.x-off .cq-head, .cstep.gone .cq-head { fill: var(--bad) !important; }
+.cstep.x-off .cq-enz, .cstep.gone .cq-enz, .cbadge.x-off .cb-name { fill: var(--bad) !important; text-decoration: line-through; }
+.cbadge.x-off .cb-bg { stroke: var(--bad) !important; stroke-dasharray: 4 3; }
 .ca-bg { fill: var(--surface); fill-opacity: 0.92; stroke: var(--bad); stroke-width: 1.5px; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
 .ca-title { font-weight: 700; fill: var(--bad); }
 .ca-why { fill: var(--ink-soft); }
-#legend .ckey { display: inline-block; width: 18px; height: 11px; border: 1.5px solid var(--ink-soft); border-radius: 3px; background: var(--surface); }
-#legend .ckey.badge { width: 16px; height: 9px; border-radius: 5px; }
+#legend svg.ckey { width: 22px; height: 10px; overflow: visible; }
+#legend svg.ckey path { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; }
+#legend svg.ckey path.h { fill: var(--ink-soft); stroke: none; }
+#legend .ckey.badge { display: inline-block; width: 20px; height: 10px; border: 1.5px solid var(--ink-soft); border-radius: 6px; background: color-mix(in srgb, var(--ink-soft) 18%, var(--surface)); }
 
 /* Tissue switch: main jobs drawn thicker, what the tissue lacks crossed out in red. */
 .rxn.x-on path.seg { stroke-width: calc(var(--sw) * 1.45); }
