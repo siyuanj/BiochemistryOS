@@ -166,11 +166,16 @@
       osName: 'BiochemistryOS', menuView: '显示', menuGo: '前往', menuWindow: '窗口', searchShort: '搜索', zoomIn: '放大', zoomOut: '缩小',
       spotHint: '搜索代谢物、酶、案例、示踪实验、能量账，或打开应用…', spotFoot: '↑ ↓ 选择 · 回车打开 · Esc 关闭', spotNone: '没有匹配项。',
       kind_app: '应用', kind_met: '代谢物', kind_rxn: '酶 / 反应', kind_case: '案例', kind_preset: '示踪实验',
-      kind_ledger: '能量账', kind_tissue: '组织', kind_setting: '设置',
+      kind_ledger: '能量账', kind_tissue: '组织', kind_setting: '设置', kind_cell: '细胞',
       app_library: '资料', app_inspect: '详情',
       app_overview: '概览', app_ledgers: '能量账', app_tissues: '组织', app_roots: '词根', app_coverage: '课件覆盖', app_extras: '独立页面', app_about: '关于本机',
       desc_build: '从一张白纸开始，{n} 步长出整张网络', desc_atlas: '整张网络，按能量账、组织、词根来看',
       desc_case: '用病例和药物检验这张网络', desc_trace: '给一个原子打上标记，看它走到哪里', desc_library: '课件覆盖、组员的独立页面、本机信息',
+      cell: '细胞', desc_cell: '把反应写在细胞里它发生的地方：胞质、线粒体、叶绿体……',
+      cellRegions: '区室', cellCount: '{n} 个反应', cellEmpty: '网络里还没有画这里的反应', cellShow: '在图上看',
+      cellHide: '不写在这种细胞里', cellOnly: '只写这些', cellFaint: '其余淡色：教材没有明说', cellOnMap: '在全图上看{name}的分工',
+      cellWhere: '在细胞里', cellNotHere: '不在这种细胞里', cellInTissue: '在{name}里看',
+      cellChip: '区室里的反应', cellBadge: '膜上的转运蛋白和复合体',
       lensH: '换个角度看全图', lens_ledgers: '每条路线的总反应式和 ATP 账，由网络算出', lens_tissues: '肝、肌肉、脑等组织各自开着哪些通路',
       lens_roots: '按词根词缀找出名字里含它的酶和代谢物',
       win_min: '最小化', win_max: '最大化 / 还原', win_close: '关闭',
@@ -200,7 +205,7 @@
       ],
       keysH: '键盘快捷键', keysSub: '在文本框里输入时，这些快捷键不起作用。', mouseH: '鼠标与触控板',
       keys: [
-        ['⌘K · /', '搜索'], ['1 · 2 · 3 · 4', '打开 生长 · 全图 · 检验 · 示踪'], ['5 · 6 · 7', '打开 资料 · 文件 · 笔记'],
+        ['⌘K · /', '搜索'], ['1 · 2 · 3 · 4', '打开 生长 · 全图 · 检验 · 示踪'], ['5 · 6 · 7 · 8', '打开 资料 · 文件 · 笔记 · 细胞'],
         [',', '系统设置'], ['?', '快捷键（本页）'], ['← · →', '上一步 / 下一步（生长、示踪）'],
         ['+ · − · 0', '放大 · 缩小 · 适应窗口'], ['Esc', '取消选择，关闭菜单'],
         ['⌘C', '没有选中文字时，复制选中的代谢物或反应'],
@@ -321,11 +326,16 @@
       osName: 'BiochemistryOS', menuView: 'Display', menuGo: 'Go', menuWindow: 'Window', searchShort: 'Search', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
       spotHint: 'Search metabolites, enzymes, cases, tracer experiments, ledgers, or open an app…', spotFoot: '↑ ↓ to choose · Enter to open · Esc to close', spotNone: 'No match.',
       kind_app: 'App', kind_met: 'Metabolite', kind_rxn: 'Enzyme', kind_case: 'Case', kind_preset: 'Tracer',
-      kind_ledger: 'Ledger', kind_tissue: 'Tissue', kind_setting: 'Setting',
+      kind_ledger: 'Ledger', kind_tissue: 'Tissue', kind_setting: 'Setting', kind_cell: 'Cell',
       app_library: 'Library', app_inspect: 'Details',
       app_overview: 'Overview', app_ledgers: 'Energy', app_tissues: 'Tissues', app_roots: 'Word roots', app_coverage: 'Coverage', app_extras: 'Pages', app_about: 'About',
       desc_build: 'Start from a blank page and grow the network in {n} steps', desc_atlas: 'The whole network, by energy ledger, tissue or word root',
       desc_case: 'Stress-test the network with cases and drugs', desc_trace: 'Label one atom and follow where it goes', desc_library: 'Course coverage, pages by group members, about this system',
+      cell: 'Cell', desc_cell: 'Each reaction written where it happens in a cell: cytosol, mitochondria, chloroplasts …',
+      cellRegions: 'Compartments', cellCount: '{n} reactions', cellEmpty: 'No reaction of the network is drawn here yet', cellShow: 'Show',
+      cellHide: 'Left out of this cell', cellOnly: 'Only these are written', cellFaint: 'Faint: the textbook says neither', cellOnMap: 'The {name} profile on the whole map',
+      cellWhere: 'In the cell', cellNotHere: 'Not in this cell', cellInTissue: 'See it in a {name}',
+      cellChip: 'Reaction in a compartment', cellBadge: 'Transporter or complex in a membrane',
       lensH: 'Other ways to look at the map', lens_ledgers: 'Net equation and ATP account of each route, summed from the network', lens_tissues: 'Which pathways liver, muscle, brain and other tissues run',
       lens_roots: 'Find the enzymes and metabolites whose names share a root or affix',
       win_min: 'Minimize', win_max: 'Maximize / restore', win_close: 'Close',
@@ -355,7 +365,7 @@
       ],
       keysH: 'Keyboard shortcuts', keysSub: 'They do not apply while you type in a text field.', mouseH: 'Mouse and trackpad',
       keys: [
-        ['⌘K · /', 'Search'], ['1 · 2 · 3 · 4', 'Open Grow · Atlas · Stress-test · Tracing'], ['5 · 6 · 7', 'Open Library · Files · Notes'],
+        ['⌘K · /', 'Search'], ['1 · 2 · 3 · 4', 'Open Grow · Atlas · Stress-test · Tracing'], ['5 · 6 · 7 · 8', 'Open Library · Files · Notes · Cell'],
         [',', 'Settings'], ['?', 'Shortcuts (this page)'], ['← · →', 'Previous / next step (Grow, Tracing)'],
         ['+ · − · 0', 'Zoom in · out · fit'], ['Esc', 'Clear the selection, close a menu'],
         ['⌘C', 'With no text selected: copy the selected metabolite or reaction'],
@@ -417,14 +427,16 @@
     mode: 'build', stage: 0, caseId: null, step: -1,
     lang: stored || D.meta.defaultLang || 'zh',
     sel: null, pathway: null, cofactors: true, regulation: true, formula: false, query: '', root: null, ledger: null, tissue: null,
+    cell: null,  // the cell type shown in the cell view (a data/cells.json id; null = the first)
     trace: { preset: null, label: null, off: [], step: 0, result: null, back: false },
     atlasTab: 'overview', libTab: 'coverage', helpTab: 'start',
     // Files: the folder shown (a FILE_FOLDERS key), the module opened inside "modules", the filter
     // text and the item picked (kind:id). page: the member's page shown in the web page window.
     files: { folder: 'modules', module: null, filter: '', pick: null }, page: null,
   };
-  // The four scene apps are the modes: the one in front decides what the map shows.
-  const SCENES = ['build', 'atlas', 'case', 'trace'];
+  // The scene apps are the modes: the one in front decides what the map shows. The cell view comes
+  // with data/cells.json.
+  const SCENES = ['build', 'atlas', 'case', 'trace'].concat(D.cells && (D.cells.cells || []).length ? ['cell'] : []);
   // Every app has one window. The tools (library, notes, files, settings) and the inspector float beside
   // the scene app in front; help, the web page viewer and the inspector are in the Dock only while open.
   const APPS = SCENES.concat(['library', 'notes', 'files', 'settings', 'help', 'viewer', 'inspect']);
@@ -432,7 +444,8 @@
   // Left to right in the Dock, Files first as on a Mac; a divider before the tools and before the transient apps.
   const DOCK_APPS = ['files'].concat(SCENES, ['library', 'notes', 'settings'], TRANSIENT);
   // Number keys that bring an app to the front.
-  const KEY_APPS = { 1: 'build', 2: 'atlas', 3: 'case', 4: 'trace', 5: 'library', 6: 'files', 7: 'notes' };
+  const KEY_APPS = Object.assign({ 1: 'build', 2: 'atlas', 3: 'case', 4: 'trace', 5: 'library', 6: 'files', 7: 'notes' },
+    SCENES.includes('cell') ? { 8: 'cell' } : {});
   const ATLAS_TABS = ['overview', 'ledgers', 'tissues', 'roots'];
   const LIB_TABS = ['coverage', 'extras', 'about'];
   const HELP_TABS = ['start', 'keys'];
@@ -496,6 +509,7 @@
     const s = parseInt(p.get('stage'), 10);
     if (Number.isInteger(s) && s >= 0 && s < D.stages.length) state.stage = s;
     if (p.get('case') && D.cases.some((c) => c.id === p.get('case'))) state.caseId = p.get('case');
+    if (cellById.has(p.get('cell'))) state.cell = p.get('cell');
     if (['zh', 'en'].includes(p.get('lang'))) state.lang = p.get('lang');
     if (p.get('f') === '1') state.formula = true;
     if (p.get('root') && D.roots && D.roots.morphemes[p.get('root')]) state.root = p.get('root');
@@ -537,6 +551,7 @@
     p.set('mode', state.mode);
     if (state.mode === 'build') p.set('stage', state.stage);
     if (state.mode === 'case' && state.caseId) p.set('case', state.caseId);
+    if (state.mode === 'cell' && curCell()) p.set('cell', curCell().id);
     if (state.mode === 'trace' && state.trace.label) {
       const tr = state.trace;
       if (tr.preset) {
@@ -1346,7 +1361,7 @@
     setVar('--ls', (fs.rPrimary / R_PRIMARY).toFixed(3));
     svg.classList.toggle('lod-far', k < FAR_ZOOM);
     // Panning keeps the zoom, so labels are re-placed only when the zoom has changed.
-    if (sceneReady && Math.abs(k - placedK) > placedK * 0.02) placeLabels();
+    if (sceneReady && state.mode !== 'cell' && Math.abs(k - placedK) > placedK * 0.02) placeLabels();
   }
   // now: style for the new zoom at once (a jump, the last frame of an animation), not throttled.
   function applyView(now) {
@@ -1376,6 +1391,7 @@
   }
 
   function visibleBox() {
+    if (state.mode === 'cell') return cellFrameBox();
     let x1 = Infinity; let y1 = Infinity; let x2 = -Infinity; let y2 = -Infinity;
     const take = (x, y) => { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); };
     model.nodes.forEach((n) => { if (!n.el.classList.contains('hidden')) take(n.x, n.y); });
@@ -1411,12 +1427,16 @@
     // legend and the Dock (bottom).
     const free = freeArea();
     const tight = free.right - free.left < 560;
-    const inset = { left: free.left + (tight ? 40 : 70), right: rect.width - free.right + (tight ? 90 : 140), top: 96, bottom: 96 + dockReserve() };
+    // The cell view has no stepper and no labels sticking out: it may fill more of the screen and come closer.
+    const cellMode = state.mode === 'cell';
+    const inset = cellMode
+      ? { left: free.left + 16, right: rect.width - free.right + 16, top: 20, bottom: 52 + dockReserve() }
+      : { left: free.left + (tight ? 40 : 70), right: rect.width - free.right + (tight ? 90 : 140), top: 96, bottom: 96 + dockReserve() };
     const bw = Math.max(box.x2 - box.x1, 200);
     const bh = Math.max(box.y2 - box.y1, 200);
     const availW = Math.max(rect.width - inset.left - inset.right, 80);
     const availH = Math.max(rect.height - inset.top - inset.bottom, 80);
-    const k = Math.min(availW / bw, availH / bh, MAX_FIT_ZOOM);
+    const k = Math.min(availW / bw, availH / bh, cellMode ? 3 : MAX_FIT_ZOOM);
     const target = {
       k,
       x: inset.left + (availW - bw * k) / 2 - box.x1 * k,
@@ -1445,6 +1465,7 @@
 
   // Bring a selected item to the middle of the map, zooming in to a readable level if needed.
   function reveal(sel) {
+    if (state.mode === 'cell') { cellReveal(sel); return; }
     let points = [];
     if (sel.type === 'rxn') points = (model.rxById.get(sel.id) || []).filter((rx) => rx.vis && rx.mid).map((rx) => rx.mid);
     else points = (model.nodesByMet.get(sel.id) || []).filter((n) => n.primary && !n.el.classList.contains('hidden'));
@@ -1667,6 +1688,9 @@
     }
 
     svg.classList.toggle('no-reg', !state.regulation);
+    // The cell view draws its own layer; the map's layers wait hidden underneath.
+    const cellMode = state.mode === 'cell';
+    svg.classList.toggle('cell-mode', cellMode);
 
     model.reactions.forEach((rx) => {
       const vis = rxVisible(rx);
@@ -1797,8 +1821,8 @@
     renderIntro();
     renderLegend();
     writeHash();
-    placeLabels();
-    nbPins();
+    if (cellMode) renderCell();
+    else { placeLabels(); nbPins(); }
     nbSyncLink();
 
     if (options.fit) {
@@ -1857,6 +1881,9 @@
     // Isotope tracing: a six-membered ring with one labelled atom, and a spark.
     trace: `<path d="M10.4 7L15.94 10.2v6.4L10.4 19.8 4.86 16.6v-6.4z" ${TONE}/><circle cx="15.94" cy="10.2" r="2.6" ${SOLID}/>`
       + `<path d="M19.6 2c.31 1.72.88 2.29 2.6 2.6-1.72.31-2.29.88-2.6 2.6-.31-1.72-.88-2.29-2.6-2.6 1.72-.31 2.29-.88 2.6-2.6z" ${SOLID}/>`,
+    // The cell view: a cell with its nucleus (shaded) and a mitochondrion.
+    cell: `<path d="M12 3.6c4.9 0 8.6 3.6 8.6 8.2s-3.7 8.6-8.6 8.6-8.6-3.8-8.6-8.4S7.1 3.6 12 3.6z"/><circle cx="9.3" cy="10.2" r="2.7" ${TONE}/>`
+      + '<rect x="12.4" y="13.2" width="5.6" height="3" rx="1.5"/>',
     library: `<path d="M3.5 5.5h5.8A2.7 2.7 0 0 1 12 8.2V19a2 2 0 0 0-2-2H3.5z" ${TONE}/><path d="M20.5 5.5h-5.8A2.7 2.7 0 0 0 12 8.2V19a2 2 0 0 1 2-2h6.5z" ${TONE}/>`,
     inspect: `<rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M4.5 6A2.5 2.5 0 0 1 7 3.5h10A2.5 2.5 0 0 1 19.5 6v2h-15z" ${TONE} stroke="none"/>`
       + '<path d="M8.5 12h7M8.5 15.5h4.5"/>',
@@ -1972,8 +1999,10 @@
       });
     }
     const rect = svgBox();
-    const k0 = Math.min(Math.max(rect.width - 210, 80) / Math.max(fullBox.x2 - fullBox.x1, 200),
-      Math.max(rect.height - 192 - dockReserve(), 80) / Math.max(fullBox.y2 - fullBox.y1, 200));
+    // In the cell view, 100% is the whole cell on screen.
+    const fb = state.mode === 'cell' ? cellFrameBox() : fullBox;
+    const k0 = Math.min(Math.max(rect.width - 210, 80) / Math.max(fb.x2 - fb.x1, 200),
+      Math.max(rect.height - 192 - dockReserve(), 80) / Math.max(fb.y2 - fb.y1, 200));
     const n = Math.max(1, Math.round((view.k / k0) * 100));
     // Called on every frame of a gesture: the text is only touched when the number changes.
     const key = n + '|' + state.lang;
@@ -2095,6 +2124,17 @@
   // The legend is one row of symbols. Line colours (pathways) and shaded areas (compartments) are named
   // on the map already, so they wait behind a button and unfold upwards; the choice is remembered.
   function renderLegend() {
+    if (state.mode === 'cell') {
+      const cell = curCell();
+      const tz = cell && cell.tissue ? tissueById.get(cell.tissue) : null;
+      $('#legend').innerHTML = '<div class="lg-row">'
+        + `<span class="key"><span class="ckey"></span>${esc(t('cellChip'))}</span>`
+        + `<span class="key"><span class="ckey badge"></span>${esc(t('cellBadge'))}</span>`
+        + (tz ? `<span class="key"><b style="color:var(--good)">✓</b> ${esc(t('tissueOn'))}</span>`
+          + `<span class="key"><b style="color:var(--bad)">✕</b> ${esc(t('tissueOff'))}</span>` : '')
+        + '</div>';
+      return;
+    }
     if (state.mode === 'trace' && state.trace.result) {
       $('#legend').innerHTML = '<div class="lg-row">'
         + `<span class="key"><span class="tline"></span>${esc(t('traceLegend'))}</span>`
@@ -2542,7 +2582,9 @@
       });
     });
     html += `<p class="sub">${esc(T(D.tissues.about))}</p>`;
-    html += `<p><button type="button" class="tag" data-tissue="">${esc(t('tissueClear'))}</button></p></div>`;
+    const cell = cellOfTissue(id);
+    html += `<p>${cell ? `<button type="button" class="tag" data-cell="${esc(cell.id)}">${esc(t('cellInTissue', { name: T(cell.title) }))}</button>` : ''}`
+      + `<button type="button" class="tag" data-tissue="">${esc(t('tissueClear'))}</button></p></div>`;
     return html;
   }
   // Tissues that mark a reaction, with the textbook's reason as the tooltip.
@@ -2552,6 +2594,484 @@
     return `<h3>${esc(t('inTissues'))}</h3><p>` + hits.map(([tz, g]) => (
       `<button type="button" class="tag x${g.state}" data-tissue="${esc(tz.id)}" title="${esc(T(g.title))}: ${esc(T(g.why))}">`
       + `${g.state === 'on' ? '✓' : '✕'} ${esc(tissueName(tz))} · ${esc(T(g.title))}</button>`)).join('') + '</p>';
+  }
+
+  // ------------------------------------------------------------------ cell view
+  // data/cells.json, compiled by tools/cells.py: per cell type a background picture drawn on a frame of
+  // CELL_FRAME pixels, and regions on it. A region is either boxes inside a compartment, where its
+  // reactions are written as chips grouped by pathway, or a stretch of membrane (a line, a rounded
+  // rectangle or an arc), where transporters and respiratory complexes sit as badges. The layout is
+  // worked out here, where text can be measured: the largest font at which everything fits.
+  const CELL_DATA = D.cells || null;
+  const CELLS = (CELL_DATA && CELL_DATA.cells) || [];
+  const cellById = new Map(CELLS.map((c) => [c.id, c]));
+  const CELL_FRAME = (CELL_DATA && CELL_DATA.frame) || [1536, 1024];
+  // The single-file page carries the pictures as data: URLs (tools/build.py).
+  const CELL_IMAGES = window.CELL_IMAGES || {};
+  const cellLayer = svgEl('g', { id: 'layer-cell' }, viewport);
+  const curCell = () => cellById.get(state.cell) || CELLS[0] || null;
+  const cellOfTissue = (id) => CELLS.find((c) => c.tissue === id) || null;
+  const cellRx = (rid) => { const rx = (model.rxById.get(rid) || [])[0]; return rx && !rx.ann.hidden ? rx : null; };
+  const compName = (id) => { const c = (D.meta.compartments || []).find((x) => x.id === id); return c ? T(c) : id; };
+  const regionName = (reg) => (reg.label ? T(reg.label) : reg.comps.map((key) => key.split('').map(compName).join(' / ')).join(' · '));
+  const rxShort = (rx) => (rx.ann.enzyme || {}).short || (rx.ann.enzyme || {}).en || rx.id;
+  const listSep = () => (state.lang === 'zh' ? '、' : ', ');
+  // Sizes in em of the name font: padding, gap between chips, equation font, line height, wrap widths.
+  // fShort: below this font a crowded region drops the equations (the tooltip and the inspector keep them).
+  const CC = { pad: 0.42, gap: 0.34, eq: 0.8, line: 1.18, nameMax: 10, eqMax: 13, fMax: 13, fShort: 7, fMin: 4.5 };
+  const CB = { pad: 0.45, gap: 0.5, line: 1.15, max: 7.5, fMax: 11, fMin: 4 };
+
+  // Text is measured at a small size, as it is drawn: the system font spaces its small sizes wider
+  // (optical sizes), so a width taken at 100 px comes out several per cent short.
+  const cellWidths = new Map();
+  function cellTextWidth(str, weight) {
+    const key = weight + '|' + str;
+    let w = cellWidths.get(key);
+    if (w === undefined) {
+      measureCtx.font = `${weight} 10px ${fontFamily}`;
+      w = (measureCtx.measureText(str).width / 10) * 1.03;
+      cellWidths.set(key, w);
+    }
+    return w;
+  }
+  // Greedy line filling: pieces joined by spaces, a new line when the next piece would pass maxEm.
+  // Chinese text has no spaces, so each character is a piece of its own.
+  function wrapPieces(pieces, weight, maxEm, joiner) {
+    const sep = joiner == null ? ' ' : joiner;
+    const lines = [];
+    let cur = '';
+    pieces.forEach((p) => {
+      const next = cur ? cur + sep + p : p;
+      if (cur && cellTextWidth(next, weight) > maxEm) { lines.push(cur); cur = p; } else cur = next;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  const textPieces = (s) => String(s).match(/[⺀-鿿＀-￯]|[^\s⺀-鿿＀-￯]+/g) || [];
+  function wrapText(s, weight, maxEm) {
+    // Latin words keep the space between them; CJK characters join without one.
+    const lines = [];
+    let cur = '';
+    textPieces(s).forEach((p) => {
+      const cjk = /[⺀-鿿＀-￯]/.test(p);
+      const next = !cur ? p : cur + (cjk || /[⺀-鿿＀-￯]$/.test(cur) ? '' : ' ') + p;
+      if (cur && cellTextWidth(next, weight) > maxEm) { lines.push(cur); cur = p; } else cur = next;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  // The primary metabolites of a reaction as pieces of "A + B → C + D" that a line may break between.
+  function eqPieces(rx) {
+    const primary = new Set(rx.nodes.filter((n) => n.primary).map((n) => n.bigg));
+    const mets = primary.size ? rx.mets.filter((m) => primary.has(m.b)) : rx.mets;
+    const side = (sign) => mets.filter((m) => Math.sign(m.c) === sign).map((m) => {
+      const uid = splitId(m.b).uid;
+      return (Math.abs(m.c) === 1 ? '' : num(Math.abs(m.c)) + ' ') + (metInfo(uid).label || uid);
+    });
+    const left = side(rx.ann.flip ? 1 : -1);
+    const right = side(rx.ann.flip ? -1 : 1);
+    const arrow = rx.rev ? '⇌' : '→';
+    const pieces = left.map((s, i) => (i ? '+ ' : '') + s);
+    right.forEach((s, i) => pieces.push((i ? '+ ' : arrow + ' ') + s));
+    if (!right.length) pieces.push(arrow);
+    return pieces;
+  }
+  function chipItem(rx, nameOnly) {
+    const name = wrapPieces(rxShort(rx).split(' '), 600, CC.nameMax);
+    const eq = nameOnly ? [] : wrapPieces(eqPieces(rx), 400, CC.eqMax);
+    const w = Math.max(...name.map((s) => cellTextWidth(s, 600)), ...eq.map((s) => cellTextWidth(s, 400) * CC.eq)) + 2 * CC.pad;
+    const h = CC.pad * 1.3 + name.length * CC.line + eq.length * CC.line * CC.eq;
+    return { rx, name, eq, w, h };
+  }
+
+  // Items flow left to right in rows, rows top to bottom, box after box; a group's header stays on the
+  // row of its first chip and a region title has a row of its own. Positions are in frame pixels for
+  // the name font f; null when they do not fit.
+  function flowItems(boxes, items, f) {
+    const gap = CC.gap * f;
+    const out = [];
+    let bi = 0; let x = 0; let y = 0; let rowH = 0;
+    for (let i = 0; i < items.length; i += 1) {
+      const it = items[i];
+      const w = it.w * f;
+      const h = it.h * f;
+      const next = it.head ? items[i + 1] : null;
+      const need = next ? w + gap + next.w * f : w;
+      const needH = Math.max(h, next ? next.h * f : 0);
+      if (it.brk && x > 0) { y += rowH + gap; x = 0; rowH = 0; }
+      for (;;) {
+        const b = boxes[bi];
+        if (!b) return null;
+        if (x > 0 && x + need > b[2] - b[0]) { y += rowH + gap; x = 0; rowH = 0; }
+        if (need <= b[2] - b[0] && y + Math.max(rowH, needH) <= b[3] - b[1]) break;
+        bi += 1; x = 0; y = 0; rowH = 0;
+      }
+      const b = boxes[bi];
+      out.push({ it, x: b[0] + x, y: b[1] + y, w, h, f });
+      x += w + gap;
+      rowH = Math.max(rowH, h);
+      if (it.brk) { y += rowH + gap * 0.6; x = 0; rowH = 0; }
+    }
+    return out;
+  }
+  // The largest font (fMax down to fMin) at which the items fit; below that they overflow the last box.
+  // With `short` (chips without their equations) the chips give way to it below fShort.
+  function fitItems(boxes, items, fMax, fMin, short) {
+    for (let f = fMax; f >= (short ? CC.fShort : fMin); f *= 0.95) {
+      const pos = flowItems(boxes, items, f);
+      if (pos) return pos;
+    }
+    if (short) return fitItems(boxes, short, fMax, fMin);
+    const last = boxes[boxes.length - 1];
+    console.warn('cell view: reactions overflow their region', boxes);
+    return flowItems(boxes.slice(0, -1).concat([[last[0], last[1], last[2], Infinity]]), items, fMin) || [];
+  }
+
+  // A membrane as the stretches badges may sit on, each a polyline with its cumulative length. A
+  // rounded rectangle gives its four straight sides, clockwise from the top: badges round a corner
+  // would run into each other and into the chips inside.
+  function membraneEdges(reg) {
+    const g = reg.geom;
+    if (reg.shape === 'line') return [edgePath([g[0], g[1]], false)];
+    if (reg.shape === 'arc') {
+      const rad = Math.PI / 180;
+      const pts = [];
+      const n = Math.max(2, Math.ceil(Math.abs(g[4] - g[3]) * rad * g[2] / 3));
+      for (let i = 0; i <= n; i += 1) {
+        const a = (g[3] + (g[4] - g[3]) * (i / n)) * rad;
+        pts.push([g[0] + g[2] * Math.cos(a), g[1] + g[2] * Math.sin(a)]);
+      }
+      return [edgePath(pts, g[4] - g[3] >= 360)];
+    }
+    const [x0, y0, x1, y1, r] = g;
+    return [[[x0 + r, y0], [x1 - r, y0]], [[x1, y0 + r], [x1, y1 - r]], [[x1 - r, y1], [x0 + r, y1]], [[x0, y1 - r], [x0, y0 + r]]]
+      .filter(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1]) > 1).map((pts) => edgePath(pts, false));
+  }
+  function edgePath(pts, closed) {
+    const len = [0];
+    for (let i = 1; i < pts.length; i += 1) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const total = len[len.length - 1];
+    // Point and unit tangent at distance s along the path.
+    const at = (s) => {
+      const d = Math.max(0, Math.min(total, s));
+      let lo = 0; let hi = len.length - 1;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (len[mid] <= d) lo = mid; else hi = mid; }
+      const a = pts[lo]; const b = pts[hi];
+      const seg = len[hi] - len[lo] || 1;
+      const u = (d - len[lo]) / seg;
+      return { x: a[0] + (b[0] - a[0]) * u, y: a[1] + (b[1] - a[1]) * u, tx: (b[0] - a[0]) / seg, ty: (b[1] - a[1]) / seg };
+    };
+    return { at, total, closed };
+  }
+  // Share the badges out over the edges in proportion to the room on each (across an edge a badge
+  // takes its width, down one its height), in order; null when they do not all fit at font b.
+  function placeOnEdges(edges, items, b, avoid) {
+    if (!items.length) return [];
+    const gap = CB.gap * b;
+    const avgW = (items.reduce((a, it) => a + it.w, 0) / items.length) * b;
+    const avgH = (items.reduce((a, it) => a + it.h, 0) / items.length) * b;
+    const room = edges.map((e) => { const p = e.at(e.total / 2); return e.total / (Math.abs(p.tx) * avgW + Math.abs(p.ty) * avgH + gap); });
+    const sum = room.reduce((a, r) => a + r, 0);
+    if (sum < items.length) return null;
+    const share = room.map((r) => Math.floor((items.length * r) / sum));
+    let left = items.length - share.reduce((a, n) => a + n, 0);
+    room.map((r, e) => [(items.length * r) / sum - share[e], e]).sort((x, y) => y[0] - x[0])
+      .forEach(([, e]) => { if (left > 0) { share[e] += 1; left -= 1; } });
+    const out = [];
+    let i = 0;
+    edges.forEach((edge, e) => {
+      // An edge that cannot hold its share passes the rest on; the last one takes what is left.
+      let n = e === edges.length - 1 ? items.length - i : Math.min(share[e], items.length - i);
+      let got = n ? placeBadges(edge, items.slice(i, i + n), b, avoid) : [];
+      while (!got && n > 0 && e < edges.length - 1) { n -= 1; got = n ? placeBadges(edge, items.slice(i, i + n), b, avoid) : []; }
+      if (got) { out.push(...got); i += n; }
+    });
+    if (i < items.length) return null;
+    for (let a = 0; a < out.length; a += 1) {
+      for (let c = a + 1; c < out.length; c += 1) {
+        const A = out[a]; const C = out[c];
+        if (overlaps([A.cx - A.w / 2, A.cy - A.h / 2, A.w, A.h], [C.cx - C.w / 2, C.cy - C.h / 2, C.w, C.h], 1)) return null;
+      }
+    }
+    return out;
+  }
+  function badgeItem(rx) {
+    const name = wrapPieces(rxShort(rx).split(' '), 600, CB.max);
+    const w = Math.max(...name.map((s) => cellTextWidth(s, 600))) + 2 * CB.pad;
+    const h = name.length * CB.line + CB.pad * 0.9;
+    return { rx, name, w, h };
+  }
+  // Badges go along the membrane one after the other, upright, each taking as much of the path as it
+  // covers there (its width where the membrane runs across, its height where it runs down); the free
+  // length is shared out between them. Returns null when they do not fit at font b, or when a badge
+  // would overlap another one (round a corner) or one of the boxes in `avoid`.
+  const overlaps = (a, b, m) => a[0] < b[0] + b[2] + m && b[0] < a[0] + a[2] + m && a[1] < b[1] + b[3] + m && b[1] < a[1] + a[3] + m;
+  function placeBadges(path, items, b, avoid) {
+    const gap = CB.gap * b;
+    const foot = (it, s) => { const p = path.at(s); return Math.abs(p.tx) * it.w * b + Math.abs(p.ty) * it.h * b; };
+    let used = 0;
+    items.forEach((it) => { used += foot(it, used + it.w * b / 2) + gap; });
+    const room = path.closed ? path.total : path.total + gap;
+    if (!items.length || used > room) return null;
+    const extra = (room - used) / items.length;
+    let s = extra / 2;
+    const out = items.map((it) => {
+      const fp = foot(it, s + it.w * b / 2);
+      const p = path.at(s + fp / 2);
+      s += fp + gap + extra;
+      return { it, cx: p.x, cy: p.y, w: it.w * b, h: it.h * b, f: b };
+    });
+    const boxes = out.map((p) => [p.cx - p.w / 2, p.cy - p.h / 2, p.w, p.h]);
+    for (let i = 0; i < boxes.length; i += 1) {
+      for (let j = i + 1; j < boxes.length; j += 1) if (overlaps(boxes[i], boxes[j], gap * 0.3)) return null;
+      if ((avoid || []).some((a) => overlaps(boxes[i], a, 2))) return null;
+    }
+    return out;
+  }
+
+  function drawChip(parent, p, cls) {
+    const { it, x, y, w, h, f } = p;
+    const color = lineColor(it.rx.color);
+    const g = svgEl('g', { class: 'cchip' + (cls ? ' ' + cls : ''), 'data-rxn': it.rx.id, transform: `translate(${fmt(x)},${fmt(y)})` }, parent);
+    svgEl('rect', { class: 'cc-bg', width: fmt(w), height: fmt(h), rx: fmt(f * 0.36) }, g).style.stroke = color;
+    let ty = f * (CC.pad * 0.65 + 0.92);
+    it.name.forEach((s) => {
+      const el = svgEl('text', { class: 'cc-name', x: fmt(f * CC.pad), y: fmt(ty), 'font-size': fmt(f) }, g);
+      el.textContent = s;
+      el.style.fill = color;
+      ty += f * CC.line;
+    });
+    it.eq.forEach((s) => {
+      svgEl('text', { class: 'cc-eq', x: fmt(f * CC.pad), y: fmt(ty), 'font-size': fmt(f * CC.eq) }, g).textContent = s;
+      ty += f * CC.line * CC.eq;
+    });
+    return g;
+  }
+  function drawBadge(parent, p) {
+    const { it, cx, cy, w, h, f } = p;
+    const color = lineColor(it.rx.color);
+    const g = svgEl('g', { class: 'cbadge', 'data-rxn': it.rx.id, transform: `translate(${fmt(cx - w / 2)},${fmt(cy - h / 2)})` }, parent);
+    svgEl('rect', { class: 'cb-bg', width: fmt(w), height: fmt(h), rx: fmt(Math.min(h / 2, f * 0.7)) }, g).style.stroke = color;
+    it.name.forEach((s, i) => {
+      const el = svgEl('text', { class: 'cb-name', x: fmt(w / 2), y: fmt(f * (CB.pad * 0.45 + 0.88 + i * CB.line)), 'font-size': fmt(f), 'text-anchor': 'middle' }, g);
+      el.textContent = s;
+      el.style.fill = color;
+    });
+    return g;
+  }
+  function drawLines(parent, lines, x, y, size, cls, lh) {
+    lines.forEach((s, i) => {
+      svgEl('text', { class: cls, x: fmt(x), y: fmt(y + i * size * (lh || 1.3)), 'font-size': fmt(size) }, parent).textContent = s;
+    });
+  }
+
+  // The drawn cell: rebuilt when the cell, the language or the appearance changes; the marks
+  // (tissue, search, selection) are set on it by markCell after every update.
+  let cellBuilt = '';
+  let cellEls = [];     // { el, rx, box: [x, y, w, h], f, gone }
+  let cellBoxes = {};   // per region (and absent panel "a0", "a1" ...): the box to zoom to
+  function buildCell(cell) {
+    cellLayer.textContent = '';
+    cellEls = [];
+    cellBoxes = {};
+    const [W, H] = CELL_FRAME;
+    const clip = svgEl('clipPath', { id: 'cell-clip' }, cellLayer);
+    svgEl('rect', { width: W, height: H, rx: 26 }, clip);
+    svgEl('rect', { class: 'cell-card', width: W, height: H, rx: 26 }, cellLayer);
+    svgEl('image', {
+      class: 'cell-img', href: CELL_IMAGES[cell.id] || cell.image, width: W, height: H,
+      preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#cell-clip)',
+    }, cellLayer);
+    const regLayer = svgEl('g', { class: 'cell-regions' }, cellLayer);
+    const register = (el, rx, box, f, gone) => cellEls.push({ el, rx, box, f, gone: !!gone });
+    cell.regions.forEach((reg, ri) => {
+      const rxs = reg.reactions.map(cellRx).filter(Boolean);
+      if (reg.shape === 'rects') {
+        const boxes = reg.geom;
+        const xs = boxes.map((b) => b[0]).concat(boxes.map((b) => b[2]));
+        const ys = boxes.map((b) => b[1]).concat(boxes.map((b) => b[3]));
+        cellBoxes[ri] = { x1: Math.min(...xs), y1: Math.min(...ys), x2: Math.max(...xs), y2: Math.max(...ys) };
+        const title = regionName(reg) + (rxs.length ? ' · ' + rxs.length : '');
+        const items = [{ brk: true, title, w: cellTextWidth(title, 700) * 1.1, h: 1.3 }];
+        let pw = null;
+        rxs.forEach((rx) => {
+          if (rx.ann.pathway !== pw) {
+            pw = rx.ann.pathway;
+            const text = pathways[pw] ? T(pathways[pw]) : '';
+            if (text) items.push({ head: true, text, color: rx.color, w: cellTextWidth(text, 700) * 0.86, h: CC.line * 0.86 });
+          }
+          items.push(chipItem(rx));
+        });
+        const short = items.map((it) => (it.rx ? chipItem(it.rx, true) : it));
+        const g = svgEl('g', { class: 'cregion' }, regLayer);
+        if (!rxs.length) {
+          // Nothing drawn here yet: the title and a note instead of chips.
+          const b = boxes[0];
+          const size = Math.min(22, (b[2] - b[0]) / Math.max(cellTextWidth(title, 700), 1) / 1.15);
+          drawLines(g, [title], b[0], b[1] + size, size, 'cr-title');
+          const note = wrapText(t('cellEmpty'), 500, (b[2] - b[0]) / (size * 0.75));
+          drawLines(g, note, b[0], b[1] + size * 2.3, size * 0.75, 'cr-empty');
+          return;
+        }
+        fitItems(boxes, items, CC.fMax, CC.fMin, short).forEach((p) => {
+          if (p.it.brk) {
+            drawLines(g, [p.it.title], p.x, p.y + p.f * 1.1 * 0.92, p.f * 1.1, 'cr-title');
+          } else if (p.it.head) {
+            const el = svgEl('text', { class: 'cc-group', x: fmt(p.x), y: fmt(p.y + p.f * 0.86 * 0.98), 'font-size': fmt(p.f * 0.86) }, g);
+            el.textContent = p.it.text;
+            el.style.fill = lineColor(p.it.color);
+          } else {
+            register(drawChip(g, p), p.it.rx, [p.x, p.y, p.w, p.h], p.f);
+          }
+        });
+      } else {
+        const edges = membraneEdges(reg);
+        const g = svgEl('g', { class: 'cmembrane' }, regLayer);
+        const items = rxs.map(badgeItem);
+        let placed = null;
+        // Badges keep clear of the chips already written (regions are drawn in data order).
+        const avoid = cellEls.map((e) => e.box);
+        for (let b = CB.fMax; b >= CB.fMin && items.length && !placed; b *= 0.95) placed = placeOnEdges(edges, items, b, avoid);
+        if (!placed && items.length) {
+          console.warn('cell view: badges do not fit on their membrane', reg.label && reg.label.en);
+          for (let b = CB.fMax; b >= CB.fMin && !placed; b *= 0.95) placed = placeOnEdges(edges, items, b, []);
+        }
+        let x1 = Infinity; let y1 = Infinity; let x2 = -Infinity; let y2 = -Infinity;
+        edges.forEach((edge) => {
+          for (let s = 0; s <= edge.total; s += Math.max(edge.total / 20, 1)) {
+            const pt = edge.at(s);
+            x1 = Math.min(x1, pt.x); y1 = Math.min(y1, pt.y); x2 = Math.max(x2, pt.x); y2 = Math.max(y2, pt.y);
+          }
+        });
+        cellBoxes[ri] = { x1: x1 - 40, y1: y1 - 40, x2: x2 + 40, y2: y2 + 40 };
+        (placed || []).forEach((p) => register(drawBadge(g, p), p.it.rx, [p.cx - p.w / 2, p.cy - p.h / 2, p.w, p.h], p.f));
+      }
+    });
+    (cell.absent || []).forEach((panel, ai) => {
+      // A compartment this cell does not have: its reactions crossed out, outside the cell.
+      const [x0, y0, x1, y1] = panel.rect;
+      cellBoxes['a' + ai] = { x1: x0, y1: y0, x2: x1, y2: y1 };
+      const g = svgEl('g', { class: 'cabsent' }, regLayer);
+      svgEl('rect', { class: 'ca-bg', x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 18 }, g);
+      const pad = 16;
+      const tsize = 21;
+      const title = '✕ ' + T(panel.title);
+      drawLines(g, [title], x0 + pad, y0 + pad + tsize * 0.9, tsize, 'ca-title');
+      const wsize = 12.5;
+      const why = wrapText(T(panel.why), 400, (x1 - x0 - 2 * pad) / wsize);
+      let y = y0 + pad + tsize * 1.5 + wsize;
+      drawLines(g, why, x0 + pad, y, wsize, 'ca-why', 1.35);
+      y += why.length * wsize * 1.35 + 6;
+      const rxs = panel.reactions.map(cellRx).filter(Boolean);
+      if (!rxs.length || y > y1 - pad - 10) return;
+      fitItems([[x0 + pad, y, x1 - pad, y1 - pad]], rxs.map((rx) => chipItem(rx, true)), 10, 4).forEach((p) => {
+        register(drawChip(g, p, 'gone'), p.it.rx, [p.x, p.y, p.w, p.h], p.f, true);
+      });
+    });
+  }
+  function markCell() {
+    const cell = curCell();
+    const marks = cell && cell.tissue ? tissueMarks.get(cell.tissue) : null;
+    const querying = state.query.length > 0;
+    const selRx = state.sel && state.sel.type === 'rxn' ? state.sel.id : null;
+    const selMet = state.sel && state.sel.type === 'met' ? state.sel.id : null;
+    cellEls.forEach(({ el, rx, gone }) => {
+      const mark = marks && !gone && !querying ? marks.get(rx.id) : null;
+      const match = !querying || rxMatches(rx) || rx.mets.some((m) => metMatches(splitId(m.b).uid));
+      const cl = el.classList;
+      cl.toggle('x-on', !!mark && mark.state === 'on');
+      cl.toggle('x-off', !!mark && mark.state === 'off');
+      cl.toggle('dim', !gone && (!match || (!!marks && !querying && !mark)));
+      cl.toggle('sel', rx.id === selRx);
+      cl.toggle('unfocus', !!selMet && !rx.mets.some((m) => splitId(m.b).uid === selMet));
+    });
+  }
+  function renderCell() {
+    const cell = curCell();
+    if (!cell) return;
+    const key = [cell.id, state.lang, dark].join('|');
+    if (key !== cellBuilt) { buildCell(cell); cellBuilt = key; }
+    markCell();
+  }
+  const cellFrameBox = () => ({ x1: -24, y1: -24, x2: CELL_FRAME[0] + 24, y2: CELL_FRAME[1] + 24 });
+  // Bring a reaction's chip (or the chips of a metabolite's reactions) into view, large enough to read.
+  function cellReveal(sel) {
+    const hits = cellEls.filter((e) => (sel.type === 'rxn' ? e.rx.id === sel.id : e.rx.mets.some((m) => splitId(m.b).uid === sel.id)));
+    if (!hits.length) return;
+    const rect = svgBox();
+    const free = freeArea();
+    const margin = 60;
+    const onScreen = (e) => {
+      const sx = (e.box[0] + e.box[2] / 2) * view.k + view.x;
+      const sy = (e.box[1] + e.box[3] / 2) * view.k + view.y;
+      return sx > free.left + margin && sx < free.right - margin && sy > margin && sy < rect.height - dockReserve() - margin;
+    };
+    const k = Math.min(4, Math.max(view.k, 12 / hits[0].f));
+    if (k === view.k && hits.some(onScreen)) return;
+    const e = hits.find(onScreen) || hits[0];
+    const cx = e.box[0] + e.box[2] / 2;
+    const cy = e.box[1] + e.box[3] / 2;
+    moveView({ k, x: (free.left + free.right) / 2 - cx * k, y: (rect.height - dockReserve()) / 2 - cy * k }, true);
+  }
+  // Open the cell view on one cell type; keepSel keeps the selection (to find it in this cell).
+  function setCell(id, keepSel) {
+    stopPlay();
+    const cell = cellById.get(id) || curCell();
+    if (!cell) return;
+    const switching = state.mode !== 'cell';
+    state.cell = cell.id;
+    if (switching) {
+      state.mode = 'cell'; state.step = -1; navStack.length = 0;
+      state.pathway = null; state.root = null; state.ledger = null; state.tissue = null;
+      if (!keepSel) state.sel = null;
+    }
+    showApp('cell');
+    update({ fit: !(keepSel && state.sel) });
+    panelOf('cell').scrollTop = 0;
+    if (keepSel && state.sel) cellReveal(state.sel);
+  }
+  function panelCell() {
+    const cell = curCell();
+    if (!cell) return '';
+    let html = `<div class="eyebrow">${esc(t('cell'))}</div>`;
+    html += '<p class="tissues celltypes">' + CELLS.map((c) => (
+      `<button type="button" class="tag${c.id === cell.id ? ' on' : ''}" data-cell="${esc(c.id)}" title="${esc(T(c.role))}">${esc(T(c.title))}</button>`)).join('') + '</p>';
+    html += `<h2>${esc(T(cell.title))}</h2><p class="sub">${esc(T(cell.role))}</p><p>${esc(T(cell.summary))}</p>` + refsHtml(cell.ref);
+    const tz = cell.tissue ? tissueById.get(cell.tissue) : null;
+    if (tz) {
+      html += `<div class="legendline"><span><b style="color:var(--good)">✓</b> ${esc(t('tissueOn'))}</span>`
+        + `<span><b style="color:var(--bad)">✕</b> ${esc(t('tissueOff'))}</span><span>${esc(t('cellFaint'))}</span></div>`
+        + `<p><button type="button" class="tag" data-tissue="${esc(tz.id)}">${esc(t('cellOnMap', { name: tissueName(tz) }))}</button></p>`;
+    }
+    html += `<h3>${esc(t('cellRegions'))}</h3><div class="caselist cellregions">`;
+    cell.regions.forEach((reg, i) => {
+      const n = reg.reactions.filter(cellRx).length;
+      html += `<button type="button" data-cell-region="${i}">${esc(regionName(reg))}<small>${esc(n ? t('cellCount', { n }) : t('cellEmpty'))}</small></button>`;
+    });
+    html += '</div>';
+    (cell.absent || []).forEach((panel, i) => {
+      html += `<div class="tgroup off"><b>✕ ${esc(T(panel.title))}</b> <button type="button" class="link" data-cell-region="a${i}">${esc(t('cellShow'))}</button>`
+        + `<p>${esc(T(panel.why))}</p>${refsHtml(panel.ref)}</div>`;
+    });
+    (cell.filters || []).forEach((f) => {
+      const rxNames = f.reactions.map((rid) => { const rx = cellRx(rid); return rx ? rxShort(rx) : rid; });
+      const names = f.pathways.map((p) => (pathways[p] ? T(pathways[p]) : p))
+        .concat(rxNames.map((n, i) => (rxNames.indexOf(n) !== rxNames.lastIndexOf(n) ? `${n} (${f.reactions[i]})` : n)));
+      html += `<div class="tgroup ${f.type === 'hide' ? 'off' : 'on'}"><b>${esc(t(f.type === 'hide' ? 'cellHide' : 'cellOnly'))}</b>`
+        + `<p>${esc(names.join(listSep()))}</p><p>${esc(T(f.why))}</p>${refsHtml(f.ref)}</div>`;
+    });
+    html += `<p class="sub">${esc(T(CELL_DATA.about))}</p>`;
+    return html;
+  }
+  // In the inspector: where a reaction is in the cell view.
+  function cellChips(rid) {
+    if (!CELLS.length) return '';
+    const cell = curCell();
+    const reg = cell.regions.find((r) => r.reactions.includes(rid));
+    const gone = (cell.absent || []).find((a) => a.reactions.includes(rid));
+    const where = reg ? regionName(reg) : gone ? '✕ ' + T(gone.title) : t('cellNotHere');
+    return `<h3>${esc(t('cellWhere'))}</h3><p><button type="button" class="tag" data-cell-find="${esc(rid)}">`
+      + `${esc(T(cell.title))} · ${esc(where)}</button></p>`;
   }
 
   // ------------------------------------------------------------------ standalone pages
@@ -2780,6 +3300,7 @@
     }
     html += ledgerChips(id);
     html += tissueChips(id);
+    html += cellChips(id);
     if (ann.ref && ann.ref.length) html += `<h3>${esc(t('refs'))}</h3>` + refsHtml(ann.ref);
     html += nbInspector('rxn', id);
     html += `<footer><span>BiGG: ${esc(id)}</span><span class="acts"><button type="button" class="link" data-copy="eq">${esc(t('copyEq'))}</button>`
@@ -4050,6 +4571,7 @@
     if (id === 'viewer') return pageOf(state.page) ? T(pageOf(state.page).title) : t('app_viewer');
     if (id === 'atlas') return `${t('atlas')} · ${t('app_' + state.atlasTab)}`;
     if (id === 'case') { const cs = currentCase(); return t('case') + (cs ? ' · ' + T(cs.title) : ''); }
+    if (id === 'cell') return t('cell') + (curCell() ? ' · ' + T(curCell().title) : '');
     if (id === 'trace') {
       const tr = state.trace;
       const preset = tr.preset ? presetById.get(tr.preset) : null;
@@ -4059,7 +4581,7 @@
     return `${t('build')} · ${t('step', { n: s.id })} · ${T(s.title)}`;
   }
   const APP_VIEWS = {
-    build: panelBuild, atlas: panelAtlas, case: panelCase, trace: panelTrace, library: panelLibrary,
+    build: panelBuild, atlas: panelAtlas, case: panelCase, trace: panelTrace, cell: panelCell, library: panelLibrary,
     files: panelFiles, settings: panelSettings, help: panelHelp, viewer: panelViewer, notes: nbHost,
     inspect: () => (!state.sel ? '' : state.sel.type === 'rxn' ? panelReaction(state.sel.id) : panelMetabolite(state.sel.id)),
   };
@@ -4390,7 +4912,7 @@
   // ledgers, tissues and settings. Exact matches rank first, then prefixes, then substrings.
   const spot = { items: [], idx: 0 };
   const spotOpen = () => !$('#spotlight').hidden;
-  const KIND_ORDER = { app: 0, note: 1, case: 2, met: 3, rxn: 4, ledger: 5, preset: 6, tissue: 7, page: 8, setting: 9 };
+  const KIND_ORDER = { app: 0, note: 1, case: 2, met: 3, rxn: 4, ledger: 5, preset: 6, tissue: 7, cell: 8, page: 9, setting: 10 };
   function spotApps() {
     const both = (key) => [UI.zh[key], UI.en[key]];
     const item = (ic, label, keys, run) => ({ kind: 'app', ic, label, keys, run });
@@ -4439,6 +4961,8 @@
       kind: 'ledger', ic: 'ledgers', label: ledgerName(r), keys: [r.id].concat(names(r.title)), run: () => setLedger(r.id) }));
     TISSUES.forEach((tz) => out.push({
       kind: 'tissue', ic: 'tissues', label: tissueName(tz), keys: [tz.id].concat(names(tz.title)), run: () => setTissue(tz.id) }));
+    CELLS.forEach((c) => out.push({
+      kind: 'cell', ic: 'cell', label: T(c.title), sub: T(c.role), keys: [c.id].concat(names(c.title)), run: () => setCell(c.id) }));
     (D.extras || []).forEach((x) => out.push({
       kind: 'page', ic: 'page', label: T(x.title), sub: x.author, keys: [x.id, x.author].concat(names(x.title)), run: () => openPage(x.id) }));
     nb.list.forEach((n) => out.push({
@@ -4597,6 +5121,9 @@
     else if (el.hasAttribute('data-ledger')) setLedger(el.getAttribute('data-ledger'));
     else if (el.hasAttribute('data-ledger-clear')) setLedger(null);
     else if (el.hasAttribute('data-tissue')) setTissue(el.getAttribute('data-tissue'));
+    else if (el.hasAttribute('data-cell')) setCell(el.getAttribute('data-cell'));
+    else if (el.hasAttribute('data-cell-region')) { const box = cellBoxes[el.getAttribute('data-cell-region')]; if (box) fitTo(box, true); }
+    else if (el.hasAttribute('data-cell-find')) setCell(state.cell, true);
     else if (el.hasAttribute('data-trace-preset')) {
       const id = el.getAttribute('data-trace-preset');
       if (id) startPreset(id); else setTrace(null, null, [], {});
@@ -5729,7 +6256,7 @@
   }
   window.__network = {
     state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger,
-    setTissue, setTraceDir, goBack, wins, openApp, openTab, taskClick, winAction, tidyWins, openSpot, prefs, setPref, notify,
+    setTissue, setCell, setTraceDir, goBack, wins, openApp, openTab, taskClick, winAction, tidyWins, openSpot, prefs, setPref, notify,
     openItem, openPage, setFolder, notes, nb, nbNew, nbOpen,
   };
 })();

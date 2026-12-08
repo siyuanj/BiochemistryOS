@@ -23,6 +23,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import cells
 import extras
 import ledger
 import roots
@@ -36,6 +37,7 @@ DATA = ROOT / 'data'
 WEB = ROOT / 'web'
 DIST = ROOT / 'dist'
 EXTRAS = ROOT / 'extras'
+CELL_IMAGES = WEB / 'img' / 'cells'
 
 COMPARTMENT = re.compile(r'^(.*)_([a-z])$')
 ELEMENT = re.compile(r'([A-Z][a-z]?)(\d*)')
@@ -496,6 +498,14 @@ def validate(args, report):
                                    check_text, check_refs, figures)
     tissue_bundle = {'about': tissues_data.get('about'), 'tissues': tissue_list} if tissue_list else None
 
+    # ---- cell view: reactions written into the compartments of drawn cells ----
+    cells_data = read_json(DATA / 'cells.json', report) or {}
+    cell_bundle = cells.validate(cells_data, equation, {rid: a.get('pathway') for rid, a in annotations.items()},
+                                 {rid for rid, a in annotations.items() if a.get('kind') == 'exchange' or a.get('hidden')},
+                                 [p['id'] for p in meta.get('pathways', [])],
+                                 [c['id'] for c in meta.get('compartments', [])], {t['id'] for t in tissue_list},
+                                 CELL_IMAGES, report, check_text, check_refs, figures)
+
     # ---- standalone pages under extras/ ----
     extra_list = extras.validate(EXTRAS, {c.get('id') for c in cases}, report, check_text)
 
@@ -524,15 +534,17 @@ def validate(args, report):
         'tissues': len(tissue_list),
         'tissue_marks': sum(len(g['reactions']) for t in tissue_list for g in t['groups']),
         'tissue_groups': sum(len(t['groups']) for t in tissue_list),
+        'cells': len((cell_bundle or {}).get('cells', [])),
+        'cell_placed': sum(c['placed'] for c in (cell_bundle or {}).get('cells', [])),
         'extras': len(extra_list),
     }
     bundle_parts = (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle,
-                    roots_bundle, ledger_bundle, tissue_bundle, extra_list, reaction_changes)
+                    roots_bundle, ledger_bundle, tissue_bundle, cell_bundle, extra_list, reaction_changes)
     return stats, bundle_parts, incomplete
 
 
 def referenced_figures(figures, annotations, stages, cases, tracing_bundle, roots_bundle, ledger_bundle,
-                       tissue_bundle):
+                       tissue_bundle, cell_bundle):
     keys = set()
     def take(refs):
         for ref in refs or []:
@@ -559,6 +571,12 @@ def referenced_figures(figures, annotations, stages, cases, tracing_bundle, root
         take(tissue.get('ref'))
         for group in tissue.get('groups', []):
             take(group.get('ref'))
+    for cell in (cell_bundle or {}).get('cells', []):
+        take(cell.get('ref'))
+        for entry in cell.get('filters', []):
+            take(entry.get('ref'))
+        for panel in cell.get('absent', []):
+            take(panel.get('ref'))
     return {key: figures[key] for key in sorted(keys) if key in figures}
 
 
@@ -596,7 +614,7 @@ def slim_map(body):
 
 def write_bundle(stats, parts):
     (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle, roots_bundle,
-     ledger_bundle, tissue_bundle, extra_list, reaction_changes) = parts
+     ledger_bundle, tissue_bundle, cell_bundle, extra_list, reaction_changes) = parts
     modules = []
     for module in meta.get('modules', []):
         if module['id'] in maps:
@@ -616,11 +634,12 @@ def write_bundle(stats, parts):
         'coverage': coverage.get('items', []),
         'pathways': coverage.get('pathways', []),
         'figures': referenced_figures(figures, annotations, stages, cases, tracing_bundle, roots_bundle, ledger_bundle,
-                                      tissue_bundle),
+                                      tissue_bundle, cell_bundle),
         'tracing': tracing_bundle,
         'roots': roots_bundle,
         'ledgers': ledger_bundle,
         'tissues': tissue_bundle,
+        'cells': cell_bundle,
         'extras': extra_list,
         'build': {'generated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'stats': stats},
     }
@@ -629,14 +648,16 @@ def write_bundle(stats, parts):
     return text
 
 
-def write_single_file(data_js):
+def write_single_file(data_js, cell_bundle):
     html = (WEB / 'index.html').read_text(encoding='utf-8')
     css = (WEB / 'style.css').read_text(encoding='utf-8')
     app = (WEB / 'app.js').read_text(encoding='utf-8')
     drawer = (WEB / 'vendor' / 'smiles-drawer.min.js').read_text(encoding='utf-8')
     replacements = {
         '<link rel="stylesheet" href="style.css">': f'<style>\n{css}\n</style>',
-        '<script src="data.js"></script>': f'<script>\n{data_js}\n</script>',
+        # The cell pictures go in as data: URLs, so the one file needs nothing next to it.
+        '<script src="data.js"></script>': f'<script>\n{data_js}window.CELL_IMAGES = '
+                                           f'{json.dumps(cells.inline_images(cell_bundle, CELL_IMAGES))};\n</script>',
         '<script src="vendor/smiles-drawer.min.js"></script>': f'<script>\n{drawer}\n</script>',
         '<script src="app.js"></script>': f'<script>\n{app}\n</script>',
     }
@@ -694,6 +715,7 @@ def main():
           f'{stats["ledgers_textbook"]} checked against a textbook equation or ATP yield')
     print(f'  tissues: {stats["tissues"]} profiles, {stats["tissue_groups"]} referenced groups marking '
           f'{stats["tissue_marks"]} reactions')
+    print(f'  cell view: {stats["cells"]} cell types, {stats["cell_placed"]} reaction placements')
     print(f'  standalone pages under extras/: {stats["extras"]}')
     for module_id, items in sorted(incomplete.items()):
         print(f'  module {module_id}: {len(items)} reaction(s) still incomplete')
@@ -705,7 +727,7 @@ def main():
         data_js = write_bundle(stats, parts)
         print(f'wrote web/data.js ({len(data_js) // 1024} KB)')
         if args.single:
-            out = write_single_file(data_js)
+            out = write_single_file(data_js, parts[12])   # parts[12] is the cell bundle
             print(f'wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)')
     print('OK')
     return 0

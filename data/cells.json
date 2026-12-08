@@ -1,0 +1,578 @@
+{
+  "about": {
+    "zh": "细胞视图把每个反应写在它所在的区室里：反应的代谢物都在哪个区室，它就写在哪里；跨膜的转运蛋白和呼吸链复合体写在相应的膜上。区室取自代谢模型（RECON1 等）的标注，模型边界上的交换反应不画。图是示意图：为了放下文字，每种细胞器只画一个，而且画得比实际大得多。选了某种组织的细胞时，反应的明暗和组织切换一样：✓ 是教材写明的主要工作，✕ 是教材说缺少或很少的，其余淡色不代表没有。背景插图由 AI 按版面草图生成，配色参照教材图 1-7。",
+    "en": "The cell view writes each reaction in the compartment it takes place in: where all of a reaction's metabolites are, there it is written; transporters and the respiratory complexes sit on the membrane they cross. Compartments come from the metabolic models (RECON1 and others); the exchange reactions at the model's boundary are left out. The drawing is a schematic: each organelle is drawn once, and far larger than it is, to make room for the text. For the cell of a tissue, reactions are shown as in the tissue switch: ✓ is a main job the textbook names, ✕ what the textbook says the tissue lacks or has little of; the rest stay faint, which is not a claim either way. The background pictures were made by an image model from layout sketches, coloured after Fig. 1-7."
+  },
+  "frame": [1536, 1024],
+  "cells": [
+    {
+      "id": "animal",
+      "title": {
+        "zh": "动物细胞",
+        "en": "Animal cell"
+      },
+      "role": {
+        "zh": "典型的真核动物细胞",
+        "en": "A representative eukaryotic animal cell"
+      },
+      "summary": {
+        "zh": "细胞核、粗面内质网、高尔基体、过氧化物酶体、溶酶体和线粒体，按教材图 1-7 的配色画。网络里的反应分布在胞质、线粒体基质和内膜、内质网和质膜上。",
+        "en": "Nucleus, rough ER, Golgi complex, peroxisome, lysosome and mitochondrion, coloured as in Fig. 1-7. The network's reactions are spread over the cytosol, the mitochondrial matrix and inner membrane, the ER and the plasma membrane."
+      },
+      "ref": ["Fig. 1-7"],
+      "tissue": null,
+      "image": "animal.webp",
+      "hide": [
+        {
+          "pathways": ["photosynthesis", "glyoxylate"],
+          "why": {
+            "zh": "动物细胞没有叶绿体；脊椎动物也没有乙醛酸循环，不能由乙酰辅酶 A 净合成葡萄糖。",
+            "en": "Animal cells have no chloroplasts, and vertebrates have no glyoxylate cycle: they cannot make glucose from acetyl-CoA."
+          },
+          "ref": ["Fig. 1-7", "p. 656-657"]
+        },
+        {
+          "reactions": ["NIT", "GLUSy"],
+          "why": {
+            "zh": "固氮酶只在某些细菌和古菌中，动物也没有谷氨酸合酶；网络画它们是为了说明还原态氮怎样进入生物圈。",
+            "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
+          },
+          "ref": ["p. 882", "p. 888"]
+        }
+      ],
+      "regions": [
+        {
+          "comps": ["c"],
+          "rects": [
+            [690, 95, 1450, 530],
+            [100, 625, 680, 945]
+          ]
+        },
+        {
+          "comps": ["m"],
+          "rects": [
+            [790, 630, 1380, 890]
+          ]
+        },
+        {
+          "comps": ["cm"],
+          "rrect": [724, 584, 1446, 936, 112],
+          "label": {
+            "zh": "线粒体内膜",
+            "en": "Inner mitochondrial membrane"
+          }
+        },
+        {
+          "comps": ["r", "cr"],
+          "rects": [
+            [100, 395, 485, 600]
+          ],
+          "label": {
+            "zh": "内质网",
+            "en": "Endoplasmic reticulum"
+          }
+        },
+        {
+          "comps": ["ce"],
+          "line": [
+            [720, 46],
+            [1380, 46]
+          ],
+          "label": {
+            "zh": "质膜",
+            "en": "Plasma membrane"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hepatocyte",
+      "title": {
+        "zh": "肝细胞",
+        "en": "Hepatocyte"
+      },
+      "role": {
+        "zh": "全身的营养分配中心",
+        "en": "The body's distribution center"
+      },
+      "summary": {
+        "zh": "肝细胞把肠道来的营养物加工后分给其他组织：合成并放出葡萄糖、脂类和酮体，把多余的氮变成尿素。左下角的颗粒是糖原。教材图 23-14 也是这样把肝细胞里的通路写在胞质和线粒体里。",
+        "en": "The hepatocyte processes nutrients from the intestine and hands them on: it makes and releases glucose, lipids and ketone bodies, and turns excess nitrogen into urea. The granules at the lower left are glycogen. Fig. 23-14 writes the liver's pathways into its cytosol and mitochondrion in the same way."
+      },
+      "ref": ["Fig. 23-14", "Fig. 23-11"],
+      "tissue": "liver",
+      "image": "hepatocyte.webp",
+      "hide": [
+        {
+          "pathways": ["photosynthesis", "glyoxylate"],
+          "why": {
+            "zh": "动物细胞没有叶绿体；脊椎动物也没有乙醛酸循环。",
+            "en": "Animal cells have no chloroplasts, and vertebrates have no glyoxylate cycle."
+          },
+          "ref": ["Fig. 1-7", "p. 656-657"]
+        },
+        {
+          "reactions": ["NIT", "GLUSy"],
+          "why": {
+            "zh": "固氮酶只在某些细菌和古菌中，动物也没有谷氨酸合酶；网络画它们是为了说明还原态氮怎样进入生物圈。",
+            "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
+          },
+          "ref": ["p. 882", "p. 888"]
+        }
+      ],
+      "regions": [
+        {
+          "comps": ["c"],
+          "rects": [
+            [690, 95, 1400, 530],
+            [130, 625, 680, 835],
+            [330, 835, 680, 945]
+          ]
+        },
+        {
+          "comps": ["m"],
+          "rects": [
+            [790, 630, 1380, 890]
+          ]
+        },
+        {
+          "comps": ["cm"],
+          "rrect": [724, 584, 1446, 936, 112],
+          "label": {
+            "zh": "线粒体内膜",
+            "en": "Inner mitochondrial membrane"
+          }
+        },
+        {
+          "comps": ["r", "cr"],
+          "rects": [
+            [100, 395, 485, 600]
+          ],
+          "label": {
+            "zh": "内质网",
+            "en": "Endoplasmic reticulum"
+          }
+        },
+        {
+          "comps": ["ce"],
+          "line": [
+            [700, 40],
+            [1330, 40]
+          ],
+          "label": {
+            "zh": "质膜",
+            "en": "Plasma membrane"
+          }
+        }
+      ]
+    },
+    {
+      "id": "myocyte",
+      "title": {
+        "zh": "骨骼肌细胞",
+        "en": "Skeletal muscle fiber"
+      },
+      "role": {
+        "zh": "把 ATP 变成运动",
+        "en": "Turns ATP into movement"
+      },
+      "summary": {
+        "zh": "骨骼肌纤维是由许多前体细胞融合成的长条形多核细胞；细胞核贴在肌膜下，肌原纤维（左下，明暗相间的 A 带和 I 带）占了大部分空间，每根肌原纤维外面包着肌浆网。图里只画了肌纤维的一段。",
+        "en": "A skeletal muscle fiber is a single elongated cell with many nuclei, formed by the fusion of many precursor cells; the nuclei lie under the sarcolemma, myofibrils (lower left, with alternating A and I bands) fill most of it, and the sarcoplasmic reticulum surrounds each myofibril. Only a segment of the fiber is drawn."
+      },
+      "ref": ["Fig. 5-29", "Fig. 23-17"],
+      "tissue": "muscle",
+      "image": "myocyte.webp",
+      "hide": [
+        {
+          "pathways": ["photosynthesis", "glyoxylate"],
+          "why": {
+            "zh": "动物细胞没有叶绿体；脊椎动物也没有乙醛酸循环。",
+            "en": "Animal cells have no chloroplasts, and vertebrates have no glyoxylate cycle."
+          },
+          "ref": ["Fig. 1-7", "p. 656-657"]
+        },
+        {
+          "reactions": ["NIT", "GLUSy"],
+          "why": {
+            "zh": "固氮酶只在某些细菌和古菌中，动物也没有谷氨酸合酶；网络画它们是为了说明还原态氮怎样进入生物圈。",
+            "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
+          },
+          "ref": ["p. 882", "p. 888"]
+        }
+      ],
+      "regions": [
+        {
+          "comps": ["c"],
+          "rects": [
+            [560, 95, 1500, 530],
+            [40, 445, 660, 620]
+          ]
+        },
+        {
+          "comps": ["m"],
+          "rects": [
+            [790, 630, 1380, 890]
+          ]
+        },
+        {
+          "comps": ["cm"],
+          "rrect": [724, 584, 1446, 936, 112],
+          "label": {
+            "zh": "线粒体内膜",
+            "en": "Inner mitochondrial membrane"
+          }
+        },
+        {
+          "comps": ["r", "cr"],
+          "rects": [
+            [60, 265, 500, 435]
+          ],
+          "label": {
+            "zh": "肌浆网（内质网）",
+            "en": "Sarcoplasmic reticulum (ER)"
+          }
+        },
+        {
+          "comps": ["ce"],
+          "line": [
+            [620, 58],
+            [1440, 58]
+          ],
+          "label": {
+            "zh": "肌膜（质膜）",
+            "en": "Sarcolemma (plasma membrane)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "adipocyte",
+      "title": {
+        "zh": "白色脂肪细胞",
+        "en": "White adipocyte"
+      },
+      "role": {
+        "zh": "储存和分配脂肪",
+        "en": "Stores and supplies fat"
+      },
+      "summary": {
+        "zh": "白色脂肪细胞里一个大脂滴（三酰甘油）约占细胞质量的 65%，把细胞核和线粒体挤到质膜下的薄层里。图里为了写下反应，把胞质画大了。",
+        "en": "In a white adipocyte one large droplet of triacylglycerol makes up about 65% of the cell's mass and squeezes the nucleus and mitochondria into a thin layer under the plasma membrane. The cytosol is drawn larger here to make room for the reactions."
+      },
+      "ref": ["Fig. 23-15", "p. 943"],
+      "tissue": "adipose",
+      "image": "adipocyte.webp",
+      "hide": [
+        {
+          "pathways": ["photosynthesis", "glyoxylate"],
+          "why": {
+            "zh": "动物细胞没有叶绿体；脊椎动物也没有乙醛酸循环。",
+            "en": "Animal cells have no chloroplasts, and vertebrates have no glyoxylate cycle."
+          },
+          "ref": ["Fig. 1-7", "p. 656-657"]
+        },
+        {
+          "reactions": ["NIT", "GLUSy"],
+          "why": {
+            "zh": "固氮酶只在某些细菌和古菌中，动物也没有谷氨酸合酶；网络画它们是为了说明还原态氮怎样进入生物圈。",
+            "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
+          },
+          "ref": ["p. 882", "p. 888"]
+        }
+      ],
+      "regions": [
+        {
+          "comps": ["c"],
+          "rects": [
+            [700, 90, 1450, 530],
+            [650, 700, 975, 945]
+          ]
+        },
+        {
+          "comps": ["m"],
+          "rects": [
+            [1065, 625, 1405, 895]
+          ]
+        },
+        {
+          "comps": ["cm"],
+          "rrect": [1012, 582, 1458, 938, 104],
+          "label": {
+            "zh": "线粒体内膜",
+            "en": "Inner mitochondrial membrane"
+          }
+        },
+        {
+          "comps": ["r", "cr"],
+          "rects": [
+            [650, 560, 975, 690]
+          ],
+          "label": {
+            "zh": "内质网",
+            "en": "Endoplasmic reticulum"
+          }
+        },
+        {
+          "comps": ["ce"],
+          "line": [
+            [760, 36],
+            [1380, 36]
+          ],
+          "label": {
+            "zh": "质膜",
+            "en": "Plasma membrane"
+          }
+        }
+      ]
+    },
+    {
+      "id": "neuron",
+      "title": {
+        "zh": "神经元",
+        "en": "Neuron"
+      },
+      "role": {
+        "zh": "靠血糖不间断供能",
+        "en": "Runs on blood glucose, without pause"
+      },
+      "summary": {
+        "zh": "神经元的胞体里有细胞核、粗面内质网和线粒体，树突和轴突伸出画面。脑几乎只靠葡萄糖彻底氧化供能，长期饥饿时改用 β-羟丁酸。",
+        "en": "The cell body of a neuron holds the nucleus, rough ER and mitochondria; dendrites and the axon run out of the picture. The brain runs almost only on the complete oxidation of glucose, and on β-hydroxybutyrate in long fasting."
+      },
+      "ref": ["Fig. 23-21"],
+      "tissue": "brain",
+      "image": "neuron.webp",
+      "hide": [
+        {
+          "pathways": ["photosynthesis", "glyoxylate"],
+          "why": {
+            "zh": "动物细胞没有叶绿体；脊椎动物也没有乙醛酸循环。",
+            "en": "Animal cells have no chloroplasts, and vertebrates have no glyoxylate cycle."
+          },
+          "ref": ["Fig. 1-7", "p. 656-657"]
+        },
+        {
+          "reactions": ["NIT", "GLUSy"],
+          "why": {
+            "zh": "固氮酶只在某些细菌和古菌中，动物也没有谷氨酸合酶；网络画它们是为了说明还原态氮怎样进入生物圈。",
+            "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
+          },
+          "ref": ["p. 882", "p. 888"]
+        }
+      ],
+      "regions": [
+        {
+          "comps": ["c"],
+          "rects": [
+            [665, 115, 1230, 530],
+            [100, 625, 680, 900]
+          ]
+        },
+        {
+          "comps": ["m"],
+          "rects": [
+            [785, 625, 1175, 855]
+          ]
+        },
+        {
+          "comps": ["cm"],
+          "rrect": [722, 582, 1238, 898, 104],
+          "label": {
+            "zh": "线粒体内膜",
+            "en": "Inner mitochondrial membrane"
+          }
+        },
+        {
+          "comps": ["r", "cr"],
+          "rects": [
+            [100, 395, 485, 600]
+          ],
+          "label": {
+            "zh": "内质网",
+            "en": "Endoplasmic reticulum"
+          }
+        },
+        {
+          "comps": ["ce"],
+          "line": [
+            [650, 66],
+            [1100, 66]
+          ],
+          "label": {
+            "zh": "质膜",
+            "en": "Plasma membrane"
+          }
+        }
+      ]
+    },
+    {
+      "id": "erythrocyte",
+      "title": {
+        "zh": "红细胞",
+        "en": "Erythrocyte"
+      },
+      "role": {
+        "zh": "只靠糖酵解",
+        "en": "Glycolysis only"
+      },
+      "summary": {
+        "zh": "成熟红细胞在分化中失去了细胞核、线粒体和内质网，质膜是它唯一的膜。所以它把葡萄糖变成乳酸来取得 ATP，磷酸戊糖途径提供 NADPH。线粒体和内质网的反应画在细胞外面，在红细胞里都不发生。",
+        "en": "A mature erythrocyte has lost its nucleus, mitochondria and endoplasmic reticulum; its plasma membrane is the only membrane it has. It makes its ATP by turning glucose into lactate, and its NADPH by the pentose phosphate pathway. The reactions of mitochondria and ER are drawn outside the cell: none of them takes place in an erythrocyte."
+      },
+      "ref": ["p. 163", "p. 390", "p. 563"],
+      "tissue": "erythrocyte",
+      "image": "erythrocyte.webp",
+      "hide": [
+        {
+          "pathways": ["photosynthesis", "glyoxylate"],
+          "why": {
+            "zh": "动物细胞没有叶绿体；脊椎动物也没有乙醛酸循环。",
+            "en": "Animal cells have no chloroplasts, and vertebrates have no glyoxylate cycle."
+          },
+          "ref": ["Fig. 1-7", "p. 656-657"]
+        },
+        {
+          "reactions": ["NIT", "GLUSy"],
+          "why": {
+            "zh": "固氮酶只在某些细菌和古菌中，动物也没有谷氨酸合酶；网络画它们是为了说明还原态氮怎样进入生物圈。",
+            "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
+          },
+          "ref": ["p. 882", "p. 888"]
+        }
+      ],
+      "regions": [
+        {
+          "comps": ["c"],
+          "rects": [
+            [235, 195, 885, 830]
+          ]
+        },
+        {
+          "comps": ["ce"],
+          "arc": [560, 512, 470, 222, 318],
+          "label": {
+            "zh": "质膜",
+            "en": "Plasma membrane"
+          }
+        }
+      ],
+      "absent": [
+        {
+          "comps": ["m", "cm"],
+          "rect": [1060, 120, 1510, 680],
+          "title": {
+            "zh": "没有线粒体",
+            "en": "No mitochondria"
+          },
+          "why": {
+            "zh": "成熟红细胞没有线粒体：丙酮酸脱氢酶、三羧酸循环、呼吸链、β-氧化和尿素循环都无法进行，即使有氧也只能把葡萄糖变成乳酸。",
+            "en": "A mature erythrocyte has no mitochondria: no pyruvate dehydrogenase, citric acid cycle, respiratory chain, β-oxidation or urea cycle; even with oxygen it can only turn glucose into lactate."
+          },
+          "ref": ["p. 163", "p. 563", "p. 950"]
+        },
+        {
+          "comps": ["r", "cr"],
+          "rect": [1060, 720, 1510, 900],
+          "title": {
+            "zh": "没有内质网",
+            "en": "No endoplasmic reticulum"
+          },
+          "why": {
+            "zh": "成熟红细胞也失去了内质网，质膜是它唯一的膜。",
+            "en": "A mature erythrocyte has lost its ER too; the plasma membrane is its only membrane."
+          },
+          "ref": ["p. 163", "p. 390"]
+        }
+      ]
+    },
+    {
+      "id": "plant",
+      "title": {
+        "zh": "植物细胞（叶肉细胞）",
+        "en": "Plant cell (leaf mesophyll)"
+      },
+      "role": {
+        "zh": "用光合成糖",
+        "en": "Makes sugar with light"
+      },
+      "summary": {
+        "zh": "植物细胞外有细胞壁，中央是大液泡，叶绿体捕获光能、合成 ATP 和糖，线粒体氧化燃料。叶的过氧化物酶体参与光呼吸；乙醛酸循环在萌发种子的乙醛酸循环体里，不在叶肉细胞中。",
+        "en": "A plant cell has a cell wall and a large central vacuole; chloroplasts harvest light and make ATP and sugar, and mitochondria oxidize fuels. The peroxisomes of leaves take part in photorespiration; the glyoxylate cycle is in the glyoxysomes of germinating seeds, not in leaf cells."
+      },
+      "ref": ["Fig. 1-7", "Fig. 16-23", "p. 683"],
+      "tissue": null,
+      "image": "plant.webp",
+      "only": {
+        "pathways": ["glycolysis", "pdh_tca", "oxphos", "photosynthesis"],
+        "reactions": ["CO2t", "CO2tm", "PYRt2m", "ATPtm", "PIt2m"],
+        "why": {
+          "zh": "植物细胞里只写教材讲到的植物也有的通路：糖酵解、三羧酸循环、氧化磷酸化和光合作用。网络的其余通路按人体模型（RECON1）画出，这里不写。",
+          "en": "Only the pathways the textbook describes in plants as well are written in the plant cell: glycolysis, the citric acid cycle, oxidative phosphorylation and photosynthesis. The network's other pathways were drawn from the human model (RECON1) and are left out here."
+        },
+        "ref": ["Fig. 1-7"]
+      },
+      "regions": [
+        {
+          "comps": ["c"],
+          "rects": [
+            [625, 255, 960, 700]
+          ]
+        },
+        {
+          "comps": ["h"],
+          "rects": [
+            [1090, 130, 1370, 360]
+          ]
+        },
+        {
+          "comps": ["ch"],
+          "rrect": [1000, 84, 1460, 474, 172],
+          "label": {
+            "zh": "叶绿体被膜",
+            "en": "Chloroplast envelope"
+          }
+        },
+        {
+          "comps": ["m"],
+          "rects": [
+            [1060, 610, 1400, 880]
+          ]
+        },
+        {
+          "comps": ["cm"],
+          "rrect": [1002, 562, 1458, 928, 104],
+          "label": {
+            "zh": "线粒体内膜",
+            "en": "Inner mitochondrial membrane"
+          }
+        },
+        {
+          "comps": ["x"],
+          "rects": [
+            [728, 765, 872, 875]
+          ]
+        },
+        {
+          "comps": ["cx"],
+          "arc": [800, 820, 95, 0, 360],
+          "label": {
+            "zh": "过氧化物酶体膜",
+            "en": "Peroxisomal membrane"
+          }
+        },
+        {
+          "comps": ["ce"],
+          "line": [
+            [640, 46],
+            [950, 46]
+          ],
+          "label": {
+            "zh": "质膜",
+            "en": "Plasma membrane"
+          }
+        }
+      ]
+    }
+  ]
+}

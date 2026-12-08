@@ -604,6 +604,42 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 .panel table.coefs td.n { text-align: right; width: 44px; font-variant-numeric: tabular-nums; }
 .panel .ledgerlist button { padding: 7px 10px; margin-bottom: 5px; font-size: 13px; }
 
+/* Cell view (app.js "cell view"): a drawn cell replaces the map's layers; reactions are chips in their
+   compartment, transporters and complexes badges on their membrane. Sizes are in frame pixels (app.js);
+   strokes stay one screen pixel wide at any zoom. */
+#layer-cell { display: none; }
+#canvas.cell-mode #layer-cell { display: inline; }
+#canvas.cell-mode #layer-regions, #canvas.cell-mode #layer-titles, #canvas.cell-mode #layer-reactions,
+#canvas.cell-mode #layer-nodes, #canvas.cell-mode #layer-labels, #canvas.cell-mode #layer-overlay,
+#canvas.cell-mode #layer-notes { display: none; }
+.cell-card { fill: var(--surface); stroke: var(--line); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.cell-img { pointer-events: none; }
+/* The pictures are drawn for a light page; turned over for the dark appearance, hues kept. */
+:root[data-theme="dark"] .cell-img { filter: invert(0.9) hue-rotate(180deg) saturate(0.8); }
+.cchip, .cbadge { cursor: pointer; }
+.cc-bg { fill: var(--surface); fill-opacity: 0.9; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.cc-name { font-weight: 600; }
+.cc-eq { font-weight: 400; fill: var(--ink-soft); }
+.cc-group { font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; stroke-opacity: 0.85; }
+.cr-title { font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; stroke-opacity: 0.85; }
+.cr-empty { font-weight: 500; fill: var(--ink-soft); font-style: italic; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.cb-bg { fill: var(--surface); stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+.cb-name { font-weight: 600; }
+.cchip:hover .cc-bg, .cbadge:hover .cb-bg { stroke-width: 2.6px; }
+.cchip.sel .cc-bg, .cbadge.sel .cb-bg { stroke: var(--accent) !important; stroke-width: 3px; fill: var(--accent-soft); fill-opacity: 1; }
+.cchip.dim, .cbadge.dim { opacity: 0.3; }
+.cchip.unfocus, .cbadge.unfocus { opacity: 0.2; }
+.cchip.x-on .cc-bg, .cbadge.x-on .cb-bg { stroke-width: 3px; }
+.cchip.x-off, .cbadge.x-off, .cchip.gone { opacity: 0.62; }
+.cchip.x-off .cc-bg, .cbadge.x-off .cb-bg, .cchip.gone .cc-bg { stroke: var(--bad) !important; stroke-dasharray: 4 3; }
+.cchip.x-off text, .cbadge.x-off text, .cchip.gone text { text-decoration: line-through; }
+.cchip.x-off .cc-name, .cbadge.x-off .cb-name, .cchip.gone .cc-name { fill: var(--bad) !important; }
+.ca-bg { fill: var(--surface); fill-opacity: 0.92; stroke: var(--bad); stroke-width: 1.5px; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+.ca-title { font-weight: 700; fill: var(--bad); }
+.ca-why { fill: var(--ink-soft); }
+#legend .ckey { display: inline-block; width: 18px; height: 11px; border: 1.5px solid var(--ink-soft); border-radius: 3px; background: var(--surface); }
+#legend .ckey.badge { width: 16px; height: 9px; border-radius: 5px; }
+
 /* Tissue switch: main jobs drawn thicker, what the tissue lacks crossed out in red. */
 .rxn.x-on path.seg { stroke-width: calc(var(--sw) * 1.45); }
 .rxn.x-off, .rlabel.x-off { color: var(--bad) !important; opacity: 0.6; }
