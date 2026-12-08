@@ -1,0 +1,123 @@
+{
+ "load": {
+  "heapMB": 6.6,
+  "nodes": 7635,
+  "layoutObjects": 7684,
+  "scriptMs": 68.5,
+  "taskMs": 220.3,
+  "rendererMB": 214,
+  "gpuMB": 187,
+  "points": 231
+ },
+ "end": {
+  "heapMB": 4.1,
+  "nodes": 9194,
+  "rendererMB": 241,
+  "gpuMB": 497
+ },
+ "gestures": [
+  {
+   "name": "idle 2s",
+   "wall": 2252,
+   "frames": 138,
+   "p50": 16.7,
+   "p95": 16.8,
+   "max": 16.8,
+   "janky": 0,
+   "loafBlock": 0,
+   "script": 1,
+   "style": 0,
+   "layout": 0,
+   "task": 5.4
+  },
+  {
+   "name": "pan",
+   "wall": 3369,
+   "frames": 204,
+   "p50": 16.7,
+   "p95": 16.7,
+   "max": 16.8,
+   "janky": 0,
+   "loafBlock": 0,
+   "script": 5,
+   "style": 20.6,
+   "layout": 1.8,
+   "task": 190.2
+  },
+  {
+   "name": "wheel zoom",
+   "wall": 4138,
+   "frames": 228,
+   "p50": 16.7,
+   "p95": 33.3,
+   "max": 66.6,
+   "janky": 16,
+   "loafBlock": 15.4,
+   "script": 166.1,
+   "style": 322.3,
+   "layout": 368.2,
+   "task": 1618.1
+  },
+  {
+   "name": "hover",
+   "wall": 3315,
+   "frames": 200,
+   "p50": 16.7,
+   "p95": 16.8,
+   "max": 33.3,
+   "janky": 1,
+   "loafBlock": 0,
+   "script": 51.2,
+   "style": 55.9,
+   "layout": 42.4,
+   "task": 308.7
+  },
+  {
+   "name": "select ×12 (ms each)",
+   "p50": 24,
+   "max": 38.4
+  },
+  {
+   "name": "window drag",
+   "wall": 2597,
+   "frames": 159,
+   "p50": 16.7,
+   "p95": 16.7,
+   "max": 16.8,
+   "janky": 0,
+   "loafBlock": 0,
+   "script": 7.7,
+   "style": 51.2,
+   "layout": 7,
+   "task": 165
+  },
+  {
+   "name": "pan under windows",
+   "wall": 3289,
+   "frames": 200,
+   "p50": 16.7,
+   "p95": 16.7,
+   "max": 16.8,
+   "janky": 0,
+   "loafBlock": 0,
+   "script": 5.3,
+   "style": 26.8,
+   "layout": 2.4,
+   "task": 214.7
+  },
+  {
+   "name": "trace idle 2s",
+   "wall": 2252,
+   "frames": 137,
+   "p50": 16.7,
+   "p95": 16.8,
+   "max": 16.8,
+   "janky": 0,
+   "loafBlock": 0,
+   "script": 36.4,
+   "style": 18,
+   "layout": 16.1,
+   "task": 182.6
+  }
+ ]
+}
