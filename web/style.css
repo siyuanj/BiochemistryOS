@@ -43,8 +43,8 @@ kbd {
 
 /* ---------- OS shell, in the manner of macOS: menu bar, desktop, windows, Dock ----------
    The look is that of a professional tool: neutral surfaces, hairlines, modest corner radii, one-colour
-   icons and a single accent; colour is kept for the map's data. Windows and the menu bar are opaque. The
-   controls that float over the map (Dock, stepper, legend, menus, search, notifications) are liquid glass. */
+   icons and a single accent; colour is kept for the map's data. The menu bar is opaque. Everything that
+   floats over the map (windows, Dock, stepper, legend, menus, search, notifications, the hover card) is liquid glass. */
 :root {
   --sys: #007aff;
   --hair: rgba(0, 0, 0, 0.09);
@@ -76,6 +76,12 @@ kbd {
   --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -0.5px 0 rgba(255, 255, 255, 0.4), inset 0 0 0 0.5px rgba(255, 255, 255, 0.35);
   --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.13), 0 8px 24px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
   --glass-edge: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15) 32%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.15) 68%, rgba(255, 255, 255, 0.75));
+  /* Windows are frosted glass too, dense enough for long text: the one in front a little more opaque,
+     the title bar a lighter band on top of it. */
+  --glass-win: rgba(248, 248, 250, 0.58);
+  --glass-win-front: rgba(250, 250, 252, 0.66);
+  --glass-win-bar: rgba(255, 255, 255, 0.36);
+  --glass-win-filter: blur(30px) saturate(1.8);
   /* App icons: a one-colour glyph on a neutral tile; the app in front is shown inverted. */
   --tile: #ffffff;
   --tile-ink: #3a3a3c;
@@ -152,20 +158,20 @@ kbd {
 #canvas.dragging { cursor: grabbing; }
 #windows { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
 
-/* Windows: opaque, a hairline edge, the three buttons on the left of the title bar and the title in the middle. */
+/* Windows: frosted glass, a bright rim, the three buttons on the left of the title bar and the title in the middle. */
 .win {
   position: absolute; display: flex; flex-direction: column; pointer-events: auto; resize: both; overflow: hidden;
   min-width: 300px; min-height: 200px; max-width: calc(100% - 8px); max-height: calc(100% - 8px - var(--dock-res));
-  background: var(--win-bg); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  border-radius: 10px; box-shadow: var(--shadow-win-bg);
+  background: var(--glass-win); -webkit-backdrop-filter: var(--glass-win-filter); backdrop-filter: var(--glass-win-filter);
+  border-radius: 12px; box-shadow: var(--glass-rim), var(--shadow-win-bg);
 }
 .win::-webkit-resizer { background: transparent; }
 .win[hidden] { display: none; }
-.win.front { box-shadow: var(--shadow-win); background: var(--win-bg-front); }
+.win.front { box-shadow: var(--glass-rim), var(--shadow-win); background: var(--glass-win-front); }
 .win.max { left: 8px !important; top: 8px !important; width: calc(100% - 16px) !important; height: calc(100% - 16px - var(--dock-res)) !important; resize: none; }
 .win-bar {
   flex: 0 0 auto; position: relative; height: 36px; display: flex; align-items: center; justify-content: center; padding: 0 84px;
-  background: var(--bar-bg); border-bottom: 1px solid var(--hair); cursor: default; user-select: none; -webkit-user-select: none; touch-action: none;
+  background: var(--glass-win-bar); border-bottom: 1px solid var(--hair); cursor: default; user-select: none; -webkit-user-select: none; touch-action: none;
 }
 .win-ctl { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: flex; gap: 8px; }
 .wc {
@@ -205,7 +211,7 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
   border-radius: 18px; box-shadow: var(--glass-rim), var(--glass-shadow);
 }
 /* The bright ring at the edge of the glass surfaces. */
-.dock-shelf::after, #stepper::after, #legend::after {
+.dock-shelf::after, #stepper::after, #legend::after, .win::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: var(--glass-edge);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
@@ -332,7 +338,10 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
     resize: none; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px var(--hair), 0 -6px 18px rgba(0, 0, 0, 0.06);
   }
   .win.pop, .win.leaving { animation: none; }
-  .win-bar { height: 36px; padding: 0 60px; }
+  /* A sheet under the map has only the page behind it: plain surfaces, no glass. */
+  .win, .win.front { background: var(--win-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .win::after { display: none; }
+  .win-bar { height: 36px; padding: 0 60px; background: var(--bar-bg); }
   .wc.max { display: none; }
   #dock { position: static; transform: none; flex: 0 0 auto; pointer-events: auto; }
   .dock-shelf {
@@ -642,14 +651,15 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 .panel .balance .bad { color: var(--bad); }
 #tip {
   position: absolute; z-index: 5; pointer-events: none; max-width: 340px;
-  background: rgba(36, 36, 40, 0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff; border-radius: 9px; padding: 7px 10px;
-  font-size: 12.5px; line-height: 1.45; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  background: var(--glass-sheen), var(--glass-menu); -webkit-backdrop-filter: var(--glass-menu-filter); backdrop-filter: var(--glass-menu-filter);
+  color: var(--ink); border-radius: 11px; padding: 7px 10px;
+  font-size: 12.5px; line-height: 1.45; box-shadow: var(--glass-rim), var(--glass-shadow);
 }
 #tip[hidden] { display: none; }
-#tip .dim2 { color: #c9cfd8; }
-#tip .eqline { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; margin-top: 3px; color: #e6e9ee; }
-#tip .ta.C { color: #ff8fb4; }
-#tip .ta.N { color: #8fb8ff; }
+#tip .dim2 { color: var(--ink-soft); }
+#tip .eqline { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; margin-top: 3px; color: var(--ink); }
+#tip .ta.C { color: var(--trace-c); }
+#tip .ta.N { color: var(--trace-n); }
 
 /* ---------- structural formulas (SmilesDrawer SVG on a white card) ---------- */
 .struct { display: block; background: #fff; border-radius: 6px; line-height: 0; }
@@ -914,6 +924,10 @@ body.win-dragging iframe { pointer-events: none; }
   --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -0.5px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
   --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 10px 28px rgba(0, 0, 0, 0.45);
   --glass-edge: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.06) 32%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.06) 68%, rgba(255, 255, 255, 0.3));
+  --glass-win: rgba(38, 38, 42, 0.62);
+  --glass-win-front: rgba(42, 42, 46, 0.7);
+  --glass-win-bar: rgba(255, 255, 255, 0.04);
+  --glass-win-filter: blur(30px) saturate(1.6);
   --tile: #3a3a3c;
   --tile-ink: #e5e5ea;
   --tile-edge: rgba(255, 255, 255, 0.06);
@@ -950,4 +964,8 @@ body.win-dragging iframe { pointer-events: none; }
   --glass-sheen: none;
   --glass-rim: 0 0 0 0 transparent;
   --glass-edge: none;
+  --glass-win: var(--win-bg);
+  --glass-win-front: var(--win-bg-front);
+  --glass-win-bar: var(--bar-bg);
+  --glass-win-filter: none;
 }
