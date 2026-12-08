@@ -194,12 +194,13 @@
         ['搜索一切', '⌘K 或 / 打开搜索，能找代谢物、酶、案例、示踪实验、能量账、组员页面和设置，回车打开最匹配的一项。'],
         ['右键', '右键地图上的代谢物或酶：复制名称和反应式、从这里开始示踪；右键空白处：缩放、显示和外观。'],
         ['拖放', '把“文件”里的条目拖到地图上就打开它；拖到 Dock 的应用图标上，就用那个应用打开（例如把代谢物拖到“示踪”）。'],
+        ['笔记', '在 Dock 打开“笔记”，可以写文字、清单，贴图片、手绘，做问答卡复习。右键代谢物或酶选“添加笔记”，图上会多一个小标记；把图片拖到图上的代谢物上，也会钉一条图片笔记。笔记只存在本机，可以导出备份。'],
         ['通知', '复制、重排窗口等操作的结果在右上角出现；点菜单栏右边的时钟看通知中心。'],
         ['分享', '选中的状态写在网址里；详情窗口底部的“复制链接”可以把当前画面发给别人。'],
       ],
       keysH: '键盘快捷键', keysSub: '在文本框里输入时，这些快捷键不起作用。', mouseH: '鼠标与触控板',
       keys: [
-        ['⌘K · /', '搜索'], ['1 · 2 · 3 · 4', '打开 生长 · 全图 · 检验 · 示踪'], ['5 · 6', '打开 资料 · 文件'],
+        ['⌘K · /', '搜索'], ['1 · 2 · 3 · 4', '打开 生长 · 全图 · 检验 · 示踪'], ['5 · 6 · 7', '打开 资料 · 文件 · 笔记'],
         [',', '系统设置'], ['?', '快捷键（本页）'], ['← · →', '上一步 / 下一步（生长、示踪）'],
         ['+ · − · 0', '放大 · 缩小 · 适应窗口'], ['Esc', '取消选择，关闭菜单'],
         ['⌘C', '没有选中文字时，复制选中的代谢物或反应'],
@@ -224,7 +225,7 @@
       set_h_motion: '动画与开机', set_calm: '减少动态效果', set_calmHint: '电脑已开启“减少动态效果”时，这里总是减少。',
       set_solid: '降低透明度', set_solidHint: '窗口、程序坞、菜单和浮在地图上的面板改用不透明的底色。电脑已开启“降低透明度”时，这里总是不透明。',
       set_bootAlways: '每次打开都显示开机画面', set_h_windows: '窗口', set_h_storage: '本机存储',
-      set_storageHint: '语言、窗口位置和这里的设置只存在这台电脑的浏览器里，不上传。', set_reset: '清除记住的设置',
+      set_storageHint: '语言、窗口位置和这里的设置只存在这台电脑的浏览器里，不上传。笔记另外保存，清除设置不会删除笔记。', set_reset: '清除记住的设置',
       set_resetRow: '忘掉这台电脑记住的设置', set_resetBtn: '清除', set_tidyRow: '所有窗口回到默认的位置和大小', set_tidyBtn: '重排',
       set_theme: '切换深色 / 浅色外观', set_open: '打开系统设置',
       f_modules: '模块', f_mets: '代谢物', f_stages: '生长步骤', f_cases: '案例', f_presets: '示踪实验', f_ledgers: '能量账',
@@ -232,6 +233,27 @@
       f_hint: '双击打开；拖到地图上打开，拖到 Dock 的应用图标上用它打开。', f_up: '上一级', f_rx: '{n} 个反应',
       kind_page: '网页', kind_folder: '文件夹', kind_stage: '生长步骤',
       v_newTab: '在新标签页打开 ↗',
+      // Notes app (prefix nb: "notes" is taken by the notification list)
+      app_notes: '笔记', desc_notes: '文字、清单、图片、手绘和问答卡片；可以钉在代谢物或酶上', kind_note: '笔记',
+      nb_new: '新建笔记', nb_all: '全部', nb_filter: '搜索笔记',
+      nb_k_text: '文字', nb_k_list: '清单', nb_k_image: '图片', nb_k_sketch: '手绘', nb_k_card: '问答卡',
+      nb_d_text: '随手记下要点', nb_d_list: '待办或复习清单', nb_d_image: '截图、照片、课件页', nb_d_sketch: '画结构式或示意图', nb_d_card: '一问一答，用来复习',
+      nb_title: '标题', nb_body: '写点什么…', nb_item: '新的一项', nb_addItem: '添加一项', nb_caption: '给图片写点说明…',
+      nb_addImage: '添加图片', nb_dropHint: '也可以粘贴或拖进来', nb_nImages: '{n} 张图片',
+      nb_front: '问题', nb_back: '答案', nb_frontPh: '在下面写问题', nb_backPh: '在下面写答案', nb_flip: '翻面',
+      nb_review: '复习全部问答卡（{n}）', nb_reviewing: '复习', nb_done: '完成', nb_prev: '上一张', nb_next: '下一张',
+      nb_reviewKeys: '空格翻面，← → 换卡片，Esc 结束。',
+      nb_eraser: '橡皮', nb_undo: '撤销', nb_clear: '清空',
+      nb_linkSel: '钉到 {name}', nb_linkNone: '没有钉在图上。先在图上点选一个代谢物或酶，就能把这条笔记钉上去。',
+      nb_show: '在图上显示', nb_unlink: '取消钉住', nb_delete: '删除笔记', nb_allNotes: '全部笔记',
+      nb_col_none: '无颜色', nb_col_yellow: '黄色', nb_col_green: '绿色', nb_col_blue: '蓝色', nb_col_pink: '粉色', nb_col_purple: '紫色',
+      nb_export: '导出', nb_import: '导入', nb_localShort: '只存在本机', nb_noStoreShort: '无法保存',
+      nb_local: '笔记只存在这台电脑的浏览器里，不上传；换电脑或清理浏览器之前，请先“导出”备份。',
+      nb_noStore: '这个浏览器不能保存笔记（可能是无痕模式），关闭页面后就没了；请及时“导出”。',
+      nb_empty: '还没有笔记。选一种形式开始：', nb_pick: '选一条笔记，或者新建一条：', nb_none: '没有匹配的笔记。', nb_noneYet: '还没有笔记。',
+      nb_mine: '我的笔记', nb_addHere: '给它加一条笔记', cx_note: '添加笔记', cx_newNote: '新建笔记',
+      n_nbDeleted: '已删除笔记', n_nbRestore: '点这里恢复', n_nbExported: '已导出 {n} 条笔记', n_nbImported: '已导入 {n} 条笔记',
+      n_nbBadFile: '这个文件不是 BiochemistryOS 的笔记', n_nbImageFail: '有图片读不出来', n_nbFull: '本机存储满了，笔记没有保存', n_nbSaveFail: '笔记没能保存',
     },
     en: {
       build: 'Grow', atlas: 'Atlas', case: 'Stress-test',
@@ -327,12 +349,13 @@
         ['Search everything', '⌘K or / opens the search: metabolites, enzymes, cases, tracer experiments, ledgers, group members’ pages and settings. Enter opens the best match.'],
         ['Right-click', 'Right-click a metabolite or an enzyme on the map to copy its name or equation, or to start tracing from it; right-click empty space for zoom, display and appearance.'],
         ['Drag and drop', 'Drag an item out of Files onto the map to open it; drop it on an app in the Dock to open it with that app (a metabolite on Tracing, for example).'],
+        ['Notes', 'Open Notes in the Dock to write text and checklists, keep pictures, sketch, or make flashcards for revision. Right-click a metabolite or an enzyme and choose “Add a note”: a small marker then shows on the map; dropping a picture on a metabolite pins a picture note to it. Notes stay in this browser; export them as a backup.'],
         ['Notifications', 'The results of copying, tidying windows and the like appear at the top right; click the clock in the menu bar for the Notification Center.'],
         ['Sharing', 'What is selected is written into the address; “Copy link” at the bottom of the details window sends someone the same view.'],
       ],
       keysH: 'Keyboard shortcuts', keysSub: 'They do not apply while you type in a text field.', mouseH: 'Mouse and trackpad',
       keys: [
-        ['⌘K · /', 'Search'], ['1 · 2 · 3 · 4', 'Open Grow · Atlas · Stress-test · Tracing'], ['5 · 6', 'Open Library · Files'],
+        ['⌘K · /', 'Search'], ['1 · 2 · 3 · 4', 'Open Grow · Atlas · Stress-test · Tracing'], ['5 · 6 · 7', 'Open Library · Files · Notes'],
         [',', 'Settings'], ['?', 'Shortcuts (this page)'], ['← · →', 'Previous / next step (Grow, Tracing)'],
         ['+ · − · 0', 'Zoom in · out · fit'], ['Esc', 'Clear the selection, close a menu'],
         ['⌘C', 'With no text selected: copy the selected metabolite or reaction'],
@@ -357,7 +380,7 @@
       set_h_motion: 'Motion and start-up', set_calm: 'Reduce motion', set_calmHint: 'Always reduced while your computer has “Reduce motion” on.',
       set_solid: 'Reduce transparency', set_solidHint: 'Windows, the Dock, menus and panels over the map get solid backgrounds. Always solid while your computer has “Reduce transparency” on.',
       set_bootAlways: 'Show the boot screen on every visit', set_h_windows: 'Windows', set_h_storage: 'Local storage',
-      set_storageHint: 'Language, window places and these settings are kept in this computer’s browser only; nothing is uploaded.', set_reset: 'Clear remembered settings',
+      set_storageHint: 'Language, window places and these settings are kept in this computer’s browser only; nothing is uploaded. Notes are kept apart; clearing settings does not delete them.', set_reset: 'Clear remembered settings',
       set_resetRow: 'Forget what this computer remembers', set_resetBtn: 'Clear', set_tidyRow: 'Every window back to its default place and size', set_tidyBtn: 'Tidy',
       set_theme: 'Switch between dark and light', set_open: 'Open Settings',
       f_modules: 'Modules', f_mets: 'Metabolites', f_stages: 'Growth steps', f_cases: 'Cases', f_presets: 'Tracer experiments', f_ledgers: 'Energy ledgers',
@@ -365,6 +388,26 @@
       f_hint: 'Double-click to open; drag onto the map to open it, onto an app in the Dock to open it with that app.', f_up: 'Up', f_rx: '{n} reactions',
       kind_page: 'Page', kind_folder: 'Folder', kind_stage: 'Growth step',
       v_newTab: 'Open in a new tab ↗',
+      app_notes: 'Notes', desc_notes: 'Text, checklists, pictures, sketches and flashcards; pin them to a metabolite or an enzyme', kind_note: 'Note',
+      nb_new: 'New note', nb_all: 'All', nb_filter: 'Search notes',
+      nb_k_text: 'Text', nb_k_list: 'Checklist', nb_k_image: 'Pictures', nb_k_sketch: 'Sketch', nb_k_card: 'Flashcard',
+      nb_d_text: 'Jot down the points', nb_d_list: 'To-dos or a revision list', nb_d_image: 'Screenshots, photos, slides', nb_d_sketch: 'Draw a structure or a diagram', nb_d_card: 'Question and answer, for revision',
+      nb_title: 'Title', nb_body: 'Write something…', nb_item: 'New item', nb_addItem: 'Add an item', nb_caption: 'Say something about the pictures…',
+      nb_addImage: 'Add pictures', nb_dropHint: 'Or paste or drop them here', nb_nImages: '{n} pictures',
+      nb_front: 'Question', nb_back: 'Answer', nb_frontPh: 'Write the question below', nb_backPh: 'Write the answer below', nb_flip: 'Flip',
+      nb_review: 'Review all flashcards ({n})', nb_reviewing: 'Review', nb_done: 'Done', nb_prev: 'Previous', nb_next: 'Next',
+      nb_reviewKeys: 'Space flips, ← → change cards, Esc ends.',
+      nb_eraser: 'Eraser', nb_undo: 'Undo', nb_clear: 'Clear',
+      nb_linkSel: 'Pin to {name}', nb_linkNone: 'Not pinned. Select a metabolite or an enzyme on the map to pin this note to it.',
+      nb_show: 'Show on the map', nb_unlink: 'Unpin', nb_delete: 'Delete note', nb_allNotes: 'All notes',
+      nb_col_none: 'No colour', nb_col_yellow: 'Yellow', nb_col_green: 'Green', nb_col_blue: 'Blue', nb_col_pink: 'Pink', nb_col_purple: 'Purple',
+      nb_export: 'Export', nb_import: 'Import', nb_localShort: 'This browser only', nb_noStoreShort: 'Not saved',
+      nb_local: 'Notes are kept in this computer’s browser only, never uploaded; export them before you switch computers or clear the browser.',
+      nb_noStore: 'This browser cannot keep notes (a private window, perhaps); they are gone when the page closes. Export them in time.',
+      nb_empty: 'No notes yet. Pick a kind to start:', nb_pick: 'Pick a note, or start a new one:', nb_none: 'No matching notes.', nb_noneYet: 'No notes yet.',
+      nb_mine: 'My notes', nb_addHere: 'Add a note to it', cx_note: 'Add a note', cx_newNote: 'New note',
+      n_nbDeleted: 'Note deleted', n_nbRestore: 'click to restore', n_nbExported: '{n} notes exported', n_nbImported: '{n} notes imported',
+      n_nbBadFile: 'This file is not a BiochemistryOS notes file', n_nbImageFail: 'Some pictures could not be read', n_nbFull: 'Local storage is full; the note was not saved', n_nbSaveFail: 'The note could not be saved',
     },
   };
 
@@ -382,14 +425,14 @@
   };
   // The four scene apps are the modes: the one in front decides what the map shows.
   const SCENES = ['build', 'atlas', 'case', 'trace'];
-  // Every app has one window. The tools (library, files, settings) and the inspector float beside
+  // Every app has one window. The tools (library, notes, files, settings) and the inspector float beside
   // the scene app in front; help, the web page viewer and the inspector are in the Dock only while open.
-  const APPS = SCENES.concat(['library', 'files', 'settings', 'help', 'viewer', 'inspect']);
+  const APPS = SCENES.concat(['library', 'notes', 'files', 'settings', 'help', 'viewer', 'inspect']);
   const TRANSIENT = ['help', 'viewer', 'inspect'];
   // Left to right in the Dock, Files first as on a Mac; a divider before the tools and before the transient apps.
-  const DOCK_APPS = ['files'].concat(SCENES, ['library', 'settings'], TRANSIENT);
+  const DOCK_APPS = ['files'].concat(SCENES, ['library', 'notes', 'settings'], TRANSIENT);
   // Number keys that bring an app to the front.
-  const KEY_APPS = { 1: 'build', 2: 'atlas', 3: 'case', 4: 'trace', 5: 'library', 6: 'files' };
+  const KEY_APPS = { 1: 'build', 2: 'atlas', 3: 'case', 4: 'trace', 5: 'library', 6: 'files', 7: 'notes' };
   const ATLAS_TABS = ['overview', 'ledgers', 'tissues', 'roots'];
   const LIB_TABS = ['coverage', 'extras', 'about'];
   const HELP_TABS = ['start', 'keys'];
@@ -1398,6 +1441,8 @@
     drag = null;
     svg.classList.remove('dragging');
     if (wasDrag) return;
+    const pin = target.closest ? target.closest('[data-nb-pin]') : null;
+    if (pin) { nbOpen(pin.getAttribute('data-nb-pin')); return; }
     const hit = target.closest ? target.closest('[data-rxn], [data-met]') : null;
     if (!hit) select(null);
     else if (hit.hasAttribute('data-rxn')) select({ type: 'rxn', id: hit.getAttribute('data-rxn') });
@@ -1683,6 +1728,8 @@
     renderLegend();
     writeHash();
     placeLabels();
+    nbPins();
+    nbSyncLink();
 
     if (options.fit) {
       let box = null;
@@ -1761,6 +1808,16 @@
     stage: SPROUT,
     copy: '<rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6.5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h2"/>',
     link: '<path d="M10.2 13.8a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M13.8 10.2a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/>',
+    // Notes: a sticky note with its corner turned up, two lines of writing.
+    notes: `<path d="M4.5 6A1.5 1.5 0 0 1 6 4.5h12A1.5 1.5 0 0 1 19.5 6v8.5l-5 5H6A1.5 1.5 0 0 1 4.5 18z" ${TONE}/>`
+      + '<path d="M19.5 14.5H16a1.5 1.5 0 0 0-1.5 1.5v3.5"/><path d="M8 9h8M8 12.5h5"/>',
+    // The five kinds of note.
+    nb_text: '<path d="M5 6.5h14M5 10.5h14M5 14.5h14M5 18.5h8"/>',
+    nb_list: `<rect x="4" y="4.5" width="5.5" height="5.5" rx="1.3" ${TONE}/><path d="M12.5 7.3H20"/><path d="M4.6 16.4l1.7 1.7 2.9-3.2"/><path d="M12.5 16.7H20"/>`,
+    nb_image: `<rect x="3.5" y="5" width="17" height="14" rx="2.2" ${TONE}/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.2l5-4.4 3.4 3 3-2.6 4.6 4.1"/>`,
+    nb_sketch: `<path d="M15.2 4.8l4 4L9 19H5v-4z" ${TONE}/><path d="M12.8 7.2l4 4"/>`,
+    nb_card: `<rect x="3.5" y="8" width="13" height="11.5" rx="2" ${TONE}/><path d="M7.5 8V6a1.5 1.5 0 0 1 1.5-1.5h9.5A1.5 1.5 0 0 1 20 6v8.5a1.5 1.5 0 0 1-1.5 1.5h-2"/>`
+      + `<path d="M8.4 12.3a1.7 1.7 0 1 1 2.4 1.6c-.5.2-.8.6-.8 1.1"/><circle cx="10" cy="17.1" r="0.7" ${SOLID}/>`,
   };
   const icon = (key) => `<span class="ic ${esc(key)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[key] || ''}</svg></span>`;
   const appName = (id) => (SCENES.includes(id) ? t(id) : t('app_' + id));
@@ -2634,6 +2691,7 @@
     html += ledgerChips(id);
     html += tissueChips(id);
     if (ann.ref && ann.ref.length) html += `<h3>${esc(t('refs'))}</h3>` + refsHtml(ann.ref);
+    html += nbInspector('rxn', id);
     html += `<footer><span>BiGG: ${esc(id)}</span><span class="acts"><button type="button" class="link" data-copy="eq">${esc(t('copyEq'))}</button>`
       + `<button type="button" class="link" data-copy="link">${esc(t('copyLink'))}</button></span></footer>`;
     return html;
@@ -2682,6 +2740,7 @@
     } else {
       html += list(t('produced'), made) + list(t('consumed'), used) + list(t('bothWays'), both);
     }
+    html += nbInspector('met', uid);
     html += `<footer><span>BiGG: ${esc(uid)}${info.chebi ? ` · ${esc(t('structSource'))}: ${esc(info.chebi)}` : ''}</span>`
       + `<span class="acts"><button type="button" class="link" data-copy="name">${esc(t('copyName'))}</button>`
       + `<button type="button" class="link" data-copy="link">${esc(t('copyLink'))}</button></span></footer>`;
@@ -3185,7 +3244,7 @@
   // Which kinds of item an app in the Dock opens when one is dropped on it.
   const OPENS = {
     trace: ['met', 'preset'], atlas: ['met', 'rxn', 'ledger', 'tissue'], build: ['rxn', 'stage'], case: ['case'],
-    inspect: ['met', 'rxn'], library: ['page'], viewer: ['page'],
+    inspect: ['met', 'rxn'], library: ['page'], viewer: ['page'], notes: ['met', 'rxn'],
   };
   // Open an item (from Files, a drop or the search) in the app it belongs to, or in `app`.
   function openItem(kind, id, app) {
@@ -3202,6 +3261,7 @@
     else if (kind === 'ledger') setLedger(id);
     else if (kind === 'tissue') setTissue(id);
     else if (kind === 'page') openPage(id);
+    else if (app === 'notes') nbNew('text', sel);
     else if (app === 'trace') traceFrom(traceBigg(id), false);
     else if (app === 'atlas') showInAtlas(sel);
     else if (app === 'build') {
@@ -3245,6 +3305,7 @@
       state.mode !== 'atlas' && { label: t('cx_atlas'), run: () => showInAtlas(sel) },
       from && { label: t('cx_traceFwd'), run: () => traceFrom(from, false) },
       from && { label: t('cx_traceBack'), run: () => traceFrom(from, true) },
+      { label: t('cx_note'), run: () => nbNew('text', sel) },
       '-',
       { label: t('cx_copyName'), run: () => copyText(metText(uid)) },
       info.formula && { label: t('cx_copyFormula'), run: () => copyText(subFormula(info.formula)) },
@@ -3262,6 +3323,7 @@
       { label: t('cx_open'), run: () => select(sel, true) },
       state.mode !== 'atlas' && { label: t('cx_atlas'), run: () => showInAtlas(sel) },
       growHere && { label: t('cx_stage', { n: stage }), run: () => openItem('rxn', id, 'build') },
+      { label: t('cx_note'), run: () => nbNew('text', sel) },
       '-',
       { label: t('cx_copyName'), run: () => copyText(enzymeText(rx)) },
       { label: t('cx_copyEq'), run: () => copyText(equationText(rx)) },
@@ -3284,6 +3346,7 @@
       { head: t('theme') },
       ...['light', 'dark', 'auto'].map((th) => ({ label: t('theme_' + th), check: prefs.theme === th, run: () => setPref('theme', th) })),
       '-',
+      { label: t('cx_newNote'), run: () => nbNew('text', null) },
       { label: t('tidy'), run: () => sysAction('tidy') },
       { label: t('settingsDots'), kbd: ',', run: () => openApp('settings') },
     ];
@@ -3537,7 +3600,8 @@
   const stageEl = $('#stage');
   stageEl.addEventListener('dragover', (ev) => {
     const kind = dragKind(ev.dataTransfer);
-    if (!kind && !Array.from(ev.dataTransfer.types || []).includes('text/plain')) return;
+    const types = Array.from(ev.dataTransfer.types || []);
+    if (!kind && !types.includes('text/plain') && !types.includes('Files')) return;
     ev.preventDefault();
     ev.dataTransfer.dropEffect = 'copy';
     stageEl.classList.add('drop-ok');
@@ -3550,6 +3614,9 @@
     stageEl.classList.remove('drop-ok');
     const kind = dragKind(ev.dataTransfer);
     if (kind) { openItem(kind, ev.dataTransfer.getData(DRAG_TYPE + kind)); return; }
+    // Pictures dropped on the map become a picture note, pinned to what they were dropped on.
+    const pics = nbImageFiles(ev.dataTransfer);
+    if (pics.length) { nbDropOnMap(pics, ev.clientX, ev.clientY); return; }
     const text = (ev.dataTransfer.getData('text/plain') || '').trim().slice(0, 80);
     if (text) openSpot(text);
   });
@@ -3717,7 +3784,7 @@
       el.innerHTML = '<header class="win-bar"><span class="win-ctl">'
         + ['close', 'min', 'max'].map((act) => `<button type="button" class="wc ${act}" data-win="${act}"><svg viewBox="0 0 12 12" aria-hidden="true">${WC_ICONS[act]}</svg></button>`).join('')
         + `</span><span class="win-title">${icon(id)}<span class="win-name"></span></span></header>`
-        + `<div class="panel${id === 'files' || id === 'viewer' ? ' bare' : ''}"></div>`;
+        + `<div class="panel${id === 'files' || id === 'viewer' || id === 'notes' ? ' bare' : ''}"></div>`;
       el.addEventListener('animationend', () => el.classList.remove('pop'));
       host.appendChild(el);
       wins[id].el = el;
@@ -3760,6 +3827,7 @@
     };
     if (id === 'library') return middle(600, 660, 0, 0);
     if (id === 'files') return middle(780, 520, -24, -16);
+    if (id === 'notes') return middle(800, 580, 24, 12);
     if (id === 'settings') return middle(540, 640, 36, 0);
     if (id === 'help') return middle(580, 620, -36, 12);
     if (id === 'viewer') return middle(1040, 760, 0, 0);
@@ -3851,6 +3919,7 @@
       return `${t('app_files')} · ${mod ? moduleTitle(mod) : t('f_' + state.files.folder)}`;
     }
     if (id === 'settings') return t('app_settings');
+    if (id === 'notes') return nbCur() ? `${t('app_notes')} · ${nbTitle(nbCur())}` : t('app_notes');
     if (id === 'help') return `${t('app_help')} · ${t('app_' + state.helpTab)}`;
     if (id === 'viewer') return pageOf(state.page) ? T(pageOf(state.page).title) : t('app_viewer');
     if (id === 'atlas') return `${t('atlas')} · ${t('app_' + state.atlasTab)}`;
@@ -3865,7 +3934,7 @@
   }
   const APP_VIEWS = {
     build: panelBuild, atlas: panelAtlas, case: panelCase, trace: panelTrace, library: panelLibrary,
-    files: panelFiles, settings: panelSettings, help: panelHelp, viewer: panelViewer,
+    files: panelFiles, settings: panelSettings, help: panelHelp, viewer: panelViewer, notes: nbHost,
     inspect: () => (!state.sel ? '' : state.sel.type === 'rxn' ? panelReaction(state.sel.id) : panelMetabolite(state.sel.id)),
   };
   // Fill the windows on screen. A window whose content did not change is left alone, so its
@@ -3885,6 +3954,8 @@
         const scrolls = Array.from(body.querySelectorAll('[data-keep-scroll]')).map((el) => [el.dataset.keepScroll, el.scrollTop]);
         body.innerHTML = html;
         drawStructures(body);
+        // The notes window fills its fixed host itself.
+        if (id === 'notes') nbMount(body);
         w.html = html;
         scrolls.forEach(([k, top]) => { const el = $(`[data-keep-scroll="${k}"]`, body); if (el) el.scrollTop = top; });
         const again = keep ? $(`[data-keep="${keep}"]`, body) : null;
@@ -4193,7 +4264,7 @@
   // ledgers, tissues and settings. Exact matches rank first, then prefixes, then substrings.
   const spot = { items: [], idx: 0 };
   const spotOpen = () => !$('#spotlight').hidden;
-  const KIND_ORDER = { app: 0, case: 1, met: 2, rxn: 3, ledger: 4, preset: 5, tissue: 6, page: 7, setting: 8 };
+  const KIND_ORDER = { app: 0, note: 1, case: 2, met: 3, rxn: 4, ledger: 5, preset: 6, tissue: 7, page: 8, setting: 9 };
   function spotApps() {
     const both = (key) => [UI.zh[key], UI.en[key]];
     const item = (ic, label, keys, run) => ({ kind: 'app', ic, label, keys, run });
@@ -4244,6 +4315,9 @@
       kind: 'tissue', ic: 'tissues', label: tissueName(tz), keys: [tz.id].concat(names(tz.title)), run: () => setTissue(tz.id) }));
     (D.extras || []).forEach((x) => out.push({
       kind: 'page', ic: 'page', label: T(x.title), sub: x.author, keys: [x.id, x.author].concat(names(x.title)), run: () => openPage(x.id) }));
+    nb.list.forEach((n) => out.push({
+      kind: 'note', ic: 'nb_' + n.kind, label: nbTitle(n), sub: nbSnippet(n),
+      keys: [n.title, n.body, n.front, n.back].concat(n.items.map((it) => it.t)), run: () => nbOpen(n.id) }));
     return out;
   }
   function spotScore(item, q) {
@@ -4501,6 +4575,845 @@
   });
   window.addEventListener('resize', () => { layoutWins(true); fitTo(visibleBox(), false); });
 
+  // ------------------------------------------------------------------ notes
+  // The Notes app: the user's own notes in five kinds (text, checklist, pictures, sketch, flashcard).
+  // A note can be pinned to a metabolite or an enzyme: it then shows as a small marker on the map and
+  // in that item's details window. Notes live in this browser only (IndexedDB); export and import use a
+  // JSON file, pictures included, for backup and sharing. The window manages its own DOM: APP_VIEWS.notes
+  // returns a fixed host that nbMount fills, so a re-render of the windows never interrupts typing.
+  // Names start with nb ("notebook"): `notes` is the notification list and .note its CSS class.
+  const NB_KINDS = ['text', 'list', 'image', 'sketch', 'card'];
+  const NB_COLORS = ['none', 'yellow', 'green', 'blue', 'pink', 'purple'];
+  const NB_IMG_MAX = 1600;  // longest side of a stored picture, in pixels
+  const NB_IMG_KEEP = 400 * 1024;  // a picture this small (and within NB_IMG_MAX) is stored as it came
+  const NB_IMG_SRC = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/;
+  const SK_W = 1200;  // the sketch paper, in canvas pixels (CSS scales it to the window)
+  const SK_H = 800;
+  const SK_COLORS = ['#1d1d1f', '#d6336c', '#1c64d6', '#1f7a4d', '#e8590c'];
+  const SK_SIZES = [3, 7, 16];
+  const NB_PIN_SVG = '<svg class="nb-pinsvg" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-7.7a4.5 4.5 0 0 0-9 0c0 3.5 4.5 7.7 4.5 7.7z"/><circle cx="8" cy="6.8" r="1.6"/></svg>';
+  const NB_TRASH_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 4.3h10.4M6.3 4.3V3a.8.8 0 0 1 .8-.8h1.8a.8.8 0 0 1 .8.8v1.3M4.2 4.3l.6 8.6a1 1 0 0 0 1 .9h4.4a1 1 0 0 0 1-.9l.6-8.6M6.7 6.8v4.6M9.3 6.8v4.6"/></svg>';
+  const nb = {
+    list: [], cur: null, filter: '', kind: 'all', ready: false, db: null, ok: true, host: null,
+    flip: false, review: null, zoom: null, cleared: null,
+    pen: { c: SK_COLORS[0], w: SK_SIZES[1], e: false }, stroke: null,
+  };
+  const nbById = (id) => nb.list.find((n) => n.id === id) || null;
+  const nbCur = () => (nb.cur ? nbById(nb.cur) : null);
+  const nbId = () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const nbSort = () => nb.list.sort((a, b) => b.updated - a.updated);
+  const nbLine = (s) => String(s || '').split('\n').map((x) => x.trim()).find(Boolean) || '';
+  const nbLive = () => !!(nb.host && nb.host.isConnected);
+  // A note's name: its title, else its first line, else the name of its kind.
+  function nbTitle(n) {
+    const own = String(n.title || '').trim();
+    if (own) return own;
+    const first = n.kind === 'card' ? nbLine(n.front)
+      : n.kind === 'list' ? nbLine((n.items.find((it) => it.t.trim()) || {}).t) : nbLine(n.body);
+    return first.slice(0, 80) || t('nb_k_' + n.kind);
+  }
+  function nbSnippet(n) {
+    if (n.kind === 'list') {
+      const open = n.items.find((it) => !it.done && it.t.trim());
+      return `${n.items.filter((it) => it.done).length}/${n.items.length}` + (open ? ' · ' + open.t.trim() : '');
+    }
+    if (n.kind === 'card') return nbLine(n.back);
+    if (n.kind === 'sketch') return t('nb_k_sketch');
+    const lines = String(n.body || '').split('\n').map((x) => x.trim()).filter(Boolean);
+    const text = (String(n.title || '').trim() ? lines : lines.slice(1)).join(' ').slice(0, 90);
+    return n.images.length ? t('nb_nImages', { n: n.images.length }) + (text ? ' · ' + text : '') : text;
+  }
+  function nbWhen(ts) {
+    const d = new Date(ts);
+    const now = new Date();
+    const loc = state.lang === 'zh' ? 'zh-CN' : 'en-US';
+    if (d.toDateString() === now.toDateString()) return d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+    return d.toLocaleDateString(loc, d.getFullYear() === now.getFullYear() ? { month: 'short', day: 'numeric' } : { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+  const nbLinkOn = (link) => !!link && (link.type === 'rxn' ? model.rxById.has(link.id) : link.type === 'met' && model.nodesByMet.has(link.id));
+  const nbLinkName = (link) => (!nbLinkOn(link) ? link.id : link.type === 'rxn' ? enzymeText(rxOf(link.id)) : metText(link.id));
+  const nbEmpty = (n) => !String(n.title).trim() && !String(n.body).trim() && !String(n.front).trim() && !String(n.back).trim()
+    && !n.images.length && !n.strokes.length && !n.items.some((it) => it.t.trim());
+  function nbMatch(n) {
+    if (nb.kind !== 'all' && n.kind !== nb.kind) return false;
+    const q = nb.filter.trim().toLowerCase();
+    if (!q) return true;
+    return [n.title, n.body, n.front, n.back, n.link ? nbLinkName(n.link) : ''].concat(n.items.map((it) => it.t))
+      .some((x) => String(x || '').toLowerCase().includes(q));
+  }
+  // A note as stored, from anything (an imported file, an older record): unknown fields dropped,
+  // every field checked for type and size, pictures only as PNG / JPEG / GIF / WebP data URLs.
+  function nbClean(r) {
+    if (!r || typeof r !== 'object') return null;
+    const str = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
+    const num = (v, d) => (Number.isFinite(v) ? v : d);
+    const now = Date.now();
+    return {
+      id: typeof r.id === 'string' && /^[\w-]{1,64}$/.test(r.id) ? r.id : nbId(),
+      kind: NB_KINDS.includes(r.kind) ? r.kind : 'text',
+      title: str(r.title, 300), body: str(r.body, 100000), front: str(r.front, 20000), back: str(r.back, 20000),
+      items: (Array.isArray(r.items) ? r.items : []).slice(0, 500).filter((it) => it && typeof it === 'object')
+        .map((it) => ({ t: str(it.t, 2000), done: it.done === true })),
+      images: (Array.isArray(r.images) ? r.images : []).slice(0, 40)
+        .filter((im) => im && typeof im.src === 'string' && NB_IMG_SRC.test(im.src))
+        .map((im) => ({ src: im.src, w: num(im.w, 0), h: num(im.h, 0) })),
+      strokes: (Array.isArray(r.strokes) ? r.strokes : []).slice(0, 3000)
+        .filter((k) => k && Array.isArray(k.p) && k.p.length >= 2 && k.p.length <= 8000 && k.p.every(Number.isFinite))
+        .map((k) => ({
+          c: typeof k.c === 'string' && /^#[0-9a-f]{6}$/i.test(k.c) ? k.c : SK_COLORS[0],
+          w: Math.min(60, Math.max(1, num(k.w, 7))), e: k.e === true,
+          p: k.p.slice(0, k.p.length - (k.p.length % 2)).map((v) => Math.round(v)),
+        })),
+      color: NB_COLORS.includes(r.color) ? r.color : 'none',
+      link: r.link && ['met', 'rxn'].includes(r.link.type) && typeof r.link.id === 'string' && r.link.id.length <= 120
+        ? { type: r.link.type, id: r.link.id } : null,
+      created: num(r.created, now), updated: num(r.updated, now),
+    };
+  }
+
+  // Storage: one IndexedDB store, keyed by note id. Without IndexedDB (a private window, say) the
+  // notes live in memory only and the window says so.
+  function nbOpenDb() {
+    return new Promise((resolve) => {
+      let req = null;
+      try { req = window.indexedDB ? indexedDB.open('biochemistry-os', 1) : null; } catch (e) { req = null; }
+      if (!req) { resolve(null); return; }
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('notes')) db.createObjectStore('notes', { keyPath: 'id' });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+      req.onblocked = () => resolve(null);
+    });
+  }
+  function nbReadAll(db) {
+    return new Promise((resolve) => {
+      if (!db) { resolve([]); return; }
+      try {
+        const req = db.transaction('notes', 'readonly').objectStore('notes').getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      } catch (e) { resolve([]); }
+    });
+  }
+  let nbFailAt = 0;
+  function nbFail(err) {
+    if (Date.now() - nbFailAt < 8000) return;
+    nbFailAt = Date.now();
+    notify({ title: t(err && err.name === 'QuotaExceededError' ? 'n_nbFull' : 'n_nbSaveFail'), icon: 'notes', long: true });
+  }
+  function nbPut(n) {
+    if (!nb.db) return;
+    try {
+      const tx = nb.db.transaction('notes', 'readwrite');
+      tx.objectStore('notes').put(n);
+      tx.onabort = () => nbFail(tx.error);
+    } catch (e) { nbFail(e); }
+  }
+  function nbRemove(id) {
+    if (!nb.db) return;
+    try { nb.db.transaction('notes', 'readwrite').objectStore('notes').delete(id); } catch (e) { nbFail(e); }
+  }
+  // An edit is written after a short pause; then the list, the markers and the details window follow.
+  const nbDirty = new Set();
+  let nbTimer = null;
+  function nbTouch(n) {
+    n.updated = Date.now();
+    nbDirty.add(n.id);
+    clearTimeout(nbTimer);
+    nbTimer = setTimeout(nbFlush, 450);
+  }
+  function nbFlush() {
+    clearTimeout(nbTimer);
+    nbTimer = null;
+    if (!nbDirty.size) return;
+    nbDirty.forEach((id) => { const n = nbById(id); if (n) nbPut(n); });
+    nbDirty.clear();
+    nbSort();
+    nbRenderList();
+    nbChanged();
+  }
+  // What depends on the notes outside their window: map markers, the details window, the window title.
+  function nbChanged() {
+    nbPins();
+    if (sceneReady) refreshShell();
+  }
+  window.addEventListener('pagehide', nbFlush);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) nbFlush(); });
+
+  // Opening, making and deleting notes.
+  function nbOpen(id) {
+    const n = nbById(id);
+    if (!n) return;
+    nbLeave(id);
+    nb.cur = id;
+    nb.review = null;
+    nb.flip = false;
+    nb.zoom = null;
+    if (!nbMatch(n)) { nb.filter = ''; nb.kind = 'all'; }
+    closePopups();
+    showApp('notes');
+    refreshShell();
+    nbRenderAll();
+  }
+  // Leaving a note nothing was written in drops it, as an empty page would be.
+  function nbLeave(next) {
+    const n = nbCur();
+    if (!n || n.id === next || !nbEmpty(n)) return;
+    nb.list.splice(nb.list.indexOf(n), 1);
+    nbDirty.delete(n.id);
+    nbRemove(n.id);
+    nb.cur = null;
+    if (n.link) nbPins();
+  }
+  function nbNew(kind, link) {
+    const k = NB_KINDS.includes(kind) ? kind : 'text';
+    const now = Date.now();
+    const n = {
+      id: nbId(), kind: k, title: '', body: '', front: '', back: '',
+      items: k === 'list' ? [{ t: '', done: false }] : [], images: [], strokes: [], color: 'none',
+      link: nbLinkOn(link) ? { type: link.type, id: link.id } : null, created: now, updated: now,
+    };
+    nb.list.unshift(n);
+    nbPut(n);
+    nb.filter = '';
+    nb.kind = 'all';
+    nbOpen(n.id);
+    nbPins();
+    const first = { text: '.nb-text', list: '.nb-item', card: '[data-nb-f="front"]' }[k] || '.nb-title';
+    const el = nbLive() ? $(first, nb.host) : null;
+    if (el && !narrow()) el.focus();
+    return n;
+  }
+  function nbDelete(id) {
+    const n = nbById(id);
+    if (!n) return;
+    nb.list.splice(nb.list.indexOf(n), 1);
+    nbDirty.delete(id);
+    nbRemove(id);
+    if (nb.cur === id) nb.cur = null;
+    nb.review = null;
+    nbRenderAll();
+    nbChanged();
+    notify({
+      title: t('n_nbDeleted'), body: nbTitle(n) + ' · ' + t('n_nbRestore'), icon: 'notes', long: true,
+      run: () => {
+        if (nbById(n.id)) return;
+        nb.list.push(n);
+        nbSort();
+        nbPut(n);
+        nbOpen(n.id);
+        nbChanged();
+      },
+    });
+  }
+
+  // Pictures: read from files (picker, paste, drop); large ones are scaled down to a JPEG.
+  const nbImageFiles = (dt) => Array.from((dt && dt.files) || []).filter((f) => /^image\//.test(f.type));
+  const nbHasFiles = (dt) => Array.from((dt && dt.types) || []).includes('Files');
+  function nbReadImage(file) {
+    return new Promise((resolve) => {
+      const fr = new FileReader();
+      fr.onerror = () => resolve(null);
+      fr.onload = () => {
+        const src = String(fr.result || '');
+        const img = new Image();
+        img.onerror = () => resolve(null);
+        img.onload = () => {
+          const w = img.naturalWidth;
+          const h = img.naturalHeight;
+          if (!w || !h) { resolve(null); return; }
+          if (Math.max(w, h) <= NB_IMG_MAX && file.size <= NB_IMG_KEEP && NB_IMG_SRC.test(src)) { resolve({ src, w, h }); return; }
+          const k = Math.min(1, NB_IMG_MAX / Math.max(w, h));
+          const cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(w * k));
+          cv.height = Math.max(1, Math.round(h * k));
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, cv.width, cv.height);
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          resolve({ src: cv.toDataURL('image/jpeg', 0.85), w: cv.width, h: cv.height });
+        };
+        img.src = src;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  // Into the open text or picture note; otherwise (or when fresh: dropped on the map) a new picture note.
+  async function nbAddImages(files, link, fresh) {
+    if (!files.length) return;
+    const open = nbCur();
+    const into = !fresh && !link && !nb.review && open && (open.kind === 'image' || open.kind === 'text') ? open : null;
+    const got = (await Promise.all(files.slice(0, 20).map(nbReadImage))).filter(Boolean);
+    if (got.length < files.length) notify({ title: t('n_nbImageFail'), icon: 'notes' });
+    if (!got.length) return;
+    const n = into && nbById(into.id) ? into : nbNew('image', link);
+    n.images.push(...got);
+    nbTouch(n);
+    if (nb.cur === n.id) nbRenderMain();
+    nbRenderList();
+  }
+  function nbDropOnMap(files, x, y) {
+    const under = document.elementFromPoint(x, y);
+    const hit = under && under.closest ? under.closest('#canvas [data-rxn], #canvas [data-met]') : null;
+    const link = !hit ? null : hit.hasAttribute('data-rxn') ? { type: 'rxn', id: hit.getAttribute('data-rxn') } : { type: 'met', id: hit.getAttribute('data-met') };
+    nbAddImages(files, link, true);
+  }
+
+  // Export and import: one JSON file with every note.
+  function nbExport() {
+    nbFlush();
+    if (!nb.list.length) return;
+    const data = { app: 'BiochemistryOS', kind: 'notes', version: 1, exported: new Date().toISOString(), notes: nb.list };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+    const d = new Date();
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `BiochemistryOS-notes-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    notify({ title: t('n_nbExported', { n: nb.list.length }), icon: 'notes' });
+  }
+  // A note already here is replaced only by a newer copy of itself.
+  function nbImport(file) {
+    if (!file || file.size > 200 * 1024 * 1024) { notify({ title: t('n_nbBadFile'), icon: 'notes' }); return; }
+    const fr = new FileReader();
+    fr.onload = () => {
+      let data = null;
+      try { data = JSON.parse(String(fr.result || '')); } catch (e) { data = null; }
+      const raw = data && data.app === 'BiochemistryOS' && data.kind === 'notes' && Array.isArray(data.notes) ? data.notes : null;
+      if (!raw) { notify({ title: t('n_nbBadFile'), icon: 'notes' }); return; }
+      let count = 0;
+      raw.slice(0, 5000).forEach((r) => {
+        const c = nbClean(r);
+        if (!c) return;
+        const have = nbById(c.id);
+        if (have && have.updated >= c.updated) return;
+        if (have) Object.assign(have, c); else nb.list.push(c);
+        nbPut(have || c);
+        count += 1;
+      });
+      nbSort();
+      nbRenderAll();
+      nbChanged();
+      notify({ title: t('n_nbImported', { n: count }), icon: 'notes' });
+    };
+    fr.onerror = () => notify({ title: t('n_nbBadFile'), icon: 'notes' });
+    fr.readAsText(file);
+  }
+
+  // Sketches are kept as strokes (colour, width, eraser, points on the SK_W x SK_H paper), so they
+  // stay sharp at any size and undo is one stroke at a time. The eraser paints the white paper.
+  function skDraw(ctx, k) {
+    const p = k.p;
+    ctx.strokeStyle = k.e ? '#ffffff' : k.c;
+    ctx.lineWidth = k.e ? k.w * 3 : k.w;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(p[0], p[1]);
+    if (p.length === 2) ctx.lineTo(p[0] + 0.01, p[1]);
+    for (let i = 2; i < p.length - 2; i += 2) ctx.quadraticCurveTo(p[i], p[i + 1], (p[i] + p[i + 2]) / 2, (p[i + 1] + p[i + 3]) / 2);
+    if (p.length > 2) ctx.lineTo(p[p.length - 2], p[p.length - 1]);
+    ctx.stroke();
+  }
+  function skRender(cv, strokes) {
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(cv.width / SK_W, 0, 0, cv.height / SK_H, 0, 0);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, SK_W, SK_H);
+    strokes.forEach((k) => skDraw(ctx, k));
+  }
+  const skPoint = (cv, ev) => {
+    const r = cv.getBoundingClientRect();
+    return [Math.round(((ev.clientX - r.left) / r.width) * SK_W), Math.round(((ev.clientY - r.top) / r.height) * SK_H)];
+  };
+  // Small pictures for the list: the first picture of a note, or its sketch drawn small.
+  const nbThumbs = new Map();
+  function nbThumb(n) {
+    if (n.images.length && (n.kind === 'image' || n.kind === 'text')) return n.images[0].src;
+    if (n.kind !== 'sketch' || !n.strokes.length) return null;
+    const have = nbThumbs.get(n.id);
+    if (have && have.at === n.updated) return have.src;
+    const cv = document.createElement('canvas');
+    cv.width = 120;
+    cv.height = 80;
+    skRender(cv, n.strokes);
+    const src = cv.toDataURL('image/png');
+    nbThumbs.set(n.id, { at: n.updated, src });
+    return src;
+  }
+
+  // ---- the window
+  // A fixed host; a new language gives a new string, so renderWins refills the window in that language.
+  function nbHost() { return `<div class="nb" data-nb-lang="${state.lang}"></div>`; }
+  function nbMount(body) {
+    nb.host = $('.nb', body);
+    nbRenderAll();
+  }
+  function nbRenderAll() {
+    if (!nbLive()) return;
+    const store = t(nb.ok ? 'nb_local' : 'nb_noStore');
+    nb.host.innerHTML = '<aside class="nb-side">'
+      + `<div class="nb-tools"><input type="search" class="nb-filter" data-nb-filter value="${esc(nb.filter)}" placeholder="${esc(t('nb_filter'))}" aria-label="${esc(t('nb_filter'))}">`
+      + `<button type="button" class="nb-newbtn" data-nb-newmenu title="${esc(t('nb_new'))}" aria-label="${esc(t('nb_new'))}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button></div>`
+      + '<div class="nb-kinds" role="radiogroup"></div><div class="nb-list"></div>'
+      + `<div class="nb-foot"><button type="button" data-nb-export>${esc(t('nb_export'))}</button><button type="button" data-nb-import>${esc(t('nb_import'))}</button>`
+      + `<span class="nb-store${nb.ok ? '' : ' warn'}" title="${esc(store)}">${esc(t(nb.ok ? 'nb_localShort' : 'nb_noStoreShort'))}</span></div>`
+      + '<input type="file" accept="application/json,.json" hidden data-nb-file><input type="file" accept="image/*" multiple hidden data-nb-imgfile>'
+      + '</aside><section class="nb-main"></section>';
+    nbRenderList();
+    nbRenderMain();
+  }
+  function nbRowHtml(n, attr) {
+    const thumb = nbThumb(n);
+    const snip = nbSnippet(n);
+    return `<button type="button" class="nb-row nb-c-${n.color}${n.id === nb.cur && attr === 'data-nb-pick' ? ' on' : ''}" ${attr}="${esc(n.id)}">${icon('nb_' + n.kind)}`
+      + `<span class="nb-rt"><b>${esc(nbTitle(n))}</b><small>${esc(nbWhen(n.updated))}${snip ? ' · ' + esc(snip) : ''}</small>`
+      + (n.link && attr === 'data-nb-pick' ? `<small class="nb-at">${NB_PIN_SVG}${esc(nbLinkName(n.link))}</small>` : '') + '</span>'
+      + (thumb ? `<img class="nb-thumb" src="${esc(thumb)}" alt="">` : '') + '</button>';
+  }
+  function nbRenderList() {
+    if (!nbLive()) return;
+    nb.host.classList.toggle('open', !!(nbCur() || nb.review));
+    $('.nb-kinds', nb.host).innerHTML = ['all'].concat(NB_KINDS).map((k) => {
+      const label = k === 'all' ? t('nb_all') : t('nb_k_' + k);
+      return `<button type="button" role="radio" aria-checked="${nb.kind === k}" class="${nb.kind === k ? 'on' : ''}" data-nb-kind="${k}" title="${esc(label)}" aria-label="${esc(label)}">`
+        + `${k === 'all' ? esc(label) : icon('nb_' + k)}</button>`;
+    }).join('');
+    const list = $('.nb-list', nb.host);
+    const top = list.scrollTop;
+    const shown = nb.list.filter(nbMatch);
+    list.innerHTML = !nb.ready ? '' : shown.length ? shown.map((n) => nbRowHtml(n, 'data-nb-pick')).join('')
+      : `<p class="nb-none">${esc(t(nb.list.length ? 'nb_none' : 'nb_noneYet'))}</p>`;
+    list.scrollTop = top;
+    $('[data-nb-export]', nb.host).disabled = !nb.list.length;
+  }
+  // focus: a selector to focus afterwards; caret: where the caret goes in it (default: the end).
+  function nbRenderMain(focus, caret) {
+    if (!nbLive()) return;
+    nb.host.classList.toggle('open', !!(nbCur() || nb.review));
+    const main = $('.nb-main', nb.host);
+    main.innerHTML = nbMainHtml();
+    const n = nbCur();
+    const cv = $('.nb-canvas', main);
+    if (cv && n) skRender(cv, n.strokes);
+    const el = focus ? $(focus, main) : null;
+    if (el) {
+      el.focus();
+      if (typeof el.selectionStart === 'number') { const at = caret == null ? el.value.length : caret; el.setSelectionRange(at, at); }
+    }
+  }
+  function nbMainHtml() {
+    if (!nb.ready) return '';
+    if (nb.review) return nbReviewHtml();
+    const n = nbCur();
+    if (!n) {
+      return `<div class="nb-blank"><p>${esc(t(nb.list.length ? 'nb_pick' : 'nb_empty'))}</p><div class="nb-starts">`
+        + NB_KINDS.map((k) => `<button type="button" data-nb-new-kind="${k}">${icon('nb_' + k)}<b>${esc(t('nb_k_' + k))}</b><small>${esc(t('nb_d_' + k))}</small></button>`).join('')
+        + `</div><p class="nb-hint${nb.ok ? '' : ' warn'}">${esc(t(nb.ok ? 'nb_local' : 'nb_noStore'))}</p></div>`;
+    }
+    const colors = NB_COLORS.map((c) => `<button type="button" class="nb-dot nb-c-${c}${n.color === c ? ' on' : ''}" data-nb-color="${c}" aria-pressed="${n.color === c}"`
+      + ` title="${esc(t('nb_col_' + c))}" aria-label="${esc(t('nb_col_' + c))}"></button>`).join('');
+    return `<div class="nb-head"><button type="button" class="nb-back" data-nb-back title="${esc(t('nb_allNotes'))}" aria-label="${esc(t('nb_allNotes'))}">‹</button>`
+      + `<input type="text" class="nb-title" data-nb-f="title" maxlength="200" value="${esc(n.title)}" placeholder="${esc(t('nb_title'))}" aria-label="${esc(t('nb_title'))}">`
+      + `<span class="nb-colors">${colors}</span>`
+      + `<button type="button" class="nb-del" data-nb-del title="${esc(t('nb_delete'))}" aria-label="${esc(t('nb_delete'))}">${NB_TRASH_SVG}</button></div>`
+      + `<div class="nb-linkrow">${nbLinkHtml(n)}</div>`
+      + `<div class="nb-body nb-k-${n.kind}">${nbBodyHtml(n)}</div>`
+      + (nb.zoom != null && n.images[nb.zoom] ? `<div class="nb-zoomed" data-nb-zoomed><img src="${esc(n.images[nb.zoom].src)}" alt=""></div>` : '');
+  }
+  function nbLinkHtml(n) {
+    let html = `<span class="nb-kind">${icon('nb_' + n.kind)}${esc(t('nb_k_' + n.kind))}</span>`;
+    if (n.link) {
+      html += `<span class="nb-chip">${NB_PIN_SVG}<span>${esc(nbLinkName(n.link))}</span>`
+        + (nbLinkOn(n.link) ? `<button type="button" data-nb-show>${esc(t('nb_show'))}</button>` : '')
+        + `<button type="button" class="nb-unpin" data-nb-unlink title="${esc(t('nb_unlink'))}" aria-label="${esc(t('nb_unlink'))}">×</button></span>`;
+    } else if (state.sel && nbLinkOn(state.sel)) {
+      html += `<button type="button" class="nb-chip ghost" data-nb-linksel>${NB_PIN_SVG}<span>${esc(t('nb_linkSel', { name: nbLinkName(state.sel) }))}</span></button>`;
+    } else html += `<span class="nb-linknone">${esc(t('nb_linkNone'))}</span>`;
+    return html;
+  }
+  // Keep the "pin to the selection" offer in step with the map.
+  function nbSyncLink() {
+    if (!nbLive() || nb.review) return;
+    const row = $('.nb-linkrow', nb.host);
+    const n = nbCur();
+    if (!row || !n) return;
+    const html = nbLinkHtml(n);
+    if (row.nbHtml !== html) { row.innerHTML = html; row.nbHtml = html; }
+  }
+  function nbImagesHtml(n, adder) {
+    return '<div class="nb-imgs">' + n.images.map((im, i) => `<figure><img src="${esc(im.src)}" alt="" data-nb-zoom="${i}">`
+      + `<button type="button" class="nb-x" data-nb-imgdel="${i}" aria-label="${esc(t('nb_delete'))}">×</button></figure>`).join('')
+      + (adder ? `<button type="button" class="nb-addimg" data-nb-addimg>${icon('nb_image')}<span>${esc(t('nb_addImage'))}</span><small>${esc(t('nb_dropHint'))}</small></button>` : '')
+      + '</div>';
+  }
+  function nbCardHtml(n, big) {
+    const face = (side, text) => `<div class="nb-face ${side}"><small>${esc(t('nb_' + side))}</small>`
+      + `<div data-nb-face="${side}">${text ? esc(text) : `<span class="nb-ph">${esc(t('nb_' + side + 'Ph'))}</span>`}</div></div>`;
+    return `<div class="nb-card${big ? ' big' : ''}${nb.flip ? ' flipped' : ''}" data-nb-flip tabindex="0" role="button" aria-label="${esc(t('nb_flip'))}">`
+      + `<div class="nb-card-in">${face('front', big ? n.front || nbTitle(n) : n.front)}${face('back', n.back)}</div></div>`;
+  }
+  function nbBodyHtml(n) {
+    const area = (f, cls, ph) => `<textarea class="${cls}" data-nb-f="${f}" placeholder="${esc(ph)}">${esc(n[f])}</textarea>`;
+    if (n.kind === 'text') return area('body', 'nb-text', t('nb_body')) + (n.images.length ? nbImagesHtml(n, true) : '');
+    if (n.kind === 'image') return nbImagesHtml(n, true) + area('body', 'nb-text nb-cap', t('nb_caption'));
+    if (n.kind === 'list') {
+      return `<div class="nb-prog">${n.items.filter((it) => it.done).length}/${n.items.length}</div><ul class="nb-items">`
+        + n.items.map((it, i) => `<li class="${it.done ? 'done' : ''}"><input type="checkbox" data-nb-check="${i}" ${it.done ? 'checked' : ''} aria-label="${esc(it.t || t('nb_item'))}">`
+          + `<input type="text" class="nb-item" data-nb-item="${i}" value="${esc(it.t)}" placeholder="${esc(t('nb_item'))}"></li>`).join('')
+        + `</ul><button type="button" class="nb-add" data-nb-additem>＋ ${esc(t('nb_addItem'))}</button>`;
+    }
+    if (n.kind === 'sketch') {
+      const sw = SK_COLORS.map((c) => `<button type="button" class="nb-sw${!nb.pen.e && nb.pen.c === c ? ' on' : ''}" style="--c:${c}" data-nb-pen="${c}" aria-label="${c}"></button>`).join('');
+      const sz = SK_SIZES.map((w) => `<button type="button" class="nb-sz${nb.pen.w === w ? ' on' : ''}" data-nb-size="${w}" aria-label="${w}"><i style="--d:${Math.round(3 + w * 0.7)}px"></i></button>`).join('');
+      const canUndo = n.strokes.length || (nb.cleared && nb.cleared.id === n.id);
+      return `<div class="nb-sk-tools">${sw}<span class="nb-gap"></span>${sz}<span class="nb-gap"></span>`
+        + `<button type="button" class="nb-tool${nb.pen.e ? ' on' : ''}" data-nb-erase aria-pressed="${nb.pen.e}">${esc(t('nb_eraser'))}</button>`
+        + `<button type="button" class="nb-tool" data-nb-undo ${canUndo ? '' : 'disabled'}>${esc(t('nb_undo'))}</button>`
+        + `<button type="button" class="nb-tool" data-nb-clear ${n.strokes.length ? '' : 'disabled'}>${esc(t('nb_clear'))}</button></div>`
+        + `<div class="nb-paper"><canvas class="nb-canvas" width="${SK_W}" height="${SK_H}"></canvas></div>`;
+    }
+    const cards = nb.list.filter((x) => x.kind === 'card' && (x.front.trim() || x.back.trim())).length;
+    return nbCardHtml(n, false)
+      + `<label class="nb-lbl"><span>${esc(t('nb_front'))}</span><textarea data-nb-f="front" rows="2">${esc(n.front)}</textarea></label>`
+      + `<label class="nb-lbl"><span>${esc(t('nb_back'))}</span><textarea data-nb-f="back" rows="3">${esc(n.back)}</textarea></label>`
+      + (cards ? `<button type="button" class="nb-tool nb-revbtn" data-nb-review>${esc(t('nb_review', { n: cards }))}</button>` : '');
+  }
+  // Reviewing: every flashcard with something on it, one at a time; click or Space flips.
+  function nbStartReview() {
+    const ids = nb.list.filter((x) => x.kind === 'card' && (x.front.trim() || x.back.trim())).map((x) => x.id);
+    if (!ids.length) return;
+    nb.review = { ids, i: Math.max(0, ids.indexOf(nb.cur)) };
+    nb.flip = false;
+    nbRenderAll();
+    const card = $('.nb-card', nb.host);
+    if (card) card.focus();
+  }
+  function nbReviewHtml() {
+    const ids = nb.review.ids.filter(nbById);
+    if (!ids.length) { nb.review = null; return ''; }
+    const i = Math.max(0, Math.min(nb.review.i, ids.length - 1));
+    nb.review.ids = ids;
+    nb.review.i = i;
+    return `<div class="nb-review"><div class="nb-rv-bar"><span>${esc(t('nb_reviewing'))} · ${i + 1} / ${ids.length}</span>`
+      + `<button type="button" class="nb-tool" data-nb-rv-exit>${esc(t('nb_done'))}</button></div>`
+      + nbCardHtml(nbById(ids[i]), true)
+      + `<div class="nb-rv-nav"><button type="button" class="nb-tool" data-nb-rv="-1" ${i === 0 ? 'disabled' : ''}>‹ ${esc(t('nb_prev'))}</button>`
+      + `<button type="button" class="nb-tool" data-nb-flip>${esc(t('nb_flip'))}</button>`
+      + `<button type="button" class="nb-tool" data-nb-rv="1" ${i === ids.length - 1 ? 'disabled' : ''}>${esc(t('nb_next'))} ›</button></div>`
+      + `<p class="nb-hint">${esc(t('nb_reviewKeys'))}</p></div>`;
+  }
+  function nbFlip() {
+    nb.flip = !nb.flip;
+    const card = nbLive() ? $('.nb-card', nb.host) : null;
+    if (card) card.classList.toggle('flipped', nb.flip);
+  }
+  function nbStep(d) {
+    if (!nb.review) return;
+    const i = nb.review.i + d;
+    if (i < 0 || i >= nb.review.ids.length) return;
+    nb.review.i = i;
+    nb.flip = false;
+    nbRenderMain('.nb-card');
+  }
+  function nbExitReview() {
+    nb.review = null;
+    nb.flip = false;
+    nbRenderAll();
+  }
+  // The details window of a metabolite or an enzyme: its notes, and a button for a new one.
+  function nbInspector(type, id) {
+    if (!nb.ready) return '';
+    const mine = nb.list.filter((n) => n.link && n.link.type === type && n.link.id === id);
+    return `<h3>${esc(t('nb_mine'))}${mine.length ? ` (${mine.length})` : ''}</h3>`
+      + (mine.length ? `<div class="nb-mine">${mine.map((n) => nbRowHtml(n, 'data-nb-open')).join('')}</div>` : '')
+      + `<p><button type="button" class="tag" data-nb-new="${type}:${esc(id)}">＋ ${esc(t('nb_addHere'))}</button></p>`;
+  }
+
+  // ---- markers on the map: a small sticky note beside each pinned metabolite or enzyme
+  const nbLayer = svgEl('g', { id: 'layer-notes' }, viewport);
+  function nbPins() {
+    nbLayer.textContent = '';
+    if (!nb.ready) return;
+    const groups = new Map();
+    nb.list.forEach((n) => {
+      if (!n.link) return;
+      const key = n.link.type + ':' + n.link.id;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(n);
+    });
+    groups.forEach((list) => {
+      const { type, id } = list[0].link;
+      const pts = type === 'rxn'
+        ? (model.rxById.get(id) || []).filter((rx) => rx.vis && rx.mid).map((rx) => rx.mid)
+        : (model.nodesByMet.get(id) || []).filter((nd) => nd.primary && !nd.el.classList.contains('hidden'));
+      pts.forEach((pt) => {
+        const g = svgEl('g', { class: `nb-pin nb-c-${list[0].color}`, transform: `translate(${fmt(pt.x)},${fmt(pt.y)})`, 'data-nb-pin': list[0].id }, nbLayer);
+        svgEl('title', {}, g).textContent = list.map(nbTitle).join('\n');
+        const s = svgEl('g', { class: 'nb-pin-s' }, g);
+        svgEl('path', { class: 'nb-pin-sheet', d: 'M13 -42h18a3 3 0 0 1 3 3v14l-7 7h-14a3 3 0 0 1-3-3v-18a3 3 0 0 1 3-3z' }, s);
+        svgEl('path', { class: 'nb-pin-fold', d: 'M34 -25h-5a2 2 0 0 0-2 2v5z' }, s);
+        svgEl('path', { class: 'nb-pin-lines', d: 'M15 -35h14M15 -29.5h9' }, s);
+        if (list.length > 1) {
+          svgEl('circle', { class: 'nb-pin-badge', cx: 34, cy: -42, r: 7.5 }, s);
+          const num = svgEl('text', { class: 'nb-pin-num', x: 34, y: -42, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, s);
+          num.textContent = String(list.length);
+        }
+      });
+    });
+  }
+
+  // ---- events
+  const NB_CLICKS = '[data-nb-pick], [data-nb-kind], [data-nb-newmenu], [data-nb-new-kind], [data-nb-export], [data-nb-import], [data-nb-back],'
+    + ' [data-nb-color], [data-nb-del], [data-nb-show], [data-nb-unlink], [data-nb-linksel], [data-nb-additem], [data-nb-addimg], [data-nb-imgdel],'
+    + ' [data-nb-zoom], [data-nb-zoomed], [data-nb-pen], [data-nb-size], [data-nb-erase], [data-nb-undo], [data-nb-clear], [data-nb-flip],'
+    + ' [data-nb-review], [data-nb-rv], [data-nb-rv-exit]';
+  function nbClick(ev) {
+    const el = ev.target.closest(NB_CLICKS);
+    if (!el) return;
+    const has = (a) => el.hasAttribute(a);
+    const val = (a) => el.getAttribute(a);
+    if (has('data-nb-pick')) { nbOpen(val('data-nb-pick')); return; }
+    if (has('data-nb-kind')) { nb.kind = val('data-nb-kind'); nbRenderList(); return; }
+    if (has('data-nb-newmenu')) {
+      const r = el.getBoundingClientRect();
+      showCtx(r.left, r.bottom + 4, [{ head: t('nb_new') }].concat(NB_KINDS.map((k) => ({ label: t('nb_k_' + k), run: () => nbNew(k, null) }))));
+      return;
+    }
+    if (has('data-nb-new-kind')) { nbNew(val('data-nb-new-kind'), null); return; }
+    if (has('data-nb-export')) { nbExport(); return; }
+    if (has('data-nb-import')) { $('[data-nb-file]', nb.host).click(); return; }
+    if (has('data-nb-back')) { nbLeave(null); nb.cur = null; nb.review = null; nbRenderAll(); refreshShell(); return; }
+    if (has('data-nb-flip')) { nbFlip(); return; }
+    if (has('data-nb-rv')) { nbStep(parseInt(val('data-nb-rv'), 10)); return; }
+    if (has('data-nb-rv-exit')) { nbExitReview(); return; }
+    if (has('data-nb-review')) { nbStartReview(); return; }
+    const n = nbCur();
+    if (!n) return;
+    if (has('data-nb-color')) { n.color = val('data-nb-color'); nbTouch(n); nbRenderMain(); nbRenderList(); nbPins(); }
+    else if (has('data-nb-del')) nbDelete(n.id);
+    else if (has('data-nb-show')) { if (nbLinkOn(n.link)) openItem(n.link.type, n.link.id); }
+    else if (has('data-nb-unlink')) { n.link = null; nbTouch(n); nbSyncLink(); nbPins(); }
+    else if (has('data-nb-linksel')) {
+      if (!state.sel || !nbLinkOn(state.sel)) return;
+      n.link = { type: state.sel.type, id: state.sel.id };
+      nbTouch(n);
+      nbSyncLink();
+      nbPins();
+    } else if (has('data-nb-additem')) { n.items.push({ t: '', done: false }); nbTouch(n); nbRenderMain(`[data-nb-item="${n.items.length - 1}"]`); }
+    else if (has('data-nb-addimg')) $('[data-nb-imgfile]', nb.host).click();
+    else if (has('data-nb-imgdel')) { n.images.splice(parseInt(val('data-nb-imgdel'), 10), 1); nbTouch(n); nbRenderMain(); }
+    else if (has('data-nb-zoom')) { nb.zoom = parseInt(val('data-nb-zoom'), 10); nbRenderMain(); }
+    else if (has('data-nb-zoomed')) { nb.zoom = null; nbRenderMain(); }
+    else if (has('data-nb-pen')) { nb.pen.c = val('data-nb-pen'); nb.pen.e = false; nbRenderMain(); }
+    else if (has('data-nb-size')) { nb.pen.w = parseInt(val('data-nb-size'), 10); nbRenderMain(); }
+    else if (has('data-nb-erase')) { nb.pen.e = !nb.pen.e; nbRenderMain(); }
+    else if (has('data-nb-undo')) {
+      if (n.strokes.length) n.strokes.pop();
+      else if (nb.cleared && nb.cleared.id === n.id) { n.strokes = nb.cleared.strokes; nb.cleared = null; } else return;
+      nbTouch(n);
+      nbRenderMain();
+    } else if (has('data-nb-clear')) {
+      if (!n.strokes.length) return;
+      nb.cleared = { id: n.id, strokes: n.strokes };
+      n.strokes = [];
+      nbTouch(n);
+      nbRenderMain();
+    }
+  }
+  function nbInput(ev) {
+    const el = ev.target;
+    if (el.hasAttribute('data-nb-filter')) { nb.filter = el.value; nbRenderList(); return; }
+    const n = nbCur();
+    if (!n) return;
+    const f = el.getAttribute('data-nb-f');
+    if (['title', 'body', 'front', 'back'].includes(f)) {
+      n[f] = el.value;
+      const face = f === 'front' || f === 'back' ? $(`[data-nb-face="${f}"]`, nb.host) : null;
+      if (face) face.innerHTML = el.value ? esc(el.value) : `<span class="nb-ph">${esc(t('nb_' + f + 'Ph'))}</span>`;
+      nbTouch(n);
+    } else if (el.hasAttribute('data-nb-item')) {
+      const it = n.items[parseInt(el.getAttribute('data-nb-item'), 10)];
+      if (it) { it.t = el.value; nbTouch(n); }
+    }
+  }
+  function nbChange(ev) {
+    const el = ev.target;
+    if (el.hasAttribute('data-nb-file')) { nbImport(el.files && el.files[0]); el.value = ''; return; }
+    if (el.hasAttribute('data-nb-imgfile')) { nbAddImages(Array.from(el.files || []), null); el.value = ''; return; }
+    const n = nbCur();
+    if (!n || !el.hasAttribute('data-nb-check')) return;
+    const it = n.items[parseInt(el.getAttribute('data-nb-check'), 10)];
+    if (!it) return;
+    it.done = el.checked;
+    el.closest('li').classList.toggle('done', it.done);
+    const prog = $('.nb-prog', nb.host);
+    if (prog) prog.textContent = `${n.items.filter((x) => x.done).length}/${n.items.length}`;
+    nbTouch(n);
+  }
+  function nbKey(ev) {
+    const el = ev.target;
+    if (!el.closest) return;
+    const typing = ev.isComposing || ev.keyCode === 229;
+    const n = nbCur();
+    if (n && el.hasAttribute('data-nb-item') && !typing) {
+      const i = parseInt(el.getAttribute('data-nb-item'), 10);
+      const it = n.items[i];
+      if (!it) return;
+      if (ev.key === 'Enter') {
+        // Enter splits the item at the caret, as in a list in any notes app.
+        ev.preventDefault();
+        const at = el.selectionStart;
+        n.items.splice(i + 1, 0, { t: it.t.slice(at), done: false });
+        it.t = it.t.slice(0, at);
+        nbTouch(n);
+        nbRenderMain(`[data-nb-item="${i + 1}"]`, 0);
+      } else if (ev.key === 'Backspace' && i > 0 && el.selectionStart === 0 && el.selectionEnd === 0) {
+        // Backspace at the start joins the item to the one above.
+        ev.preventDefault();
+        const prev = n.items[i - 1];
+        const at = prev.t.length;
+        prev.t += it.t;
+        n.items.splice(i, 1);
+        nbTouch(n);
+        nbRenderMain(`[data-nb-item="${i - 1}"]`, at);
+      } else if ((ev.key === 'ArrowDown' || ev.key === 'ArrowUp') && n.items[i + (ev.key === 'ArrowDown' ? 1 : -1)]) {
+        ev.preventDefault();
+        const next = $(`[data-nb-item="${i + (ev.key === 'ArrowDown' ? 1 : -1)}"]`, nb.host);
+        if (next) next.focus();
+      }
+      return;
+    }
+    if (n && el.classList.contains('nb-title') && ev.key === 'Enter' && !typing) {
+      ev.preventDefault();
+      const next = $('.nb-text, .nb-item, [data-nb-f="front"]', nb.host);
+      if (next) next.focus();
+      return;
+    }
+    if (el.matches('input, textarea')) return;
+    if (nb.review) {
+      // While reviewing, the keys belong to the cards (not to the map behind).
+      const act = { ' ': nbFlip, Enter: nbFlip, ArrowLeft: () => nbStep(-1), ArrowRight: () => nbStep(1), Escape: nbExitReview }[ev.key];
+      if (!act) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      act();
+    } else if (el.hasAttribute('data-nb-flip') && (ev.key === ' ' || ev.key === 'Enter')) {
+      ev.preventDefault();
+      nbFlip();
+    }
+  }
+  // Drawing on the sketch paper.
+  function nbPointerDown(ev) {
+    const cv = ev.target.closest && ev.target.closest('.nb-canvas');
+    const n = nbCur();
+    if (!cv || !n || n.kind !== 'sketch' || ev.button !== 0) return;
+    ev.preventDefault();
+    try { cv.setPointerCapture(ev.pointerId); } catch (e) { /* not an active pointer: draw without capture */ }
+    const k = { c: nb.pen.c, w: nb.pen.w, e: nb.pen.e, p: skPoint(cv, ev) };
+    nb.stroke = { cv, pid: ev.pointerId, k, id: n.id };
+    skDraw(cv.getContext('2d'), k);
+  }
+  function nbPointerMove(ev) {
+    const st = nb.stroke;
+    if (!st || ev.pointerId !== st.pid) return;
+    const p = skPoint(st.cv, ev);
+    const pts = st.k.p;
+    const lx = pts[pts.length - 2];
+    const ly = pts[pts.length - 1];
+    if (Math.hypot(p[0] - lx, p[1] - ly) < 2 || pts.length >= 8000) return;
+    pts.push(p[0], p[1]);
+    // While drawing, straight pieces; the finished stroke is drawn smooth.
+    const ctx = st.cv.getContext('2d');
+    skDraw(ctx, { c: st.k.c, w: st.k.w, e: st.k.e, p: [lx, ly, p[0], p[1]] });
+  }
+  function nbPointerUp(ev) {
+    const st = nb.stroke;
+    if (!st || ev.pointerId !== st.pid) return;
+    nb.stroke = null;
+    const n = nbById(st.id);
+    if (!n) return;
+    n.strokes.push(st.k);
+    nb.cleared = null;
+    nbTouch(n);
+    if (st.cv.isConnected) skRender(st.cv, n.strokes);
+    const undo = nbLive() ? $('[data-nb-undo]', nb.host) : null;
+    const clear = nbLive() ? $('[data-nb-clear]', nb.host) : null;
+    if (undo) undo.disabled = false;
+    if (clear) clear.disabled = false;
+  }
+  function nbInit() {
+    const p = panelOf('notes');
+    p.addEventListener('click', nbClick);
+    p.addEventListener('input', nbInput);
+    p.addEventListener('change', nbChange);
+    p.addEventListener('keydown', nbKey);
+    p.addEventListener('pointerdown', nbPointerDown);
+    p.addEventListener('pointermove', nbPointerMove);
+    p.addEventListener('pointerup', nbPointerUp);
+    p.addEventListener('pointercancel', nbPointerUp);
+    p.addEventListener('dragover', (ev) => {
+      if (!nbHasFiles(ev.dataTransfer)) return;
+      ev.preventDefault();
+      ev.dataTransfer.dropEffect = 'copy';
+      if (nbLive()) nb.host.classList.add('drop-ok');
+    });
+    p.addEventListener('dragleave', (ev) => {
+      if (nbLive() && (!ev.relatedTarget || !p.contains(ev.relatedTarget))) nb.host.classList.remove('drop-ok');
+    });
+    p.addEventListener('drop', (ev) => {
+      if (!nbHasFiles(ev.dataTransfer)) return;
+      ev.preventDefault();
+      if (nbLive()) nb.host.classList.remove('drop-ok');
+      nbAddImages(nbImageFiles(ev.dataTransfer), null);
+    });
+    // The notes buttons in the details window.
+    document.addEventListener('click', (ev) => {
+      const el = ev.target.closest && ev.target.closest('[data-nb-open], [data-nb-new]');
+      if (!el) return;
+      if (el.hasAttribute('data-nb-open')) { nbOpen(el.getAttribute('data-nb-open')); return; }
+      const v = el.getAttribute('data-nb-new');
+      const cut = v.indexOf(':');
+      nbNew('text', { type: v.slice(0, cut), id: v.slice(cut + 1) });
+    });
+    // A picture pasted while the notes window is in front goes into a note.
+    document.addEventListener('paste', (ev) => {
+      const tgt = ev.target && ev.target.closest ? ev.target : document.body;
+      const inside = !!tgt.closest('#win-notes');
+      if (!inside && !(topWin() === 'notes' && !tgt.closest('input, textarea'))) return;
+      const pics = nbImageFiles(ev.clipboardData);
+      if (!pics.length) return;
+      ev.preventDefault();
+      nbAddImages(pics, null);
+    });
+    // A file dropped where nothing takes it must not make the browser leave the page.
+    document.addEventListener('dragover', (ev) => {
+      if (ev.defaultPrevented || !nbHasFiles(ev.dataTransfer)) return;
+      ev.preventDefault();
+      ev.dataTransfer.dropEffect = 'none';
+    });
+    document.addEventListener('drop', (ev) => { if (nbHasFiles(ev.dataTransfer)) ev.preventDefault(); });
+    nbOpenDb().then((db) => {
+      nb.db = db;
+      nb.ok = !!db;
+      return nbReadAll(db);
+    }).then((rows) => {
+      const fresh = rows.map(nbClean).filter(Boolean);
+      // Notes left empty (made, then never written in) are not kept.
+      fresh.filter(nbEmpty).forEach((n) => nbRemove(n.id));
+      nb.list = nb.list.concat(fresh.filter((n) => !nbEmpty(n) && !nbById(n.id)));
+      nbSort();
+      nb.ready = true;
+      nbRenderAll();
+      nbChanged();
+    });
+  }
+
   // ------------------------------------------------------------------ liquid glass
   // The Dock, the stepper and the legend are clear glass over the map (style.css). Where the browser can
   // run an SVG filter on the backdrop (Chromium), their rims also bend the map like the edge of a lens:
@@ -4615,6 +5528,7 @@
 
   // ------------------------------------------------------------------ start
   buildWindows();
+  nbInit();
   readHash();
   applyTheme();
   applyCalm();
@@ -4647,6 +5561,6 @@
   window.__network = {
     state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger,
     setTissue, setTraceDir, goBack, wins, openApp, openTab, taskClick, winAction, tidyWins, openSpot, prefs, setPref, notify,
-    openItem, openPage, setFolder, notes,
+    openItem, openPage, setFolder, notes, nb, nbNew, nbOpen,
   };
 })();
