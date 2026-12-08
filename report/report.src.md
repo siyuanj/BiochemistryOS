@@ -71,6 +71,15 @@ The network lives in plain data files: maps in the open Escher format, one annot
 
 A **Details** window explains any metabolite or enzyme you click. A **Library** app holds the course-coverage checklist and the group members' own pages.
 
+The page looks and works like a computer desktop:
+- The apps sit in a Dock and open as windows over the map. A menu bar runs along the top.
+- A search box (⌘K) finds any metabolite, enzyme, case, experiment or setting.
+- There are right-click menus, notifications and a Help menu with a list of shortcuts.
+- A **Settings** app sets the language and a light or dark theme.
+- A **Files** app shows the data itself as folders, one per data file: modules, metabolites, growth steps, cases, tracer presets, energy ledgers, tissues and member pages. Double-click an item, or drag it onto the map or onto an app in the Dock, and it opens where it belongs. Dropping a metabolite on *Trace*, for example, labels all its atoms.
+
+Section 3.10 explains why we chose this form.
+
 ### 3.2 Growing the network from needs (Section 4.3)
 
 The network does not appear all at once. It starts from the "currencies" ATP and NAD(P)H and grows in thirteen steps. Each step is driven by a need, for example:
@@ -128,6 +137,38 @@ The facts themselves come from the textbook, located with a full-text search scr
 ### 3.9 Built on public resources
 
 The layout of the central map comes from the Escher map "RECON1.Glycolysis TCA PPP". Stoichiometry and formulas come from the RECON1 human metabolic model. A few reactions that RECON1 lacks come from other models in the BiGG database, or were written from the textbook's overall equation and balanced by hand. Structures come from ChEBI. All sources are listed in Appendix B.
+
+### 3.10 Why a desktop: the cell as an operating system
+
+We wanted the page to feel like "a biochemistry operating system" (Section 5.2). The comparison also runs the other way: a cell does many of the jobs an operating system does. Four parallels are worth drawing, and the network shows each of them.
+
+1. **Regulation is scheduling.** An operating system decides which programs run and when, so that two of them do not undo each other's work. A cell does the same with pathways.
+   - Glycolysis and gluconeogenesis are regulated reciprocally, so that both do not run at full speed at once (pp. 574–575; Fig. 15-13).
+   - Fructose 2,6-bisphosphate and AMP turn PFK-1 on and FBPase-1 off (p. 604; Figs. 15-16 to 15-18).
+   - Malonyl-CoA keeps newly made fatty acids out of β oxidation (p. 679; Fig. 17-13).
+   - In the network: the table of signals in Section 4.5, and the two substrate cycles in Section 4.9. Those cycles price what it costs when both directions run, like two programs wasting time undoing each other.
+2. **ATP and NAD(P)H are shared resources.** Programs share one memory and one processor; pathways share one pool of ATP and of reduced cofactors.
+   - ATP is the energy currency that links catabolism to anabolism (pp. 517, 523).
+   - The reduced cofactors are kept apart by purpose, like separate quotas. NAD⁺ mostly accepts electrons in catabolism, and NADPH mostly gives them in biosynthesis (p. 533). In the cytosol of a hepatocyte, [NADPH]/[NADP⁺] is about 75, while [NADH]/[NAD⁺] is far smaller (p. 839). Oxidation and reductive synthesis can therefore run in the same cytosol.
+   - In the network: growth starts from these currencies (Section 3.2), the energy ledgers count them (Section 4.9), and the *Cofactors* switch shows or hides them.
+3. **Compartments and transporters are isolation and permissions.** An operating system gives each program its own memory, and data cross only through defined calls. A membrane does the same.
+   - The inner mitochondrial membrane lets neither NADH nor acetyl-CoA through (pp. 758, 840).
+     - Cytosolic NADH reaches the respiratory chain only indirectly. The malate–aspartate shuttle carries its reducing equivalents into the matrix (Fig. 19-31). The glycerol 3-phosphate shuttle hands its electrons to ubiquinone (Fig. 19-32).
+     - Acetyl groups leave as citrate (Fig. 21-10).
+     - ATP leaves through the adenine nucleotide translocase (Fig. 19-30).
+   - Fatty acids of 14 or more carbons cannot cross on their own; they need the carnitine shuttle (p. 670). Malonyl-CoA inhibits its first enzyme, carnitine acyltransferase I, while fat is being made (p. 679). A permission is withdrawn for as long as using it would undo the cell's work.
+   - Fig. 21-8 shows how lipid metabolism is split between cytosol, mitochondria and endoplasmic reticulum.
+   - In the network: the shaded compartments, the transport reactions, and a metabolite drawn once in each compartment where it occurs (Section 4.2).
+4. **Tissues are differently configured machines.** One operating system runs on machines with different hardware and settings. The cells of the body carry the same genes, but each tissue runs a different part of the network (the "division of labor", p. 939; Fig. 23-11).
+   - Muscle and adipose tissue lack glucose 6-phosphatase, so they cannot turn the glucose 6-phosphate from their glycogen into glucose. Unlike the liver, they give no glucose to the blood (p. 615).
+   - Erythrocytes have no mitochondria, so they make lactate even when oxygen is present (p. 563).
+   - In the network: the tissue switch (Section 3.6) keeps the map and changes only what is marked as active or missing.
+
+**Where the comparison stops.** An operating system has a kernel that makes the decisions. A cell has none:
+- In most pathways, control of flux is shared among several enzymes rather than held by one (p. 596; Box 15-1).
+- Each enzyme answers to the concentrations around it, and hormones reset many enzymes at once (Section 4.5, pattern 4). A cell's "schedule" is the sum of these.
+
+The map is drawn the same way: there is no central control panel, and each ⊕ or ⊖ sits on the enzyme it acts on.
 
 ## 4. The network explained
 
