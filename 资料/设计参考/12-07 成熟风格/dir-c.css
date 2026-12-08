@@ -1,0 +1,41 @@
+/* Direction C: instrument. Graphite chrome around a light measuring canvas; monochrome, one signal colour, mono numerals. */
+:root { --bg: #ededed; --line: #e0e0e0; --hair: rgba(0,0,0,.12); --blur: none; --sys: #d71921; --accent: #d71921; --accent-soft: #fbe3e4;
+  --shadow-win: 0 0 0 1px #1b1b1b, 0 14px 34px rgba(0,0,0,.16); --shadow-win-bg: 0 0 0 1px #2a2a2a;
+  --shadow-pop: 0 0 0 1px #2a2a2a, 0 10px 30px rgba(0,0,0,.3); --dock-icon: 38px; --dock-res: 66px; --mono: ui-monospace, "SF Mono", Menlo, monospace; }
+body { background: #ededed radial-gradient(circle, #c9c9c9 1px, transparent 1.3px) 0 0 / 22px 22px; }
+#menubar { background: #0f0f10; color: #e8e8e8; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; }
+#menubar .mb-menu, #menubar .mb-item { color: #e8e8e8; }
+#menubar .mb-menu:hover, #menubar .mb-item:hover { background: rgba(255,255,255,.1); }
+.mb-zoom, .mb-clock, #stepper .dot, #stepper .tcount { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; }
+.mb-zoom { color: #9a9a9a; }
+.win, .win.front { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 6px; }
+.win-bar { height: 34px; background: #161616; border-bottom: 0; }
+.win-title { color: #f2f2f2; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .03em; }
+.win:not(.front) .win-title { color: #777; }
+.win-title .ic { display: none; }
+.wc.close, .wc.min, .wc.max, .win:not(.front) .win-ctl:not(:hover) .wc { background: #3a3a3a; box-shadow: none; }
+.win-ctl:hover .wc.close { background: #d71921; }
+.ic { background: transparent !important; color: #e8e8e8; box-shadow: none !important; }
+.ic::before { display: none; }
+.ic svg { stroke-width: 1.5; }
+.dock-shelf { background: #141414; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 10px; gap: 8px; padding: 0 10px 8px; height: calc(var(--dock-icon) + 16px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.22); }
+.dock-app .ic { border-radius: 8px !important; }
+.dock-app:hover .ic { background: rgba(255,255,255,.08) !important; }
+.dock-app.run::after { background: #6a6a6a; } .dock-app.cur::after { background: #d71921; }
+.dock-sep { background: #333; }
+.popup, .spot-box { background: #161616; color: #eee; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 8px; }
+.menu .mi, #search { color: #eee; }
+.menu .mi.app small, .lm-head small, .lm-stat, .menu kbd { color: #8a8a8a; }
+#stepper { background: #141414; color: #ddd; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+#stepper .nav { background: #262626; color: #eee; border-radius: 5px; box-shadow: none; }
+#stepper .dot { border-radius: 4px; background: transparent; color: #8c8c8c; }
+#stepper .dot.done { background: #262626; color: #ddd; }
+#stepper .dot.on { background: #d71921; color: #fff; border-color: #d71921; box-shadow: none; }
+#stepper .dot.empty { border-color: #444; }
+#stepper .sep { background: #333; }
+#legend { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 6px; box-shadow: 0 0 0 1px #1b1b1b; }
+#intro .card { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 6px; box-shadow: 0 0 0 1px #1b1b1b; }
+.panel .tag { border-radius: 4px; }
+.panel .eyebrow { font-family: var(--mono); letter-spacing: .04em; }
+.blob { opacity: .45; }
