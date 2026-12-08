@@ -5,7 +5,7 @@ names and student numbers come from report/members.local.json, which is not in G
 Open items are marked with the word in capitals that tools/report.py --final looks for.
 -->
 
-# A Metabolic Network That Grows, Can Be Tested, and Lets You Follow Atoms
+# BiochemistryOS: A Metabolic Network That Grows, Can Be Tested, and Lets You Follow Atoms
 
 **Biochemistry (2) (English), Comprehensive homework** · Lehninger *Principles of Biochemistry*, 6th edition
 
