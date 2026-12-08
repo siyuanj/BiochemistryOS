@@ -76,7 +76,7 @@ The page looks and works like a computer desktop:
 - A search box (⌘K) finds any metabolite, enzyme, case, experiment or setting.
 - There are right-click menus, notifications and a Help menu with a list of shortcuts.
 - A **Settings** app sets the language and a light or dark theme.
-- A **Files** app shows the data itself as folders, one per data file: modules, metabolites, growth steps, cases, tracer presets, energy ledgers, tissues and member pages. Double-click an item, or drag it onto the map or onto an app in the Dock, and it opens where it belongs. Dropping a metabolite on *Trace*, for example, labels all its atoms.
+- A **Files** app shows the data itself as folders, one per data file: modules, metabolites, growth steps, cases, tracer presets, energy ledgers, tissues and member pages. A last folder holds the user's own notes, which stay in the browser. Double-click an item, or drag it onto the map or onto an app in the Dock, and it opens where it belongs. Dropping a metabolite on *Trace*, for example, labels all its atoms.
 
 Section 3.10 explains why we chose this form.
 

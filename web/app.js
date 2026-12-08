@@ -229,7 +229,7 @@
       set_resetRow: '忘掉这台电脑记住的设置', set_resetBtn: '清除', set_tidyRow: '所有窗口回到默认的位置和大小', set_tidyBtn: '重排',
       set_theme: '切换深色 / 浅色外观', set_open: '打开系统设置',
       f_modules: '模块', f_mets: '代谢物', f_stages: '生长步骤', f_cases: '案例', f_presets: '示踪实验', f_ledgers: '能量账',
-      f_tissues: '组织', f_extras: '组员页面', f_places: '位置', f_items: '{n} 项', f_filter: '筛选', f_none: '没有匹配项。',
+      f_tissues: '组织', f_extras: '组员页面', f_notes: '笔记', f_places: '位置', f_items: '{n} 项', f_filter: '筛选', f_none: '没有匹配项。',
       f_hint: '双击打开；拖到地图上打开，拖到 Dock 的应用图标上用它打开。', f_up: '上一级', f_rx: '{n} 个反应',
       kind_page: '网页', kind_folder: '文件夹', kind_stage: '生长步骤',
       v_newTab: '在新标签页打开 ↗',
@@ -384,7 +384,7 @@
       set_resetRow: 'Forget what this computer remembers', set_resetBtn: 'Clear', set_tidyRow: 'Every window back to its default place and size', set_tidyBtn: 'Tidy',
       set_theme: 'Switch between dark and light', set_open: 'Open Settings',
       f_modules: 'Modules', f_mets: 'Metabolites', f_stages: 'Growth steps', f_cases: 'Cases', f_presets: 'Tracer experiments', f_ledgers: 'Energy ledgers',
-      f_tissues: 'Tissues', f_extras: 'Members’ pages', f_places: 'Locations', f_items: '{n} items', f_filter: 'Filter', f_none: 'No match.',
+      f_tissues: 'Tissues', f_extras: 'Members’ pages', f_notes: 'Notes', f_places: 'Locations', f_items: '{n} items', f_filter: 'Filter', f_none: 'No match.',
       f_hint: 'Double-click to open; drag onto the map to open it, onto an app in the Dock to open it with that app.', f_up: 'Up', f_rx: '{n} reactions',
       kind_page: 'Page', kind_folder: 'Folder', kind_stage: 'Growth step',
       v_newTab: 'Open in a new tab ↗',
@@ -3334,7 +3334,7 @@
   // Which kinds of item an app in the Dock opens when one is dropped on it.
   const OPENS = {
     trace: ['met', 'preset'], atlas: ['met', 'rxn', 'ledger', 'tissue'], build: ['rxn', 'stage'], case: ['case'],
-    inspect: ['met', 'rxn'], library: ['page'], viewer: ['page'], notes: ['met', 'rxn'],
+    inspect: ['met', 'rxn'], library: ['page'], viewer: ['page'], notes: ['met', 'rxn', 'note'],
   };
   // Open an item (from Files, a drop or the search) in the app it belongs to, or in `app`.
   function openItem(kind, id, app) {
@@ -3351,6 +3351,7 @@
     else if (kind === 'ledger') setLedger(id);
     else if (kind === 'tissue') setTissue(id);
     else if (kind === 'page') openPage(id);
+    else if (kind === 'note') nbOpen(id);
     else if (app === 'notes') nbNew('text', sel);
     else if (app === 'trace') traceFrom(traceBigg(id), false);
     else if (app === 'atlas') showInAtlas(sel);
@@ -3466,9 +3467,13 @@
       { label: t('cx_openIt'), off: it.off, run: () => openFile(it) },
       (it.kind === 'met' || it.kind === 'rxn') && { label: t('cx_reveal'), run: () => openItem(it.kind, it.id) },
       it.kind === 'page' && { label: t('cx_newTab'), run: () => window.open(it.href, '_blank', 'noopener') },
+      it.kind === 'note' && it.link && { label: t('nb_show'), run: () => openItem(it.link.type, it.link.id) },
       '-',
       { label: t('cx_copyName'), run: () => copyText(it.name) },
-      { label: t('cx_copyPath'), run: () => copyText(it.path) },
+      // A note has no file of its own to point to; it can be deleted here instead (and restored from the notice).
+      it.kind !== 'note' && { label: t('cx_copyPath'), run: () => copyText(it.path) },
+      it.kind === 'note' && '-',
+      it.kind === 'note' && { label: t('nb_delete'), run: () => nbDelete(it.id) },
     ];
   }
   document.addEventListener('contextmenu', (ev) => {
@@ -3511,6 +3516,8 @@
     ledgers: { ic: 'ledgers', path: 'data/ledgers.json' },
     tissues: { ic: 'tissues', path: 'data/tissues.json' },
     extras: { ic: 'page', path: 'extras/' },
+    // The user's own documents: the notes, kept in this browser's IndexedDB rather than in a data file.
+    notes: { ic: 'notes', path: 'IndexedDB · biochemistry-os/notes' },
   };
   const folderOk = (key) => ({
     presets: TR.presets.length > 0, ledgers: LEDGERS.length > 0, tissues: TISSUES.length > 0, extras: (D.extras || []).length > 0,
@@ -3565,6 +3572,13 @@
       TISSUES.forEach((tz) => add('tissue', tz.id, 'tissues', tissueName(tz), '', '', 'data/tissues.json'));
     } else if (f.folder === 'extras') {
       (D.extras || []).forEach((x) => add('page', x.id, 'page', T(x.title), T(x.summary), x.author, x.href, { href: x.href }));
+    } else if (f.folder === 'notes') {
+      // Newest first, as in Notes; a pinned note names what it is pinned to.
+      nb.list.forEach((n) => {
+        const link = nbLinkOn(n.link) ? n.link : null;
+        add('note', n.id, 'nb_' + n.kind, nbTitle(n), [link ? nbLinkName(link) : '', nbSnippet(n)].filter(Boolean).join(' · '),
+          nbWhen(n.updated), FILE_FOLDERS.notes.path, { link });
+      });
     }
     const q = f.filter.trim().toLowerCase();
     return q ? out.filter((it) => [it.name, it.sub, it.info, it.id].some((v) => String(v).toLowerCase().includes(q))) : out;
@@ -3584,7 +3598,7 @@
       const on = f.pick === fileKey(it);
       return `<div class="f-row${on ? ' on' : ''}${it.off ? ' off' : ''}" role="option" aria-selected="${on}" draggable="${it.off || it.kind === 'folder' ? 'false' : 'true'}" data-fi="${i}">`
         + `${icon(it.ic)}<span class="f-name">${esc(it.name)}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span><span class="f-info">${esc(it.info)}</span></div>`;
-    }).join('') : `<p class="f-empty">${esc(t('f_none'))}</p>`;
+    }).join('') : `<p class="f-empty">${esc(f.folder !== 'notes' || f.filter.trim() ? t('f_none') : nb.ready ? t('nb_noneYet') : '')}</p>`;
     const path = mod ? `data/reactions/${mod.id}.json` : FILE_FOLDERS[f.folder].path;
     return `<div class="finder"><nav class="f-side" aria-label="${esc(t('f_places'))}"><h4>${esc(t('f_places'))}</h4>${side}</nav><div class="f-main">`
       + `<div class="f-bar"><button type="button" class="f-up" data-folder-up ${mod ? '' : 'disabled'} title="${esc(t('f_up'))}" aria-label="${esc(t('f_up'))}">‹</button>`
