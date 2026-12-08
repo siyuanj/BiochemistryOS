@@ -1713,33 +1713,48 @@
   }
 
   // ------------------------------------------------------------------ chrome
-  // App icons: 24x24 strokes drawn in white on a coloured tile.
+  // App icons: one family of 24x24 line glyphs in currentColor (style.css puts them on a neutral tile).
+  // TONE is a light fill on the main shape, SOLID a filled accent; neither adds a colour of its own.
+  const TONE = 'fill="currentColor" fill-opacity=".16"';
+  const SOLID = 'fill="currentColor" stroke="none"';
+  const SPROUT = `<path d="M12 12.8C12 8.3 14.7 5.6 19.6 5.4c.1 4.7-2.6 7.3-7.6 7.4z" ${TONE}/><path d="M12 15.6c0-3.6-2.3-5.7-6.8-5.8-.1 3.6 2.2 5.7 6.8 5.8z" ${TONE}/>`
+    + '<path d="M12 20V12.6M7.5 20h9"/>';
+  const GEAR = `<path d="M10.16 5.14L10.59 3.11L13.41 3.11L13.84 5.14L15.55 5.85L17.29 4.72L19.28 6.71L18.15 8.45L18.86 10.16L20.89 10.59L20.89 13.41L18.86 13.84L18.15 15.55L19.28 17.29L17.29 19.28L15.55 18.15L13.84 18.86L13.41 20.89L10.59 20.89L10.16 18.86L8.45 18.15L6.71 19.28L4.72 17.29L5.85 15.55L5.14 13.84L3.11 13.41L3.11 10.59L5.14 10.16L5.85 8.45L4.72 6.71L6.71 4.72L8.45 5.85z" ${TONE}/>`
+    + '<circle cx="12" cy="12" r="3"/>';
+  const PAGE = `<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v2H3z" ${TONE} stroke="none"/>`
+    + '<path d="M3 8.5h18"/><path d="M7 16.5l3-3.2 2.2 2.2 4.3-4.5"/>';
+  const FOLDER = `<path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" ${TONE}/>`;
   const ICONS = {
-    build: '<path d="M12 21v-8"/><path d="M12 13c0-4.4 3-7 8-7 0 4.4-3 7-8 7z"/><path d="M12 15.5c0-3.4-2.4-5.5-7-5.5 0 3.4 2.4 5.5 7 5.5z"/>',
-    atlas: '<circle cx="6" cy="6.5" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="12.5" r="2.4"/><circle cx="6" cy="18.5" r="2.2"/>'
-      + '<circle cx="18" cy="18" r="2.2"/><path d="M7.7 8l2.5 2.8M16.4 7.6l-2.7 3.1M10.3 14.3l-2.6 2.5M13.8 14.2l2.5 2.3M8.3 6.3h7.4"/>',
-    case: '<path d="M9 3h6"/><path d="M10 3v6.2L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/>',
-    trace: '<circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7"/>'
-      + '<ellipse cx="12" cy="12" rx="9.5" ry="3.7" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" transform="rotate(-60 12 12)"/>',
-    library: '<path d="M3.5 5.5h5.8A2.7 2.7 0 0 1 12 8.2V19a2 2 0 0 0-2-2H3.5z"/><path d="M20.5 5.5h-5.8A2.7 2.7 0 0 0 12 8.2V19a2 2 0 0 1 2-2h6.5z"/>',
-    inspect: '<rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>',
-    ledgers: '<path d="M13.5 2.5 5 13.5h6.2L10 21.5l8.5-11h-6.2z"/>',
-    tissues: '<path d="M8 3l3.5 2v4L8 11 4.5 9V5z"/><path d="M15.5 8l3.5 2v4l-3.5 2-3.5-2v-4z"/><path d="M8 13l3.5 2v4L8 21l-3.5-2v-4z"/>',
+    // Growing: a sprout on a ground line.
+    build: SPROUT,
+    // The whole map: a folded map, the middle panel shaded.
+    atlas: `<path d="M8.8 4.4l6.4 2.2v13l-6.4-2.2z" ${TONE} stroke="none"/><path d="M3.5 6.6 8.8 4.4l6.4 2.2 5.3-2.2v13l-5.3 2.2-6.4-2.2-5.3 2.2z"/>`
+      + '<path d="M8.8 4.4v13M15.2 6.6v13"/>',
+    // Testing the network: a flask, the liquid shaded, a check mark in it.
+    case: `<path d="M7.6 13.2h8.8L19 17.6a1.9 1.9 0 0 1-1.65 2.9H6.65A1.9 1.9 0 0 1 5 17.6z" ${TONE} stroke="none"/>`
+      + '<path d="M9.3 3.5h5.4M10.2 3.5v5.3L5 17.6a1.9 1.9 0 0 0 1.65 2.9h10.7A1.9 1.9 0 0 0 19 17.6l-5.2-8.8V3.5"/><path d="M9.6 16.6l1.7 1.6 3.2-3.2"/>',
+    // Isotope tracing: a six-membered ring with one labelled atom, and a spark.
+    trace: `<path d="M10.4 7L15.94 10.2v6.4L10.4 19.8 4.86 16.6v-6.4z" ${TONE}/><circle cx="15.94" cy="10.2" r="2.6" ${SOLID}/>`
+      + `<path d="M19.6 2c.31 1.72.88 2.29 2.6 2.6-1.72.31-2.29.88-2.6 2.6-.31-1.72-.88-2.29-2.6-2.6 1.72-.31 2.29-.88 2.6-2.6z" ${SOLID}/>`,
+    library: `<path d="M3.5 5.5h5.8A2.7 2.7 0 0 1 12 8.2V19a2 2 0 0 0-2-2H3.5z" ${TONE}/><path d="M20.5 5.5h-5.8A2.7 2.7 0 0 0 12 8.2V19a2 2 0 0 1 2-2h6.5z" ${TONE}/>`,
+    inspect: `<rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M4.5 6A2.5 2.5 0 0 1 7 3.5h10A2.5 2.5 0 0 1 19.5 6v2h-15z" ${TONE} stroke="none"/>`
+      + '<path d="M8.5 12h7M8.5 15.5h4.5"/>',
+    ledgers: `<path d="M13.5 2.5 5 13.5h6.2L10 21.5l8.5-11h-6.2z" ${TONE}/>`,
+    tissues: `<path d="M8 3l3.5 2v4L8 11 4.5 9V5z" ${TONE}/><path d="M15.5 8l3.5 2v4l-3.5 2-3.5-2v-4z"/><path d="M8 13l3.5 2v4L8 21l-3.5-2v-4z"/>`,
     roots: '<text x="12" y="16.2" text-anchor="middle">Aa</text>',
     coverage: '<path d="M4 6.5l2 2 3.5-3.5"/><path d="M12.5 7h7.5"/><path d="M4 13.5l2 2 3.5-3.5"/><path d="M12.5 14h7.5"/><path d="M5 20h2"/><path d="M12.5 20h7.5"/>',
-    extras: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M7 16.5l3-3.2 2.2 2.2 4.3-4.5"/>',
-    about: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.7" fill="currentColor"/>',
-    met: '<circle cx="12" cy="12" r="6"/>',
+    extras: PAGE,
+    about: `<circle cx="12" cy="12" r="8.5" ${TONE}/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.8" ${SOLID}/>`,
+    met: `<circle cx="12" cy="12" r="6" ${TONE}/>`,
     rxn: '<path d="M4 12h14"/><path d="M14 7.5 18.5 12 14 16.5"/>',
-    setting: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5V6M12 18v2.5M3.5 12H6M18 12h2.5M6 6l1.8 1.8M16.2 16.2 18 18M6 18l1.8-1.8M16.2 7.8 18 6"/>',
-    files: '<path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 10h17"/>',
-    folder: '<path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
-    settings: '<circle cx="12" cy="12" r="3.1"/><circle cx="12" cy="12" r="6.7"/>'
-      + '<path d="M12 2.6v2.7M12 18.7v2.7M2.6 12h2.7M18.7 12h2.7M5.4 5.4l1.9 1.9M16.7 16.7l1.9 1.9M5.4 18.6l1.9-1.9M16.7 7.3l1.9-1.9"/>',
-    help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.5 2.3c-.75.35-1.1.95-1.1 1.75v.5"/><circle cx="12" cy="16.9" r="0.8" fill="currentColor"/>',
+    setting: GEAR,
+    files: FOLDER + '<path d="M3.5 10h17"/>',
+    folder: FOLDER,
+    settings: GEAR,
+    help: `<circle cx="12" cy="12" r="8.5" ${TONE}/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.5 2.3c-.75.35-1.1.95-1.1 1.75v.5"/><circle cx="12" cy="16.9" r="0.85" ${SOLID}/>`,
     viewer: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.3 2.3 3.5 5.1 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.1-3.5-8.5s1.2-6.2 3.5-8.5z"/>',
-    page: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M7 16.5l3-3.2 2.2 2.2 4.3-4.5"/>',
-    stage: '<path d="M12 21v-8"/><path d="M12 13c0-4.4 3-7 8-7 0 4.4-3 7-8 7z"/><path d="M12 15.5c0-3.4-2.4-5.5-7-5.5 0 3.4 2.4 5.5 7 5.5z"/>',
+    page: PAGE,
+    stage: SPROUT,
     copy: '<rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6.5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h2"/>',
     link: '<path d="M10.2 13.8a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M13.8 10.2a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/>',
   };
