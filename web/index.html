@@ -16,12 +16,13 @@
     <button type="button" id="view-btn" class="mb-menu" data-menu="view" aria-haspopup="true" aria-expanded="false" data-i18n="menuView"></button>
     <button type="button" id="go-btn" class="mb-menu" data-menu="go" aria-haspopup="true" aria-expanded="false" data-i18n="menuGo"></button>
     <button type="button" id="win-btn" class="mb-menu" data-menu="window" aria-haspopup="true" aria-expanded="false" data-i18n="menuWindow"></button>
+    <button type="button" id="help-btn" class="mb-menu" data-menu="help" aria-haspopup="true" aria-expanded="false" data-i18n="menuHelp"></button>
   </div>
   <div class="mb-right">
     <button type="button" id="fit" class="mb-item mb-zoom"><span id="st-zoom"></span></button>
     <button type="button" id="lang" class="mb-item"></button>
     <button type="button" id="spot-open" class="mb-item"><span class="glass" aria-hidden="true"></span></button>
-    <span id="clock" class="mb-clock"></span>
+    <button type="button" id="clock" class="mb-item mb-clock" data-menu="nc" aria-haspopup="true" aria-expanded="false"></button>
   </div>
 </header>
 <main id="desk">
@@ -59,6 +60,11 @@
 </div>
 <div id="go-menu" class="popup menu" role="menu" hidden></div>
 <div id="win-menu" class="popup menu" role="menu" hidden></div>
+<div id="help-menu" class="popup menu" role="menu" hidden></div>
+<!-- The Notification Center (the clock), the right-click menu and the notification banners. -->
+<div id="nc-panel" class="popup menu" role="dialog" hidden></div>
+<div id="ctx-menu" class="popup menu" role="menu" hidden></div>
+<div id="toasts" aria-live="polite"></div>
 <div id="spotlight" hidden>
   <div class="spot-box" role="dialog" aria-modal="true">
     <div class="spot-field"><span class="glass" aria-hidden="true"></span><input id="search" type="search" autocomplete="off" spellcheck="false"></div>

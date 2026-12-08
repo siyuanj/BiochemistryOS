@@ -30,6 +30,10 @@
   const READ_ZOOM = 0.5;  // jumping to an item from the panel zooms in at least this far
 
   const $ = (sel, root) => (root || document).querySelector(sel);
+  // ⌘ on a Mac, Ctrl elsewhere, in the labels of shortcuts.
+  const MAC = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent || '');
+  const MOD = MAC ? '⌘' : 'Ctrl+';
+  const modKeys = (s) => (MAC ? s : String(s).replace(/⌘/g, 'Ctrl+'));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const svgEl = (name, attrs, parent) => {
@@ -52,6 +56,42 @@
   const numRange = (lo, hi) => (Math.abs(lo - hi) < 1e-9 ? num(lo) : `${num(lo)} ~ ${num(hi)}`);
   const SUB = '₀₁₂₃₄₅₆₇₈₉';
   const subFormula = (f) => String(f || '').replace(/\d/g, (d) => SUB[d]);
+  // Colours for the dark appearance: lines and labels are lifted to a readable lightness (same hue
+  // and saturation); the pale compartment fills become dark tints of their outline colour.
+  const hexRgb = (hex) => {
+    const m = /^#([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  };
+  const rgbHex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+  const mixRgb = (a, b, w) => a.map((v, i) => v + (b[i] - v) * w);
+  function liftColor(hex, minL) {
+    const c = hexRgb(hex);
+    if (!c) return hex;
+    const [r, g, b] = c.map((v) => v / 255);
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    if (l >= minL) return hex;
+    const d = max - min;
+    const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+    let h = 0;
+    if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h = (h * 60 + 360) % 360;
+    const C = (1 - Math.abs(2 * minL - 1)) * s;
+    const X = C * (1 - Math.abs(((h / 60) % 2) - 1));
+    const m0 = minL - C / 2;
+    const rgb = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X];
+    return rgbHex(rgb.map((v) => (v + m0) * 255));
+  }
+  const DARK_BG = [30, 30, 32];
+  const DEFAULT_AREA = '#c9b48f';
+  let dark = false;  // the appearance in use; set by applyTheme()
+  const lineColor = (hex) => (dark ? liftColor(hex, 0.64) : hex);
+  const areaTint = (c, w) => rgbHex(mixRgb(DARK_BG, hexRgb(c.stroke) || hexRgb(DEFAULT_AREA), w));
+  const areaFill = (c) => (dark ? areaTint(c, 0.17) : c.fill);
+  const areaStroke = (c) => (dark ? areaTint(c, 0.42) : c.stroke || DEFAULT_AREA);
   const parseFormula = (f) => {
     const counts = {};
     String(f || '').replace(/([A-Z][a-z]?)(\d*)/g, (m, el, n) => { counts[el] = (counts[el] || 0) + (n ? parseInt(n, 10) : 1); return m; });
@@ -121,7 +161,7 @@
       cycle: '底物循环', stageLedgers: '这一步的能量账', checkedTextbook: '已与教材核对',
       tissuesH: '组织切换', tissue: '组织', wholeBody: '不分组织', tissueOn: '主要工作', tissueOff: '缺少或很少',
       inTissues: '在各组织', tissueClear: '回到不分组织', more: '另 {n} 个',
-      extrasH: '独立页面（组员作品）', extrasHint: '每个页面由组员独立完成，在新标签页打开。', by: '作者',
+      extrasH: '独立页面（组员作品）', extrasHint: '每个页面由组员独立完成，在系统里的“网页”窗口中打开。', by: '作者',
       osName: '生化 OS', menuView: '显示', menuGo: '前往', menuWindow: '窗口', searchShort: '搜索', zoomIn: '放大', zoomOut: '缩小',
       spotHint: '搜索代谢物、酶、案例、示踪实验、能量账，或打开应用…', spotFoot: '↑ ↓ 选择 · 回车打开 · Esc 关闭', spotNone: '没有匹配项。',
       kind_app: '应用', kind_met: '代谢物', kind_rxn: '酶 / 反应', kind_case: '案例', kind_preset: '示踪实验',
@@ -141,6 +181,55 @@
       about_modules: '模块', about_stages: '生长步骤', about_struct: '结构式', about_cases: '检验案例', about_trace: '原子映射',
       about_presets: '教材标记实验', about_ledgers: '能量账', about_tissues: '组织', about_roots: '词素', about_cov: '课件关键词',
       about_paths: '课件通路清单', about_extras: '独立页面',
+      menuHelp: '帮助', app_files: '文件', app_settings: '系统设置', app_help: '帮助', app_viewer: '网页',
+      app_start: '快速上手', app_keys: '快捷键',
+      desc_files: '按数据文件浏览代谢物、反应、案例和实验，可拖到地图上', desc_settings: '外观、语言、地图显示、程序坞和本机存储',
+      desc_help: '快速上手和键盘快捷键',
+      help_search: '搜索…', help_start: '快速上手', help_keys: '键盘快捷键', settingsDots: '系统设置…',
+      startH: '快速上手', startSub: '这台“机器”的桌面是一张代谢网络图，每个应用是一种看它的方法。',
+      start_items: [
+        ['地图是桌面', '拖动平移，滚轮或双指缩放；点代谢物或酶，详情窗口会打开，与它相连的部分保持高亮。'],
+        ['Dock 打开应用', '生长、全图、检验、示踪四个应用决定地图显示什么，同一时间只有一个在前；资料、文件、系统设置是工具。'],
+        ['搜索一切', '⌘K 或 / 打开搜索，能找代谢物、酶、案例、示踪实验、能量账、组员页面和设置，回车打开最匹配的一项。'],
+        ['右键', '右键地图上的代谢物或酶：复制名称和反应式、从这里开始示踪；右键空白处：缩放、显示和外观。'],
+        ['拖放', '把“文件”里的条目拖到地图上就打开它；拖到 Dock 的应用图标上，就用那个应用打开（例如把代谢物拖到“示踪”）。'],
+        ['通知', '复制、重排窗口等操作的结果在右上角出现；点菜单栏右边的时钟看通知中心。'],
+        ['分享', '选中的状态写在网址里；详情窗口底部的“复制链接”可以把当前画面发给别人。'],
+      ],
+      keysH: '键盘快捷键', keysSub: '在文本框里输入时，这些快捷键不起作用。', mouseH: '鼠标与触控板',
+      keys: [
+        ['⌘K · /', '搜索'], ['1 · 2 · 3 · 4', '打开 生长 · 全图 · 检验 · 示踪'], ['5 · 6', '打开 资料 · 文件'],
+        [',', '系统设置'], ['?', '快捷键（本页）'], ['← · →', '上一步 / 下一步（生长、示踪）'],
+        ['+ · − · 0', '放大 · 缩小 · 适应窗口'], ['Esc', '取消选择，关闭菜单'],
+        ['⌘C', '没有选中文字时，复制选中的代谢物或反应'],
+        ['↑ ↓ · ← → · ↩', '菜单里：选择、换菜单、确认'],
+      ],
+      mouse: [
+        ['拖动地图', '平移'], ['滚轮 · 双指', '缩放'], ['双击 · ⇧ 双击', '放大 · 缩小'], ['右键', '快捷菜单'],
+        ['拖标题栏', '移动窗口；双击标题栏最大化'], ['拖窗口右下角', '改变大小'], ['拖“文件”里的条目', '拖到地图或 Dock 图标上打开'],
+      ],
+      nc: '通知中心', ncEmpty: '没有通知。', ncClear: '全部清除', justNow: '刚刚', minAgo: '{n} 分钟前',
+      n_copied: '已复制', n_link: '已复制链接', n_linkBody: '打开这个链接会回到当前画面。', n_copyFail: '无法写入剪贴板，请手动复制',
+      n_welcome: '欢迎使用生化 OS', n_welcomeBody: '按 ? 看快捷键，⌘K 搜索，右键看更多操作。点这条通知打开帮助。',
+      n_tidy: '窗口已重排', n_reset: '已清除本机记住的设置', n_resetBody: '语言、窗口位置和系统设置回到默认值。',
+      n_cannot: '{app} 打不开这一项', n_notReady: '这个案例还没有完成', n_noAtoms: '{name} 没有定义原子，不能示踪',
+      cx_open: '查看详情', cx_atlas: '在全图中显示', cx_stage: '看它在生长第 {n} 步出现', cx_traceFwd: '从这里开始示踪（全部原子）',
+      cx_traceBack: '逆向：它的原子从哪里来', cx_copyName: '复制名称', cx_copyFormula: '复制分子式', cx_copyEq: '复制反应式',
+      cx_copyEc: '复制 EC 编号', cx_copyLink: '复制链接', cx_copyPath: '复制路径', cx_reveal: '在图上显示', cx_openIt: '打开',
+      cx_show: '显示', cx_newTab: '在新标签页打开',
+      copyEq: '复制反应式', copyName: '复制名称', copyLink: '复制链接',
+      theme: '外观', theme_light: '浅色', theme_dark: '深色', theme_auto: '自动', themeHint: '“自动”跟随电脑的浅色 / 深色设置。',
+      set_h_lang: '语言', set_h_map: '地图', set_h_dock: '程序坞', set_magnify: '鼠标经过时放大图标',
+      set_h_motion: '动画与开机', set_calm: '减少动态效果', set_calmHint: '电脑已开启“减少动态效果”时，这里总是减少。',
+      set_bootAlways: '每次打开都显示开机画面', set_h_windows: '窗口', set_h_storage: '本机存储',
+      set_storageHint: '语言、窗口位置和这里的设置只存在这台电脑的浏览器里，不上传。', set_reset: '清除记住的设置',
+      set_resetRow: '忘掉这台电脑记住的设置', set_resetBtn: '清除', set_tidyRow: '所有窗口回到默认的位置和大小', set_tidyBtn: '重排',
+      set_theme: '切换深色 / 浅色外观', set_open: '打开系统设置',
+      f_modules: '模块', f_mets: '代谢物', f_stages: '生长步骤', f_cases: '案例', f_presets: '示踪实验', f_ledgers: '能量账',
+      f_tissues: '组织', f_extras: '组员页面', f_places: '位置', f_items: '{n} 项', f_filter: '筛选', f_none: '没有匹配项。',
+      f_hint: '双击打开；拖到地图上打开，拖到 Dock 的应用图标上用它打开。', f_up: '上一级', f_rx: '{n} 个反应',
+      kind_page: '网页', kind_folder: '文件夹', kind_stage: '生长步骤',
+      v_newTab: '在新标签页打开 ↗',
     },
     en: {
       build: 'Grow', atlas: 'Atlas', case: 'Stress-test',
@@ -203,7 +292,7 @@
       cycle: 'Substrate cycle', stageLedgers: 'Energy ledgers for this step', checkedTextbook: 'checked against the textbook',
       tissuesH: 'Tissue switch', tissue: 'Tissue', wholeBody: 'Any tissue', tissueOn: 'Main jobs', tissueOff: 'Lacks or has little',
       inTissues: 'In tissues', tissueClear: 'Back to any tissue', more: '{n} more',
-      extrasH: 'Standalone pages (by group members)', extrasHint: 'Each page was made on its own by a group member; it opens in a new tab.', by: 'by',
+      extrasH: 'Standalone pages (by group members)', extrasHint: 'Each page was made on its own by a group member; it opens in a “Web page” window of this system.', by: 'by',
       osName: 'BioChem OS', menuView: 'Display', menuGo: 'Go', menuWindow: 'Window', searchShort: 'Search', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
       spotHint: 'Search metabolites, enzymes, cases, tracer experiments, ledgers, or open an app…', spotFoot: '↑ ↓ to choose · Enter to open · Esc to close', spotNone: 'No match.',
       kind_app: 'App', kind_met: 'Metabolite', kind_rxn: 'Enzyme', kind_case: 'Case', kind_preset: 'Tracer',
@@ -223,6 +312,55 @@
       about_modules: 'Modules', about_stages: 'Growth steps', about_struct: 'Structures', about_cases: 'Cases', about_trace: 'Atom maps',
       about_presets: 'Textbook tracer experiments', about_ledgers: 'Energy ledgers', about_tissues: 'Tissues', about_roots: 'Morphemes',
       about_cov: 'Course keywords', about_paths: 'Course pathway list', about_extras: 'Standalone pages',
+      menuHelp: 'Help', app_files: 'Files', app_settings: 'Settings', app_help: 'Help', app_viewer: 'Web page',
+      app_start: 'Getting started', app_keys: 'Shortcuts',
+      desc_files: 'Browse metabolites, reactions, cases and experiments by data file; drag them onto the map', desc_settings: 'Appearance, language, map display, Dock and local storage',
+      desc_help: 'Getting started and keyboard shortcuts',
+      help_search: 'Search…', help_start: 'Getting started', help_keys: 'Keyboard shortcuts', settingsDots: 'Settings…',
+      startH: 'Getting started', startSub: 'The desktop of this “machine” is a map of the metabolic network; each app is one way of reading it.',
+      start_items: [
+        ['The map is the desktop', 'Drag to pan; scroll or pinch to zoom. Click a metabolite or an enzyme: the details window opens and what it connects to stays highlighted.'],
+        ['The Dock opens apps', 'Grow, Atlas, Stress-test and Tracing decide what the map shows, one at a time; Library, Files and Settings are tools.'],
+        ['Search everything', '⌘K or / opens the search: metabolites, enzymes, cases, tracer experiments, ledgers, group members’ pages and settings. Enter opens the best match.'],
+        ['Right-click', 'Right-click a metabolite or an enzyme on the map to copy its name or equation, or to start tracing from it; right-click empty space for zoom, display and appearance.'],
+        ['Drag and drop', 'Drag an item out of Files onto the map to open it; drop it on an app in the Dock to open it with that app (a metabolite on Tracing, for example).'],
+        ['Notifications', 'The results of copying, tidying windows and the like appear at the top right; click the clock in the menu bar for the Notification Center.'],
+        ['Sharing', 'What is selected is written into the address; “Copy link” at the bottom of the details window sends someone the same view.'],
+      ],
+      keysH: 'Keyboard shortcuts', keysSub: 'They do not apply while you type in a text field.', mouseH: 'Mouse and trackpad',
+      keys: [
+        ['⌘K · /', 'Search'], ['1 · 2 · 3 · 4', 'Open Grow · Atlas · Stress-test · Tracing'], ['5 · 6', 'Open Library · Files'],
+        [',', 'Settings'], ['?', 'Shortcuts (this page)'], ['← · →', 'Previous / next step (Grow, Tracing)'],
+        ['+ · − · 0', 'Zoom in · out · fit'], ['Esc', 'Clear the selection, close a menu'],
+        ['⌘C', 'With no text selected: copy the selected metabolite or reaction'],
+        ['↑ ↓ · ← → · ↩', 'In a menu: choose, switch menus, confirm'],
+      ],
+      mouse: [
+        ['Drag the map', 'Pan'], ['Scroll · pinch', 'Zoom'], ['Double-click · ⇧ double-click', 'Zoom in · out'], ['Right-click', 'Shortcut menu'],
+        ['Drag a title bar', 'Move the window; double-click it to maximize'], ['Drag a window’s corner', 'Resize'], ['Drag an item in Files', 'Drop it on the map or on a Dock icon to open it'],
+      ],
+      nc: 'Notification Center', ncEmpty: 'No notifications.', ncClear: 'Clear all', justNow: 'just now', minAgo: '{n} min ago',
+      n_copied: 'Copied', n_link: 'Link copied', n_linkBody: 'Opening it brings back the current view.', n_copyFail: 'Could not write to the clipboard; copy by hand',
+      n_welcome: 'Welcome to BioChem OS', n_welcomeBody: 'Press ? for shortcuts, ⌘K to search, right-click for more. Click here to open Help.',
+      n_tidy: 'Windows tidied', n_reset: 'Remembered settings cleared', n_resetBody: 'Language, window places and settings are back to their defaults.',
+      n_cannot: '{app} cannot open this item', n_notReady: 'This case is not finished yet', n_noAtoms: '{name} has no atoms defined, so it cannot be traced',
+      cx_open: 'Show details', cx_atlas: 'Show in Atlas', cx_stage: 'See it appear in Grow, step {n}', cx_traceFwd: 'Trace from here (all atoms)',
+      cx_traceBack: 'Reverse: where its atoms come from', cx_copyName: 'Copy name', cx_copyFormula: 'Copy formula', cx_copyEq: 'Copy equation',
+      cx_copyEc: 'Copy EC number', cx_copyLink: 'Copy link', cx_copyPath: 'Copy path', cx_reveal: 'Show on the map', cx_openIt: 'Open',
+      cx_show: 'Show', cx_newTab: 'Open in a new tab',
+      copyEq: 'Copy equation', copyName: 'Copy name', copyLink: 'Copy link',
+      theme: 'Appearance', theme_light: 'Light', theme_dark: 'Dark', theme_auto: 'Auto', themeHint: '“Auto” follows the light / dark setting of your computer.',
+      set_h_lang: 'Language', set_h_map: 'Map', set_h_dock: 'Dock', set_magnify: 'Magnify icons under the pointer',
+      set_h_motion: 'Motion and start-up', set_calm: 'Reduce motion', set_calmHint: 'Always reduced while your computer has “Reduce motion” on.',
+      set_bootAlways: 'Show the boot screen on every visit', set_h_windows: 'Windows', set_h_storage: 'Local storage',
+      set_storageHint: 'Language, window places and these settings are kept in this computer’s browser only; nothing is uploaded.', set_reset: 'Clear remembered settings',
+      set_resetRow: 'Forget what this computer remembers', set_resetBtn: 'Clear', set_tidyRow: 'Every window back to its default place and size', set_tidyBtn: 'Tidy',
+      set_theme: 'Switch between dark and light', set_open: 'Open Settings',
+      f_modules: 'Modules', f_mets: 'Metabolites', f_stages: 'Growth steps', f_cases: 'Cases', f_presets: 'Tracer experiments', f_ledgers: 'Energy ledgers',
+      f_tissues: 'Tissues', f_extras: 'Members’ pages', f_places: 'Locations', f_items: '{n} items', f_filter: 'Filter', f_none: 'No match.',
+      f_hint: 'Double-click to open; drag onto the map to open it, onto an app in the Dock to open it with that app.', f_up: 'Up', f_rx: '{n} reactions',
+      kind_page: 'Page', kind_folder: 'Folder', kind_stage: 'Growth step',
+      v_newTab: 'Open in a new tab ↗',
     },
   };
 
@@ -233,14 +371,36 @@
     lang: stored || D.meta.defaultLang || 'zh',
     sel: null, pathway: null, cofactors: true, regulation: true, formula: false, query: '', root: null, ledger: null, tissue: null,
     trace: { preset: null, label: null, off: [], step: 0, result: null, back: false },
-    atlasTab: 'overview', libTab: 'coverage',
+    atlasTab: 'overview', libTab: 'coverage', helpTab: 'start',
+    // Files: the folder shown (a FILE_FOLDERS key), the module opened inside "modules", the filter
+    // text and the item picked (kind:id). page: the member's page shown in the web page window.
+    files: { folder: 'modules', module: null, filter: '', pick: null }, page: null,
   };
   // The four scene apps are the modes: the one in front decides what the map shows.
   const SCENES = ['build', 'atlas', 'case', 'trace'];
-  // Every app has one window. The library and the inspector float beside the scene app in front.
-  const APPS = SCENES.concat(['library', 'inspect']);
+  // Every app has one window. The tools (library, files, settings) and the inspector float beside
+  // the scene app in front; help, the web page viewer and the inspector are in the Dock only while open.
+  const APPS = SCENES.concat(['library', 'files', 'settings', 'help', 'viewer', 'inspect']);
+  const TRANSIENT = ['help', 'viewer', 'inspect'];
+  // Left to right in the Dock, Files first as on a Mac; a divider before the tools and before the transient apps.
+  const DOCK_APPS = ['files'].concat(SCENES, ['library', 'settings'], TRANSIENT);
+  // Number keys that bring an app to the front.
+  const KEY_APPS = { 1: 'build', 2: 'atlas', 3: 'case', 4: 'trace', 5: 'library', 6: 'files' };
   const ATLAS_TABS = ['overview', 'ledgers', 'tissues', 'roots'];
   const LIB_TABS = ['coverage', 'extras', 'about'];
+  const HELP_TABS = ['start', 'keys'];
+  // Settings kept per browser: theme ('light' | 'dark' | 'auto'), Dock magnification, reduced
+  // motion and the boot screen on every visit. Light by default, the look the map was tuned for.
+  const PREF_DEFAULTS = { theme: 'light', magnify: true, calm: false, bootAlways: false };
+  const prefs = (() => {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('mn-prefs') || '{}') || {}; } catch (e) { saved = {}; }
+    const out = Object.assign({}, PREF_DEFAULTS);
+    Object.keys(PREF_DEFAULTS).forEach((k) => { if (typeof saved[k] === typeof PREF_DEFAULTS[k]) out[k] = saved[k]; });
+    if (!['light', 'dark', 'auto'].includes(out.theme)) out.theme = PREF_DEFAULTS.theme;
+    return out;
+  })();
+  const savePrefs = () => { try { localStorage.setItem('mn-prefs', JSON.stringify(prefs)); } catch (e) { /* storage may be unavailable */ } };
   // One record per window: open (the app is running), min (kept in the Dock only), max, z (stacking
   // order), g (where it is drawn now) and x, y, w, h (the place the user gave it; null = the default
   // place for this screen). User-given places are remembered per browser.
@@ -301,6 +461,7 @@
       else if (state.tissue) state.atlasTab = 'tissues';
     }
     if (LIB_TABS.includes(p.get('lib'))) { state.libTab = p.get('lib'); wins.library.open = true; }
+    if ((D.extras || []).some((x) => x.id === p.get('page'))) { state.page = p.get('page'); wins.viewer.open = true; }
     const sel = p.get('sel') || '';
     if (sel.startsWith('r.') && model.rxById.has(sel.slice(2))) state.sel = { type: 'rxn', id: sel.slice(2) };
     if (sel.startsWith('m.') && model.nodesByMet.has(sel.slice(2))) state.sel = { type: 'met', id: sel.slice(2) };
@@ -347,6 +508,7 @@
     if (state.tissue && state.mode === 'atlas') p.set('tissue', state.tissue);
     if (state.mode === 'atlas' && state.atlasTab !== 'overview') p.set('tab', state.atlasTab);
     if (wins.library.open && !wins.library.min) p.set('lib', state.libTab);
+    if (state.page && wins.viewer.open && !wins.viewer.min) p.set('page', state.page);
     if (state.sel) p.set('sel', (state.sel.type === 'rxn' ? 'r.' : 'm.') + state.sel.id);
     p.set('lang', state.lang);
     history.replaceState(null, '', '#' + p.toString());
@@ -356,7 +518,7 @@
   const pathways = {};
   D.meta.pathways.forEach((p) => { pathways[p.id] = p; });
   const metInfo = (uid) => D.metabolites[uid] || { label: uid, en: uid, zh: '' };
-  const model = { nodes: [], reactions: [], rxById: new Map(), nodesByMet: new Map() };
+  const model = { nodes: [], reactions: [], rxById: new Map(), nodesByMet: new Map(), blobLayers: {} };
   // Compartments drawn as a shaded band (meta.json "compartments" entries that have a fill colour).
   const shaded = {};
   (D.meta.compartments || []).forEach((c) => { if (c.fill) shaded[c.id] = c; });
@@ -606,12 +768,10 @@
   function buildScene() {
     // Shaded compartments: discs around their metabolites plus thick strokes along the reactions
     // inside them. All outlines are drawn first and all fills on top, so the union reads as one shape.
-    const blobLayers = {};
+    const blobLayers = model.blobLayers;
     Object.keys(shaded).forEach((comp) => {
       const outline = svgEl('g', { class: 'blob outline' }, layers.regions);
       const fill = svgEl('g', { class: 'blob fill' }, layers.regions);
-      outline.style.color = shaded[comp].stroke || '#c9b48f';
-      fill.style.color = shaded[comp].fill;
       blobLayers[comp] = { outline, fill };
     });
     const blobShape = (comp, name, attrs, extra) => {
@@ -640,9 +800,8 @@
 
     model.reactions.forEach((rx) => {
       const pw = pathways[rx.ann.pathway];
-      const color = pw ? pw.color : '#8a8f98';
+      rx.color = pw ? pw.color : '#8a8f98';
       const g = svgEl('g', { class: 'rxn' + (['transport', 'lumped', 'spontaneous'].includes(rx.ann.kind) ? ' ' + rx.ann.kind : ''), 'data-rxn': rx.id }, layers.reactions);
-      g.style.color = color;
       rx.el = g;
       rx.cofEls = [];
       rx.line = [];
@@ -729,11 +888,8 @@
       const label = svgEl('text', {
         class: 'rlabel' + (rx.ann.key ? ' key' : ''), x: fmt(rx.lx), y: fmt(rx.ly), 'data-rxn': rx.id,
       }, layers.labels);
-      label.style.color = color;
       rx.labelEl = label;
       rx.regEl = svgEl('text', { class: 'rreg', x: fmt(rx.lx), y: fmt(rx.ly), 'data-rxn': rx.id }, layers.labels);
-      // Text halos take the colour of the compartment they sit in.
-      if (shaded[rx.comp]) { label.style.stroke = shaded[rx.comp].fill; rx.regEl.style.stroke = shaded[rx.comp].fill; }
     });
 
     model.nodes.forEach((node) => {
@@ -744,7 +900,6 @@
       if (node.primary) svgEl('circle', { class: 'halo' }, g);
       svgEl('circle', {}, g);
       const text = svgEl('text', {}, g);
-      if (shaded[node.comp]) text.style.stroke = shaded[node.comp].fill;
       node.el = g;
       node.textEl = text;
     });
@@ -762,9 +917,27 @@
     });
     model.titles = Object.values(boxes).filter((box) => box.n >= 3).map(({ id, rxs }) => {
       const el = svgEl('text', { class: 'ptitle' }, layers.titles);
-      el.style.color = pathways[id].color;
       return { id, el, rxs };
     });
+    paintScene();
+  }
+  // Colours that depend on the appearance: pathway lines and labels, compartment bands, and the
+  // text halos inside a band (which take the band's colour). Called again when the theme changes.
+  function paintScene() {
+    Object.keys(model.blobLayers).forEach((comp) => {
+      model.blobLayers[comp].outline.style.color = areaStroke(shaded[comp]);
+      model.blobLayers[comp].fill.style.color = areaFill(shaded[comp]);
+    });
+    model.reactions.forEach((rx) => {
+      const color = lineColor(rx.color);
+      rx.el.style.color = color;
+      rx.labelEl.style.color = color;
+      const halo = shaded[rx.comp] ? areaFill(shaded[rx.comp]) : '';
+      rx.labelEl.style.stroke = halo;
+      rx.regEl.style.stroke = halo;
+    });
+    model.nodes.forEach((node) => { node.textEl.style.stroke = shaded[node.comp] ? areaFill(shaded[node.comp]) : ''; });
+    model.titles.forEach((title) => { title.el.style.color = lineColor(pathways[title.id].color); });
   }
 
   function renderTexts() {
@@ -1198,7 +1371,8 @@
 
   let drag = null;
   svg.addEventListener('pointerdown', (ev) => {
-    if (ev.button !== 0) return;
+    // Control-click on a Mac is a right-click: it opens the context menu, not a selection.
+    if (ev.button !== 0 || (MAC && ev.ctrlKey)) return;
     drag = { x: ev.clientX, y: ev.clientY, vx: view.x, vy: view.y, moved: false, target: ev.target };
     svg.setPointerCapture(ev.pointerId);
   });
@@ -1558,6 +1732,16 @@
     met: '<circle cx="12" cy="12" r="6"/>',
     rxn: '<path d="M4 12h14"/><path d="M14 7.5 18.5 12 14 16.5"/>',
     setting: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5V6M12 18v2.5M3.5 12H6M18 12h2.5M6 6l1.8 1.8M16.2 16.2 18 18M6 18l1.8-1.8M16.2 7.8 18 6"/>',
+    files: '<path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 10h17"/>',
+    folder: '<path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+    settings: '<circle cx="12" cy="12" r="3.1"/><circle cx="12" cy="12" r="6.7"/>'
+      + '<path d="M12 2.6v2.7M12 18.7v2.7M2.6 12h2.7M18.7 12h2.7M5.4 5.4l1.9 1.9M16.7 16.7l1.9 1.9M5.4 18.6l1.9-1.9M16.7 7.3l1.9-1.9"/>',
+    help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.5 2.3c-.75.35-1.1.95-1.1 1.75v.5"/><circle cx="12" cy="16.9" r="0.8" fill="currentColor"/>',
+    viewer: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.3 2.3 3.5 5.1 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.1-3.5-8.5s1.2-6.2 3.5-8.5z"/>',
+    page: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M7 16.5l3-3.2 2.2 2.2 4.3-4.5"/>',
+    stage: '<path d="M12 21v-8"/><path d="M12 13c0-4.4 3-7 8-7 0 4.4-3 7-8 7z"/><path d="M12 15.5c0-3.4-2.4-5.5-7-5.5 0 3.4 2.4 5.5 7 5.5z"/>',
+    copy: '<rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6.5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h2"/>',
+    link: '<path d="M10.2 13.8a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M13.8 10.2a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/>',
   };
   const icon = (key) => `<span class="ic ${esc(key)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[key] || ''}</svg></span>`;
   const appName = (id) => (SCENES.includes(id) ? t(id) : t('app_' + id));
@@ -1565,8 +1749,9 @@
   const tabOk = (key) => ({
     ledgers: LEDGERS.length > 0, tissues: TISSUES.length > 0, roots: !!ROOTS, extras: (D.extras || []).length > 0,
   })[key] !== false;
-  // Number keys that bring an app to the front.
-  const appKey = (id) => (SCENES.includes(id) ? SCENES.indexOf(id) + 1 : id === 'library' ? 5 : 0);
+  const appKey = (id) => Object.keys(KEY_APPS).find((k) => KEY_APPS[k] === id) || (id === 'settings' ? ',' : id === 'help' ? '?' : '');
+  // Running: has an open window (the inspector: something is selected).
+  const appRunning = (id) => (id === 'inspect' ? !!state.sel : wins[id].open);
 
   // The Dock: one icon per app, rebuilt only when the language changes. "run" marks a running app
   // (the dot under the icon), "cur" the scene app the map is showing, "on" the window in front.
@@ -1576,26 +1761,27 @@
     const bar = $('#apps');
     if (chromeLang !== state.lang) {
       chromeLang = state.lang;
-      bar.innerHTML = APPS.map((id) => {
+      bar.innerHTML = DOCK_APPS.map((id) => {
         const key = appKey(id);
-        return (id === 'library' || id === 'inspect' ? `<span class="dock-sep" data-sep="${id}" aria-hidden="true"></span>` : '')
+        const sep = id === 'library' ? 'tools' : id === TRANSIENT[0] ? 'transient' : '';
+        return (sep ? `<span class="dock-sep" data-sep="${sep}" aria-hidden="true"></span>` : '')
           + `<button type="button" class="dock-app" data-task="${id}" aria-label="${esc(appName(id))}">`
           + `<span class="tip" aria-hidden="true">${esc(appName(id))}${key ? `<kbd>${key}</kbd>` : ''}</span>${icon(id)}</button>`;
       }).join('');
       renderChromeTexts();
     }
     const front = topWin();
-    APPS.forEach((id) => {
+    DOCK_APPS.forEach((id) => {
       const btn = $(`[data-task="${id}"]`, bar);
-      const running = id === 'inspect' ? !!state.sel : wins[id].open;
+      const running = appRunning(id);
       btn.classList.toggle('run', running);
       btn.classList.toggle('cur', running && state.mode === id);
       btn.classList.toggle('on', id === front);
       btn.setAttribute('aria-pressed', String(id === front));
+      // Help, the web page and the inspector are in the Dock only while they run.
+      if (TRANSIENT.includes(id)) btn.hidden = !running;
     });
-    // The inspector is in the Dock only while something is selected.
-    $('[data-task="inspect"]', bar).hidden = !state.sel;
-    $('[data-sep="inspect"]', bar).hidden = !state.sel;
+    $('[data-sep="transient"]', bar).hidden = !TRANSIENT.some(appRunning);
     $('#mb-app').textContent = front ? appName(front) : t('osName');
   }
   // Fixed labels of the shell, in the current language.
@@ -1607,6 +1793,7 @@
     $('#spot-open').title = t('searchShort') + ' (⌘K)';
     $('#spot-open').setAttribute('aria-label', t('searchShort'));
     $('#lang').textContent = state.lang === 'zh' ? 'EN' : '中文';
+    $('#clock').title = t('nc');
     $('#search').placeholder = t('spotHint');
     $('#spot-foot').textContent = t('spotFoot');
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
@@ -1653,13 +1840,14 @@
       + `<div class="lm-stat"><span class="led"></span><span>${esc(t('st_modules', { n: st.modules }))} · ${esc(t('st_rx', { n: st.reactions }))}`
       + ` · ${esc(t('st_met', { n: st.metabolites }))}</span></div><hr>`
       + menuItem('data-sys="about"', t('app_about') + '…')
+      + menuItem('data-open="settings"', t('settingsDots'), '<kbd>,</kbd>')
       + menuItem('data-sys="lang"', t('set_lang')) + '<hr>'
       + menuItem('data-sys="tidy"', t('tidy'))
       + menuItem('data-sys="reboot"', t('reboot') + '…');
   }
   // Go: every app with one line on what it is for, then the tabs of the atlas and of the library.
   function renderGoMenu() {
-    const apps = APPS.filter((id) => id !== 'inspect').map((id) => {
+    const apps = APPS.filter((id) => id !== 'inspect' && id !== 'viewer').map((id) => {
       const key = appKey(id);
       return `<button type="button" class="mi app" role="menuitem" data-open="${id}">${icon(id)}`
         + `<span><b>${esc(appName(id))}</b><small>${esc(t('desc_' + id, { n: D.stages.length - 1 }))}</small></span>${key ? `<kbd>${key}</kbd>` : ''}</button>`;
@@ -1672,7 +1860,7 @@
   function renderWinMenu() {
     const front = topWin();
     const off = front ? '' : 'disabled';
-    const list = APPS.filter((id) => (id === 'inspect' ? !!state.sel : wins[id].open)).map((id) => {
+    const list = APPS.filter(appRunning).map((id) => {
       const mark = id === front ? '✓' : wins[id].min ? '◆' : '';
       return `<button type="button" class="mi" role="menuitemradio" aria-checked="${id === front}" data-open="${id}">`
         + `<span class="chk" aria-hidden="true">${mark}</span><span>${esc(winTitle(id))}</span></button>`;
@@ -1682,6 +1870,13 @@
       + menuItem(`data-sys="win-close" ${off}`, t('win_close')) + '<hr>'
       + menuItem('data-sys="tidy"', t('tidy'))
       + (list ? '<hr>' + list : '');
+  }
+  // Help: search, getting started, the shortcut sheet, about.
+  function renderHelpMenu() {
+    $('#help-menu').innerHTML = menuItem('data-sys="search"', t('help_search'), `<kbd>${MOD}K</kbd>`) + '<hr>'
+      + menuItem('data-tab="help:start"', t('help_start'))
+      + menuItem('data-tab="help:keys"', t('help_keys'), '<kbd>?</kbd>') + '<hr>'
+      + menuItem('data-sys="about"', t('app_about') + '…');
   }
 
   function renderStepper() {
@@ -1764,11 +1959,11 @@
     Object.keys(shaded).forEach((comp) => {
       if (!model.nodes.some((n) => n.comp === comp && !n.el.classList.contains('hidden'))) return;
       const c = shaded[comp];
-      html += `<span class="key"><span class="area" style="background:${esc(c.fill)};border-color:${esc(c.stroke || '#c9b48f')}"></span>${esc(T(c))}</span>`;
+      html += `<span class="key"><span class="area" style="background:${esc(areaFill(c))};border-color:${esc(areaStroke(c))}"></span>${esc(T(c))}</span>`;
     });
     D.meta.pathways.forEach((p) => {
       if (!present.has(p.id)) return;
-      html += `<span class="chip${state.pathway === p.id ? ' on' : ''}" data-pathway="${esc(p.id)}"><span class="swatch" style="background:${esc(p.color)}"></span>${esc(T(p))}</span>`;
+      html += `<span class="chip${state.pathway === p.id ? ' on' : ''}" data-pathway="${esc(p.id)}"><span class="swatch" style="background:${esc(lineColor(p.color))}"></span>${esc(T(p))}</span>`;
     });
     $('#legend').innerHTML = html;
   }
@@ -2188,8 +2383,8 @@
     const list = (D.extras || []).filter((x) => !only || only(x));
     if (!list.length) return '';
     return `<h3>${esc(t('extrasH'))}</h3><p class="sub">${esc(t('extrasHint'))}</p><div class="caselist extras">`
-      + list.map((x) => `<a class="extra" href="${esc(x.href)}" target="_blank" rel="noopener">${esc(T(x.title))} ↗`
-        + `<small>${esc(T(x.summary))}</small><small>${esc(t('by'))} ${esc(x.author)}</small></a>`).join('') + '</div>';
+      + list.map((x) => `<button type="button" data-page="${esc(x.id)}">${esc(T(x.title))}`
+        + `<small>${esc(T(x.summary))}</small><small>${esc(t('by'))} ${esc(x.author)}</small></button>`).join('') + '</div>';
   }
 
   // Ledgers a reaction belongs to; a substrate cycle is spelled out, since that is the warning.
@@ -2378,7 +2573,7 @@
     html += rootsHtml(e.en);
     html += '<p>';
     if (ann.key) html += `<span class="tag key">${esc(t('keyEnzyme'))}</span>`;
-    if (pw) html += `<span class="tag" style="border-color:${esc(pw.color)}">${esc(T(pw))}</span>`;
+    if (pw) html += `<span class="tag" style="border-color:${esc(lineColor(pw.color))}">${esc(T(pw))}</span>`;
     if (stage) html += `<button type="button" class="tag" data-goto="${stage.id}">${esc(t('step', { n: stage.id }))} · ${esc(T(stage.title))}</button>`;
     html += `<span class="tag">${esc(rx.rev ? t('reversible') : t('irreversible'))}</span>`;
     comps.forEach((c) => { html += `<span class="tag">${esc(t('comp_' + c))}</span>`; });
@@ -2409,7 +2604,8 @@
     html += ledgerChips(id);
     html += tissueChips(id);
     if (ann.ref && ann.ref.length) html += `<h3>${esc(t('refs'))}</h3>` + refsHtml(ann.ref);
-    html += `<footer>BiGG: ${esc(id)}</footer>`;
+    html += `<footer><span>BiGG: ${esc(id)}</span><span class="acts"><button type="button" class="link" data-copy="eq">${esc(t('copyEq'))}</button>`
+      + `<button type="button" class="link" data-copy="link">${esc(t('copyLink'))}</button></span></footer>`;
     return html;
   }
 
@@ -2435,7 +2631,7 @@
     html += `<p class="sub">${esc(state.lang === 'zh' ? info.en : info.zh)}${info.label ? ' · ' + esc(info.label) : ''}</p>`;
     html += rootsHtml(info.en) + '<p>';
     if (!info.currency && pws.length >= 3) html += `<span class="tag key">${esc(t('hub', { n: pws.length }))}</span>`;
-    pws.forEach((p) => { html += `<span class="tag" style="border-color:${esc(p.color)}">${esc(T(p))}</span>`; });
+    pws.forEach((p) => { html += `<span class="tag" style="border-color:${esc(lineColor(p.color))}">${esc(T(p))}</span>`; });
     comps.forEach((c) => { html += `<span class="tag">${esc(t('comp_' + c))}</span>`; });
     html += '</p>';
     if (info.smiles && canDraw) {
@@ -2456,7 +2652,9 @@
     } else {
       html += list(t('produced'), made) + list(t('consumed'), used) + list(t('bothWays'), both);
     }
-    html += `<footer>BiGG: ${esc(uid)}${info.chebi ? ` · ${esc(t('structSource'))}: ${esc(info.chebi)}` : ''}</footer>`;
+    html += `<footer><span>BiGG: ${esc(uid)}${info.chebi ? ` · ${esc(t('structSource'))}: ${esc(info.chebi)}` : ''}</span>`
+      + `<span class="acts"><button type="button" class="link" data-copy="name">${esc(t('copyName'))}</button>`
+      + `<button type="button" class="link" data-copy="link">${esc(t('copyLink'))}</button></span></footer>`;
     return html;
   }
 
@@ -2803,11 +3001,666 @@
     panelOf('case').scrollTop = 0;
   }
 
+  // ------------------------------------------------------------------ notifications
+  // A banner at the top right for a few seconds; the Notification Center (click the clock) keeps
+  // the last 30. A notification may carry an action, run when it is clicked.
+  const notes = [];
+  let noteSeq = 0;
+  const noteIcon = (note) => (note.icon ? icon(note.icon) : '<span class="ic sys"><span class="logo-mark"></span></span>');
+  const noteHtml = (note) => `${noteIcon(note)}<span class="nt"><b>${esc(note.title)}</b>${note.body ? `<span>${esc(note.body)}</span>` : ''}</span>`;
+  function notify(o) {
+    const note = { id: ++noteSeq, title: o.title, body: o.body || '', icon: o.icon || null, run: o.run || null, at: Date.now() };
+    notes.unshift(note);
+    if (notes.length > 30) notes.pop();
+    const host = $('#toasts');
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'toast';
+    el.dataset.note = String(note.id);
+    el.innerHTML = noteHtml(note);
+    host.prepend(el);
+    while (host.children.length > 3) host.lastChild.remove();
+    setTimeout(() => dismissToast(el), o.long ? 7000 : 4200);
+    if (openMenu() === 'nc') renderNC();
+    return note;
+  }
+  function dismissToast(el) {
+    if (!el || !el.isConnected || el.classList.contains('out')) return;
+    if (calm()) { el.remove(); return; }
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 200);
+  }
+  function runNote(id, el) {
+    const note = notes.find((n) => n.id === id);
+    closePopups();
+    if (el && el.classList.contains('toast')) dismissToast(el);
+    if (note && note.run) note.run();
+  }
+  function renderNC() {
+    const ago = (at) => {
+      const m = Math.floor((Date.now() - at) / 60000);
+      return m < 1 ? t('justNow') : t('minAgo', { n: m });
+    };
+    // The banners on screen are already in this list; put them away so they do not cover it.
+    document.querySelectorAll('#toasts .toast').forEach(dismissToast);
+    $('#nc-panel').innerHTML = `<div class="nc-head"><b>${esc(t('nc'))}</b>`
+      + (notes.length ? `<button type="button" class="nc-clear" data-nc-clear>${esc(t('ncClear'))}</button>` : '') + '</div>'
+      + (notes.length
+        ? notes.map((n) => `<button type="button" class="note mi" data-note="${n.id}">${noteHtml(n)}<small>${esc(ago(n.at))}</small></button>`).join('')
+        : `<p class="nc-empty">${esc(t('ncEmpty'))}</p>`);
+  }
+
+  // ------------------------------------------------------------------ copying
+  // The clipboard API where the page may use it, else a hidden text field and execCommand.
+  function copyText(text, o) {
+    const opts = o || {};
+    const done = () => notify({ title: opts.title || t('n_copied'), body: opts.body || text, icon: opts.icon || 'copy' });
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.className = 'offscreen';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      if (ok) done(); else notify({ title: t('n_copyFail'), body: text, icon: 'copy', long: true });
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  const rxOf = (id) => (model.rxById.get(id) || [])[0] || null;
+  const enzymeText = (rx) => {
+    const e = rx.ann.enzyme || {};
+    return (state.lang === 'zh' ? e.zh || e.en : e.en || e.zh) || rx.id;
+  };
+  const metText = (uid) => {
+    const info = metInfo(uid);
+    const name = (state.lang === 'zh' ? info.zh || info.en : info.en) || uid;
+    return info.label && info.label !== name ? `${name} (${info.label})` : name;
+  };
+  // The equation as plain text, in display direction; compartments in brackets when they differ.
+  function equationText(rx) {
+    const showComp = new Set(rx.mets.map((m) => splitId(m.b).comp)).size > 1;
+    const side = (sign) => rx.mets.filter((m) => Math.sign(m.c) === sign).map((m) => {
+      const { uid, comp } = splitId(m.b);
+      const n = Math.abs(m.c);
+      return (n === 1 ? '' : n + ' ') + (metInfo(uid).label || uid) + (showComp && comp ? `[${comp}]` : '');
+    }).join(' + ');
+    return `${side(rx.ann.flip ? 1 : -1)} ${rx.rev ? '⇌' : '→'} ${side(rx.ann.flip ? -1 : 1)}`;
+  }
+  // What ⌘C copies when no text is selected: the selected reaction or metabolite.
+  function selText() {
+    if (!state.sel) return '';
+    if (state.sel.type === 'rxn') {
+      const rx = rxOf(state.sel.id);
+      return rx ? `${enzymeText(rx)}${rx.ann.ec ? ` (EC ${rx.ann.ec})` : ''}: ${equationText(rx)}` : '';
+    }
+    const f = metInfo(state.sel.id).formula;
+    return metText(state.sel.id) + (f ? ` · ${subFormula(f)}` : '');
+  }
+  function copyLink() {
+    writeHash();
+    copyText(location.href, { title: t('n_link'), body: t('n_linkBody'), icon: 'link' });
+  }
+  function copySel(what) {
+    if (what === 'link') { copyLink(); return; }
+    if (!state.sel) return;
+    if (what === 'eq' && state.sel.type === 'rxn') { const rx = rxOf(state.sel.id); if (rx) copyText(equationText(rx)); return; }
+    copyText(state.sel.type === 'rxn' ? enzymeText(rxOf(state.sel.id)) : metText(state.sel.id));
+  }
+  document.addEventListener('copy', (ev) => {
+    const a = document.activeElement;
+    if (a && a.matches && a.matches('input, textarea')) return;
+    if (String(window.getSelection ? window.getSelection() : '')) return;
+    const text = selText();
+    if (!text || !ev.clipboardData) return;
+    ev.clipboardData.setData('text/plain', text);
+    ev.preventDefault();
+    notify({ title: t('n_copied'), body: text, icon: 'copy' });
+  });
+
+  // ------------------------------------------------------------------ opening things
+  const isOnMap = (sel) => (sel.type === 'rxn'
+    ? (model.rxById.get(sel.id) || []).some((rx) => !rx.el.classList.contains('hidden'))
+    : (model.nodesByMet.get(sel.id) || []).some((n) => !n.el.classList.contains('hidden')));
+  function showInAtlas(sel) {
+    if (state.mode !== 'atlas') { showApp('atlas'); setMode('atlas'); }
+    select(sel, true);
+  }
+  // A metabolite as drawn on the map that has atoms to trace (a primary drawing first).
+  function traceBigg(uid) {
+    const nodes = (model.nodesByMet.get(uid) || []).filter((n) => traceAtoms(n.bigg).length);
+    const n = nodes.find((node) => node.primary) || nodes[0];
+    return n ? n.bigg : null;
+  }
+  // Label every atom of one metabolite and trace it forward, or back to where its atoms come from.
+  function traceFrom(bigg, back) {
+    const atoms = bigg ? traceAtoms(bigg) : [];
+    if (!atoms.length) {
+      notify({ title: t('n_noAtoms', { name: bigg ? metInfo(splitId(bigg).uid).label : '' }), icon: 'trace' });
+      return;
+    }
+    showApp('trace');
+    state.trace.back = !!back;
+    setTrace(null, { [bigg]: atoms }, [], { fit: true, play: true });
+  }
+  function openPage(id) {
+    if (!(D.extras || []).some((x) => x.id === id)) return;
+    state.page = id;
+    showApp('viewer');
+    refreshShell();
+  }
+  // Which kinds of item an app in the Dock opens when one is dropped on it.
+  const OPENS = {
+    trace: ['met', 'preset'], atlas: ['met', 'rxn', 'ledger', 'tissue'], build: ['rxn', 'stage'], case: ['case'],
+    inspect: ['met', 'rxn'], library: ['page'], viewer: ['page'],
+  };
+  // Open an item (from Files, a drop or the search) in the app it belongs to, or in `app`.
+  function openItem(kind, id, app) {
+    const sel = kind === 'met' || kind === 'rxn' ? { type: kind, id } : null;
+    if (sel && !(kind === 'rxn' ? model.rxById.has(id) : model.nodesByMet.has(id))) return;
+    if (app && !(OPENS[app] || []).includes(kind)) { notify({ title: t('n_cannot', { app: appName(app) }), icon: app }); return; }
+    if (kind === 'case') {
+      const cs = D.cases.find((c) => c.id === id);
+      if (!cs || cs.status !== 'ready') { notify({ title: t('n_notReady'), icon: 'case' }); return; }
+      showApp('case');
+      setCase(id);
+    } else if (kind === 'stage') { showApp('build'); setStage(parseInt(id, 10)); }
+    else if (kind === 'preset') startPreset(id);
+    else if (kind === 'ledger') setLedger(id);
+    else if (kind === 'tissue') setTissue(id);
+    else if (kind === 'page') openPage(id);
+    else if (app === 'trace') traceFrom(traceBigg(id), false);
+    else if (app === 'atlas') showInAtlas(sel);
+    else if (app === 'build') {
+      const stage = rxOf(id).ann.stage;
+      if (Number.isInteger(stage) && D.stages[stage]) { showApp('build'); setStage(stage); }
+      select(sel, true);
+    } else if (app === 'inspect' || isOnMap(sel)) select(sel, true);
+    else showInAtlas(sel);
+  }
+
+  // ------------------------------------------------------------------ context menus
+  // Right-click: a menu for what is under the pointer. An item is { label, run, kbd, check, off },
+  // { head } for a greyed title, or '-' for a divider; falsy items are left out.
+  let ctxItems = [];
+  function showCtx(x, y, list) {
+    closePopups();
+    ctxItems = list.filter(Boolean);
+    // No divider at either end or twice in a row.
+    ctxItems = ctxItems.filter((it, i, all) => it !== '-' || (i > 0 && i < all.length - 1 && all[i + 1] !== '-'));
+    const menu = $('#ctx-menu');
+    menu.innerHTML = ctxItems.map((it, i) => {
+      if (it === '-') return '<hr>';
+      if (it.head) return `<div class="mh">${esc(it.head)}</div>`;
+      const chk = it.check != null ? `<span class="chk" aria-hidden="true">${it.check ? '✓' : ''}</span>` : '';
+      return `<button type="button" class="mi" role="menuitem" data-ctx="${i}" ${it.off ? 'disabled' : ''}>${chk}<span>${esc(it.label)}</span>`
+        + `${it.kbd ? `<kbd>${esc(it.kbd)}</kbd>` : ''}</button>`;
+    }).join('');
+    menu.hidden = false;
+    const w = menu.offsetWidth;
+    const h = menu.offsetHeight;
+    menu.style.left = Math.round(Math.max(4, Math.min(x, window.innerWidth - w - 4))) + 'px';
+    menu.style.top = Math.round(Math.max(4, y + h > window.innerHeight - 4 ? y - h : y)) + 'px';
+  }
+  function ctxMet(uid, bigg) {
+    const info = metInfo(uid);
+    const sel = { type: 'met', id: uid };
+    const from = bigg && traceAtoms(bigg).length ? bigg : traceBigg(uid);
+    return [
+      { head: metText(uid) },
+      { label: t('cx_open'), run: () => select(sel, true) },
+      state.mode !== 'atlas' && { label: t('cx_atlas'), run: () => showInAtlas(sel) },
+      from && { label: t('cx_traceFwd'), run: () => traceFrom(from, false) },
+      from && { label: t('cx_traceBack'), run: () => traceFrom(from, true) },
+      '-',
+      { label: t('cx_copyName'), run: () => copyText(metText(uid)) },
+      info.formula && { label: t('cx_copyFormula'), run: () => copyText(subFormula(info.formula)) },
+      { label: t('cx_copyLink'), run: () => { select(sel); copyLink(); } },
+    ];
+  }
+  function ctxRxn(id) {
+    const rx = rxOf(id);
+    if (!rx) return [];
+    const sel = { type: 'rxn', id };
+    const stage = rx.ann.stage;
+    const growHere = Number.isInteger(stage) && D.stages[stage] && !(state.mode === 'build' && state.stage === stage);
+    return [
+      { head: enzymeText(rx) },
+      { label: t('cx_open'), run: () => select(sel, true) },
+      state.mode !== 'atlas' && { label: t('cx_atlas'), run: () => showInAtlas(sel) },
+      growHere && { label: t('cx_stage', { n: stage }), run: () => openItem('rxn', id, 'build') },
+      '-',
+      { label: t('cx_copyName'), run: () => copyText(enzymeText(rx)) },
+      { label: t('cx_copyEq'), run: () => copyText(equationText(rx)) },
+      rx.ann.ec && { label: t('cx_copyEc'), run: () => copyText('EC ' + rx.ann.ec) },
+      { label: t('cx_copyLink'), run: () => { select(sel); copyLink(); } },
+    ];
+  }
+  function ctxDesktop(x, y) {
+    const rect = svg.getBoundingClientRect();
+    const at = [x - rect.left, y - rect.top];
+    return [
+      { label: t('fit'), kbd: '0', run: () => fitTo(visibleBox(), true) },
+      { label: t('zoomIn'), kbd: '+', run: () => zoomBy(1.4, ...at) },
+      { label: t('zoomOut'), kbd: '−', run: () => zoomBy(1 / 1.4, ...at) },
+      '-',
+      { label: t('cofactors'), check: state.cofactors, run: () => flipToggle('cofactors') },
+      { label: t('regulation'), check: state.regulation, run: () => flipToggle('regulation') },
+      { label: t('formulas'), check: state.formula, run: () => flipToggle('formula') },
+      '-',
+      { head: t('theme') },
+      ...['light', 'dark', 'auto'].map((th) => ({ label: t('theme_' + th), check: prefs.theme === th, run: () => setPref('theme', th) })),
+      '-',
+      { label: t('tidy'), run: () => sysAction('tidy') },
+      { label: t('settingsDots'), kbd: ',', run: () => openApp('settings') },
+    ];
+  }
+  function ctxDock(id) {
+    const running = appRunning(id);
+    return [
+      { head: appName(id) },
+      topWin() !== id && { label: running && wins[id].min ? t('cx_show') : t('cx_openIt'), run: () => openApp(id) },
+      winShown(id) && { label: t('win_min'), run: () => winAction(id, 'min') },
+      running && { label: t('win_close'), run: () => winAction(id, 'close') },
+    ];
+  }
+  function ctxWin(id) {
+    return [
+      { head: winTitle(id) },
+      { label: t('win_min'), run: () => winAction(id, 'min') },
+      !narrow() && { label: t('win_max'), run: () => winAction(id, 'max') },
+      { label: t('win_close'), run: () => winAction(id, 'close') },
+      '-',
+      { label: t('tidy'), run: () => sysAction('tidy') },
+    ];
+  }
+  function ctxFile(it) {
+    return [
+      { head: it.name },
+      { label: t('cx_openIt'), off: it.off, run: () => openFile(it) },
+      (it.kind === 'met' || it.kind === 'rxn') && { label: t('cx_reveal'), run: () => openItem(it.kind, it.id) },
+      it.kind === 'page' && { label: t('cx_newTab'), run: () => window.open(it.href, '_blank', 'noopener') },
+      '-',
+      { label: t('cx_copyName'), run: () => copyText(it.name) },
+      { label: t('cx_copyPath'), run: () => copyText(it.path) },
+    ];
+  }
+  document.addEventListener('contextmenu', (ev) => {
+    const el = ev.target;
+    if (!el.closest) return;
+    let x = ev.clientX;
+    let y = ev.clientY;
+    // The context-menu key gives no position: open the menu under the focused element.
+    if (!x && !y) { const r = el.getBoundingClientRect(); x = r.left + 8; y = r.bottom; }
+    let list = null;
+    const hit = el.closest('#canvas') ? el.closest('[data-rxn], [data-met]') : null;
+    const row = el.closest('[data-fi]');
+    // A reaction or metabolite chip in a window gets the same menu as the thing on the map.
+    const chip = el.closest('[data-sel-rxn], [data-sel-met]');
+    if (hit && hit.hasAttribute('data-rxn')) list = ctxRxn(hit.getAttribute('data-rxn'));
+    else if (hit) list = ctxMet(hit.getAttribute('data-met'), hit.getAttribute('data-bigg'));
+    else if (chip && chip.hasAttribute('data-sel-rxn')) list = ctxRxn(chip.dataset.selRxn);
+    else if (chip) list = ctxMet(chip.dataset.selMet, null);
+    else if (el.closest('.dock-app')) list = ctxDock(el.closest('.dock-app').dataset.task);
+    else if (el.closest('.win-bar')) list = ctxWin(el.closest('.win').dataset.app);
+    else if (row && filesShown[+row.dataset.fi]) { pickFile(+row.dataset.fi); list = ctxFile(filesShown[+row.dataset.fi]); }
+    else if (el.closest('#stage') && !el.closest('#legend, #stepper, #intro .card, #tip')) list = ctxDesktop(x, y);
+    // Elsewhere (the text in a window, say) the browser's own menu stays, so text can be copied.
+    if (!list || !list.length) return;
+    ev.preventDefault();
+    hideTip();
+    showCtx(x, y, list);
+    if (ev.button !== 2 && !ev.clientX && !ev.clientY) focusFirst('ctx');
+  });
+
+  // ------------------------------------------------------------------ Files
+  // The data as folders, one per data file; each item opens in the app it belongs to. Modules are
+  // folders of their own, holding the reactions annotated in data/reactions/<module>.json.
+  const FILE_FOLDERS = {
+    modules: { ic: 'folder', path: 'data/maps/' },
+    mets: { ic: 'met', path: 'data/metabolites.json' },
+    stages: { ic: 'stage', path: 'data/stages.json' },
+    cases: { ic: 'case', path: 'data/cases.json' },
+    presets: { ic: 'trace', path: 'data/tracing.json' },
+    ledgers: { ic: 'ledgers', path: 'data/ledgers.json' },
+    tissues: { ic: 'tissues', path: 'data/tissues.json' },
+    extras: { ic: 'page', path: 'extras/' },
+  };
+  const folderOk = (key) => ({
+    presets: TR.presets.length > 0, ledgers: LEDGERS.length > 0, tissues: TISSUES.length > 0, extras: (D.extras || []).length > 0,
+  })[key] !== false;
+  // A module is named after the (up to three) pathways most of its reactions belong to.
+  function moduleTitle(mod) {
+    const count = {};
+    mod.reactions.forEach((r) => {
+      const pw = (D.reactions[r.id] || {}).pathway;
+      if (pw && pathways[pw] && pathways[pw].kind !== 'transport') count[pw] = (count[pw] || 0) + 1;
+    });
+    return Object.keys(count).sort((a, b) => count[b] - count[a]).slice(0, 3).map((id) => T(pathways[id])).join(' · ') || mod.id;
+  }
+  let filesShown = [];
+  function fileItems() {
+    const f = state.files;
+    const out = [];
+    const add = (kind, id, ic, name, sub, info, path, extra) => out.push(Object.assign(
+      { kind, id: String(id), ic, name: name || String(id), sub: sub || '', info: info || '', path }, extra || {}));
+    const lang = (obj) => (state.lang === 'zh' ? obj.zh : obj.en) || '';
+    // A map may draw one reaction twice, and hidden reactions are not listed: count what the folder holds.
+    const moduleRxns = (mod) => [...new Set((mod ? mod.reactions : []).map((r) => r.id))]
+      .map(rxOf).filter((rx) => rx && !rx.ann.hidden);
+    if (f.folder === 'modules' && !f.module) {
+      D.modules.forEach((mod) => add('folder', mod.id, 'folder', moduleTitle(mod), mod.id, t('f_rx', { n: moduleRxns(mod).length }),
+        `data/maps/${mod.id}.escher.json`));
+    } else if (f.folder === 'modules') {
+      moduleRxns(D.modules.find((m) => m.id === f.module)).forEach((rx) => {
+        const e = rx.ann.enzyme || {};
+        const name = e.short || e.en || rx.id;
+        const sub = state.lang === 'zh' ? e.zh : (e.en !== name ? e.en : '');
+        add('rxn', rx.id, 'rxn', name, sub, rx.ann.ec ? 'EC ' + rx.ann.ec : (rx.ann.kind ? t(rx.ann.kind) : ''), `data/reactions/${f.module}.json`);
+      });
+    } else if (f.folder === 'mets') {
+      const list = [];
+      model.nodesByMet.forEach((nodes, uid) => { if (nodes.some((n) => n.primary)) list.push(uid); });
+      list.map((uid) => [uid, metInfo(uid)])
+        .sort((a, b) => String(a[1].label || a[0]).localeCompare(String(b[1].label || b[0])))
+        .forEach(([uid, m]) => add('met', uid, 'met', m.label || uid, lang(m), subFormula(m.formula), 'data/metabolites.json'));
+    } else if (f.folder === 'stages') {
+      D.stages.forEach((s) => add('stage', s.id, 'stage', `${t('step', { n: s.id })} · ${T(s.title)}`, t('act_' + s.act), '', 'data/stages.json'));
+    } else if (f.folder === 'cases') {
+      D.cases.forEach((c) => {
+        const ready = c.status === 'ready';
+        add('case', c.id, 'case', T(c.title), ready ? T(c.summary) : '', ready ? '' : t('todo'), 'data/cases.json', { off: !ready });
+      });
+    } else if (f.folder === 'presets') {
+      TR.presets.forEach((q) => add('preset', q.id, 'trace', T(q.title), '', '', 'data/tracing.json'));
+    } else if (f.folder === 'ledgers') {
+      LEDGERS.forEach((r) => add('ledger', r.id, 'ledgers', ledgerName(r), '', isCycle(r) ? t('cycle') : '', 'data/ledgers.json'));
+    } else if (f.folder === 'tissues') {
+      TISSUES.forEach((tz) => add('tissue', tz.id, 'tissues', tissueName(tz), '', '', 'data/tissues.json'));
+    } else if (f.folder === 'extras') {
+      (D.extras || []).forEach((x) => add('page', x.id, 'page', T(x.title), T(x.summary), x.author, x.href, { href: x.href }));
+    }
+    const q = f.filter.trim().toLowerCase();
+    return q ? out.filter((it) => [it.name, it.sub, it.info, it.id].some((v) => String(v).toLowerCase().includes(q))) : out;
+  }
+  const fileKey = (it) => it.kind + ':' + it.id;
+  function panelFiles() {
+    const f = state.files;
+    if (!FILE_FOLDERS[f.folder] || !folderOk(f.folder)) { f.folder = 'modules'; f.module = null; }
+    const mod = f.folder === 'modules' && f.module ? D.modules.find((m) => m.id === f.module) : null;
+    if (!mod) f.module = null;
+    const items = fileItems();
+    filesShown = items;
+    const side = Object.keys(FILE_FOLDERS).filter(folderOk).map((key) => (
+      `<button type="button" class="f-place${key === f.folder ? ' on' : ''}" data-folder="${key}">${icon(FILE_FOLDERS[key].ic)}<span>${esc(t('f_' + key))}</span></button>`)).join('');
+    const crumbs = `<span>${esc(t('f_' + f.folder))}</span>` + (mod ? `<span class="f-sep">›</span><span>${esc(moduleTitle(mod))}</span>` : '');
+    const rows = items.length ? items.map((it, i) => {
+      const on = f.pick === fileKey(it);
+      return `<div class="f-row${on ? ' on' : ''}${it.off ? ' off' : ''}" role="option" aria-selected="${on}" draggable="${it.off || it.kind === 'folder' ? 'false' : 'true'}" data-fi="${i}">`
+        + `${icon(it.ic)}<span class="f-name">${esc(it.name)}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span><span class="f-info">${esc(it.info)}</span></div>`;
+    }).join('') : `<p class="f-empty">${esc(t('f_none'))}</p>`;
+    const path = mod ? `data/reactions/${mod.id}.json` : FILE_FOLDERS[f.folder].path;
+    return `<div class="finder"><nav class="f-side" aria-label="${esc(t('f_places'))}"><h4>${esc(t('f_places'))}</h4>${side}</nav><div class="f-main">`
+      + `<div class="f-bar"><button type="button" class="f-up" data-folder-up ${mod ? '' : 'disabled'} title="${esc(t('f_up'))}" aria-label="${esc(t('f_up'))}">‹</button>`
+      + `<div class="f-crumbs">${crumbs}</div>`
+      + `<input type="search" class="f-filter" data-keep="files-filter" placeholder="${esc(t('f_filter'))}" value="${esc(f.filter)}" aria-label="${esc(t('f_filter'))}"></div>`
+      + `<div class="f-list" role="listbox" tabindex="0" data-keep="files-list" data-keep-scroll="files-list" aria-label="${esc(t('f_' + f.folder))}">${rows}</div>`
+      + `<div class="f-foot"><code>${esc(path)}</code><span>${esc(t('f_items', { n: items.length }))}</span></div>`
+      + `<div class="f-hint">${esc(t('f_hint'))}</div></div></div>`;
+  }
+  // Picking a row only moves the highlight; the window is not redrawn, so a double-click still lands.
+  function pickFile(i) {
+    const it = filesShown[i];
+    if (!it) return;
+    state.files.pick = fileKey(it);
+    const panel = panelOf('files');
+    panel.querySelectorAll('.f-row').forEach((row) => {
+      const on = +row.dataset.fi === i;
+      row.classList.toggle('on', on);
+      row.setAttribute('aria-selected', String(on));
+      if (on) row.scrollIntoView({ block: 'nearest' });
+    });
+    wins.files.html = panelFiles();
+  }
+  function setFolder(folder, module) {
+    state.files.folder = folder;
+    state.files.module = module || null;
+    state.files.filter = '';
+    state.files.pick = null;
+    refreshShell();
+    const list = $('.f-list', panelOf('files'));
+    if (list) list.scrollTop = 0;
+  }
+  function openFile(it) {
+    if (!it) return;
+    if (it.kind === 'folder') { setFolder('modules', it.id); return; }
+    if (it.off) { if (it.kind === 'case') notify({ title: t('n_notReady'), icon: 'case' }); return; }
+    openItem(it.kind, it.id);
+  }
+  const filesHost = $('#windows');
+  filesHost.addEventListener('click', (ev) => {
+    const row = ev.target.closest('.f-row');
+    if (row) pickFile(+row.dataset.fi);
+  });
+  filesHost.addEventListener('dblclick', (ev) => {
+    const row = ev.target.closest('.f-row');
+    if (row) openFile(filesShown[+row.dataset.fi]);
+  });
+  filesHost.addEventListener('input', (ev) => {
+    if (!ev.target.classList.contains('f-filter')) return;
+    state.files.filter = ev.target.value;
+    state.files.pick = null;
+    refreshShell();
+  });
+  filesHost.addEventListener('keydown', (ev) => {
+    const list = ev.target.closest('.f-list');
+    const filter = ev.target.classList.contains('f-filter');
+    if (!list && !filter) return;
+    const n = filesShown.length;
+    const cur = filesShown.findIndex((it) => fileKey(it) === state.files.pick);
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (!n) return;
+      const next = cur < 0 ? (ev.key === 'ArrowDown' ? 0 : n - 1) : Math.max(0, Math.min(n - 1, cur + (ev.key === 'ArrowDown' ? 1 : -1)));
+      pickFile(next);
+    } else if (ev.key === 'Enter') {
+      ev.preventDefault();
+      ev.stopPropagation();
+      openFile(filesShown[cur >= 0 ? cur : 0]);
+    } else if (list && (ev.key === 'Backspace' || ev.key === 'ArrowLeft') && state.files.module) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      setFolder('modules');
+    } else if (list && ev.key === 'ArrowRight') {
+      ev.stopPropagation();
+      if (cur >= 0 && filesShown[cur].kind === 'folder') { ev.preventDefault(); openFile(filesShown[cur]); }
+    }
+  });
+
+  // ------------------------------------------------------------------ drag and drop
+  // An item dragged out of Files carries its kind in the data type (only the types can be read
+  // while dragging) and its id as the data. Dropped on the map it opens; dropped on an app in the
+  // Dock it opens with that app. Text from elsewhere dropped on the map is searched for.
+  const DRAG_TYPE = 'application/x-bioos-';
+  const dragKind = (dt) => {
+    const type = Array.from((dt && dt.types) || []).find((ty) => ty.startsWith(DRAG_TYPE));
+    return type ? type.slice(DRAG_TYPE.length) : null;
+  };
+  filesHost.addEventListener('dragstart', (ev) => {
+    const row = ev.target.closest && ev.target.closest('.f-row');
+    const it = row ? filesShown[+row.dataset.fi] : null;
+    if (!it || it.off || it.kind === 'folder') { if (row) ev.preventDefault(); return; }
+    pickFile(+row.dataset.fi);
+    ev.dataTransfer.setData('text/plain', it.name);
+    ev.dataTransfer.setData(DRAG_TYPE + it.kind, it.id);
+    ev.dataTransfer.effectAllowed = 'copy';
+    document.body.classList.add('dragging-item');
+  });
+  document.addEventListener('dragend', () => {
+    document.body.classList.remove('dragging-item');
+    document.querySelectorAll('.drop-ok').forEach((el) => el.classList.remove('drop-ok'));
+  });
+  const stageEl = $('#stage');
+  stageEl.addEventListener('dragover', (ev) => {
+    const kind = dragKind(ev.dataTransfer);
+    if (!kind && !Array.from(ev.dataTransfer.types || []).includes('text/plain')) return;
+    ev.preventDefault();
+    ev.dataTransfer.dropEffect = 'copy';
+    stageEl.classList.add('drop-ok');
+  });
+  stageEl.addEventListener('dragleave', (ev) => {
+    if (!ev.relatedTarget || !stageEl.contains(ev.relatedTarget)) stageEl.classList.remove('drop-ok');
+  });
+  stageEl.addEventListener('drop', (ev) => {
+    ev.preventDefault();
+    stageEl.classList.remove('drop-ok');
+    const kind = dragKind(ev.dataTransfer);
+    if (kind) { openItem(kind, ev.dataTransfer.getData(DRAG_TYPE + kind)); return; }
+    const text = (ev.dataTransfer.getData('text/plain') || '').trim().slice(0, 80);
+    if (text) openSpot(text);
+  });
+  const dockEl = $('#dock');
+  const dropApp = (ev) => {
+    const btn = ev.target.closest && ev.target.closest('.dock-app');
+    const kind = dragKind(ev.dataTransfer);
+    return btn && kind && (OPENS[btn.dataset.task] || []).includes(kind) ? { btn, kind } : null;
+  };
+  dockEl.addEventListener('dragover', (ev) => {
+    const hit = dropApp(ev);
+    document.querySelectorAll('.dock-app.drop-ok').forEach((el) => { if (!hit || el !== hit.btn) el.classList.remove('drop-ok'); });
+    if (!hit) return;
+    ev.preventDefault();
+    ev.dataTransfer.dropEffect = 'copy';
+    hit.btn.classList.add('drop-ok');
+  });
+  dockEl.addEventListener('dragleave', (ev) => {
+    const btn = ev.target.closest && ev.target.closest('.dock-app');
+    if (btn && (!ev.relatedTarget || !btn.contains(ev.relatedTarget))) btn.classList.remove('drop-ok');
+  });
+  dockEl.addEventListener('drop', (ev) => {
+    const hit = dropApp(ev);
+    if (!hit) return;
+    ev.preventDefault();
+    hit.btn.classList.remove('drop-ok');
+    openItem(hit.kind, ev.dataTransfer.getData(DRAG_TYPE + hit.kind), hit.btn.dataset.task);
+  });
+
+  // ------------------------------------------------------------------ settings, help, web page
+  const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme() {
+    dark = prefs.theme === 'dark' || (prefs.theme === 'auto' && darkMq.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    if (sceneReady) { paintScene(); update(); }
+  }
+  const applyCalm = () => document.documentElement.classList.toggle('calm', prefs.calm);
+  const onMq = (mq, fn) => { if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); };
+  onMq(darkMq, () => { if (prefs.theme === 'auto') applyTheme(); });
+  function setPref(key, value) {
+    if (!(key in PREF_DEFAULTS) || typeof value !== typeof PREF_DEFAULTS[key]) return;
+    prefs[key] = value;
+    savePrefs();
+    if (key === 'theme') applyTheme();
+    if (key === 'calm') applyCalm();
+    refreshShell();
+  }
+  // Forget what this browser remembers: language, window places and settings.
+  function resetPrefs() {
+    ['mn-lang', 'mn-wins', 'mn-prefs'].forEach((k) => { try { localStorage.removeItem(k); } catch (e) { /* storage may be unavailable */ } });
+    Object.assign(prefs, PREF_DEFAULTS);
+    applyCalm();
+    tidyWins();
+    const lang = D.meta.defaultLang || 'zh';
+    if (state.lang !== lang) { state.lang = lang; renderTexts(); }
+    applyTheme();
+    update();
+    notify({ title: t('n_reset'), body: t('n_resetBody'), icon: 'settings' });
+  }
+  function panelSettings() {
+    const seg = (key, opts, cur) => `<div class="seg" role="radiogroup">` + opts.map(([v, label]) => (
+      `<button type="button" role="radio" aria-checked="${v === cur}" class="${v === cur ? 'on' : ''}" data-pref="${key}:${v}">${esc(label)}</button>`)).join('') + '</div>';
+    const row = (label, ctrl, hint) => `<div class="srow"><div class="slabel"><span>${esc(label)}</span>${hint ? `<small>${esc(hint)}</small>` : ''}</div>${ctrl}</div>`;
+    const sw = (key, on, label) => `<input type="checkbox" class="switch" data-pref-box="${key}" ${on ? 'checked' : ''} aria-label="${esc(label)}">`;
+    const group = (title, rows) => (title ? `<h3>${esc(title)}</h3>` : '') + `<div class="sgroup">${rows}</div>`;
+    const btn = (attrs, label) => `<button type="button" class="sbtn" ${attrs}>${esc(label)}</button>`;
+    return `<div class="eyebrow">${esc(t('osName'))}</div><h2>${esc(t('app_settings'))}</h2>`
+      + group('', row(t('theme'), seg('theme', [['light', t('theme_light')], ['dark', t('theme_dark')], ['auto', t('theme_auto')]], prefs.theme), t('themeHint'))
+        + row(t('set_h_lang'), seg('lang', [['zh', '中文'], ['en', 'English']], state.lang)))
+      + group(t('set_h_map'), row(t('cofactors'), sw('cofactors', state.cofactors, t('cofactors')))
+        + row(t('regulation'), sw('regulation', state.regulation, t('regulation')))
+        + row(t('formulas'), sw('formula', state.formula, t('formulas'))))
+      + group(t('set_h_dock'), row(t('set_magnify'), sw('magnify', prefs.magnify, t('set_magnify'))))
+      + group(t('set_h_motion'), row(t('set_calm'), sw('calm', prefs.calm, t('set_calm')), t('set_calmHint'))
+        + row(t('set_bootAlways'), sw('bootAlways', prefs.bootAlways, t('set_bootAlways'))))
+      + group(t('set_h_windows'), row(t('set_tidyRow'), btn('data-sys="tidy"', t('set_tidyBtn'))))
+      + group(t('set_h_storage'), row(t('set_resetRow'), btn('data-pref-reset', t('set_resetBtn')), t('set_storageHint')));
+  }
+  filesHost.addEventListener('change', (ev) => {
+    const key = ev.target.getAttribute && ev.target.getAttribute('data-pref-box');
+    if (!key) return;
+    if (['cofactors', 'regulation', 'formula'].includes(key)) {
+      // The map switches live in the Display menu; set them there so both stay in step.
+      const box = $('#toggle-' + key);
+      box.checked = ev.target.checked;
+      box.dispatchEvent(new Event('change'));
+    } else setPref(key, ev.target.checked);
+  });
+  function panelHelp() {
+    const tab = HELP_TABS.includes(state.helpTab) ? state.helpTab : 'start';
+    let html = tabsHtml('help', HELP_TABS, tab);
+    if (tab === 'start') {
+      html += `<h2>${esc(t('startH'))}</h2><p class="sub">${esc(t('startSub'))}</p><ol class="howto">`
+        + t('start_items').map(([h, b]) => `<li><b>${esc(h)}</b><span>${esc(modKeys(b))}</span></li>`).join('') + '</ol>';
+    } else {
+      const table = (rows, keys) => '<table class="keys">' + rows.map(([k, d]) => (
+        `<tr><td>${keys ? modKeys(k).split(' · ').map((x) => `<kbd>${esc(x)}</kbd>`).join(' ') : esc(k)}</td><td>${esc(d)}</td></tr>`)).join('') + '</table>';
+      html += `<h2>${esc(t('keysH'))}</h2><p class="sub">${esc(t('keysSub'))}</p>` + table(t('keys'), true)
+        + `<h3>${esc(t('mouseH'))}</h3>` + table(t('mouse'), false);
+    }
+    return html;
+  }
+  const pageOf = (id) => (D.extras || []).find((x) => x.id === id) || null;
+  // A member's page in a window of its own; the bar above it says where the file is.
+  function panelViewer() {
+    const x = pageOf(state.page);
+    if (!x) return '';
+    return `<div class="vbar"><code>${esc(x.href)}</code><span class="vby">${esc(t('by'))} ${esc(x.author)}</span>`
+      + `<a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(t('v_newTab'))}</a></div>`
+      + `<iframe class="vframe" src="${esc(x.href)}" title="${esc(x.id)}"></iframe>`;
+  }
+  // Clicks inside the page do not reach this document; focus moving into it brings its window up.
+  window.addEventListener('blur', () => setTimeout(() => {
+    const a = document.activeElement;
+    if (a && a.classList && a.classList.contains('vframe') && topWin() !== 'viewer') { raise('viewer'); layoutWins(); renderDock(); }
+  }, 0));
+  // A member page's "back to the network" link would load this whole desktop (or, in the single
+  // file, a missing index.html) inside the window. When the frame leaves the page's own folder,
+  // close the window instead. load does not bubble, so listen in the capture phase; a cross-origin
+  // frame throws on .location and is left alone.
+  document.getElementById('windows').addEventListener('load', (ev) => {
+    const f = ev.target;
+    const x = pageOf(state.page);
+    if (!f.classList || !f.classList.contains('vframe') || !wins.viewer.open || !x) return;
+    let here;
+    try {
+      if (f.contentWindow.location.protocol === 'about:') return;
+      here = f.contentWindow.location.pathname;
+    } catch (e) { return; }
+    const home = new URL(x.href, location.href).pathname.replace(/[^/]*$/, '');
+    if (here.startsWith(home)) return;
+    closeWin('viewer');
+    refreshShell();
+  }, true);
+
   // ------------------------------------------------------------------ window manager
   // Every app is one window over the map. Only the scene app in front (= state.mode) shows its
   // window; the others keep running in the Dock. The library and the inspector float beside it.
   const narrow = () => window.matchMedia('(max-width: 900px)').matches;
-  const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = () => prefs.calm || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Height at the bottom of the desktop kept free for the floating Dock (0 on a phone, where the Dock
   // is a bar of its own under the desktop). Set in style.css as --dock-res.
   const dockReserve = () => (narrow() ? 0 : parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dock-res')) || 0);
@@ -2825,7 +3678,8 @@
       el.hidden = true;
       el.innerHTML = '<header class="win-bar"><span class="win-ctl">'
         + ['close', 'min', 'max'].map((act) => `<button type="button" class="wc ${act}" data-win="${act}"><svg viewBox="0 0 12 12" aria-hidden="true">${WC_ICONS[act]}</svg></button>`).join('')
-        + `</span><span class="win-title">${icon(id)}<span class="win-name"></span></span></header><div class="panel"></div>`;
+        + `</span><span class="win-title">${icon(id)}<span class="win-name"></span></span></header>`
+        + `<div class="panel${id === 'files' || id === 'viewer' ? ' bare' : ''}"></div>`;
       el.addEventListener('animationend', () => el.classList.remove('pop'));
       host.appendChild(el);
       wins[id].el = el;
@@ -2860,11 +3714,17 @@
       // Not wide enough for a window on each side: stack it over the scene app, a little off.
       return { x: box.width - w - M - 40, y: M + 40, w, h: Math.min(h, box.height - 2 * M - 40) };
     }
-    if (id === 'library') {
-      const w = Math.min(600, box.width - 2 * M);
-      const h = Math.min(660, box.height - 2 * M);
-      return { x: (box.width - w) / 2, y: (box.height - h) / 2, w, h };
-    }
+    // The tools open in the middle, each a little off the others so that none hides another exactly.
+    const middle = (wMax, hMax, dx, dy) => {
+      const w = Math.min(wMax, box.width - 2 * M);
+      const h = Math.min(hMax, box.height - 2 * M);
+      return { x: (box.width - w) / 2 + dx, y: Math.max(M, (box.height - h) / 2 + dy), w, h };
+    };
+    if (id === 'library') return middle(600, 660, 0, 0);
+    if (id === 'files') return middle(780, 520, -24, -16);
+    if (id === 'settings') return middle(540, 640, 36, 0);
+    if (id === 'help') return middle(580, 620, -36, 12);
+    if (id === 'viewer') return middle(1040, 760, 0, 0);
     const w = Math.min(400, box.width - 2 * M);
     return { x: box.width - w - M, y: M, w, h: box.height - 2 * M };
   }
@@ -2948,6 +3808,13 @@
       return state.sel ? `${t(state.sel.type === 'rxn' ? 'enzyme' : 'metabolite')} · ${navName({ sel: state.sel })}` : t('app_inspect');
     }
     if (id === 'library') return `${t('app_library')} · ${t('app_' + state.libTab)}`;
+    if (id === 'files') {
+      const mod = state.files.module ? D.modules.find((m) => m.id === state.files.module) : null;
+      return `${t('app_files')} · ${mod ? moduleTitle(mod) : t('f_' + state.files.folder)}`;
+    }
+    if (id === 'settings') return t('app_settings');
+    if (id === 'help') return `${t('app_help')} · ${t('app_' + state.helpTab)}`;
+    if (id === 'viewer') return pageOf(state.page) ? T(pageOf(state.page).title) : t('app_viewer');
     if (id === 'atlas') return `${t('atlas')} · ${t('app_' + state.atlasTab)}`;
     if (id === 'case') { const cs = currentCase(); return t('case') + (cs ? ' · ' + T(cs.title) : ''); }
     if (id === 'trace') {
@@ -2960,6 +3827,7 @@
   }
   const APP_VIEWS = {
     build: panelBuild, atlas: panelAtlas, case: panelCase, trace: panelTrace, library: panelLibrary,
+    files: panelFiles, settings: panelSettings, help: panelHelp, viewer: panelViewer,
     inspect: () => (!state.sel ? '' : state.sel.type === 'rxn' ? panelReaction(state.sel.id) : panelMetabolite(state.sel.id)),
   };
   // Fill the windows on screen. A window whose content did not change is left alone, so its
@@ -2971,11 +3839,25 @@
       const html = APP_VIEWS[id]();
       if (html !== w.html) {
         const body = panelOf(id);
+        // A focused field (data-keep) keeps focus and caret, and inner lists (data-keep-scroll)
+        // keep their scroll, so that typing into the Files filter is not interrupted.
+        const act = document.activeElement;
+        const keep = act && body.contains(act) && act.dataset ? act.dataset.keep : null;
+        const caret = keep && typeof act.selectionStart === 'number' ? [act.selectionStart, act.selectionEnd] : null;
+        const scrolls = Array.from(body.querySelectorAll('[data-keep-scroll]')).map((el) => [el.dataset.keepScroll, el.scrollTop]);
         body.innerHTML = html;
         drawStructures(body);
         w.html = html;
+        scrolls.forEach(([k, top]) => { const el = $(`[data-keep-scroll="${k}"]`, body); if (el) el.scrollTop = top; });
+        const again = keep ? $(`[data-keep="${keep}"]`, body) : null;
+        if (again) {
+          again.focus();
+          if (caret) { try { again.setSelectionRange(caret[0], caret[1]); } catch (e) { /* not a text field */ } }
+        }
       }
-      $('.win-name', w.el).textContent = winTitle(id);
+      const title = winTitle(id);
+      $('.win-name', w.el).textContent = title;
+      w.el.setAttribute('aria-label', title);
     });
   }
   // The scene app that takes over the map comes to the front, unless the change came from closing a window.
@@ -3030,6 +3912,11 @@
       showApp('library');
       refreshShell();
       panelOf('library').scrollTop = 0;
+    } else if (app === 'help' && HELP_TABS.includes(key)) {
+      state.helpTab = key;
+      showApp('help');
+      refreshShell();
+      panelOf('help').scrollTop = 0;
     } else if (app === 'atlas' && ATLAS_TABS.includes(key)) {
       stopPlay();
       const switching = state.mode !== 'atlas';
@@ -3051,6 +3938,7 @@
     w.max = false;
     if (id === 'inspect') { select(null); return; }
     w.open = false;
+    if (id === 'viewer') { state.page = null; w.html = null; panelOf('viewer').innerHTML = ''; }
     if (id === 'atlas' && state.mode === 'atlas') {
       // Closing the atlas clears what it highlighted; the map stays as the plain desktop.
       state.root = null; state.ledger = null; state.tissue = null; state.pathway = null;
@@ -3131,15 +4019,56 @@
     view: ['#view-btn', '#view-menu', null],
     go: ['#go-btn', '#go-menu', renderGoMenu],
     window: ['#win-btn', '#win-menu', renderWinMenu],
+    help: ['#help-btn', '#help-menu', renderHelpMenu],
+    nc: ['#clock', '#nc-panel', renderNC],
   };
+  // The menus of the menu bar from left to right (← and → move between them).
+  const MENUBAR = ['start', 'view', 'go', 'window', 'help'];
   function closePopups() {
     Object.values(MENUS).forEach(([btn, menu]) => {
       $(menu).hidden = true;
       $(btn).setAttribute('aria-expanded', 'false');
     });
+    $('#ctx-menu').hidden = true;
   }
   const openMenu = () => Object.keys(MENUS).find((key) => !$(MENUS[key][1]).hidden) || null;
-  const popupOpen = () => !!openMenu();
+  const popupOpen = () => !!openMenu() || !$('#ctx-menu').hidden;
+  const menuEl = (key) => $(key === 'ctx' ? '#ctx-menu' : MENUS[key][1]);
+  // A check-marked item is a label around a hidden checkbox: the checkbox takes the focus.
+  const focusOf = (mi) => (mi.tagName === 'LABEL' ? $('input', mi) : mi);
+  const menuItems = (key) => Array.from(menuEl(key).querySelectorAll('.mi')).filter((mi) => !mi.disabled);
+  function focusFirst(key) {
+    const mi = menuItems(key)[0];
+    if (mi) focusOf(mi).focus();
+  }
+  // Keys while a menu is open: ↑ ↓ Home End choose, ← → switch menus of the menu bar, Esc closes
+  // and gives the focus back to the menu's title, ↩ on a check-marked item ticks it. Returns true
+  // when the key was the menu's, so the map's own keys (← → for steps) wait.
+  function menuKey(ev) {
+    const key = openMenu() || (!$('#ctx-menu').hidden ? 'ctx' : null);
+    if (!key) return false;
+    const items = menuItems(key);
+    const a = document.activeElement;
+    const cur = items.findIndex((mi) => mi === a || mi.contains(a));
+    const go = (i) => { if (items.length) focusOf(items[(i + items.length) % items.length]).focus(); };
+    if (ev.key === 'ArrowDown') go(cur < 0 ? 0 : cur + 1);
+    else if (ev.key === 'ArrowUp') go(cur < 0 ? -1 : cur - 1);
+    else if (ev.key === 'Home') go(0);
+    else if (ev.key === 'End') go(-1);
+    else if ((ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') && MENUBAR.includes(key)) {
+      const i = MENUBAR.indexOf(key) + (ev.key === 'ArrowRight' ? 1 : -1);
+      const next = MENUBAR[(i + MENUBAR.length) % MENUBAR.length];
+      showMenu(next);
+      focusFirst(next);
+    } else if (ev.key === 'Escape') {
+      closePopups();
+      if (MENUS[key]) $(MENUS[key][0]).focus();
+    } else if (ev.key === 'Tab') { closePopups(); return false; }
+    else if (ev.key === 'Enter' && a && a.type === 'checkbox' && cur >= 0) a.click();
+    else return ev.key.startsWith('Arrow');
+    ev.preventDefault();
+    return true;
+  }
   function showMenu(which) {
     const [btnSel, menuSel, fill] = MENUS[which];
     closePopups();
@@ -3148,9 +4077,11 @@
     const menu = $(menuSel);
     menu.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
-    // Hangs from its title in the menu bar and stays on the screen.
+    // Hangs from its title in the menu bar and stays on the screen; the Notification Center hangs
+    // from the right edge, under the clock.
     const b = btn.getBoundingClientRect();
-    menu.style.left = Math.round(Math.max(6, Math.min(b.left, window.innerWidth - menu.offsetWidth - 6))) + 'px';
+    const left = which === 'nc' ? window.innerWidth - menu.offsetWidth - 6 : b.left;
+    menu.style.left = Math.round(Math.max(6, Math.min(left, window.innerWidth - menu.offsetWidth - 6))) + 'px';
   }
   function togglePopup(which) {
     if (openMenu() === which) closePopups(); else showMenu(which);
@@ -3159,7 +4090,7 @@
   $('#menubar').addEventListener('pointerover', (ev) => {
     const btn = ev.target.closest('[data-menu]');
     const open = openMenu();
-    if (btn && open && btn.dataset.menu !== open) showMenu(btn.dataset.menu);
+    if (btn && open && btn.dataset.menu !== open && MENUBAR.includes(open) && MENUBAR.includes(btn.dataset.menu)) showMenu(btn.dataset.menu);
   });
   document.addEventListener('pointerdown', (ev) => {
     if (popupOpen() && !ev.target.closest('.popup, [data-menu]')) closePopups();
@@ -3185,7 +4116,7 @@
     });
   }
   $('#dock').addEventListener('pointermove', (ev) => {
-    if (ev.pointerType !== 'mouse' || narrow() || calm()) return;
+    if (ev.pointerType !== 'mouse' || narrow() || calm() || !prefs.magnify) return;
     dockX = ev.clientX;
     $('#dock').classList.add('magnify');
     if (!dockFrame) dockFrame = requestAnimationFrame(magnify);
@@ -3213,7 +4144,8 @@
     else if (act === 'zoom-in') zoomBy(1.4);
     else if (act === 'zoom-out') zoomBy(1 / 1.4);
     else if (act.startsWith('win-') && front) winAction(front, act.slice(4));
-    else if (act === 'tidy') tidyWins();
+    else if (act === 'tidy') { tidyWins(); notify({ title: t('n_tidy'), icon: 'settings' }); }
+    else if (act === 'search') openSpot();
     else if (act === 'lang') toggleLang();
     else if (act === 'about') openTab('library', 'about');
     else if (act === 'reboot') boot(true);
@@ -3223,12 +4155,13 @@
   // ledgers, tissues and settings. Exact matches rank first, then prefixes, then substrings.
   const spot = { items: [], idx: 0 };
   const spotOpen = () => !$('#spotlight').hidden;
-  const KIND_ORDER = { app: 0, case: 1, met: 2, rxn: 3, ledger: 4, preset: 5, tissue: 6, setting: 7 };
+  const KIND_ORDER = { app: 0, case: 1, met: 2, rxn: 3, ledger: 4, preset: 5, tissue: 6, page: 7, setting: 8 };
   function spotApps() {
     const both = (key) => [UI.zh[key], UI.en[key]];
     const item = (ic, label, keys, run) => ({ kind: 'app', ic, label, keys, run });
-    return APPS.filter((id) => id !== 'inspect')
+    return APPS.filter((id) => id !== 'inspect' && id !== 'viewer')
       .map((id) => item(id, appName(id), both(SCENES.includes(id) ? id : 'app_' + id).concat([id]), () => openApp(id)))
+      .concat(HELP_TABS.map((key) => item('help', `${t('app_help')} · ${t('app_' + key)}`, both('app_' + key).concat([key, 'help']), () => openTab('help', key))))
       .concat(ATLAS_TABS.filter((key) => key !== 'overview' && tabOk(key))
         .map((key) => item(key, `${t('atlas')} · ${t('app_' + key)}`, both('app_' + key).concat([key]), () => openTab('atlas', key))))
       .concat(LIB_TABS.filter(tabOk)
@@ -3241,7 +4174,9 @@
       { label: t('set_reg'), keys: [UI.zh.set_reg, UI.en.set_reg], run: () => flipToggle('regulation') },
       { label: t('set_fml'), keys: [UI.zh.set_fml, UI.en.set_fml], run: () => flipToggle('formula') },
       { label: t('set_fit'), keys: [UI.zh.set_fit, UI.en.set_fit, 'fit'], run: () => fitTo(visibleBox(), true) },
-      { label: t('set_tidy'), keys: [UI.zh.set_tidy, UI.en.set_tidy, 'window', '窗口'], run: tidyWins },
+      { label: t('set_tidy'), keys: [UI.zh.set_tidy, UI.en.set_tidy, 'window', '窗口'], run: () => sysAction('tidy') },
+      { label: t('set_theme'), keys: [UI.zh.set_theme, UI.en.set_theme, 'dark', 'light', 'theme', '外观'], run: () => setPref('theme', dark ? 'light' : 'dark') },
+      { label: t('set_open'), keys: [UI.zh.set_open, UI.en.set_open, 'settings', 'preferences'], run: () => openApp('settings') },
     ].map((item) => Object.assign({ kind: 'setting', ic: 'setting' }, item));
   }
   function spotIndex() {
@@ -3269,6 +4204,8 @@
       kind: 'ledger', ic: 'ledgers', label: ledgerName(r), keys: [r.id].concat(names(r.title)), run: () => setLedger(r.id) }));
     TISSUES.forEach((tz) => out.push({
       kind: 'tissue', ic: 'tissues', label: tissueName(tz), keys: [tz.id].concat(names(tz.title)), run: () => setTissue(tz.id) }));
+    (D.extras || []).forEach((x) => out.push({
+      kind: 'page', ic: 'page', label: T(x.title), sub: x.author, keys: [x.id, x.author].concat(names(x.title)), run: () => openPage(x.id) }));
     return out;
   }
   function spotScore(item, q) {
@@ -3299,13 +4236,16 @@
     const on = $('li.on', list);
     if (on) on.scrollIntoView({ block: 'nearest' });
   }
-  function openSpot() {
+  // With a query (text dropped on the map), the search opens with it typed in.
+  function openSpot(query) {
     closePopups();
     $('#spotlight').hidden = false;
-    $('#search').value = '';
+    $('#search').value = typeof query === 'string' ? query : '';
     spot.idx = 0;
     renderSpot();
     $('#search').focus();
+    const q = $('#search').value.trim().toLowerCase();
+    if (q !== state.query) { state.query = q; update(); }
   }
   function closeSpot() {
     $('#spotlight').hidden = true;
@@ -3352,7 +4292,7 @@
   function boot(force) {
     let seen = true;
     try { seen = sessionStorage.getItem('mn-booted') === '1'; sessionStorage.setItem('mn-booted', '1'); } catch (e) { seen = true; }
-    if (!force && (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    if (!force && (calm() || (seen && !prefs.bootAlways))) return;
     const el = $('#boot');
     el.innerHTML = `<span class="logo-mark"></span><h1>${esc(t('osName'))}</h1><div class="bar"><i></i></div><div class="log"></div>`;
     el.classList.remove('out');
@@ -3382,7 +4322,31 @@
   document.addEventListener('click', (ev) => {
     const el = ev.target.closest('button, [data-pathway], [data-casestep]');
     if (!el || el.closest('#canvas')) return;
-    if (el.hasAttribute('data-menu')) togglePopup(el.getAttribute('data-menu'));
+    if (el.hasAttribute('data-menu')) {
+      const which = el.getAttribute('data-menu');
+      togglePopup(which);
+      // Opened from the keyboard (a click with no pointer): the first item takes the focus.
+      if (ev.detail === 0 && openMenu() === which) focusFirst(which);
+    } else if (el.hasAttribute('data-ctx')) {
+      const it = ctxItems[parseInt(el.getAttribute('data-ctx'), 10)];
+      closePopups();
+      if (it && it.run) it.run();
+    } else if (el.hasAttribute('data-note')) runNote(parseInt(el.getAttribute('data-note'), 10), el);
+    else if (el.hasAttribute('data-nc-clear')) {
+      notes.length = 0;
+      document.querySelectorAll('#toasts .toast').forEach((x) => x.remove());
+      renderNC();
+      // The button is gone with the list; keep keyboard focus in the panel (Esc still closes it).
+      $('#nc-panel').tabIndex = -1;
+      $('#nc-panel').focus();
+    } else if (el.hasAttribute('data-folder'))setFolder(el.getAttribute('data-folder'));
+    else if (el.hasAttribute('data-folder-up')) setFolder('modules');
+    else if (el.hasAttribute('data-pref')) {
+      const [key, value] = el.getAttribute('data-pref').split(':');
+      if (key === 'lang') { if (value !== state.lang) toggleLang(); } else setPref(key, value);
+    } else if (el.hasAttribute('data-pref-reset')) resetPrefs();
+    else if (el.hasAttribute('data-copy')) copySel(el.getAttribute('data-copy'));
+    else if (el.hasAttribute('data-page')) openPage(el.getAttribute('data-page'));
     else if (el.hasAttribute('data-spot')) runSpot(parseInt(el.getAttribute('data-spot'), 10));
     else if (el.hasAttribute('data-task')) taskClick(el.getAttribute('data-task'));
     else if (el.hasAttribute('data-open')) openApp(el.getAttribute('data-open'));
@@ -3457,12 +4421,24 @@
       if (ev.key === 'Escape') closeSpot();
       return;
     }
-    if (ev.target.matches && ev.target.matches('input, textarea')) {
+    if (popupOpen() && menuKey(ev)) return;
+    // A focused title in the menu bar: ↓ opens its menu, ← → move to the next title.
+    const title = ev.target.closest ? ev.target.closest('#menubar [data-menu]') : null;
+    if (title && MENUBAR.includes(title.dataset.menu) && !ev.metaKey && !ev.ctrlKey && !ev.altKey) {
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); showMenu(title.dataset.menu); focusFirst(title.dataset.menu); return; }
+      if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+        ev.preventDefault();
+        const i = MENUBAR.indexOf(title.dataset.menu) + (ev.key === 'ArrowRight' ? 1 : -1);
+        $(MENUS[MENUBAR[(i + MENUBAR.length) % MENUBAR.length]][0]).focus();
+        return;
+      }
+    }
+    if (ev.target.matches && ev.target.matches('input, textarea, select')) {
       if (ev.key === 'Escape') ev.target.blur();
       return;
     }
+    if ((ev.metaKey || ev.ctrlKey) && !ev.altKey && ev.key === ',') { ev.preventDefault(); openApp('settings'); return; }
     if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
-    if (ev.key === 'Escape' && popupOpen()) { closePopups(); return; }
     if (ev.key === 'ArrowRight' && state.mode === 'build') setStage(state.stage + 1);
     else if (ev.key === 'ArrowLeft' && state.mode === 'build') setStage(state.stage - 1);
     else if (ev.key === 'ArrowRight' && state.mode === 'trace') { stopPlay(); setTraceStep(state.trace.step + 1); }
@@ -3477,13 +4453,17 @@
     else if (ev.key === '+' || ev.key === '=') zoomBy(1.4);
     else if (ev.key === '-') zoomBy(1 / 1.4);
     else if (ev.key === '0') fitTo(visibleBox(), true);
-    else if (['1', '2', '3', '4', '5'].includes(ev.key)) openApp(APPS[parseInt(ev.key, 10) - 1]);
+    else if (ev.key === '?') { ev.preventDefault(); openTab('help', 'keys'); }
+    else if (ev.key === ',') openApp('settings');
+    else if (KEY_APPS[ev.key]) openApp(KEY_APPS[ev.key]);
   });
   window.addEventListener('resize', () => { layoutWins(true); fitTo(visibleBox(), false); });
 
   // ------------------------------------------------------------------ start
   buildWindows();
   readHash();
+  applyTheme();
+  applyCalm();
   $('#toggle-formula').checked = state.formula;
   if (state.trace.label) {
     state.trace.result = propagate(state.trace.label, state.trace.off, state.trace.back);
@@ -3502,5 +4482,16 @@
   if (state.sel) reveal(state.sel);
   setInterval(renderClock, 20000);
   boot();
-  window.__network = { state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger, setTissue, setTraceDir, goBack, wins, openApp, openTab, taskClick, winAction, tidyWins, openSpot };
+  // Once per browser session, after the boot screen: where to find help.
+  let welcomed = true;
+  try { welcomed = sessionStorage.getItem('mn-welcomed') === '1'; sessionStorage.setItem('mn-welcomed', '1'); } catch (e) { welcomed = true; }
+  if (!welcomed) {
+    setTimeout(() => notify({ title: t('n_welcome'), body: modKeys(t('n_welcomeBody')), long: true, run: () => openTab('help', 'start') }),
+      $('#boot').hidden ? 600 : 1700);
+  }
+  window.__network = {
+    state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger,
+    setTissue, setTraceDir, goBack, wins, openApp, openTab, taskClick, winAction, tidyWins, openSpot, prefs, setPref, notify,
+    openItem, openPage, setFolder, notes,
+  };
 })();
