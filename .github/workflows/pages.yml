@@ -37,6 +37,9 @@ jobs:
           cp dist/metabolic-network.html _site/
           # Standalone pages, copied into dist/ by build.py after they passed validation.
           if [ -d dist/extras ]; then cp -R dist/extras _site/extras; fi
+          # Pages caches every file for 10 minutes on its own; a content-hash ?v= on each css/js
+          # reference keeps a new page from loading an old app.js or style.css.
+          python3 tools/stamp_assets.py _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

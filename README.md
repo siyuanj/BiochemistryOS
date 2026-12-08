@@ -39,7 +39,7 @@
 
 ## 在线版
 
-<https://siyuanj.github.io/biochem-metabolic-network/>（单文件版：[metabolic-network.html](https://siyuanj.github.io/biochem-metabolic-network/metabolic-network.html)）。每次推送到 `main`，`.github/workflows/pages.yml` 先跑与提交前相同的完整性校验，通过后自动发布。仓库本身保持私有，只发布网页文件。
+<https://siyuanj.github.io/biochem-metabolic-network/>（单文件版：[metabolic-network.html](https://siyuanj.github.io/biochem-metabolic-network/metabolic-network.html)）。每次推送到 `main`，`.github/workflows/pages.yml` 先跑与提交前相同的完整性校验，通过后自动发布。仓库本身保持私有，只发布网页文件。发布时 `tools/stamp_assets.py` 给页面引用的 css/js 加上内容哈希（`?v=`），免得浏览器把新页面和缓存里的旧脚本混用。
 
 ## 怎样运行
 
