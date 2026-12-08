@@ -118,6 +118,7 @@
       cases: '检验案例', caseHint: '选一个案例，看网络怎样解释它。', todo: '待补充',
       up: '加快 / 增多', down: '减慢 / 减少', block: '受阻', steps: '一步步看', casesWith: '相关案例',
       primary: '主要代谢物', secondary: '辅因子', key: '★ 关键酶', activates: '激活', inhibits: '抑制',
+      legendMore: '通路', legendMoreHint: '显示或收起通路和区室的颜色',
       results: '搜索结果', noResults: '没有匹配项。', introHint: '从一张白纸开始。点“下一步”，或按键盘 → 键。',
       act_prologue: '序', act_catabolism: '第一幕 取能', act_anabolism: '第二幕 建造', act_integration: '第三幕 协调',
       source: '底图来源', generated: '数据生成于', clickHint: '点击代谢物或酶查看详情，与它相连的部分保持高亮；拖动平移，滚轮或双击缩放；⌘K 或 / 搜索，Esc 取消选择。',
@@ -162,7 +163,7 @@
       tissuesH: '组织切换', tissue: '组织', wholeBody: '不分组织', tissueOn: '主要工作', tissueOff: '缺少或很少',
       inTissues: '在各组织', tissueClear: '回到不分组织', more: '另 {n} 个',
       extrasH: '独立页面（组员作品）', extrasHint: '每个页面由组员独立完成，在系统里的“网页”窗口中打开。', by: '作者',
-      osName: '生化 OS', menuView: '显示', menuGo: '前往', menuWindow: '窗口', searchShort: '搜索', zoomIn: '放大', zoomOut: '缩小',
+      osName: 'BiochemistryOS', menuView: '显示', menuGo: '前往', menuWindow: '窗口', searchShort: '搜索', zoomIn: '放大', zoomOut: '缩小',
       spotHint: '搜索代谢物、酶、案例、示踪实验、能量账，或打开应用…', spotFoot: '↑ ↓ 选择 · 回车打开 · Esc 关闭', spotNone: '没有匹配项。',
       kind_app: '应用', kind_met: '代谢物', kind_rxn: '酶 / 反应', kind_case: '案例', kind_preset: '示踪实验',
       kind_ledger: '能量账', kind_tissue: '组织', kind_setting: '设置',
@@ -210,7 +211,7 @@
       ],
       nc: '通知中心', ncEmpty: '没有通知。', ncClear: '全部清除', justNow: '刚刚', minAgo: '{n} 分钟前',
       n_copied: '已复制', n_link: '已复制链接', n_linkBody: '打开这个链接会回到当前画面。', n_copyFail: '无法写入剪贴板，请手动复制',
-      n_welcome: '欢迎使用生化 OS', n_welcomeBody: '按 ? 看快捷键，⌘K 搜索，右键看更多操作。点这条通知打开帮助。',
+      n_welcome: '欢迎使用 BiochemistryOS', n_welcomeBody: '按 ? 看快捷键，⌘K 搜索，右键看更多操作。点这条通知打开帮助。',
       n_tidy: '窗口已重排', n_reset: '已清除本机记住的设置', n_resetBody: '语言、窗口位置和系统设置回到默认值。',
       n_cannot: '{app} 打不开这一项', n_notReady: '这个案例还没有完成', n_noAtoms: '{name} 没有定义原子，不能示踪',
       cx_open: '查看详情', cx_atlas: '在全图中显示', cx_stage: '看它在生长第 {n} 步出现', cx_traceFwd: '从这里开始示踪（全部原子）',
@@ -221,6 +222,7 @@
       theme: '外观', theme_light: '浅色', theme_dark: '深色', theme_auto: '自动', themeHint: '“自动”跟随电脑的浅色 / 深色设置。',
       set_h_lang: '语言', set_h_map: '地图', set_h_dock: '程序坞', set_magnify: '鼠标经过时放大图标',
       set_h_motion: '动画与开机', set_calm: '减少动态效果', set_calmHint: '电脑已开启“减少动态效果”时，这里总是减少。',
+      set_solid: '降低透明度', set_solidHint: '程序坞、菜单和浮在地图上的面板改用不透明的底色。电脑已开启“降低透明度”时，这里总是不透明。',
       set_bootAlways: '每次打开都显示开机画面', set_h_windows: '窗口', set_h_storage: '本机存储',
       set_storageHint: '语言、窗口位置和这里的设置只存在这台电脑的浏览器里，不上传。', set_reset: '清除记住的设置',
       set_resetRow: '忘掉这台电脑记住的设置', set_resetBtn: '清除', set_tidyRow: '所有窗口回到默认的位置和大小', set_tidyBtn: '重排',
@@ -249,6 +251,7 @@
       cases: 'Cases', caseHint: 'Pick a case and see how the network explains it.', todo: 'to do',
       up: 'faster / more', down: 'slower / less', block: 'blocked', steps: 'Step by step', casesWith: 'Related cases',
       primary: 'main metabolite', secondary: 'cofactor', key: '★ key enzyme', activates: 'activates', inhibits: 'inhibits',
+      legendMore: 'Pathways', legendMoreHint: 'Show or hide the colours of pathways and compartments',
       results: 'Search results', noResults: 'No matches.', introHint: 'Start from a blank page. Click “Next” or press the → key.',
       act_prologue: 'Prologue', act_catabolism: 'Act 1 · Fuel', act_anabolism: 'Act 2 · Build', act_integration: 'Act 3 · Coordinate',
       source: 'Base map', generated: 'Data built', clickHint: 'Click a metabolite or enzyme for details; what it connects to stays highlighted. Drag to pan, scroll or double-click to zoom; ⌘K or / to search, Esc to deselect.',
@@ -293,7 +296,7 @@
       tissuesH: 'Tissue switch', tissue: 'Tissue', wholeBody: 'Any tissue', tissueOn: 'Main jobs', tissueOff: 'Lacks or has little',
       inTissues: 'In tissues', tissueClear: 'Back to any tissue', more: '{n} more',
       extrasH: 'Standalone pages (by group members)', extrasHint: 'Each page was made on its own by a group member; it opens in a “Web page” window of this system.', by: 'by',
-      osName: 'BioChem OS', menuView: 'Display', menuGo: 'Go', menuWindow: 'Window', searchShort: 'Search', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
+      osName: 'BiochemistryOS', menuView: 'Display', menuGo: 'Go', menuWindow: 'Window', searchShort: 'Search', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
       spotHint: 'Search metabolites, enzymes, cases, tracer experiments, ledgers, or open an app…', spotFoot: '↑ ↓ to choose · Enter to open · Esc to close', spotNone: 'No match.',
       kind_app: 'App', kind_met: 'Metabolite', kind_rxn: 'Enzyme', kind_case: 'Case', kind_preset: 'Tracer',
       kind_ledger: 'Ledger', kind_tissue: 'Tissue', kind_setting: 'Setting',
@@ -341,7 +344,7 @@
       ],
       nc: 'Notification Center', ncEmpty: 'No notifications.', ncClear: 'Clear all', justNow: 'just now', minAgo: '{n} min ago',
       n_copied: 'Copied', n_link: 'Link copied', n_linkBody: 'Opening it brings back the current view.', n_copyFail: 'Could not write to the clipboard; copy by hand',
-      n_welcome: 'Welcome to BioChem OS', n_welcomeBody: 'Press ? for shortcuts, ⌘K to search, right-click for more. Click here to open Help.',
+      n_welcome: 'Welcome to BiochemistryOS', n_welcomeBody: 'Press ? for shortcuts, ⌘K to search, right-click for more. Click here to open Help.',
       n_tidy: 'Windows tidied', n_reset: 'Remembered settings cleared', n_resetBody: 'Language, window places and settings are back to their defaults.',
       n_cannot: '{app} cannot open this item', n_notReady: 'This case is not finished yet', n_noAtoms: '{name} has no atoms defined, so it cannot be traced',
       cx_open: 'Show details', cx_atlas: 'Show in Atlas', cx_stage: 'See it appear in Grow, step {n}', cx_traceFwd: 'Trace from here (all atoms)',
@@ -352,6 +355,7 @@
       theme: 'Appearance', theme_light: 'Light', theme_dark: 'Dark', theme_auto: 'Auto', themeHint: '“Auto” follows the light / dark setting of your computer.',
       set_h_lang: 'Language', set_h_map: 'Map', set_h_dock: 'Dock', set_magnify: 'Magnify icons under the pointer',
       set_h_motion: 'Motion and start-up', set_calm: 'Reduce motion', set_calmHint: 'Always reduced while your computer has “Reduce motion” on.',
+      set_solid: 'Reduce transparency', set_solidHint: 'The Dock, menus and panels over the map get solid backgrounds. Always solid while your computer has “Reduce transparency” on.',
       set_bootAlways: 'Show the boot screen on every visit', set_h_windows: 'Windows', set_h_storage: 'Local storage',
       set_storageHint: 'Language, window places and these settings are kept in this computer’s browser only; nothing is uploaded.', set_reset: 'Clear remembered settings',
       set_resetRow: 'Forget what this computer remembers', set_resetBtn: 'Clear', set_tidyRow: 'Every window back to its default place and size', set_tidyBtn: 'Tidy',
@@ -391,7 +395,7 @@
   const HELP_TABS = ['start', 'keys'];
   // Settings kept per browser: theme ('light' | 'dark' | 'auto'), Dock magnification, reduced
   // motion and the boot screen on every visit. Light by default, the look the map was tuned for.
-  const PREF_DEFAULTS = { theme: 'light', magnify: true, calm: false, bootAlways: false };
+  const PREF_DEFAULTS = { theme: 'light', magnify: true, calm: false, solid: false, bootAlways: false, legendOpen: false };
   const prefs = (() => {
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem('mn-prefs') || '{}') || {}; } catch (e) { saved = {}; }
@@ -1801,7 +1805,7 @@
   }
   // Fixed labels of the shell, in the current language.
   function renderChromeTexts() {
-    document.title = T(D.meta.title);
+    document.title = `${t('osName')} · ${T(D.meta.title)}`;
     document.documentElement.lang = state.lang;
     $('#start-btn').title = t('osName');
     $('#start-btn').setAttribute('aria-label', t('osName'));
@@ -1956,30 +1960,41 @@
       + `<div class="hint">${esc(t('introHint'))}</div></div>`;
   }
 
+  // The legend is one row of symbols. Line colours (pathways) and shaded areas (compartments) are named
+  // on the map already, so they wait behind a button and unfold upwards; the choice is remembered.
   function renderLegend() {
     if (state.mode === 'trace' && state.trace.result) {
-      $('#legend').innerHTML = `<span class="key"><span class="tline"></span>${esc(t('traceLegend'))}</span>`
+      $('#legend').innerHTML = '<div class="lg-row">'
+        + `<span class="key"><span class="tline"></span>${esc(t('traceLegend'))}</span>`
         + `<span class="key"><span class="tline now"></span>${esc(t('traceNow'))}</span>`
         + `<span class="key"><span class="dot tc"></span>${esc(t('traceC'))}</span>`
         + `<span class="key"><span class="dot tn"></span>${esc(t('traceN'))}</span>`
-        + `<span class="key"><span class="dot faint"></span>${esc(t('traceDim'))}</span>`;
+        + `<span class="key"><span class="dot faint"></span>${esc(t('traceDim'))}</span></div>`;
       return;
     }
     const present = new Set();
     model.reactions.forEach((rx) => { if (rx.vis && rx.ann.pathway) present.add(rx.ann.pathway); });
-    let html = `<span class="key"><span class="dot"></span>${esc(t('primary'))}</span>`
-      + `<span class="key"><span class="dot small"></span>${esc(t('secondary'))}</span>`
-      + `<span class="key">${esc(t('key'))}</span>`
-      + `<span class="key"><b style="color:var(--good)">⊕</b> ${esc(t('activates'))} <b style="color:var(--bad)">⊖</b> ${esc(t('inhibits'))}</span>`;
+    const chip = (p) => `<span class="chip${state.pathway === p.id ? ' on' : ''}" data-pathway="${esc(p.id)}"><span class="swatch" style="background:${esc(lineColor(p.color))}"></span>${esc(T(p))}</span>`;
+    const extra = [];
     Object.keys(shaded).forEach((comp) => {
       if (!model.nodes.some((n) => n.comp === comp && !n.el.classList.contains('hidden'))) return;
       const c = shaded[comp];
-      html += `<span class="key"><span class="area" style="background:${esc(areaFill(c))};border-color:${esc(areaStroke(c))}"></span>${esc(T(c))}</span>`;
+      extra.push(`<span class="key"><span class="area" style="background:${esc(areaFill(c))};border-color:${esc(areaStroke(c))}"></span>${esc(T(c))}</span>`);
     });
-    D.meta.pathways.forEach((p) => {
-      if (!present.has(p.id)) return;
-      html += `<span class="chip${state.pathway === p.id ? ' on' : ''}" data-pathway="${esc(p.id)}"><span class="swatch" style="background:${esc(lineColor(p.color))}"></span>${esc(T(p))}</span>`;
-    });
+    const shown = D.meta.pathways.filter((p) => present.has(p.id));
+    shown.forEach((p) => extra.push(chip(p)));
+    const open = prefs.legendOpen && extra.length > 0;
+    const picked = !open && shown.find((p) => p.id === state.pathway);
+    let html = open ? `<div class="lg-extra">${extra.join('')}</div>` : '';
+    html += '<div class="lg-row">'
+      + `<span class="key"><span class="dot"></span>${esc(t('primary'))}</span>`
+      + `<span class="key"><span class="dot small"></span>${esc(t('secondary'))}</span>`
+      + `<span class="key">${esc(t('key'))}</span>`
+      + `<span class="key"><b style="color:var(--good)">⊕</b> ${esc(t('activates'))} <b style="color:var(--bad)">⊖</b> ${esc(t('inhibits'))}</span>`
+      + (picked ? chip(picked) : '')
+      + (extra.length ? `<button type="button" class="lg-more" data-legend-more aria-expanded="${open}" title="${esc(t('legendMoreHint'))}">`
+        + `${esc(t('legendMore'))}<b>${shown.length || ''}</b><span class="chev" aria-hidden="true"></span></button>` : '')
+      + '</div>';
     $('#legend').innerHTML = html;
   }
 
@@ -3573,14 +3588,20 @@
     if (sceneReady) { paintScene(); update(); }
   }
   const applyCalm = () => document.documentElement.classList.toggle('calm', prefs.calm);
+  // Reduce transparency: the glass surfaces become plain ones (style.css, :root.solid) and lose their lens.
+  const solidMq = window.matchMedia('(prefers-reduced-transparency: reduce)');
+  const solid = () => prefs.solid || solidMq.matches;
+  const applySolid = () => { document.documentElement.classList.toggle('solid', solid()); refreshLens(); };
   const onMq = (mq, fn) => { if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); };
   onMq(darkMq, () => { if (prefs.theme === 'auto') applyTheme(); });
+  onMq(solidMq, applySolid);
   function setPref(key, value) {
     if (!(key in PREF_DEFAULTS) || typeof value !== typeof PREF_DEFAULTS[key]) return;
     prefs[key] = value;
     savePrefs();
     if (key === 'theme') applyTheme();
     if (key === 'calm') applyCalm();
+    if (key === 'solid') applySolid();
     refreshShell();
   }
   // Forget what this browser remembers: language, window places and settings.
@@ -3588,6 +3609,7 @@
     ['mn-lang', 'mn-wins', 'mn-prefs'].forEach((k) => { try { localStorage.removeItem(k); } catch (e) { /* storage may be unavailable */ } });
     Object.assign(prefs, PREF_DEFAULTS);
     applyCalm();
+    applySolid();
     tidyWins();
     const lang = D.meta.defaultLang || 'zh';
     if (state.lang !== lang) { state.lang = lang; renderTexts(); }
@@ -3604,6 +3626,7 @@
     const btn = (attrs, label) => `<button type="button" class="sbtn" ${attrs}>${esc(label)}</button>`;
     return `<div class="eyebrow">${esc(t('osName'))}</div><h2>${esc(t('app_settings'))}</h2>`
       + group('', row(t('theme'), seg('theme', [['light', t('theme_light')], ['dark', t('theme_dark')], ['auto', t('theme_auto')]], prefs.theme), t('themeHint'))
+        + row(t('set_solid'), sw('solid', prefs.solid, t('set_solid')), t('set_solidHint'))
         + row(t('set_h_lang'), seg('lang', [['zh', '中文'], ['en', 'English']], state.lang)))
       + group(t('set_h_map'), row(t('cofactors'), sw('cofactors', state.cofactors, t('cofactors')))
         + row(t('regulation'), sw('regulation', state.regulation, t('regulation')))
@@ -4401,6 +4424,10 @@
       const i = parseInt(el.getAttribute('data-casestep'), 10);
       state.step = state.step === i ? -1 : i; state.sel = null;
       update({ fit: state.step >= 0 ? 'focus' : 'case' });
+    } else if (el.hasAttribute('data-legend-more')) {
+      prefs.legendOpen = !prefs.legendOpen;
+      savePrefs();
+      renderLegend();
     } else if (el.hasAttribute('data-pathway')) {
       const id = el.getAttribute('data-pathway');
       state.pathway = state.pathway === id ? null : id;
@@ -4474,11 +4501,124 @@
   });
   window.addEventListener('resize', () => { layoutWins(true); fitTo(visibleBox(), false); });
 
+  // ------------------------------------------------------------------ liquid glass
+  // The Dock, the stepper and the legend are clear glass over the map (style.css). Where the browser can
+  // run an SVG filter on the backdrop (Chromium), their rims also bend the map like the edge of a lens:
+  // each surface gets a displacement map drawn for its own size, whose red and green channels hold the
+  // x and y offset. The offset points outward and grows towards the rim, so the rim shows, squeezed,
+  // what lies just beyond it. Other browsers keep the plain glass.
+  const LENSES = [
+    { sel: '#apps', id: 'lens-dock', bezel: 16, scale: 36 },
+    { sel: '#stepper', id: 'lens-stepper', bezel: 12, scale: 24 },
+    { sel: '#legend', id: 'lens-legend', bezel: 12, scale: 24 },
+  ];
+  const lensOk = !!(window.CSS && CSS.supports('backdrop-filter', 'url(#a)')) && /Chrome\//.test(navigator.userAgent)
+    && typeof ResizeObserver === 'function';
+  let lensDefs = null;
+  let lensRo = null;
+  function lensMap(w, h, r, bezel) {
+    const cv = document.createElement('canvas');
+    cv.width = w;
+    cv.height = h;
+    const ctx = cv.getContext('2d');
+    const img = ctx.createImageData(w, h);
+    const px = img.data;
+    const hw = w / 2;
+    const hh = h / 2;
+    r = Math.min(r, hw, hh);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        // Distance in from the rim of the rounded rectangle, and the outward normal there.
+        const dx = x + 0.5 - hw;
+        const dy = y + 0.5 - hh;
+        const qx = Math.abs(dx) - (hw - r);
+        const qy = Math.abs(dy) - (hh - r);
+        let dist;
+        let nx;
+        let ny;
+        if (qx > 0 && qy > 0) {
+          const l = Math.hypot(qx, qy) || 1;
+          dist = r - l;
+          nx = (qx / l) * Math.sign(dx);
+          ny = (qy / l) * Math.sign(dy);
+        } else if (qx > qy) { dist = r - qx; nx = Math.sign(dx); ny = 0; } else { dist = r - qy; nx = 0; ny = Math.sign(dy); }
+        const u = dist >= bezel ? 0 : 1 - Math.max(dist, 0) / bezel;
+        const m = u * u * 127;
+        const i = (y * w + x) * 4;
+        px[i] = 128 + nx * m;
+        px[i + 1] = 128 + ny * m;
+        px[i + 2] = 128;
+        px[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return cv.toDataURL();
+  }
+  // Fit the filter to the surface's present size. While the size is changing (the Dock magnifying, the
+  // legend rewrapping) the last map is only stretched; it is redrawn once the size settles.
+  function sizeLens(L, redraw) {
+    const w = Math.round(L.el.offsetWidth);
+    const h = Math.round(L.el.offsetHeight);
+    if (w < 8 || h < 8) return;
+    let f = document.getElementById(L.id);
+    if (!f) {
+      f = document.createElementNS(SVG_NS, 'filter');
+      f.id = L.id;
+      f.setAttribute('filterUnits', 'userSpaceOnUse');
+      f.setAttribute('color-interpolation-filters', 'sRGB');
+      f.innerHTML = '<feImage preserveAspectRatio="none" result="map"/>'
+        + '<feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G"/>';
+      lensDefs.appendChild(f);
+    }
+    const im = f.firstElementChild;
+    [f, im].forEach((node) => {
+      node.setAttribute('x', 0);
+      node.setAttribute('y', 0);
+      node.setAttribute('width', w);
+      node.setAttribute('height', h);
+    });
+    f.lastElementChild.setAttribute('scale', L.scale);
+    const size = w + 'x' + h;
+    if ((redraw && L.size !== size) || !L.size) {
+      L.size = size;
+      im.setAttribute('href', lensMap(w, h, parseFloat(getComputedStyle(L.el).borderTopLeftRadius) || 0, L.bezel));
+    }
+  }
+  function refreshLens() {
+    const on = lensOk && !solid();
+    if (on && !lensDefs) {
+      lensDefs = document.createElementNS(SVG_NS, 'svg');
+      lensDefs.setAttribute('aria-hidden', 'true');
+      lensDefs.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+      document.body.appendChild(lensDefs);
+      lensRo = new ResizeObserver((entries) => entries.forEach((en) => {
+        const L = LENSES.find((x) => x.el === en.target);
+        if (!L) return;
+        sizeLens(L, false);
+        clearTimeout(L.timer);
+        L.timer = setTimeout(() => sizeLens(L, true), 140);
+      }));
+    }
+    LENSES.forEach((L) => {
+      L.el = L.el || $(L.sel);
+      if (!L.el) return;
+      if (on) {
+        sizeLens(L, true);
+        L.el.style.setProperty('--lens', `url(#${L.id})`);
+        lensRo.observe(L.el);
+      } else {
+        L.el.style.removeProperty('--lens');
+        if (lensRo) lensRo.unobserve(L.el);
+      }
+    });
+  }
+
   // ------------------------------------------------------------------ start
   buildWindows();
   readHash();
   applyTheme();
   applyCalm();
+  applySolid();
   $('#toggle-formula').checked = state.formula;
   if (state.trace.label) {
     state.trace.result = propagate(state.trace.label, state.trace.off, state.trace.back);

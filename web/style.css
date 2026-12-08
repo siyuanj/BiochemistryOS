@@ -42,8 +42,9 @@ kbd {
 .toggle { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; color: var(--ink-soft); white-space: nowrap; user-select: none; }
 
 /* ---------- OS shell, in the manner of macOS: menu bar, desktop, windows, Dock ----------
-   The look is that of a professional tool: opaque neutral surfaces, hairlines instead of glass,
-   modest corner radii, one-colour icons and a single accent. Colour is kept for the map's data. */
+   The look is that of a professional tool: neutral surfaces, hairlines, modest corner radii, one-colour
+   icons and a single accent; colour is kept for the map's data. Windows and the menu bar are opaque. The
+   controls that float over the map (Dock, stepper, legend, menus, search, notifications) are liquid glass. */
 :root {
   --sys: #007aff;
   --hair: rgba(0, 0, 0, 0.09);
@@ -61,6 +62,20 @@ kbd {
   --dock-bg: #f7f7f8;
   --float-bg: #ffffff;
   --nav-bg: #f1f1f2;
+  /* Liquid glass. --glass is the clear kind (the Dock), --glass-dense carries text over the map (stepper,
+     legend), --glass-menu is frosted (menus, search, notifications). The sheen and the rim are the light
+     on the glass; --glass-edge is a 1px ring, brightest at the top left and bottom right. app.js adds a
+     lens (--lens) to the Dock, stepper and legend where the browser can bend the backdrop. */
+  --glass: rgba(255, 255, 255, 0.26);
+  --glass-dense: rgba(250, 250, 252, 0.68);
+  --glass-menu: rgba(248, 248, 250, 0.8);
+  --glass-filter: blur(1.5px) saturate(1.7) brightness(1.04);
+  --glass-dense-filter: blur(10px) saturate(1.8);
+  --glass-menu-filter: blur(24px) saturate(1.8);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.1));
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -0.5px 0 rgba(255, 255, 255, 0.4), inset 0 0 0 0.5px rgba(255, 255, 255, 0.35);
+  --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.13), 0 8px 24px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --glass-edge: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15) 32%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.15) 68%, rgba(255, 255, 255, 0.75));
   /* App icons: a one-colour glyph on a neutral tile; the app in front is shown inverted. */
   --tile: #ffffff;
   --tile-ink: #3a3a3c;
@@ -184,9 +199,16 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
    (1 = normal size) to magnify the icons near the pointer. */
 #dock { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 20; pointer-events: none; }
 .dock-shelf {
-  pointer-events: auto; display: flex; align-items: flex-end; gap: 6px; height: calc(var(--dock-icon) + 16px); padding: 0 8px 8px;
-  background: var(--dock-bg); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  border-radius: 14px; box-shadow: var(--shadow-win);
+  pointer-events: auto; position: relative; display: flex; align-items: flex-end; gap: 6px; height: calc(var(--dock-icon) + 16px); padding: 0 8px 8px;
+  background: var(--glass-sheen), var(--glass);
+  -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--lens,) var(--glass-filter);
+  border-radius: 18px; box-shadow: var(--glass-rim), var(--glass-shadow);
+}
+/* The bright ring at the edge of the glass surfaces. */
+.dock-shelf::after, #stepper::after, #legend::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: var(--glass-edge);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
 }
 .dock-app {
   --s: 1; position: relative; display: flex; justify-content: center; align-items: flex-end; padding: 0; border: 0; background: none;
@@ -222,8 +244,8 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 /* Menus hanging from the menu bar. app.js sets left. */
 .popup {
   position: fixed; top: calc(var(--menubar-h) + 3px); left: 8px; z-index: 40; min-width: 220px; max-width: calc(100vw - 12px); padding: 5px;
-  background: var(--pop-bg); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  border-radius: 9px; box-shadow: var(--shadow-pop); font-size: 13px; color: var(--ink);
+  background: var(--glass-menu); -webkit-backdrop-filter: var(--glass-menu-filter); backdrop-filter: var(--glass-menu-filter);
+  border-radius: 11px; box-shadow: var(--glass-rim), var(--shadow-pop); font-size: 13px; color: var(--ink);
 }
 .popup[hidden] { display: none; }
 .menu:not([hidden]) { display: flex; flex-direction: column; }
@@ -260,9 +282,9 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 #spotlight { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: center; align-items: flex-start; padding-top: 15vh; }
 #spotlight[hidden] { display: none; }
 .spot-box {
-  width: min(680px, calc(100vw - 32px)); overflow: hidden; border-radius: 12px;
-  background: var(--pop-bg); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  box-shadow: var(--shadow-pop), 0 24px 60px rgba(0, 0, 0, 0.12);
+  width: min(680px, calc(100vw - 32px)); overflow: hidden; border-radius: 16px;
+  background: var(--glass-menu); -webkit-backdrop-filter: var(--glass-menu-filter); backdrop-filter: var(--glass-menu-filter);
+  box-shadow: var(--glass-rim), var(--shadow-pop), 0 24px 60px rgba(0, 0, 0, 0.12);
 }
 .spot-field { display: flex; align-items: center; gap: 14px; padding: 15px 20px; border-bottom: 0.5px solid var(--hair); color: var(--ink-soft); }
 .spot-field .glass { width: 17px; height: 17px; border-width: 2px; }
@@ -316,7 +338,9 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
   .dock-shelf {
     height: 58px; padding: 0 6px 4px; align-items: center; justify-content: space-around; gap: 0; border-radius: 0;
     background: var(--bar-bg); box-shadow: 0 -0.5px 0 var(--hair); overflow-x: auto; overflow-y: hidden;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
   }
+  .dock-shelf::after { display: none; }
   .dock-app { width: 40px; }
   .dock-app .ic { width: 32px; height: 32px; border-radius: 8px; }
   .dock-app::after { bottom: -5px; }
@@ -420,10 +444,23 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 /* ---------- overlays ---------- */
 #legend {
   position: absolute; left: calc(var(--free-l) + 12px); bottom: max(12px, var(--dock-res)); max-width: min(560px, calc(100% - var(--free-l) - var(--free-r) - 24px));
-  background: var(--float-bg); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  border-radius: 9px; box-shadow: var(--shadow-float);
-  padding: 9px 12px; font-size: 12px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 4px 12px;
+  background: var(--glass-sheen), var(--glass-dense);
+  -webkit-backdrop-filter: var(--glass-dense-filter); backdrop-filter: var(--lens,) var(--glass-dense-filter);
+  border-radius: 13px; box-shadow: var(--glass-rim), var(--glass-shadow);
+  padding: 6px 7px 6px 12px; font-size: 12px; color: var(--ink-soft); display: flex; flex-direction: column; align-items: flex-start; gap: 7px;
 }
+#legend .lg-row, #legend .lg-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+#legend .lg-extra { padding: 3px 5px 8px 0; border-bottom: 0.5px solid var(--sep); }
+#legend .lg-more {
+  border: 0; border-radius: 999px; background: var(--fill-2); color: var(--ink); font-size: 12px; padding: 2px 9px 2px 10px;
+  display: inline-flex; align-items: center; gap: 5px; cursor: default;
+}
+#legend .lg-more:hover { background: var(--fill-3); }
+#legend .lg-more b { font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+#legend .lg-more b:empty { display: none; }
+/* A small chevron: up while closed (the colours unfold upwards), down while open. */
+#legend .lg-more .chev { width: 5px; height: 5px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: translateY(1px) rotate(-45deg); }
+#legend .lg-more[aria-expanded="true"] .chev { transform: translateY(-2px) rotate(135deg); }
 #legend .chip { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; border-radius: 6px; padding: 1px 4px; white-space: nowrap; }
 #legend .chip.on { background: var(--fill-2); color: var(--ink); }
 #legend .swatch { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
@@ -437,13 +474,14 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 #stepper {
   position: absolute; left: calc(var(--free-l) + 12px); right: calc(var(--free-r) + 12px); top: 12px;
   width: fit-content; margin: 0 auto;
-  background: var(--float-bg); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  border-radius: 9px; box-shadow: var(--shadow-float);
+  background: var(--glass-sheen), var(--glass-dense);
+  -webkit-backdrop-filter: var(--glass-dense-filter); backdrop-filter: var(--lens,) var(--glass-dense-filter);
+  border-radius: 14px; box-shadow: var(--glass-rim), var(--glass-shadow);
   padding: 5px 6px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
 }
 #stepper[hidden] { display: none; }
 #stepper .nav {
-  border: 0; background: var(--nav-bg); border-radius: 6px; padding: 4px 11px; font-size: 13px; white-space: nowrap; color: var(--ink);
+  border: 0; background: var(--fill-2); border-radius: 8px; padding: 4px 11px; font-size: 13px; white-space: nowrap; color: var(--ink);
 }
 #stepper .nav:hover:not(:disabled) { background: var(--fill-3); }
 #stepper .nav:disabled { opacity: 0.35; cursor: default; }
@@ -696,8 +734,8 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 }
 .toast {
   pointer-events: auto; display: flex; align-items: flex-start; gap: 11px; width: 100%; padding: 11px 13px; border: 0; text-align: left;
-  border-radius: 10px; background: var(--pop-bg); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  box-shadow: var(--shadow-pop); color: var(--ink); cursor: default; animation: toast-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: 14px; background: var(--glass-menu); -webkit-backdrop-filter: var(--glass-menu-filter); backdrop-filter: var(--glass-menu-filter);
+  box-shadow: var(--glass-rim), var(--shadow-pop); color: var(--ink); cursor: default; animation: toast-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .toast.out { animation: toast-out 0.2s ease forwards; }
 @keyframes toast-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
@@ -868,6 +906,14 @@ body.win-dragging iframe { pointer-events: none; }
   --dock-bg: #262628;
   --float-bg: #2a2a2c;
   --nav-bg: #3a3a3c;
+  --glass: rgba(30, 30, 32, 0.34);
+  --glass-dense: rgba(36, 36, 40, 0.7);
+  --glass-menu: rgba(40, 40, 44, 0.8);
+  --glass-filter: blur(1.5px) saturate(1.6) brightness(0.92);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.04));
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -0.5px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 10px 28px rgba(0, 0, 0, 0.45);
+  --glass-edge: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.06) 32%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.06) 68%, rgba(255, 255, 255, 0.3));
   --tile: #3a3a3c;
   --tile-ink: #e5e5ea;
   --tile-edge: rgba(255, 255, 255, 0.06);
@@ -891,3 +937,17 @@ body.win-dragging iframe { pointer-events: none; }
 }
 :root[data-theme="dark"] .xlink .line { stroke: #8e8e93; }
 :root[data-theme="dark"] .panel .seg button.on { box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.4); }
+
+/* Reduce transparency (Settings, or the computer's own setting; app.js sets .solid): the glass surfaces
+   take the plain ones of the opaque look. After the dark block so it wins in both appearances. */
+:root.solid {
+  --glass: var(--dock-bg);
+  --glass-dense: var(--float-bg);
+  --glass-menu: var(--pop-bg);
+  --glass-filter: none;
+  --glass-dense-filter: none;
+  --glass-menu-filter: none;
+  --glass-sheen: none;
+  --glass-rim: 0 0 0 0 transparent;
+  --glass-edge: none;
+}
