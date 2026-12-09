@@ -124,6 +124,7 @@ The same map can be switched to liver, skeletal muscle, white adipose tissue, br
 A map shows how reactions connect, but not where in the cell they happen. The **Cell** app writes the same reactions into a drawn cell, the way the textbook draws the liver's pathways inside a hepatocyte (Figs. 23-12 to 23-14; Figure 3 here).
 
 - **Where each reaction goes:** a reaction is written in the compartment that holds its metabolites: glycolysis in the cytosol, the citric acid cycle in the mitochondrial matrix. Transporters and the respiratory complexes sit on the membrane they cross, as small capsules in the color of their pathway. The compartments come from the annotation of the metabolic models (RECON1 and others), not from our own judgment.
+- **Real protein shapes:** in the animal cells, seven membrane proteins are drawn as their outline seen from the side, traced from a structure in the Protein Data Bank: Complexes I, III and IV, ATP synthase, the ADP/ATP carrier, GLUT1 and MCT1. A script finds the membrane from the transmembrane helices that RCSB annotates (from OPM and PDBTM), tells the matrix or cytosolic side from one subunit whose side is known (for ATP synthase, the α subunits of F1), and traces the outline of the projected atoms. The outlines are drawn to one scale, so Complex I comes out about four times as wide as GLUT1. The plant cell keeps the capsules, because these structures are of animal proteins. The Details window draws the same outline at 1 pixel per ångström, Complex II's as well, with the PDB entry, the species, the method and the paper.
 - **How it is written:** each reaction is an equation with the enzyme over the arrow, as in a textbook pathway figure, and steps that follow on join into one line: glucose → G6P ⇌ F6P → F1,6BP. The other substrates (+) and products (→) are written in small print under the arrow; a double arrow marks a reversible step. Where a step has two products, the line follows the carbon skeleton, counted from the atom maps of Section 3.4: XMP goes on to GMP, not to the glutamate left over from glutamine. Clicking a step or a metabolite name selects it, as on the map.
 - **Seven cells:** a generic animal cell, a hepatocyte, a skeletal muscle fiber, a white adipocyte, a neuron, an erythrocyte and a leaf mesophyll cell. The cell of a tissue takes over its profile from Section 3.6: the tissue's main jobs are drawn in bold and what it lacks is struck through. A mature erythrocyte has no mitochondria and no endoplasmic reticulum (p. 163), so their reactions are drawn outside the cell and struck through. The animal cells leave out photosynthesis, the glyoxylate cycle and nitrogen fixation, each with the textbook's reason.
 - **The drawing:** the cells and organelles are simple shapes that the program draws around the text, colored after the textbook's Fig. 1-7. It is a schematic: each organelle is drawn once, and far larger than it is, to make room for the reactions.
@@ -147,7 +148,7 @@ The facts themselves come from the textbook, located with a full-text search scr
 
 ### 3.10 Built on public resources
 
-The layout of the central map comes from the Escher map "RECON1.Glycolysis TCA PPP". Stoichiometry and formulas come from the RECON1 human metabolic model. A few reactions that RECON1 lacks come from other models in the BiGG database, or were written from the textbook's overall equation and balanced by hand. Structures come from ChEBI. All sources are listed in Appendix B.
+The layout of the central map comes from the Escher map "RECON1.Glycolysis TCA PPP". Stoichiometry and formulas come from the RECON1 human metabolic model. A few reactions that RECON1 lacks come from other models in the BiGG database, or were written from the textbook's overall equation and balanced by hand. Structures come from ChEBI. The protein outlines come from eight PDB entries, oriented with RCSB's transmembrane annotations. All sources are listed in Appendix B.
 
 ### 3.11 Why a desktop: the cell as an operating system
 
@@ -218,13 +219,13 @@ TODO add photosynthesis, the glyoxylate cycle and fructose metabolism here once 
 - **Reading the cell view (Figure 3):**
   - Each compartment lists its reactions under the name of their pathway, in the pathway's color.
   - An arrow with an enzyme over it is one reaction; a double arrow is reversible. Small print under the arrow gives the other substrates (+) and products (→).
-  - Capsules on a membrane are transporters and respiratory complexes.
+  - Capsules and outlines on a membrane are transporters and respiratory complexes; an outline is the protein's shape in its PDB structure, matrix or cytosolic side inward.
   - In the cell of a tissue, a bold arrow with the enzyme underlined is a main job the textbook names, and a dashed red arrow with the enzyme struck through is something the tissue lacks. The other reactions stay faint, which is not a claim either way.
   - The Cell window lists the compartments; clicking one zooms the drawing to it.
 
 ![Figure 3a. The hepatocyte in the Cell app: nucleus, endoplasmic reticulum, mitochondrion and glycogen granules, with the reactions written into the cytosol, the matrix and the membranes.](fig/fig3a-cell.png)
 
-![Figure 3b. The same cell zoomed to the mitochondrion. β oxidation, ketone body synthesis and the first urea-cycle steps are drawn bold as main jobs of the liver; thiophorase is struck through, because the liver lacks it (p. 687).](fig/fig3b-mito.png)
+![Figure 3b. The same cell zoomed to the mitochondrion. β oxidation, ketone body synthesis and the first urea-cycle steps are drawn bold as main jobs of the liver; thiophorase is struck through, because the liver lacks it (p. 687). Complexes I, III and IV and ATP synthase on the inner membrane are outlines traced from their PDB structures.](fig/fig3b-mito.png)
 
 ### 4.3 The thirteen steps
 
@@ -387,5 +388,6 @@ python3 tools/report.py                                  # regenerate this repor
 - Escher map "RECON1.Glycolysis TCA PPP" (MIT License): layout of the central map.
 - RECON1 model, BiGG database: stoichiometry, names and molecular formulas.
 - ChEBI: structures, in the charged form near pH 7.
+- Protein Data Bank (RCSB PDB; entries are CC0): the structures behind the protein outlines, 5XTD (Complex I, human), 1ZOY (Complex II, pig), 5XTE (Complex III, human), 5Z62 (Complex IV, human), 6ZPO (ATP synthase, cow), 1OKC (ADP/ATP carrier, cow), 4PYP (GLUT1, human) and 6LZ0 (MCT1 with basigin, human); RCSB's membrane-segment annotations, from OPM and PDBTM, for their orientation.
 - ExPASy ENZYME: EC numbers.
 - SmilesDrawer 2.1.7 (MIT License): drawing structures in the page.
