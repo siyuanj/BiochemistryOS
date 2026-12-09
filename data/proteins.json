@@ -1,0 +1,702 @@
+{
+ "about": {
+  "en": "Outlines of membrane proteins seen from the side, traced from their structures in the Protein Data Bank (PDB entries are CC0). tools/protein_shapes.py finds the membrane from the transmembrane segments RCSB annotates (OPM, PDBTM), turns each protein so its matrix or cytosolic side faces in, and traces the outline of its atoms. The sizes are to scale with one another.",
+  "zh": "膜蛋白的侧面轮廓，按蛋白质数据库（PDB，CC0 许可）中的实测结构描出。tools/protein_shapes.py 用 RCSB 标注的跨膜片段（来自 OPM、PDBTM）定出膜的位置，把每个蛋白转到基质侧或胞质侧朝里，再描出原子的外轮廓。各蛋白之间大小按真实比例。"
+ },
+ "skip_cells": {
+  "plant": "the structures are of animal proteins (human, cow, pig), so the plant cell keeps the plain badges"
+ },
+ "proteins": [
+  {
+   "id": "complex1",
+   "pdb": "5XTD",
+   "reactions": ["NADH2_u10m"],
+   "name": {
+    "en": "Complex I",
+    "zh": "复合体 I"
+   },
+   "anchor": {
+    "entity": "75 kDa subunit",
+    "side": "N",
+    "why": "NDUFS1 is in the peripheral arm, which reaches into the matrix"
+   },
+   "shape": {
+    "paths": [
+     [
+      [-138.5, 103.5],
+      [-127.5, 84.5],
+      [-121.5, 82.5],
+      [-121.5, 76.5],
+      [-118.5, 70.5],
+      [-113.5, 67.5],
+      [-113.5, 60.5],
+      [-109.5, 52.5],
+      [-106.5, 51.5],
+      [-107.5, 38.5],
+      [-101.5, 18.5],
+      [-102.5, 11.5],
+      [-99.5, 1.5],
+      [-90.5, 1.5],
+      [-84.5, -3.5],
+      [-79.5, -2.5],
+      [-75.5, -4.5],
+      [-74.5, -9.5],
+      [-77.5, -15.5],
+      [-73.5, -21.5],
+      [-73.5, -30.5],
+      [-77.5, -46.5],
+      [-62.5, -60.5],
+      [-52.5, -59.5],
+      [-41.5, -64.5],
+      [-19.5, -56.5],
+      [-16.5, -57.5],
+      [-10.5, -51.5],
+      [5.5, -46.5],
+      [10.5, -47.5],
+      [13.5, -51.5],
+      [19.5, -48.5],
+      [25.5, -50.5],
+      [29.5, -48.5],
+      [35.5, -49.5],
+      [43.5, -52.5],
+      [45.5, -57.5],
+      [50.5, -57.5],
+      [57.5, -61.5],
+      [62.5, -58.5],
+      [63.5, -50.5],
+      [67.5, -48.5],
+      [73.5, -49.5],
+      [97.5, -45.5],
+      [104.5, -49.5],
+      [109.5, -42.5],
+      [115.5, -40.5],
+      [117.5, -32.5],
+      [122.5, -28.5],
+      [120.5, -22.5],
+      [123.5, -10.5],
+      [132.5, -7.5],
+      [138.5, 3.5],
+      [137.5, 6.5],
+      [129.5, 8.5],
+      [127.5, 14.5],
+      [121.5, 18.5],
+      [120.5, 31.5],
+      [111.5, 34.5],
+      [108.5, 44.5],
+      [110.5, 52.5],
+      [105.5, 56.5],
+      [99.5, 68.5],
+      [88.5, 72.5],
+      [81.5, 68.5],
+      [54.5, 71.5],
+      [45.5, 63.5],
+      [40.5, 62.5],
+      [37.5, 47.5],
+      [28.5, 47.5],
+      [25.5, 53.5],
+      [25.5, 60.5],
+      [17.5, 71.5],
+      [9.5, 72.5],
+      [4.5, 77.5],
+      [-4.5, 69.5],
+      [-11.5, 72.5],
+      [-16.5, 83.5],
+      [-25.5, 88.5],
+      [-26.5, 92.5],
+      [-22.5, 101.5],
+      [-27.5, 105.5],
+      [-28.5, 110.5],
+      [-36.5, 114.5],
+      [-42.5, 113.5],
+      [-51.5, 116.5],
+      [-55.5, 124.5],
+      [-65.5, 129.5],
+      [-71.5, 129.5],
+      [-82.5, 145.5],
+      [-89.5, 150.5],
+      [-97.5, 151.5],
+      [-101.5, 147.5],
+      [-116.5, 144.5],
+      [-117.5, 139.5],
+      [-121.5, 136.5],
+      [-122.5, 129.5],
+      [-127.5, 127.5],
+      [-129.5, 119.5],
+      [-137.5, 112.5]
+     ]
+    ],
+    "box": [-138.5, -64.5, 138.5, 151.5],
+    "band": [-11.0, 12.0]
+   },
+   "source": {
+    "title": "Cryo-EM structure of human respiratory complex I",
+    "organism": "Homo sapiens",
+    "method": "ELECTRON MICROSCOPY",
+    "resolution": 3.7,
+    "citation": {
+     "title": "Architecture of Human Mitochondrial Respiratory Megacomplex I2III2IV2.",
+     "journal_abbrev": "Cell",
+     "year": 2017,
+     "pdbx_database_id_DOI": "10.1016/j.cell.2017.07.050"
+    }
+   }
+  },
+  {
+   "id": "complex2",
+   "pdb": "1ZOY",
+   "reactions": ["SUCDQm"],
+   "name": {
+    "en": "Complex II",
+    "zh": "复合体 II"
+   },
+   "anchor": {
+    "entity": "FAD-binding protein",
+    "side": "N",
+    "why": "the flavoprotein (SDHA) faces the matrix, where succinate is oxidized"
+   },
+   "shape": {
+    "paths": [
+     [
+      [-43.5, 49.5],
+      [-39.5, 43.5],
+      [-32.5, 40.5],
+      [-28.5, 24.5],
+      [-25.5, 23.5],
+      [-20.5, 26.5],
+      [-12.5, 24.5],
+      [-10.5, 18.5],
+      [-12.5, 10.5],
+      [-8.5, 7.5],
+      [-6.5, -6.5],
+      [-0.5, -11.5],
+      [1.5, -19.5],
+      [7.5, -25.5],
+      [24.5, -30.5],
+      [28.5, -25.5],
+      [39.5, -19.5],
+      [41.5, -0.5],
+      [37.5, 7.5],
+      [43.5, 18.5],
+      [32.5, 31.5],
+      [34.5, 39.5],
+      [29.5, 50.5],
+      [32.5, 61.5],
+      [30.5, 65.5],
+      [32.5, 69.5],
+      [31.5, 76.5],
+      [19.5, 83.5],
+      [11.5, 82.5],
+      [2.5, 93.5],
+      [-6.5, 90.5],
+      [-18.5, 93.5],
+      [-22.5, 97.5],
+      [-34.5, 86.5],
+      [-31.5, 66.5],
+      [-34.5, 61.5],
+      [-41.5, 59.5]
+     ]
+    ],
+    "box": [-43.5, -30.5, 43.5, 97.5],
+    "band": [-10.5, 11.0]
+   },
+   "source": {
+    "title": "Crystal Structure of Mitochondrial Respiratory Complex II from porcine heart at 2.4 Angstroms",
+    "organism": "Sus scrofa",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 2.4,
+    "citation": {
+     "title": "Crystal Structure of Mitochondrial Respiratory Membrane Protein Complex II",
+     "journal_abbrev": "Cell(Cambridge,Mass.)",
+     "year": 2005,
+     "pdbx_database_id_DOI": "10.1016/j.cell.2005.05.025"
+    }
+   }
+  },
+  {
+   "id": "complex3",
+   "pdb": "5XTE",
+   "reactions": ["CYOR_u10m"],
+   "name": {
+    "en": "Complex III",
+    "zh": "复合体 III"
+   },
+   "anchor": {
+    "entity": "complex subunit 1, mitochondrial",
+    "side": "N",
+    "why": "the core proteins sit on the matrix side"
+   },
+   "shape": {
+    "paths": [
+     [
+      [-73.5, 49.5],
+      [-63.5, 44.5],
+      [-61.5, 39.5],
+      [-58.5, 38.5],
+      [-57.5, 33.5],
+      [-62.5, 24.5],
+      [-61.5, 17.5],
+      [-56.5, 13.5],
+      [-54.5, 6.5],
+      [-47.5, 5.5],
+      [-45.5, 1.5],
+      [-52.5, -20.5],
+      [-48.5, -33.5],
+      [-49.5, -40.5],
+      [-46.5, -45.5],
+      [-49.5, -59.5],
+      [-43.5, -66.5],
+      [-36.5, -67.5],
+      [-35.5, -59.5],
+      [-31.5, -57.5],
+      [-20.5, -59.5],
+      [-0.5, -59.5],
+      [2.5, -57.5],
+      [19.5, -59.5],
+      [30.5, -57.5],
+      [36.5, -62.5],
+      [45.5, -63.5],
+      [47.5, -53.5],
+      [45.5, -45.5],
+      [48.5, -40.5],
+      [47.5, -31.5],
+      [50.5, -26.5],
+      [51.5, -17.5],
+      [44.5, 1.5],
+      [46.5, 5.5],
+      [52.5, 5.5],
+      [56.5, 10.5],
+      [60.5, 23.5],
+      [56.5, 31.5],
+      [58.5, 37.5],
+      [61.5, 38.5],
+      [63.5, 43.5],
+      [73.5, 49.5],
+      [71.5, 64.5],
+      [65.5, 70.5],
+      [63.5, 77.5],
+      [50.5, 81.5],
+      [43.5, 86.5],
+      [40.5, 96.5],
+      [26.5, 101.5],
+      [18.5, 101.5],
+      [7.5, 94.5],
+      [6.5, 91.5],
+      [0.5, 89.5],
+      [-5.5, 90.5],
+      [-12.5, 98.5],
+      [-26.5, 101.5],
+      [-33.5, 97.5],
+      [-40.5, 97.5],
+      [-42.5, 88.5],
+      [-50.5, 82.5],
+      [-63.5, 79.5],
+      [-64.5, 72.5],
+      [-71.5, 64.5],
+      [-70.5, 60.5]
+     ]
+    ],
+    "box": [-73.5, -67.5, 73.5, 101.5],
+    "band": [-11.5, 11.5]
+   },
+   "source": {
+    "title": "Cryo-EM structure of human respiratory complex III (cytochrome bc1 complex)",
+    "organism": "Homo sapiens",
+    "method": "ELECTRON MICROSCOPY",
+    "resolution": 3.4,
+    "citation": {
+     "title": "Architecture of Human Mitochondrial Respiratory Megacomplex I2III2IV2.",
+     "journal_abbrev": "Cell",
+     "year": 2017,
+     "pdbx_database_id_DOI": "10.1016/j.cell.2017.07.050"
+    }
+   }
+  },
+  {
+   "id": "complex4",
+   "pdb": "5Z62",
+   "reactions": ["CYOOm"],
+   "name": {
+    "en": "Complex IV",
+    "zh": "复合体 IV"
+   },
+   "anchor": {
+    "entity": "subunit 5A",
+    "side": "N",
+    "why": "subunit Va is on the matrix side"
+   },
+   "shape": {
+    "paths": [
+     [
+      [-58.5, -19.5],
+      [-53.5, -24.5],
+      [-53.5, -30.5],
+      [-45.5, -41.5],
+      [-27.5, -47.5],
+      [-27.5, -54.5],
+      [-22.5, -62.5],
+      [-11.5, -64.5],
+      [-4.5, -59.5],
+      [3.5, -62.5],
+      [7.5, -60.5],
+      [19.5, -62.5],
+      [22.5, -58.5],
+      [39.5, -53.5],
+      [41.5, -44.5],
+      [49.5, -42.5],
+      [53.5, -36.5],
+      [52.5, -25.5],
+      [44.5, -15.5],
+      [43.5, 0.5],
+      [45.5, 10.5],
+      [43.5, 19.5],
+      [48.5, 25.5],
+      [48.5, 32.5],
+      [58.5, 38.5],
+      [55.5, 46.5],
+      [45.5, 50.5],
+      [39.5, 63.5],
+      [23.5, 66.5],
+      [14.5, 58.5],
+      [2.5, 57.5],
+      [-9.5, 50.5],
+      [-17.5, 54.5],
+      [-22.5, 53.5],
+      [-23.5, 48.5],
+      [-29.5, 45.5],
+      [-32.5, 39.5],
+      [-41.5, 36.5],
+      [-44.5, 30.5],
+      [-56.5, 21.5],
+      [-54.5, 17.5],
+      [-56.5, 2.5],
+      [-53.5, -0.5],
+      [-52.5, -7.5]
+     ]
+    ],
+    "box": [-58.5, -64.5, 58.5, 66.5],
+    "band": [-11.5, 11.5]
+   },
+   "source": {
+    "title": "Structure of human cytochrome c oxidase",
+    "organism": "Homo sapiens",
+    "method": "ELECTRON MICROSCOPY",
+    "resolution": 3.6,
+    "citation": {
+     "title": "Structure of the intact 14-subunit human cytochrome c oxidase.",
+     "journal_abbrev": "Cell Res.",
+     "year": 2018,
+     "pdbx_database_id_DOI": "10.1038/s41422-018-0071-1"
+    }
+   }
+  },
+  {
+   "id": "atpsynthase",
+   "pdb": "6ZPO",
+   "reactions": ["ATPS3m"],
+   "name": {
+    "en": "ATP synthase",
+    "zh": "ATP 合酶"
+   },
+   "anchor": {
+    "entity": "subunit alpha",
+    "side": "N",
+    "why": "F1 (alpha3 beta3) projects into the matrix"
+   },
+   "view": {
+    "turn": 80,
+    "why": "from this side the stalk below F1 shows as a neck, as in Lehninger Fig. 19-25"
+   },
+   "shape": {
+    "paths": [
+     [
+      [-68.5, -8.5],
+      [-61.5, -15.5],
+      [-54.5, -17.5],
+      [-48.5, -29.5],
+      [-33.5, -43.5],
+      [-23.5, -40.5],
+      [-22.5, -34.5],
+      [-24.5, -30.5],
+      [-22.5, -26.5],
+      [-15.5, -26.5],
+      [-13.5, -31.5],
+      [-3.5, -33.5],
+      [0.5, -37.5],
+      [6.5, -33.5],
+      [20.5, -32.5],
+      [25.5, -21.5],
+      [31.5, -18.5],
+      [39.5, -19.5],
+      [44.5, -14.5],
+      [42.5, -9.5],
+      [44.5, -0.5],
+      [41.5, 5.5],
+      [43.5, 9.5],
+      [47.5, 10.5],
+      [51.5, 19.5],
+      [42.5, 28.5],
+      [34.5, 26.5],
+      [24.5, 32.5],
+      [23.5, 42.5],
+      [26.5, 49.5],
+      [22.5, 56.5],
+      [23.5, 69.5],
+      [27.5, 76.5],
+      [34.5, 76.5],
+      [39.5, 79.5],
+      [46.5, 78.5],
+      [58.5, 84.5],
+      [63.5, 94.5],
+      [66.5, 95.5],
+      [68.5, 104.5],
+      [62.5, 112.5],
+      [61.5, 118.5],
+      [63.5, 122.5],
+      [53.5, 137.5],
+      [49.5, 149.5],
+      [42.5, 151.5],
+      [30.5, 163.5],
+      [21.5, 175.5],
+      [20.5, 184.5],
+      [16.5, 185.5],
+      [8.5, 193.5],
+      [-0.5, 192.5],
+      [-4.5, 194.5],
+      [-12.5, 188.5],
+      [-23.5, 186.5],
+      [-24.5, 173.5],
+      [-33.5, 165.5],
+      [-39.5, 150.5],
+      [-51.5, 146.5],
+      [-55.5, 142.5],
+      [-52.5, 136.5],
+      [-55.5, 124.5],
+      [-45.5, 105.5],
+      [-48.5, 94.5],
+      [-42.5, 78.5],
+      [-44.5, 68.5],
+      [-39.5, 63.5],
+      [-33.5, 66.5],
+      [-24.5, 65.5],
+      [-22.5, 60.5],
+      [-25.5, 52.5],
+      [-33.5, 44.5],
+      [-30.5, 32.5],
+      [-34.5, 25.5],
+      [-34.5, 20.5],
+      [-40.5, 17.5],
+      [-47.5, 18.5],
+      [-55.5, 15.5],
+      [-56.5, 11.5],
+      [-60.5, 8.5],
+      [-61.5, 0.5],
+      [-67.5, -2.5]
+     ]
+    ],
+    "box": [-68.5, -43.5, 68.5, 194.5],
+    "band": [-11.0, 12.0]
+   },
+   "source": {
+    "title": "bovine ATP synthase monomer state 1 (combined)",
+    "organism": "Bos taurus",
+    "method": "ELECTRON MICROSCOPY",
+    "resolution": 4.0,
+    "citation": {
+     "title": "Structure of the dimeric ATP synthase from bovine mitochondria.",
+     "journal_abbrev": "Proc.Natl.Acad.Sci.USA",
+     "year": 2020,
+     "pdbx_database_id_DOI": "10.1073/pnas.2013998117"
+    }
+   }
+  },
+  {
+   "id": "aac",
+   "pdb": "1OKC",
+   "reactions": ["ATPtm"],
+   "name": {
+    "en": "ADP/ATP carrier",
+    "zh": "ADP/ATP 载体"
+   },
+   "anchor": {
+    "entity": "ADP, ATP CARRIER",
+    "residues": [40, 65],
+    "side": "N",
+    "why": "the loop between TM1 and TM2, with its short helix h12, lies on the matrix side"
+   },
+   "shape": {
+    "paths": [
+     [
+      [-29.5, -4.5],
+      [-26.5, -15.5],
+      [-18.5, -29.5],
+      [-15.5, -30.5],
+      [-8.5, -26.5],
+      [-2.5, -31.5],
+      [4.5, -32.5],
+      [14.5, -23.5],
+      [15.5, -7.5],
+      [19.5, -5.5],
+      [22.5, 1.5],
+      [26.5, 2.5],
+      [29.5, 19.5],
+      [24.5, 27.5],
+      [17.5, 28.5],
+      [10.5, 35.5],
+      [4.5, 32.5],
+      [-8.5, 35.5],
+      [-11.5, 29.5],
+      [-15.5, 27.5],
+      [-18.5, 14.5]
+     ]
+    ],
+    "box": [-29.5, -32.5, 29.5, 35.5],
+    "band": [-14.5, 14.0]
+   },
+   "source": {
+    "title": "structure of mitochondrial ADP/ATP carrier in complex with carboxyatractyloside",
+    "organism": "BOS TAURUS",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 2.2,
+    "citation": {
+     "title": "Structure of Mitochondrial Adp/ATP Carrier in Complex with Carboxyatractyloside",
+     "journal_abbrev": "Nature",
+     "year": 2003,
+     "pdbx_database_id_DOI": "10.1038/NATURE02056"
+    }
+   }
+  },
+  {
+   "id": "glut1",
+   "pdb": "4PYP",
+   "reactions": ["GLCt1"],
+   "name": {
+    "en": "GLUT1, standing for the GLUT family",
+    "zh": "GLUT1（代表 GLUT 家族）"
+   },
+   "anchor": {
+    "entity": "glucose transporter member 1",
+    "residues": [210, 265],
+    "side": "N",
+    "why": "the intracellular helical domain between TM6 and TM7 is in the cytosol"
+   },
+   "shape": {
+    "paths": [
+     [
+      [-31.5, 10.5],
+      [-24.5, -2.5],
+      [-25.5, -27.5],
+      [-17.5, -30.5],
+      [-9.5, -25.5],
+      [12.5, -33.5],
+      [19.5, -29.5],
+      [21.5, -23.5],
+      [28.5, -21.5],
+      [26.5, -3.5],
+      [29.5, 1.5],
+      [31.5, 15.5],
+      [27.5, 21.5],
+      [29.5, 25.5],
+      [27.5, 29.5],
+      [28.5, 36.5],
+      [22.5, 42.5],
+      [0.5, 45.5],
+      [-7.5, 31.5],
+      [-15.5, 28.5],
+      [-24.5, 17.5],
+      [-30.5, 14.5]
+     ]
+    ],
+    "box": [-31.5, -33.5, 31.5, 45.5],
+    "band": [-12.5, 13.0]
+   },
+   "source": {
+    "title": "Crystal structure of the human glucose transporter GLUT1",
+    "organism": "Homo sapiens",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 3.17,
+    "citation": {
+     "title": "Crystal structure of the human glucose transporter GLUT1",
+     "journal_abbrev": "Nature",
+     "year": 2014,
+     "pdbx_database_id_DOI": "10.1038/nature13306"
+    }
+   }
+  },
+  {
+   "id": "mct1",
+   "pdb": "6LZ0",
+   "reactions": ["L_LACt2r"],
+   "name": {
+    "en": "MCT1 with basigin",
+    "zh": "MCT1 与 basigin"
+   },
+   "anchor": {
+    "entity": "Monocarboxylate transporter 1",
+    "residues": [196, 258],
+    "side": "N",
+    "why": "the loop between TM6 and TM7 is in the cytosol"
+   },
+   "shape": {
+    "paths": [
+     [
+      [-37.5, -32.5],
+      [-34.5, -37.5],
+      [-36.5, -43.5],
+      [-31.5, -52.5],
+      [-19.5, -54.5],
+      [-8.5, -65.5],
+      [0.5, -64.5],
+      [1.5, -72.5],
+      [6.5, -76.5],
+      [10.5, -76.5],
+      [16.5, -69.5],
+      [24.5, -68.5],
+      [34.5, -62.5],
+      [37.5, -56.5],
+      [29.5, -44.5],
+      [16.5, -46.5],
+      [10.5, -43.5],
+      [4.5, -46.5],
+      [-2.5, -43.5],
+      [-5.5, -38.5],
+      [-0.5, -28.5],
+      [8.5, -28.5],
+      [12.5, -32.5],
+      [17.5, -33.5],
+      [30.5, -19.5],
+      [30.5, -5.5],
+      [27.5, 0.5],
+      [30.5, 12.5],
+      [27.5, 20.5],
+      [31.5, 26.5],
+      [30.5, 29.5],
+      [19.5, 33.5],
+      [12.5, 27.5],
+      [5.5, 30.5],
+      [-4.5, 28.5],
+      [-12.5, 35.5],
+      [-26.5, 33.5],
+      [-32.5, 13.5],
+      [-30.5, -3.5],
+      [-35.5, -13.5],
+      [-31.5, -24.5]
+     ]
+    ],
+    "box": [-37.5, -76.5, 37.5, 35.5],
+    "band": [-11.0, 12.0]
+   },
+   "source": {
+    "title": "Cryo-EM structure of human MCT1 in complex with Basigin-2 in the presence of lactate",
+    "organism": "Homo sapiens",
+    "method": "ELECTRON MICROSCOPY",
+    "resolution": 3.3,
+    "citation": {
+     "title": "Structural basis of human monocarboxylate transporter 1 inhibition by anti-cancer drug candidates.",
+     "journal_abbrev": "Cell",
+     "year": 2021,
+     "pdbx_database_id_DOI": "10.1016/j.cell.2020.11.043"
+    }
+   }
+  }
+ ]
+}

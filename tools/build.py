@@ -26,6 +26,7 @@ from pathlib import Path
 import cells
 import extras
 import ledger
+import protein_shapes
 import roots
 import structures
 import changes
@@ -505,6 +506,9 @@ def validate(args, report):
                                  [c['id'] for c in meta.get('compartments', [])], {t['id'] for t in tissue_list},
                                  report, check_text, check_refs, figures)
 
+    # ---- membrane proteins outlined from their PDB structures ----
+    protein_bundle = protein_shapes.validate(read_json(DATA / 'proteins.json', report) or {}, equation, report, check_text)
+
     # ---- standalone pages under extras/ ----
     extra_list = extras.validate(EXTRAS, {c.get('id') for c in cases}, report, check_text)
 
@@ -535,10 +539,11 @@ def validate(args, report):
         'tissue_groups': sum(len(t['groups']) for t in tissue_list),
         'cells': len((cell_bundle or {}).get('cells', [])),
         'cell_placed': sum(c['placed'] for c in (cell_bundle or {}).get('cells', [])),
+        'proteins': len((protein_bundle or {}).get('proteins', [])),
         'extras': len(extra_list),
     }
     bundle_parts = (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle,
-                    roots_bundle, ledger_bundle, tissue_bundle, cell_bundle, extra_list, reaction_changes)
+                    roots_bundle, ledger_bundle, tissue_bundle, cell_bundle, protein_bundle, extra_list, reaction_changes)
     return stats, bundle_parts, incomplete
 
 
@@ -613,7 +618,7 @@ def slim_map(body):
 
 def write_bundle(stats, parts):
     (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle, roots_bundle,
-     ledger_bundle, tissue_bundle, cell_bundle, extra_list, reaction_changes) = parts
+     ledger_bundle, tissue_bundle, cell_bundle, protein_bundle, extra_list, reaction_changes) = parts
     modules = []
     for module in meta.get('modules', []):
         if module['id'] in maps:
@@ -639,6 +644,7 @@ def write_bundle(stats, parts):
         'ledgers': ledger_bundle,
         'tissues': tissue_bundle,
         'cells': cell_bundle,
+        'proteins': protein_bundle,
         'extras': extra_list,
         'build': {'generated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'stats': stats},
     }
@@ -713,6 +719,7 @@ def main():
     print(f'  tissues: {stats["tissues"]} profiles, {stats["tissue_groups"]} referenced groups marking '
           f'{stats["tissue_marks"]} reactions')
     print(f'  cell view: {stats["cells"]} cell types, {stats["cell_placed"]} reaction placements')
+    print(f'  membrane proteins outlined from PDB structures: {stats["proteins"]}')
     print(f'  standalone pages under extras/: {stats["extras"]}')
     for module_id, items in sorted(incomplete.items()):
         print(f'  module {module_id}: {len(items)} reaction(s) still incomplete')

@@ -20,6 +20,10 @@ compartments the cell does not have (the erythrocyte's mitochondria); their reac
 crossed out in a panel beside the cell. A reaction left without a
 region is a warning, so a new compartment cannot slip out of the view unnoticed.
 
+A membrane protein listed in data/proteins.json (tools/protein_shapes.py) is drawn on its
+membrane as its outline from a PDB structure instead of a capsule, except in the cells that file
+lists under "skip_cells".
+
 "art" is a list of shapes the page draws under the text, in order, the cell itself first:
 
     {"kind": "cell", "outline": [[x, y], ...]}   smooth outline through the points ("style":
