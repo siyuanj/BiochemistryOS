@@ -175,7 +175,9 @@
       cellRegions: '区室', cellCount: '{n} 个反应', cellEmpty: '网络里还没有画这里的反应', cellShow: '在图上看',
       cellHide: '不写在这种细胞里', cellOnly: '只写这些', cellFaint: '其余淡色：教材没有明说', cellOnMap: '在全图上看{name}的分工',
       cellWhere: '在细胞里', cellNotHere: '不在这种细胞里', cellInTissue: '在{name}里看',
-      cellChip: '区室里的反应（底物 → 产物）', cellBadge: '膜上的转运蛋白和复合体',
+      cellChip: '区室里的反应（底物 → 产物）', cellBadge: '膜上的转运蛋白和复合体', cellProtein: '按 PDB 结构描出的蛋白（等比例）',
+      proteinH: '蛋白质结构（PDB）', sideMatrix: '基质（N 侧）', sideIms: '膜间隙（P 侧）', sideCytosol: '胞质（N 侧）', sideOutside: '细胞外（P 侧）',
+      method_em: '冷冻电镜', method_xray: 'X 射线晶体学', proteinSize: '{w} × {h} Å',
       lensH: '换个角度看全图', lens_ledgers: '每条路线的总反应式和 ATP 账，由网络算出', lens_tissues: '肝、肌肉、脑等组织各自开着哪些通路',
       lens_roots: '按词根词缀找出名字里含它的酶和代谢物',
       win_min: '最小化', win_max: '最大化 / 还原', win_close: '关闭',
@@ -335,7 +337,9 @@
       cellRegions: 'Compartments', cellCount: '{n} reactions', cellEmpty: 'No reaction of the network is drawn here yet', cellShow: 'Show',
       cellHide: 'Left out of this cell', cellOnly: 'Only these are written', cellFaint: 'Faint: the textbook says neither', cellOnMap: 'The {name} profile on the whole map',
       cellWhere: 'In the cell', cellNotHere: 'Not in this cell', cellInTissue: 'See it in a {name}',
-      cellChip: 'Reaction in a compartment (substrate → product)', cellBadge: 'Transporter or complex in a membrane',
+      cellChip: 'Reaction in a compartment (substrate → product)', cellBadge: 'Transporter or complex in a membrane', cellProtein: 'Protein outlined from its PDB structure (to scale)',
+      proteinH: 'Protein structure (PDB)', sideMatrix: 'Matrix (N side)', sideIms: 'Intermembrane space (P side)', sideCytosol: 'Cytosol (N side)', sideOutside: 'Outside the cell (P side)',
+      method_em: 'cryo-EM', method_xray: 'X-ray crystallography', proteinSize: '{w} × {h} Å',
       lensH: 'Other ways to look at the map', lens_ledgers: 'Net equation and ATP account of each route, summed from the network', lens_tissues: 'Which pathways liver, muscle, brain and other tissues run',
       lens_roots: 'Find the enzymes and metabolites whose names share a root or affix',
       win_min: 'Minimize', win_max: 'Maximize / restore', win_close: 'Close',
@@ -2130,6 +2134,7 @@
       $('#legend').innerHTML = '<div class="lg-row">'
         + `<span class="key"><svg class="ckey" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5H18"/><path class="h" d="M17 1.8L23 5L17 8.2Z"/></svg>${esc(t('cellChip'))}</span>`
         + `<span class="key"><span class="ckey badge"></span>${esc(t('cellBadge'))}</span>`
+        + (PROTEINS.length && cell && !(D.proteins.skip_cells || []).includes(cell.id) ? `<span class="key">${proteinIcon()}${esc(t('cellProtein'))}</span>` : '')
         + (tz ? `<span class="key"><b style="color:var(--good)">✓</b> ${esc(t('tissueOn'))}</span>`
           + `<span class="key"><b style="color:var(--bad)">✕</b> ${esc(t('tissueOff'))}</span>` : '')
         + '</div>';
@@ -2303,6 +2308,44 @@
         }
       }, () => slot.remove());
     });
+  }
+  // The protein that carries out a reaction, outlined from its PDB structure: drawn at 1 px per Å
+  // across a band for the membrane (matrix or cytosol up), with where the structure comes from.
+  function proteinHtml(rx) {
+    const pr = proteinOf.get(rx.id);
+    if (!pr) return '';
+    const { box, band, paths } = pr.shape;
+    const src = pr.source;
+    const mito = rx.mets.some((m) => splitId(m.b).comp === 'm');
+    const pad = 6; const fs = 10;
+    const vx = box[0] - pad; const vy = -box[3] - pad - fs * 1.4;
+    const W = box[2] - box[0] + 2 * pad; const H = box[3] - box[1] + 2 * pad + fs * 2.8;
+    const color = lineColor(rx.color);
+    const base = hexRgb(rx.color) || [128, 128, 128];
+    const fill = rgbHex(mixRgb(dark ? DARK_BG : [255, 255, 255], base, dark ? 0.4 : 0.3));
+    const flip = paths.map((lp) => lp.map(([x, y]) => [x, -y]));
+    const svg = `<svg class="pshape" viewBox="${fmt(vx)} ${fmt(vy)} ${fmt(W)} ${fmt(H)}" width="${fmt(W)}" role="img" aria-label="${esc(T(pr.name))}">`
+      + `<rect class="ps-band" x="${fmt(vx)}" y="${fmt(-band[1])}" width="${fmt(W)}" height="${fmt(band[1] - band[0])}"/>`
+      + `<path d="${outlinePath(flip)}" fill-rule="evenodd" style="fill:${fill};stroke:${color}"/>`
+      + `<text x="${fmt(vx + 2)}" y="${fmt(vy + fs)}" font-size="${fs}">${esc(t(mito ? 'sideMatrix' : 'sideCytosol'))}</text>`
+      + `<text x="${fmt(vx + 2)}" y="${fmt(vy + H - 3)}" font-size="${fs}">${esc(t(mito ? 'sideIms' : 'sideOutside'))}</text></svg>`;
+    const method = /MICROSCOPY/.test(src.method) ? t('method_em') : /X-RAY/.test(src.method) ? t('method_xray') : src.method;
+    const c = src.citation || {};
+    const cite = [c.journal_abbrev, c.year].filter(Boolean).join(' ');
+    return `<h3>${esc(t('proteinH'))}</h3><div class="pfig">${svg}</div>`
+      + `<p class="sub"><b>${esc(T(pr.name))}</b> · PDB <a href="https://www.rcsb.org/structure/${esc(pr.pdb)}" target="_blank" rel="noopener">${esc(pr.pdb)}</a>`
+      + ` · <i>${esc(src.organism)}</i> · ${esc(method)}${src.resolution ? ' ' + esc(String(src.resolution)) + ' Å' : ''}`
+      + ` · ${esc(t('proteinSize', { w: Math.round(box[2] - box[0]), h: Math.round(box[3] - box[1]) }))}`
+      + (cite ? ` · ${c.pdbx_database_id_DOI ? `<a href="https://doi.org/${esc(c.pdbx_database_id_DOI)}" target="_blank" rel="noopener">${esc(cite)}</a>` : esc(cite)}` : '')
+      + `</p><p class="sub">${esc(T(D.proteins.about))}</p>`;
+  }
+  // The legend's key: ATP synthase's outline, or the first protein's.
+  function proteinIcon() {
+    const pr = PROTEINS.find((x) => x.id === 'atpsynthase') || PROTEINS[0];
+    const [x0, y0, x1, y1] = pr.shape.box;
+    const flip = pr.shape.paths.map((lp) => lp.map(([x, y]) => [x, -y]));
+    return `<svg class="ckey prot" viewBox="${fmt(x0 - 4)} ${fmt(-y1 - 4)} ${fmt(x1 - x0 + 8)} ${fmt(y1 - y0 + 8)}" aria-hidden="true">`
+      + `<path d="${outlinePath(flip)}" fill-rule="evenodd"/></svg>`;
   }
   // The reaction drawn with structures; cofactors (ATP, NAD⁺, H⁺, H₂O …) are written on the arrow.
   function structEqHtml(rx) {
@@ -2618,6 +2661,13 @@
   // Flow of the text in a region, in em of its font: gap between items, line height, font range.
   const CC = { gap: 0.5, line: 1.18, fMax: 13, fMin: 4.5 };
   const CB = { pad: 0.45, gap: 0.5, line: 1.15, max: 7.5, fMax: 11, fMin: 4 };
+  // data/proteins.json (tools/protein_shapes.py): membrane proteins outlined from their PDB
+  // structures, in Å with the membrane centre at 0 and +y on the matrix or cytosolic side. In the
+  // cell they are drawn to one scale, PK px per Å per unit of font size.
+  const PROTEINS = (D.proteins && D.proteins.proteins) || [];
+  const proteinOf = new Map();
+  PROTEINS.forEach((pr) => pr.reactions.forEach((rid) => proteinOf.set(rid, pr)));
+  const PK = 0.026;
 
   // Text is measured at a small size, as it is drawn: the system font spaces its small sizes wider
   // (optical sizes), so a width taken at 100 px comes out several per cent short.
@@ -2871,8 +2921,7 @@
     spreadFolds(edges, out);
     for (let a = 0; a < out.length; a += 1) {
       for (let c = a + 1; c < out.length; c += 1) {
-        const A = out[a]; const C = out[c];
-        if (overlaps([A.cx - A.w / 2, A.cy - A.h / 2, A.w, A.h], [C.cx - C.w / 2, C.cy - C.h / 2, C.w, C.h], 1)) return null;
+        if (overlaps(out[a].box, out[c].box, 1)) return null;
       }
     }
     return out;
@@ -2886,11 +2935,34 @@
       }
     });
   }
-  function badgeItem(rx) {
+  function badgeItem(rx, outlines) {
     const name = wrapPieces(rxShort(rx).split(' '), 600, CB.max);
     const w = Math.max(...name.map((s) => cellTextWidth(s, 600))) + 2 * CB.pad;
     const h = name.length * CB.line + CB.pad * 0.9;
-    return { rx, name, w, h };
+    return { rx, name, w, h, prot: (outlines && proteinOf.get(rx.id)) || null };
+  }
+  // The box a badge covers at (x, y) on a membrane running along t, at font b: its name, and a
+  // protein's outline turned so that its matrix or cytosolic side faces in (inward = (-ty, tx)).
+  function badgeBox(it, x, y, t, b) {
+    const [lx, ly] = labelAt(it, x, y, t, b);
+    let x1 = lx - (it.w * b) / 2; let y1 = ly - (it.h * b) / 2; let x2 = lx + (it.w * b) / 2; let y2 = ly + (it.h * b) / 2;
+    if (it.prot) {
+      const k = b * PK;
+      it.prot.shape.paths[0].forEach(([u, v]) => {
+        const px = x + (u * t.tx - v * t.ty) * k; const py = y + (u * t.ty + v * t.tx) * k;
+        x1 = Math.min(x1, px); y1 = Math.min(y1, py); x2 = Math.max(x2, px); y2 = Math.max(y2, py);
+      });
+    }
+    return [x1, y1, x2 - x1, y2 - y1];
+  }
+  // A protein's name goes over it on the membrane, or, when the protein is too small to show
+  // round the name, just past it on the inner side.
+  function labelAt(it, x, y, t, b) {
+    const sh = it.prot && it.prot.shape;
+    if (!sh || (sh.box[3] - sh.box[1]) * PK >= 2 * it.h) return [x, y];
+    const nx = -t.ty; const ny = t.tx;
+    const d = sh.box[3] * b * PK + CB.gap * b * 0.4 + (Math.abs(nx) * it.w + Math.abs(ny) * it.h) * b / 2;
+    return [x + nx * d, y + ny * d];
   }
   // Badges go along the membrane one after the other, upright, each taking as much of the path as it
   // covers there (its width where the membrane runs across, its height where it runs down); the free
@@ -2901,7 +2973,12 @@
   // to that many cristae, spaced among the badges; their positions go in path.foldAt.
   function placeBadges(path, items, b, avoid) {
     const gap = CB.gap * b;
-    const foot = (it, s) => { const p = path.at(s); return Math.abs(p.tx) * it.w * b + Math.abs(p.ty) * it.h * b; };
+    const foot = (it, s) => {
+      const p = path.at(s);
+      const label = Math.abs(p.tx) * it.w * b + Math.abs(p.ty) * it.h * b;
+      // An outline lies along the membrane, so it takes its own width whichever way the membrane runs.
+      return it.prot ? Math.max(label, (it.prot.shape.box[2] - it.prot.shape.box[0]) * b * PK) : label;
+    };
     let used = 0;
     items.forEach((it) => { used += foot(it, used + it.w * b / 2) + gap; });
     const room = path.closed ? path.total : path.total + gap;
@@ -2918,10 +2995,10 @@
       const fp = foot(it, s + it.w * b / 2);
       const p = path.at(s + fp / 2);
       s += fp + gap + extra;
-      out.push({ it, cx: p.x, cy: p.y, w: it.w * b, h: it.h * b, f: b, edge: path });
+      out.push({ it, cx: p.x, cy: p.y, w: it.w * b, h: it.h * b, f: b, edge: path, t: { tx: p.tx, ty: p.ty }, box: badgeBox(it, p.x, p.y, p, b) });
     });
     after.filter((a) => a === items.length).forEach(() => foldAt.push(s + FOLD_ROOM / 2 - extra / 2));
-    const boxes = out.map((p) => [p.cx - p.w / 2, p.cy - p.h / 2, p.w, p.h]);
+    const boxes = out.map((p) => p.box);
     for (let i = 0; i < boxes.length; i += 1) {
       for (let j = i + 1; j < boxes.length; j += 1) if (overlaps(boxes[i], boxes[j], gap * 0.3)) return null;
       if ((avoid || []).some((a) => overlaps(boxes[i], a, 2))) return null;
@@ -2985,6 +3062,24 @@
     const color = lineColor(it.rx.color);
     // A membrane protein: a capsule tinted with its pathway's colour, its name inside.
     const base = hexRgb(it.rx.color) || [128, 128, 128];
+    if (it.prot) {
+      // Or its outline from the PDB structure, across the membrane, with the name over it.
+      const g = svgEl('g', { class: 'cbadge cprot', 'data-rxn': it.rx.id }, parent);
+      const ang = (Math.atan2(p.t.ty, p.t.tx) * 180) / Math.PI;
+      const bg = svgEl('path', { class: 'cb-bg', d: outlinePath(it.prot.shape.paths), 'fill-rule': 'evenodd',
+        transform: `translate(${fmt(cx)},${fmt(cy)}) rotate(${fmt(ang)}) scale(${(f * PK).toFixed(4)})` }, g);
+      bg.style.stroke = color;
+      bg.style.fill = rgbHex(mixRgb(dark ? DARK_BG : [255, 255, 255], base, dark ? 0.4 : 0.3));
+      const ink = dark ? color : rgbHex(mixRgb(base, [24, 20, 16], 0.38));
+      const [lx, ly] = labelAt(it, cx, cy, p.t, f);
+      it.name.forEach((s, i) => {
+        const y = ly + f * ((i - (it.name.length - 1) / 2) * CB.line + 0.36);
+        const el = svgEl('text', { class: 'cb-name cb-over', x: fmt(lx), y: fmt(y), 'font-size': fmt(f), 'text-anchor': 'middle' }, g);
+        el.textContent = s;
+        el.style.fill = ink;
+      });
+      return g;
+    }
     const g = svgEl('g', { class: 'cbadge', 'data-rxn': it.rx.id, transform: `translate(${fmt(cx - w / 2)},${fmt(cy - h / 2)})` }, parent);
     const bg = svgEl('rect', { class: 'cb-bg', width: fmt(w), height: fmt(h), rx: fmt(Math.min(h / 2, f * 0.9)) }, g);
     bg.style.stroke = color;
@@ -2996,6 +3091,12 @@
       el.style.fill = ink;
     });
     return g;
+  }
+  // Closed loops of points as one path (holes with fill-rule evenodd), rounded through the midpoints.
+  function outlinePath(loops) {
+    const mid = (a, c) => fmt((a[0] + c[0]) / 2) + ' ' + fmt((a[1] + c[1]) / 2);
+    return loops.map((lp) => 'M' + mid(lp[lp.length - 1], lp[0])
+      + lp.map((pt, i) => 'Q' + fmt(pt[0]) + ' ' + fmt(pt[1]) + ' ' + mid(pt, lp[(i + 1) % lp.length])).join('') + 'Z').join('');
   }
   function drawLines(parent, lines, x, y, size, cls, lh) {
     lines.forEach((s, i) => {
@@ -3381,7 +3482,9 @@
         const counts = foldCounts(cell, reg);
         edges.forEach((e) => { e.folds = counts[e.side] || 0; });
         const g = svgEl('g', { class: 'cmembrane' }, regLayer);
-        const items = rxs.map(badgeItem);
+        // The outlines are of animal proteins; a cell listed in skip_cells keeps the capsules.
+        const outlines = !((D.proteins && D.proteins.skip_cells) || []).includes(cell.id);
+        const items = rxs.map((rx) => badgeItem(rx, outlines));
         let placed = null;
         // Badges keep clear of the chips already written (regions are drawn in data order).
         const avoid = cellEls.map((e) => e.box);
@@ -3399,7 +3502,7 @@
         });
         cellBoxes[ri] = { x1: x1 - 40, y1: y1 - 40, x2: x2 + 40, y2: y2 + 40 };
         foldsOf.set(reg, Object.fromEntries(edges.map((e) => [e.side, e.foldAt || []])));
-        (placed || []).forEach((p) => register(drawBadge(g, p), p.it.rx, [p.cx - p.w / 2, p.cy - p.h / 2, p.w, p.h], p.f));
+        (placed || []).forEach((p) => register(drawBadge(g, p), p.it.rx, p.box, p.f));
       }
     });
     (cell.absent || []).forEach((panel, ai) => {
@@ -3742,6 +3845,7 @@
     html += `<h3>${esc(t('equation'))}</h3><div class="eq">${equationHtml(rx, true)}</div>`;
     if (ann.kind !== 'exchange') html += formulaHtml(rx);
     html += structEqHtml(rx);
+    html += proteinHtml(rx);
     if (ann.note) html += `<p>${esc(T(ann.note))}</p>`;
     if (ann.kind !== 'exchange') html += atomMapSection(rx);
     if (!ann.kind || ann.kind === 'lumped') {

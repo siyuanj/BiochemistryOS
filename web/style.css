@@ -638,6 +638,8 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 /* Membrane proteins: capsules on the membrane, tinted with their pathway's colour (app.js). */
 .cb-bg { stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
 .cb-name { font-weight: 650; }
+/* A name written over a protein outline keeps a halo of the card colour. */
+.cb-over { paint-order: stroke; stroke: var(--surface); stroke-width: 0.3em; stroke-linejoin: round; }
 .cbadge:hover .cb-bg { stroke-width: 2.4px; }
 .cbadge.sel .cb-bg { stroke: var(--accent) !important; stroke-width: 3px; fill: var(--accent-soft) !important; }
 .cstep.dim, .cbadge.dim, .cq-met.dim { opacity: 0.3; }
@@ -657,6 +659,8 @@ body.win-dragging, body.win-dragging * { -webkit-user-select: none; user-select:
 #legend svg.ckey { width: 22px; height: 10px; overflow: visible; }
 #legend svg.ckey path { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; }
 #legend svg.ckey path.h { fill: var(--ink-soft); stroke: none; }
+#legend svg.ckey.prot { width: 12px; height: 18px; margin-right: 2px; vertical-align: -4px; }
+#legend svg.ckey.prot path { fill: color-mix(in srgb, var(--ink-soft) 18%, var(--surface)); stroke: var(--ink-soft); stroke-width: 6; }
 #legend .ckey.badge { display: inline-block; width: 20px; height: 10px; border: 1.5px solid var(--ink-soft); border-radius: 6px; background: color-mix(in srgb, var(--ink-soft) 18%, var(--surface)); }
 
 /* Tissue switch: main jobs drawn thicker, what the tissue lacks crossed out in red. */
@@ -1222,3 +1226,10 @@ body.win-dragging iframe { pointer-events: none; }
   --glass-win-bar: var(--bar-bg);
   --glass-win-filter: none;
 }
+
+/* Details: a protein outlined from its PDB structure, 1 px per Å, membrane band behind it. */
+.pfig { overflow-x: auto; margin: 4px 0 2px; }
+.pshape { display: block; max-width: none; height: auto; }
+.pshape .ps-band { fill: color-mix(in srgb, var(--ink-soft) 14%, transparent); }
+.pshape path { stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.pshape text { fill: var(--ink-soft); }
