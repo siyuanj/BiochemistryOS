@@ -2670,26 +2670,47 @@
       return { uid, label: (Math.abs(m.c) === 1 ? '' : num(Math.abs(m.c)) + ' ') + (metInfo(uid).label || uid) };
     });
   }
+  // Carbon atoms that pass between two metabolites of a step, counted from the tracing atom maps
+  // (0 when the step has no map). Chains follow the carbon skeleton: XMP goes on to GMP, not to the
+  // glutamate left over from the amide donor.
+  function carbonsBetween(rx, a, b) {
+    let n = 0;
+    (TR.maps[rx.id] || []).forEach(([sm, sa, dm, da]) => {
+      // An atom may go to a metabolite whose atoms are not named (AMP): it still counts.
+      if (sa == null ? da == null || atomElement(dm, da) !== 'C' : atomElement(sm, sa) !== 'C') return;
+      const su = splitId(sm).uid;
+      const du = splitId(dm).uid;
+      if ((su === a && du === b) || (su === b && du === a)) n += 1;
+    });
+    return n;
+  }
   // Steps in chain order. A chain starts with a step whose substrates no other step makes and goes
-  // on through one product at a time (a reversible step may be read backwards); each step's other
-  // substrates and products are written small under its arrow.
+  // on through one product at a time, the product that keeps the most carbon first. A reversible
+  // step is read backwards only when nothing here can lead into it forwards, so a pathway keeps the
+  // direction it is written in (the pentose phosphate shuffle runs from pentoses to hexoses, as in
+  // the textbook). Each step's other substrates and products are written small under its arrow.
   function chainsOf(rxs) {
     const steps = rxs.map((rx) => ({ rx, left: sideOf(rx, rx.ann.flip ? 1 : -1), right: sideOf(rx, rx.ann.flip ? -1 : 1), rev: !!rx.rev }));
     const made = new Set(steps.flatMap((s) => s.right.map((m) => m.uid)));
     const used = new Set();
     const takes = (s, uid) => s.left.some((m) => m.uid === uid);
+    const backwards = (s) => s.rev && !s.left.some((m) => made.has(m.uid));
+    const pick = (list, score) => list.reduce((best, m) => (score(m) > score(best) ? m : best), list[0]);
+    // Carbon a product keeps from the step's input; for a chain's first step, from any substrate.
+    const kept = (st, uid) => (st.in === undefined
+      ? Math.max(0, ...st.left.map((m) => carbonsBetween(st.rx, m.uid, uid)))
+      : carbonsBetween(st.rx, st.in, uid));
     const chains = [];
     steps.filter((s) => !s.left.some((m) => made.has(m.uid))).concat(steps).forEach((first) => {
       if (used.has(first)) return;
       used.add(first);
-      first.in = first.left[0] ? first.left[0].uid : null;
       const chain = [first];
       for (let cur = first; ;) {
         let next = null;
-        for (const m of cur.right) {
+        for (const m of cur.right.slice().sort((a, b) => kept(cur, b.uid) - kept(cur, a.uid))) {
           next = steps.find((s) => !used.has(s) && takes(s, m.uid));
           if (!next) {
-            next = steps.find((s) => !used.has(s) && s.rev && s.right.some((r) => r.uid === m.uid));
+            next = steps.find((s) => !used.has(s) && backwards(s) && s.right.some((r) => r.uid === m.uid));
             if (next) [next.left, next.right] = [next.right, next.left];
           }
           if (next) { cur.out = m.uid; next.in = m.uid; break; }
@@ -2699,8 +2720,14 @@
         chain.push(next);
         cur = next;
       }
+      // The first step's input: the substrate that gives its output the most carbon; a step on its
+      // own keeps the first substrate of its equation (Asp in Asp + Gln → Asn + Glu). The output
+      // of a step nothing follows: the product that keeps the most carbon from the input. Ties
+      // keep the order of the equation.
+      if (first.out !== undefined && first.left.length) first.in = pick(first.left, (m) => carbonsBetween(first.rx, m.uid, first.out)).uid;
+      else first.in = first.left[0] ? first.left[0].uid : null;
       chain.forEach((st) => {
-        if (st.out === undefined) st.out = st.right[0] ? st.right[0].uid : null;
+        if (st.out === undefined) st.out = st.right.length ? pick(st.right, (m) => carbonsBetween(st.rx, st.in, m.uid)).uid : null;
         st.inMet = st.left.find((m) => m.uid === st.in) || null;
         st.outMet = st.right.find((m) => m.uid === st.out) || null;
         st.extra = st.left.filter((m) => m !== st.inMet).map((m) => '+ ' + m.label)
