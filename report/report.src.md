@@ -12,14 +12,15 @@ Open items are marked with the word in capitals that tools/report.py --final loo
 - Interactive network: <https://siyuanj.github.io/biochem-metabolic-network/>
 - Offline single file (opens by double-click, no installation): `metabolic-network.html`, submitted with this report and also at <https://siyuanj.github.io/biochem-metabolic-network/metabolic-network.html>
 
-In short, we built one network of {{stat.reactions}} reactions and {{stat.metabolites}} metabolites. It covers carbohydrates, lipids, amino acids and nucleotides, with the textbook's Fig. 15-1 as the starting reference, as the assignment suggests. Every reaction carries its enzyme, EC number (where one exists), pathway, growth step and a textbook reference, and the key enzymes also carry their regulation. Scripts check the chemistry and the references. You can read the network in four ways:
+In short, we built one network of {{stat.reactions}} reactions and {{stat.metabolites}} metabolites. It covers carbohydrates, lipids, amino acids and nucleotides, with the textbook's Fig. 15-1 as the starting reference, as the assignment suggests. Every reaction carries its enzyme, EC number (where one exists), pathway, growth step and a textbook reference, and the key enzymes also carry their regulation. Scripts check the chemistry and the references. You can read the network in five ways:
 
 - grow it in thirteen steps, each driven by a physiological need;
 - see the whole map;
 - stress-test it with diseases and drugs;
-- follow a labeled atom through it.
+- follow a labeled atom through it;
+- see each reaction written into a drawn cell, in the compartment where it runs.
 
-TODO Figure 1: screenshot of the whole network (Atlas, 1440 × 900), with the legend visible.
+![Figure 1. The whole network in the Atlas app. Each pathway has its own color; the legend at the lower left explains the symbols, and the Dock at the bottom opens the other apps.](fig/fig1-atlas.png)
 
 ## 1. Team members
 
@@ -62,12 +63,13 @@ Most metabolic maps are drawn once and then looked at. Ours is built from data, 
 
 ### 3.1 One set of data, several ways to read it
 
-The network lives in plain data files: maps in the open Escher format, one annotation per reaction, the growth steps, the cases, atom maps and tissue marks. A build script validates everything and packs it into one web page. The page shows the same network in four apps, so a fact is written once and shows up wherever it matters:
+The network lives in plain data files: maps in the open Escher format, one annotation per reaction, the growth steps, the cases, atom maps and tissue marks. A build script validates everything and packs it into one web page. The page shows the same network in five apps, so a fact is written once and shows up wherever it matters:
 
 - **Grow:** the network in thirteen steps.
 - **Atlas:** the whole map, with energy ledgers, tissues and word roots as tabs.
 - **Stress-test:** cases and drugs.
 - **Trace:** isotope labeling.
+- **Cell:** the reactions written into a drawn cell (Section 3.7).
 
 A **Details** window explains any metabolite or enzyme you click. A **Library** app holds the course-coverage checklist and the group members' own pages.
 
@@ -78,7 +80,7 @@ The page looks and works like a computer desktop:
 - A **Settings** app sets the language and a light or dark theme.
 - A **Files** app shows the data itself as folders, one per data file: modules, metabolites, growth steps, cases, tracer presets, energy ledgers, tissues and member pages. A last folder holds the user's own notes, which stay in the browser. Double-click an item, or drag it onto the map or onto an app in the Dock, and it opens where it belongs. Dropping a metabolite on *Trace*, for example, labels all its atoms.
 
-Section 3.10 explains why we chose this form.
+Section 3.11 explains why we chose this form.
 
 ### 3.2 Growing the network from needs (Section 4.3)
 
@@ -117,11 +119,20 @@ All {{stat.ledgers}} routes reproduce the textbook overall equation or ATP yield
 
 The same map can be switched to liver, skeletal muscle, white adipose tissue, brain or erythrocyte. Each profile marks what the tissue mainly does and what it lacks, with the textbook's reason and page.
 
-### 3.7 Reading enzyme names
+### 3.7 Reactions inside a cell
+
+A map shows how reactions connect, but not where in the cell they happen. The **Cell** app writes the same reactions into a drawn cell, the way the textbook draws the liver's pathways inside a hepatocyte (Figs. 23-12 to 23-14; Figure 3 here).
+
+- **Where each reaction goes:** a reaction is written in the compartment that holds its metabolites: glycolysis in the cytosol, the citric acid cycle in the mitochondrial matrix. Transporters and the respiratory complexes sit on the membrane they cross, as small capsules in the color of their pathway. The compartments come from the annotation of the metabolic models (RECON1 and others), not from our own judgment.
+- **How it is written:** each reaction is an equation with the enzyme over the arrow, as in a textbook pathway figure, and steps that follow on join into one line: glucose → G6P ⇌ F6P → F1,6BP. The other substrates (+) and products (→) are written in small print under the arrow; a double arrow marks a reversible step. Where a step has two products, the line follows the carbon skeleton, counted from the atom maps of Section 3.4: XMP goes on to GMP, not to the glutamate left over from glutamine. Clicking a step or a metabolite name selects it, as on the map.
+- **Seven cells:** a generic animal cell, a hepatocyte, a skeletal muscle fiber, a white adipocyte, a neuron, an erythrocyte and a leaf mesophyll cell. The cell of a tissue takes over its profile from Section 3.6: the tissue's main jobs are drawn in bold and what it lacks is struck through. A mature erythrocyte has no mitochondria and no endoplasmic reticulum (p. 163), so their reactions are drawn outside the cell and struck through. The animal cells leave out photosynthesis, the glyoxylate cycle and nitrogen fixation, each with the textbook's reason.
+- **The drawing:** the cells and organelles are simple shapes that the program draws around the text, colored after the textbook's Fig. 1-7. It is a schematic: each organelle is drawn once, and far larger than it is, to make room for the reactions.
+
+### 3.8 Reading enzyme names
 
 Enzyme names are systematic, and the course asked us to read Box 16-2 on names that are easily confused. The Details window splits every name into morphemes with their meaning, for example *de-hydrogen-ase*, and adds the Box 16-2 distinctions (synthase vs. synthetase, phosphorylase vs. phosphatase, …). Clicking a morpheme highlights every enzyme and metabolite whose name contains it. {{stat.roots_used}} morphemes split all {{stat.roots_words}} words in our names.
 
-### 3.8 Correctness checked by machine, sources checked by people
+### 3.9 Correctness checked by machine, sources checked by people
 
 Every push to the repository runs the same checks, and the page is published only if they pass:
 
@@ -134,11 +145,11 @@ Every push to the repository runs the same checks, and the page is published onl
 
 The facts themselves come from the textbook, located with a full-text search script that reports the printed page number. The EC numbers of the later modules were checked against the ExPASy enzyme database; those of the central map and the urea cycle are being checked by a group member. What only a person can judge is listed in Section 5.5.
 
-### 3.9 Built on public resources
+### 3.10 Built on public resources
 
 The layout of the central map comes from the Escher map "RECON1.Glycolysis TCA PPP". Stoichiometry and formulas come from the RECON1 human metabolic model. A few reactions that RECON1 lacks come from other models in the BiGG database, or were written from the textbook's overall equation and balanced by hand. Structures come from ChEBI. All sources are listed in Appendix B.
 
-### 3.10 Why a desktop: the cell as an operating system
+### 3.11 Why a desktop: the cell as an operating system
 
 We wanted the page to feel like "a biochemistry operating system" (Section 5.2). The comparison also runs the other way: a cell does many of the jobs an operating system does. Four parallels are worth drawing, and the network shows each of them.
 
@@ -202,7 +213,18 @@ TODO add photosynthesis, the glyoxylate cycle and fructose metabolism here once 
 - **Selecting:** clicking a metabolite or enzyme keeps it and its direct neighbors bright and opens the Details window. That window shows the equation, the molecular-formula equation with its element check, the structural-formula equation, the regulation with sources, the atom map, the word roots and the cases the item appears in.
 - **Same metabolite in several places:** a metabolite that appears in several compartments or modules is drawn once per place. Selecting it highlights the reactions of every copy.
 
-TODO Figure 2: one reaction's Details window (for example PFK-1) with the structural-formula equation and regulation.
+![Figure 2. The Details window of phosphofructokinase-1, scrolled to the equation drawn in structures (yellow dots mark the atoms that change), the atom map used for tracing, and the regulation.](fig/fig2-details.png)
+
+- **Reading the cell view (Figure 3):**
+  - Each compartment lists its reactions under the name of their pathway, in the pathway's color.
+  - An arrow with an enzyme over it is one reaction; a double arrow is reversible. Small print under the arrow gives the other substrates (+) and products (→).
+  - Capsules on a membrane are transporters and respiratory complexes.
+  - In the cell of a tissue, a bold arrow with the enzyme underlined is a main job the textbook names, and a dashed red arrow with the enzyme struck through is something the tissue lacks. The other reactions stay faint, which is not a claim either way.
+  - The Cell window lists the compartments; clicking one zooms the drawing to it.
+
+![Figure 3a. The hepatocyte in the Cell app: nucleus, endoplasmic reticulum, mitochondrion and glycogen granules, with the reactions written into the cytosol, the matrix and the membranes.](fig/fig3a-cell.png)
+
+![Figure 3b. The same cell zoomed to the mitochondrion. β oxidation, ketone body synthesis and the first urea-cycle steps are drawn bold as main jobs of the liver; thiophorase is struck through, because the liver lacks it (p. 687).](fig/fig3b-mito.png)
 
 ### 4.3 The thirteen steps
 

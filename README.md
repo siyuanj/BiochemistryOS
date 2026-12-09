@@ -112,6 +112,7 @@ python3 tools/build.py --single
 | `tools/extras.py` | 校验 `extras/` 下的页面（字段、入口文件、离线可用） |
 | `report/report.src.md` | 最终报告（英文）的源文件：正文手写，数字和复述网络的各节由脚本从数据生成 |
 | `tools/report.py` | 生成报告到 `dist/report/report.md`；姓名和学号读自不进 Git 的 `report/members.local.json`；`--final` 时还有 TODO 或缺姓名就报错 |
+| `report/fig/`、`tools/report_figures.mjs` | 报告的插图（网页截图，1440×900、2 倍分辨率、浅色、英文）；网络有变化后先跑 `python3 tools/build.py`，再跑 `node tools/report_figures.mjs` 重截（需要 Node 22+ 和 Chrome）；`tools/report.py` 把正文引用的图复制到 `dist/report/fig/` |
 
 ## 怎样加内容
 

@@ -11,6 +11,8 @@ Template syntax:
     {{stat.reactions}}            a number from the build summary
     {{member.siyuanj.name}}       a name or student number from the members file
     <!-- gen:stages -->           a generated block (on a line of its own)
+    ![Caption](fig/name.png)      a figure from report/fig/ (made by tools/report_figures.mjs),
+                                  copied next to the rendered report
 
 Names and student numbers are read from report/members.local.json, which is
 git-ignored, for example {"siyuanj": {"name": "...", "id": "..."}}. Without it
@@ -24,6 +26,7 @@ the member table keeps visible placeholders.
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import sys
 from collections import defaultdict
@@ -347,9 +350,17 @@ def main():
         print(f'error: {err.args[0]}')
         return 1
     todo = [i + 1 for i, line in enumerate(text.splitlines()) if 'TODO' in line]
+    figures = sorted(set(re.findall(r'!\[[^\]]*\]\((fig/[^)\s]+)\)', text)))
+    lost = [f for f in figures if not (SRC.parent / f).is_file()]
+    if lost:
+        print(f'error: figures missing from report/: {", ".join(lost)} (run node tools/report_figures.mjs)')
+        return 1
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(text, encoding='utf-8')
+    for f in figures:
+        (OUT.parent / f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(SRC.parent / f, OUT.parent / f)
     print(f'wrote {OUT.relative_to(ROOT)} ({len(text.split())} words)')
     if rep.missing:
         print(f'  member details not filled in ({MEMBERS.relative_to(ROOT)}): {", ".join(sorted(set(rep.missing)))}')

@@ -1,0 +1,123 @@
+#!/usr/bin/env node
+// Screenshots for the report's figures: serves web/, opens each view in headless Chrome at
+// 1440 x 900 (device scale 2, light theme, English) and writes report/fig/*.png.
+//
+// Usage:
+//   python3 tools/build.py            # web/data.js must be current
+//   node tools/report_figures.mjs [--only fig1,fig3b] [--chrome PATH]
+//
+// Retake the figures after the network changes (new modules change Figure 1 and the cells).
+// Needs Node 22+ (built-in WebSocket) and Google Chrome.
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, existsSync, writeFileSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve, extname, normalize, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(fileURLToPath(import.meta.url), '..', '..');
+const WEB = join(ROOT, 'web');
+const OUT = join(ROOT, 'report', 'fig');
+const args = process.argv.slice(2);
+const opt = (name, dflt) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : dflt; };
+const ONLY = opt('only', '').split(',').filter(Boolean);
+const CHROME = opt('chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Removes the welcome notification, which would cover part of the picture.
+const NO_TOAST = "document.querySelectorAll('.toast').forEach((t) => t.remove());";
+// Each figure: the page's URL hash, and a script run once the page is ready.
+const FIGURES = [
+  { name: 'fig1-atlas', hash: 'mode=atlas&lang=en', js: NO_TOAST },
+  {
+    // PFK-1's Details window, maximized and scrolled to the structural-formula equation and the
+    // regulation.
+    name: 'fig2-details', hash: 'mode=atlas&lang=en&sel=r.PFK',
+    js: `(async () => {
+      document.querySelector('#win-inspect .wc.max').click();
+      await new Promise((r) => setTimeout(r, 900));
+      const p = document.querySelector('#win-inspect .panel');
+      const h = [...p.querySelectorAll('h3')].find((x) => x.textContent.startsWith('Equation in structures'));
+      p.scrollTop += h.getBoundingClientRect().top - p.getBoundingClientRect().top - 14;
+      ${NO_TOAST}
+    })()`,
+  },
+  { name: 'fig3a-cell', hash: 'mode=cell&cell=hepatocyte&lang=en', js: NO_TOAST },
+  {
+    // The same cell zoomed to the mitochondrial matrix (the second compartment button).
+    name: 'fig3b-mito', hash: 'mode=cell&cell=hepatocyte&lang=en',
+    js: `document.querySelector('[data-cell-region="1"]').click(); ${NO_TOAST}`,
+  },
+].filter((f) => !ONLY.length || ONLY.some((w) => f.name.startsWith(w)));
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png' };
+function serve() {
+  const srv = createServer((req, res) => {
+    const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '');
+    const file = join(WEB, path || 'index.html');
+    if (!file.startsWith(WEB + sep) || !existsSync(file) || !statSync(file).isFile()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
+    res.end(readFileSync(file));
+  });
+  return new Promise((r) => srv.listen(0, '127.0.0.1', () => r(srv)));
+}
+
+if (!existsSync(join(WEB, 'data.js'))) {
+  console.error('web/data.js is missing: run python3 tools/build.py first');
+  process.exit(1);
+}
+const srv = await serve();
+const base = `http://127.0.0.1:${srv.address().port}/index.html`;
+const dir = mkdtempSync(join(tmpdir(), 'figs-chrome-'));
+const proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`,
+  '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+try {
+  const portFile = join(dir, 'DevToolsActivePort');
+  for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100);
+  const [port, wsPath] = readFileSync(portFile, 'utf8').trim().split('\n');
+  const ws = new WebSocket(`ws://127.0.0.1:${port}${wsPath}`);
+  await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+  let id = 0;
+  const pending = new Map();
+  ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
+  const send = (method, params = {}, sessionId) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
+  const { result: { targetId } } = await send('Target.createTarget', { url: 'about:blank' });
+  const { result: { sessionId } } = await send('Target.attachToTarget', { targetId, flatten: true });
+  const cdp = (m, p) => send(m, p, sessionId);
+  const evaluate = async (expr) => {
+    const r = await cdp('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
+    if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails));
+    return r.result.result.value;
+  };
+  await cdp('Page.enable');
+  await cdp('Runtime.enable');
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false });
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
+  mkdirSync(OUT, { recursive: true });
+  for (const fig of FIGURES) {
+    // A fresh load for each figure: changing only the hash would keep the previous view.
+    await cdp('Page.navigate', { url: 'about:blank' });
+    await sleep(200);
+    await cdp('Page.navigate', { url: `${base}#${fig.hash}` });
+    await sleep(500);
+    let ready = false;
+    for (let i = 0; i < 150 && !ready; i++) {
+      ready = await evaluate("!!window.__network && document.getElementById('boot').hidden");
+      if (!ready) await sleep(100);
+    }
+    if (!ready) throw new Error(`${fig.name}: the page did not finish loading`);
+    await sleep(1500);
+    await evaluate(fig.js);
+    await sleep(1200);
+    const shot = await cdp('Page.captureScreenshot', { format: 'png' });
+    const file = join(OUT, fig.name + '.png');
+    writeFileSync(file, Buffer.from(shot.result.data, 'base64'));
+    console.log(`wrote ${file.slice(ROOT.length + 1)}`);
+  }
+  ws.close();
+} finally {
+  proc.kill();
+  srv.close();
+  await sleep(500);
+  try { rmSync(dir, { recursive: true, force: true }); } catch { /* Chrome may still hold files */ }
+}
