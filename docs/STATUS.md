@@ -1,5 +1,36 @@
 # STATUS
 
+## 2026-12-10 08:58 EST · 在 GitHub 上找同届和往届的作品（Claude，友链工作线）
+
+### 1. 这次做了什么
+- 用户要求：在 GitHub 上大规模检索之前同学的作品，以后在网页里加友链，也可以放进 PPT。本次只检索和整理，没有改网页和 PPT。
+- 新文件 `docs/12-10 同届与往届作品检索.md`：作业历史的证据；确认的 8 个作品（年份、仓库、网页、做法、判断依据）；证据不足的 7 组；核实后排除的 25 个；检索方法和局限；要用户定的事。
+- 新文件 `tools/find_peers.py`（只用标准库，调用 `gh`）：重复本次有效的检索，列出文档里还没链接过的新仓库，截止前可以重跑。原始结果存 `.cache/peers/`（Git 忽略）。
+- `docs/ai-log/siyuanj.md` 加一段。
+- 我的判断：
+  - 判断属于本课程的依据只用 README 或页面里写明的课程、老师，或内容能与本课程材料对上（课件页数、Lehninger 6th），或清华身份加作业时间；只是名字像的放“证据不足”。
+  - 友链只写仓库名、年份和一句话，不写 README 里出现的组员姓名；不复制别人页面里的课件图。
+
+### 2. 现在真实状态
+- 检索（12-10 07:58–08:48 EST，`gh api`）：仓库搜索 252 条、代码搜索 38 条、网页搜索 6 次，去重后约 9900 个仓库，逐个打开约 50 个。
+- 作业至少从 2018 年就有：课程官网 <https://biochem.life.tsinghua.edu.cn/hw22.html> 上的旧版题目与今年基本相同，截止日期 2018-12-23。
+- 确认 8 个：2020 年 maxwell-gao/CH_metabolism_path；2025 年 codestoler/BioChemPathways（写明 Prof. Zhen LI）、AyanokoujiSakurai/biochemistry-metabolic-network、regalis-pumc/MetabolismGUI、Zasikal114/BioChem；2026 年 HanyuNol/metabolic-network-demo、JiangChuanLinYu/metabolic-atlas、Daisyfff/Biochemistry-Network（只有 README）。其中 4 个有网页，08:40 前后实测 HTTP 200。
+- JiangChuanLinYu 的作品内置课件截图，按章计数与本学期课件的幻灯片数逐章相同（我用 `unzip -l` 数了网络学堂下载的 pptx）。
+- `tools/find_peers.py`：08:55 试跑退出码 0；按现在的判据重新筛（`--cached`，11–12 月窗口），`NEW*` 7 个，都看过，不是本课程的。门禁 `python3 tools/build.py --check --require-complete all` 最后一行 `OK`（这次没改数据，只是确认）。
+
+### 3. 卡在哪
+- 无。下一步等用户定友链收哪些、放在哪里。
+
+### 4. 还没验证的
+- 2018、2019、2021–2024 年没有找到能确认的仓库；只能说明公开仓库里没有，不能说明那几年没人用 GitHub。
+- `tools/find_peers.py` 改成每条最多取三页、按新判据排序之后，没有完整重跑过（只用缓存重筛过）。
+- 第 4 节证据不足的 7 组没有再深查（例如 LiLulu2022 是否 2022 届、snownmouse 是否本课程）。
+
+### 5. 要用户定的
+- 友链收哪些（建议第 3 节有网页的 4 个做卡片，没网页的 3 个只列仓库链接）、放在哪个应用里。
+- 是否先联系今年的两位同学（HanyuNol 的 README 写着不希望转载课程内容）。
+- PPT 是否加一页 “Since 2018” 时间线。
+
 ## 2026-12-10 08:15 EST · 汇报 PPT 加发布会版（Claude，PPT 工作线）
 
 ### 1. 这次做了什么
