@@ -1,0 +1,228 @@
+{
+ "RBCh_1": {
+  "enzyme": {
+   "en": "Rubisco (oxygenase activity)",
+   "zh": "核酮糖-1,5-二磷酸羧化酶/加氧酶",
+   "short": "Rubisco oxygenase"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "O₂ relative to CO₂",
+    "effect": "activate",
+    "mode": "substrate",
+    "note": {
+     "en": "Higher O₂ relative to CO₂ favors the competing oxygenation reaction.",
+     "zh": "O₂ 相对 CO₂ 的比例升高时，加氧反应更占优势。"
+    }
+   }
+  ],
+  "ref": [
+   "Fig. 20-20",
+   "Fig. 20-21",
+   "Fig. 20-23",
+   "p. 812-815"
+  ],
+  "ec": "4.1.1.39",
+  "note": {
+   "en": "O₂ competes with CO₂ and yields 2-phosphoglycolate plus 3-phosphoglycerate. C₄ plants first fix bicarbonate into a four-carbon acid in mesophyll cells and release CO₂ near Rubisco in bundle-sheath cells, suppressing oxygenation.",
+   "zh": "O₂ 与 CO₂ 竞争，生成 2-磷酸乙醇酸和 3-磷酸甘油酸。C₄ 植物在叶肉细胞先将碳酸氢根固定成四碳酸，再在维管束鞘细胞的 Rubisco 附近释放 CO₂，抑制加氧。"
+  }
+ },
+ "PGLYCPh": {
+  "enzyme": {
+   "en": "2-Phosphoglycolate phosphatase",
+   "zh": "2-磷酸乙醇酸磷酸酶",
+   "short": "PGLP"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-21"
+  ],
+  "ec": "3.1.3.18"
+ },
+ "GLYCLT_hx": {
+  "enzyme": {
+   "en": "Glycolate transfer to the peroxisome",
+   "zh": "乙醇酸转入过氧化物酶体",
+   "short": "Glycolate transfer"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-21"
+  ],
+  "kind": "transport",
+  "note": {
+   "en": "Net transfer between the compartments in the textbook diagram.",
+   "zh": "按教材示意图表示区室间的净转移。"
+  }
+ },
+ "GLYCOXx": {
+  "enzyme": {
+   "en": "Glycolate oxidase",
+   "zh": "乙醇酸氧化酶",
+   "short": "Glycolate oxidase"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-21",
+   "p. 813-814"
+  ],
+  "ec": "1.1.3.15",
+  "note": {
+   "en": "The higher-plant peroxisomal oxidase forms H₂O₂, which is removed by catalase. The algal model uses a glycolate dehydrogenase in its route.",
+   "zh": "高等植物过氧化物酶体的乙醇酸氧化酶生成 H₂O₂，随后由过氧化氢酶清除。衣藻模型在其通路中使用乙醇酸脱氢酶。"
+  }
+ },
+ "GGATx": {
+  "enzyme": {
+   "en": "Glutamate–glyoxylate aminotransferase",
+   "zh": "谷氨酸–乙醛酸转氨酶",
+   "short": "GGAT"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-21",
+   "p. 813-814"
+  ],
+  "ec": "2.6.1.4",
+  "note": {
+   "en": "Glutamate supplies the amino group for glycine formation.",
+   "zh": "谷氨酸为甘氨酸的生成提供氨基。"
+  }
+ },
+ "GLY_xm": {
+  "enzyme": {
+   "en": "Glycine transfer to the mitochondrion",
+   "zh": "甘氨酸转入线粒体",
+   "short": "Glycine transfer"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-21"
+  ],
+  "kind": "transport"
+ },
+ "GCS_SHMTm": {
+  "enzyme": {
+   "en": "Glycine cleavage and serine hydroxymethyltransferase",
+   "zh": "甘氨酸裂解与丝氨酸羟甲基转移",
+   "short": "GCS + SHMT"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": true,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-21",
+   "Fig. 20-22"
+  ],
+  "kind": "lumped",
+  "note": {
+   "en": "Two glycines yield one serine. Glycine cleavage releases CO₂ and ammonia/ammonium and generates NADH. The one-carbon unit passes through tetrahydrofolate.",
+   "zh": "两分子甘氨酸生成一分子丝氨酸。甘氨酸裂解释放 CO₂ 和氨（铵），同时生成 NADH。一碳单位经四氢叶酸转移。"
+  }
+ },
+ "SER_mx": {
+  "enzyme": {
+   "en": "Serine transfer to the peroxisome",
+   "zh": "丝氨酸转回过氧化物酶体",
+   "short": "Serine transfer"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-21"
+  ],
+  "kind": "transport"
+ },
+ "SGATx": {
+  "enzyme": {
+   "en": "Serine–glyoxylate aminotransferase",
+   "zh": "丝氨酸–乙醛酸转氨酶",
+   "short": "SGAT"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-21",
+   "p. 813-814"
+  ],
+  "ec": "2.6.1.45",
+  "note": {
+   "en": "Serine transfers its amino group to glyoxylate, yielding hydroxypyruvate and regenerating glycine.",
+   "zh": "丝氨酸把氨基转给乙醛酸，生成羟基丙酮酸，并再生甘氨酸。"
+  }
+ },
+ "HPYRRx": {
+  "enzyme": {
+   "en": "Hydroxypyruvate reductase",
+   "zh": "羟基丙酮酸还原酶",
+   "short": "HPR"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-21"
+  ],
+  "ec": "1.1.1.29"
+ },
+ "GLYC_xh": {
+  "enzyme": {
+   "en": "Glycerate transfer to the chloroplast",
+   "zh": "甘油酸转回叶绿体",
+   "short": "Glycerate transfer"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-21"
+  ],
+  "kind": "transport"
+ },
+ "GLYCKh": {
+  "enzyme": {
+   "en": "Glycerate kinase",
+   "zh": "甘油酸激酶",
+   "short": "Glycerate kinase"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": true,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-21",
+   "p. 813-815"
+  ],
+  "ec": "2.7.1.31",
+  "note": {
+   "en": "Glycerate consumes ATP to return as 3-phosphoglycerate. For each two 2-phosphoglycolates salvaged, one of their four carbons is released as CO₂.",
+   "zh": "甘油酸消耗 ATP，以 3-磷酸甘油酸的形式返回 Calvin 循环。每回收两分子 2-磷酸乙醇酸，其四个碳中有一个以 CO₂ 释放。"
+  }
+ }
+}
