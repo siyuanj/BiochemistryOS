@@ -1,5 +1,42 @@
 # STATUS
 
+## 2026-12-10 08:06 EST · 课堂汇报 PPT（Claude，PPT 工作线）
+
+### 1. 这次做了什么
+- 用户要求：“可以 你看到老师的PPT里面 严格按照她的风格做”；看过我总结的风格后：“4:3 的画幅 这个换成16:9 其他都按照原来的来 或者等比例调整 然后 做一下PPT”。
+- 结构用 07:48 一节定下的 10 页发布会式顺序，视觉全部按老师课件（风格总结见那一节）。
+- 新增 `slides/`（本次提交）：
+  - `slides/build_deck.mjs`：用 pptxgenjs 生成 `dist/slides/BiochemistryOS.pptx`。三种页型做成版式（Cover、Text、Figure）；16:9 保持课件的 7.5 in 高度，所以字号不变（封面 66/40/28 pt，标题 40 pt，正文 24–28 pt，图注 28 pt，旁注 24 pt）。
+  - 页上的数字在生成时读自 `python3 tools/build.py --check` 的摘要，检查不是 `OK` 就不生成。
+  - 姓名读自 `report/members.local.json`（与报告相同）；文件不存在时用 GitHub 用户名，并在终端提示。
+  - 主题颜色写成课件的配色（文本 2 = 标题蓝），PowerPoint 取色器里先出现这几种颜色。
+  - `slides/fig/`：7 张网页截图（1280×900、2 倍、浅色、英文）和网址二维码 `qr.png`。
+  - `slides/package.json`、`package-lock.json`：pptxgenjs 3.12.0、jszip 3；`node_modules/` 加进 `.gitignore`。
+- `tools/report_figures.mjs`：加 `--set slides`，复用同一套截图流程，PFK-1 详情页沿用图 2 的脚本；不带参数时行为不变。
+- `README.md`：工具表加一行。
+- 我的判断：
+  - 封面的红、绿两行，图页的红色旁注，文字页的红色标签加黑色正文，都照课件的用法；
+  - 第 9 页“AI 起草、脚本检查、我们对照教材核对”一句，原先写成 “we checked every claim”，因为 STATUS 里还有未人工核对的条目，改成 “checked the content”；
+  - 中文术语只在第 4 页用一次（糖异生），字体照课件用楷体（`KaiTi`）。
+
+### 2. 现在真实状态
+- 08:05 EST 生成：10 页，`dist/slides/BiochemistryOS.pptx` 约 6.2 MB；pptx 技能的 `validate.py`（Python 3.12）`All validations PASSED!`，ZIP 里没有文件夹条目。
+- 用 LibreOffice 转 PDF 后逐页看过三轮，修过：第 9 页项目符号只出现在最后一行；封面副标题三行压到红字；第 4 页旁注碰到图注；两处词在连字符处断行。最后一轮没有溢出和重叠。
+- 生成时的数字：15 个模块、189 个反应、152 个代谢物、180 个反应元素守恒、15 个示踪预设（53 条预期）、11 条能量账、7 种细胞、8 个 PDB 轮廓、13 个生长步骤；病例数是 16，因为另一工作线正在 `data/cases.json` 里加 6 个病例（未提交）。
+- 截图用的是 08:00 前的数据；第 8 页截的是糖尿病病例，不受新增病例影响。
+
+### 3. 卡在哪
+- 姓名：仍需用户建 `report/members.local.json`，然后在 `slides/` 里重跑 `node build_deck.mjs`。
+
+### 4. 还没验证的
+- 只在 LibreOffice 里看过，没有在 PowerPoint 或 Keynote 里打开。LibreOffice 没有楷体，第 4 页的“糖异生”显示成方框；PowerPoint 里应换成系统的楷体或其他中文字体，没核实。
+- 第 9 页举的 CAT I 例子，报告 3.11 节里仍是错的写法（12-08 核对文档 A15，等用户决定是否改报告）。
+- 第 8 页“16 diseases and drugs”取决于另一工作线的病例最后是否提交。
+- `npm audit` 报 pptxgenjs 依赖的 image-size 有高危漏洞（处理恶意 JXL/HEIF/ICNS 图片时死循环）；这里只读我们自己的 PNG，没有升级。
+
+### 5. 要用户定的
+- 姓名是否写全名、是否加学号（建议 PPT 上只写姓名）。
+
 ## 2026-12-10 07:58 EST · 合并组员 PR #15–#22，按教材修正（Claude，原会话加一个分出的子会话）
 
 ### 1. 这次做了什么
