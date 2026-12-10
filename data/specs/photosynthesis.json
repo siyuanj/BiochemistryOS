@@ -346,11 +346,11 @@
   },
   "pq_u": {
    "name": "Plastoquinone",
-   "formula": ""
+   "formula": "C53H80O2"
   },
   "pqh2_u": {
    "name": "Plastoquinol",
-   "formula": ""
+   "formula": "C53H82O2"
   },
   "pcox_u": {
    "name": "Oxidized plastocyanin",

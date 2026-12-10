@@ -48,7 +48,9 @@
   "en": "2-Phosphoglycolate",
   "zh": "2-磷酸乙醇酸",
   "label": "2-PGly",
-  "formula": "C2H2O6P"
+  "formula": "C2H2O6P",
+  "chebi": "CHEBI:58033",
+  "smiles": "O=C([O-])COP(=O)([O-])[O-]"
  },
  "34hpp": {
   "en": "p-Hydroxyphenylpyruvate",
@@ -158,7 +160,9 @@
   "en": "cis-Aconitate",
   "zh": "顺乌头酸",
   "label": "cis-Aconitate",
-  "formula": "C6H3O6"
+  "formula": "C6H3O6",
+  "chebi": "CHEBI:16383",
+  "smiles": "O=C([O-])/C=C(/CC(=O)[O-])C(=O)[O-]"
  },
  "adp": {
   "label": "ADP",
@@ -627,7 +631,9 @@
   "en": "Glyoxylate",
   "zh": "乙醛酸",
   "label": "Glyoxylate",
-  "formula": "C2HO3"
+  "formula": "C2HO3",
+  "chebi": "CHEBI:36655",
+  "smiles": "[H]C(=O)C(=O)[O-]"
  },
  "gly": {
   "en": "Glycine",
@@ -657,13 +663,17 @@
   "en": "(R)-Glycerate",
   "zh": "甘油酸",
   "label": "Glycerate",
-  "formula": "C3H5O4"
+  "formula": "C3H5O4",
+  "chebi": "CHEBI:16659",
+  "smiles": "O=C([O-])[C@H](O)CO"
  },
  "glyclt": {
   "en": "Glycolate",
   "zh": "乙醇酸",
   "label": "Glycolate",
-  "formula": "C2H3O3"
+  "formula": "C2H3O3",
+  "chebi": "CHEBI:29805",
+  "smiles": "O=C([O-])CO"
  },
  "glycogen1": {
   "en": "Glycogen (one glucose residue)",
@@ -731,7 +741,9 @@
   "en": "Hydrogen peroxide",
   "zh": "过氧化氢",
   "label": "H₂O₂",
-  "formula": "H2O2"
+  "formula": "H2O2",
+  "chebi": "CHEBI:16240",
+  "smiles": "[H]OO[H]"
  },
  "hco3": {
   "label": "HCO₃⁻",
@@ -786,7 +798,9 @@
   "en": "Hydroxypyruvate",
   "zh": "羟基丙酮酸",
   "label": "Hydroxypyruvate",
-  "formula": "C3H3O4"
+  "formula": "C3H3O4",
+  "chebi": "CHEBI:17180",
+  "smiles": "O=C([O-])C(=O)CO"
  },
  "icit": {
   "label": "Isocitrate",
@@ -1072,13 +1086,17 @@
   "en": "Plastoquinone",
   "zh": "质体醌",
   "label": "PQ",
-  "formula": ""
+  "formula": "C53H80O2",
+  "chebi": "CHEBI:28377",
+  "smiles": "CC(C)=CCC/C(C)=C/CC/C(C)=C/CC/C(C)=C/CC/C(C)=C/CC/C(C)=C/CC/C(C)=C/CC/C(C)=C/CC/C(C)=C/CC1=CC(=O)C(C)=C(C)C1=O"
  },
  "pqh2": {
   "en": "Plastoquinol",
   "zh": "质体醌醇",
   "label": "PQH₂",
-  "formula": ""
+  "formula": "C53H82O2",
+  "chebi": "CHEBI:28026",
+  "smiles": "CC(C)=CCC/C(C)=C/CC/C(C)=C/CC/C(C)=C/CC/C(C)=C/CC/C(C)=C/CC/C(C)=C/CC/C(C)=C/CC/C(C)=C/Cc1cc(O)c(C)c(C)c1O"
  },
  "pram": {
   "en": "5-Phosphoribosylamine",
@@ -1158,7 +1176,9 @@
   "en": "D-Ribulose 1,5-bisphosphate",
   "zh": "核酮糖-1,5-二磷酸",
   "label": "RuBP",
-  "formula": "C5H8O11P2"
+  "formula": "C5H8O11P2",
+  "chebi": "CHEBI:57870",
+  "smiles": "O=C(COP(=O)([O-])[O-])[C@H](O)[C@H](O)COP(=O)([O-])[O-]"
  },
  "ru5p__D": {
   "label": "Ru5P",
@@ -1180,7 +1200,9 @@
   "en": "D-Sedoheptulose 1,7-bisphosphate",
   "zh": "景天庚酮糖-1,7-二磷酸",
   "label": "SBP",
-  "formula": "C7H12O13P2"
+  "formula": "C7H12O13P2",
+  "chebi": "CHEBI:58335",
+  "smiles": "O=C(COP(=O)([O-])[O-])[C@@H](O)[C@H](O)[C@H](O)[C@H](O)COP(=O)([O-])[O-]"
  },
  "ser__L": {
   "en": "L-Serine",

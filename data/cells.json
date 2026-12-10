@@ -898,7 +898,7 @@
         {
           "kind": "organelle",
           "type": "peroxisome",
-          "on": "cx"
+          "ellipse": [800, 832, 120, 120]
         },
         {
           "kind": "organelle",
@@ -947,6 +947,17 @@
           }
         },
         {
+          "comps": ["hu"],
+          "line": [
+            [1095, 434],
+            [1365, 434]
+          ],
+          "label": {
+            "zh": "类囊体膜",
+            "en": "Thylakoid membrane"
+          }
+        },
+        {
           "comps": ["m"],
           "rects": [
             [1060, 610, 1400, 880]
@@ -963,15 +974,31 @@
         {
           "comps": ["x"],
           "rects": [
-            [728, 765, 872, 875]
+            [722, 772, 878, 906]
           ]
         },
         {
           "comps": ["cx"],
-          "arc": [800, 820, 95, 0, 360],
+          "arc": [800, 832, 120, 80, 195],
           "label": {
             "zh": "过氧化物酶体膜",
             "en": "Peroxisomal membrane"
+          }
+        },
+        {
+          "comps": ["xh"],
+          "arc": [800, 832, 120, -128, -38],
+          "label": {
+            "zh": "过氧化物酶体膜（与叶绿体交换）",
+            "en": "Peroxisomal membrane (exchange with the chloroplast)"
+          }
+        },
+        {
+          "comps": ["mx"],
+          "arc": [800, 832, 120, -28, 70],
+          "label": {
+            "zh": "过氧化物酶体膜（与线粒体交换）",
+            "en": "Peroxisomal membrane (exchange with the mitochondrion)"
           }
         },
         {
