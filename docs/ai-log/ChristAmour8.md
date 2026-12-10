@@ -43,3 +43,14 @@
 - AI 做了什么：按 `dx 6600`、`dy 6000`、`recon1`、`stage 1`、`pathway glycolysis` 编写了 `data/specs/fructose.json` 并调用 `tools/new_map.py` 生成 `data/maps/fructose.escher.json`（含 `FRUt1r`、`KHK`、`FBA2`、`TRIOK`，方向设为自右向左 `[1930, 700]` → `direction: left`，使终点 `dhap_c` 与 `g3p_c` 面向 `central` 主图而不交叉）；补全 4 条反应的双语注释和 EC 编号、`fru`/`f1p`/`glyald` 三个代谢物的中英文名（对齐主图命名习惯，去掉 `D-` 前缀）及 ChEBI SMILES 结构式，以及 `fructose` 案例的 `summary`、`effects`（不标 `PFK`）和 4 步双语流程（清理步骤正文内部反应 ID）。
 - 我核对和修改了什么：已对照 Lehninger 6th Fig. 14-11 及 p. 560–562 核对反应式、酶名和化学计量，用 `tools/check_ec.py fructose`、`tools/structures.py check` 与 `tools/changes.py KHK FBA2 TRIOK` 验证 EC、结构式与变化原子标记；将 `fru` 结构式统一为五元 D-果糖呋喃糖（`CHEBI:37721`，与 `f1p`、`f6p`、`fdp` 一致），使 `KHK` 的变化原子仅标记 C-1 羟基及引入的磷酸基；并将第 2 步中“绕过 PFK-1 导致碳流不受抑制”标明为“推断”。
 - 还不确定的地方：本地未找到阅读材料原文 PDF（《High-fructose corn syrup enhances intestinal tumor growth in mice》），第 4 步研究细节依据检索到的 Goncalves et al. (*Science* 2019) 文献摘要编写，建议推送前对照课程阅读材料原文 PDF 核对实验细节；另 `FBA2`（果糖-1-磷酸醛缩酶 / 醛缩酶 B）与主图 `FBA` 同属 EC `4.1.2.13`，且 `data/tissues.json` 与上游 `data/cells.json`（均按规则未改动）当前按 `"pathways": ["glycolysis"]` 把糖酵解通路自动映射到全组织及 7 种细胞模型，因此会连带把 `fructose` 模块反应（`pathway: "glycolysis"`）标为全部表达/放入红细胞与神经元等细胞，建议合并后由 `siyuanj` 统一微调组织与细胞归属。
+
+## 2026-12-08 任务：C1 核对 `central` 与 `urea_cycle` EC 编号
+
+- 工具和模型：Google Antigravity（Gemini）
+- 关键提示词：按 `docs/12-07 第二组任务说明（ChristAmour8）.md` 完成任务 C1，新建分支 `c1-ec`，运行 `python3 tools/check_ec.py central urea_cycle` 并逐条对照 ExPASy 官方名称与反应化学计量核对，结果记录到 `docs/ai-log/ChristAmour8.md`。
+- AI 做了什么：运行 `python3 tools/check_ec.py central urea_cycle`（全部 39 条 EC 编号在 ExPASy 均有效、无作废或转移条目），并逐条把 EC 官方名称与 `data/reactions/central.json`、`data/reactions/urea_cycle.json` 中的酶名及地图反应化学计量进行了对照。
+- 我核对和修改了什么：全部 39 条酶促反应（`central` 34 条、`urea_cycle` 5 条）的 EC 编号均准确对应其酶与反应式，无需修改：
+  - `central`（34 条）：`HEX1` (`2.7.1.1`)、`PGI` (`5.3.1.9`)、`PFK` (`2.7.1.11`)、`FBA` (`4.1.2.13`)、`TPI` (`5.3.1.1`)、`GAPD` (`1.2.1.12`)、`PGK` (`2.7.2.3`)、`PGM` (`5.4.2.11`，2,3-DPG 依赖型)、`ENO` (`4.2.1.11`，phosphopyruvate hydratase)、`PYK` (`2.7.1.40`)、`LDH_L` (`1.1.1.27`)、`G6PDH2r` (`1.1.1.49`，NADP⁺ 依赖)、`PGL` (`3.1.1.31`)、`GND` (`1.1.1.44`，NADP⁺ 依赖脱羧型)、`RPI` (`5.3.1.6`)、`RPE` (`5.1.3.1`)、`TKT1`/`TKT2` (`2.2.1.1`)、`TALA` (`2.2.1.2`)、`PDHm` (`1.2.4.1`，复合体 E1 组分)、`CSm` (`2.3.3.1`)、`ACONTm` (`4.2.1.3`)、`ICDHxm` (`1.1.1.41`，NAD⁺ 依赖)、`AKGDm` (`1.2.4.2`，复合体 E1 组分)、`SUCOAS1m` (`6.2.1.4`，GTP/GDP 生成型，与反应式 `-1 gtp_m / +1 gdp_m` 一致)、`NDPK1m` (`2.7.4.6`)、`SUCD1m` (`1.3.5.1`，现行有效泛醌/FAD 还原型 EC)、`FUMm` (`4.2.1.2`)、`MDHm`/`MDH` (`1.1.1.37`)、`ASPTAm`/`ASPTA` (`2.6.1.1`)、`PPM` (`5.4.2.7`)、`PRPPS` (`2.7.6.1`)。
+  - `urea_cycle`（5 条）：`ARGN` (`3.5.3.1`)、`ARGSL` (`4.3.2.1`)、`ARGSS` (`6.3.4.5`)、`CBPSam` (`6.3.4.16`，氨利用型 CPS I)、`OCBTm` (`2.1.3.3`)。
+  - 命名差异说明：`ARGSS`（`6.3.4.5`）在 ExPASy 现名为 `argininosuccinate synthase`，Lehninger 第 6 版用 `Argininosuccinate synthetase`（反应消耗 ATP → AMP + PPi，按 Box 16-2 保持教材用名）；`PDHm`（`1.2.4.1`）与 `AKGDm`（`1.2.4.2`）为各自多酶复合体 E1 亚基的代表性 EC 编号。
+- 还不确定的地方：无；全部 39 个 EC 编号均已通过 ExPASy 与化学计量核对。
