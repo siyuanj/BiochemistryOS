@@ -68,6 +68,15 @@
      "en": "Dephosphorylation by the insulin-stimulated phosphatase turns FBPase-2 off (p. 606).",
      "zh": "胰岛素激活的磷酸酶使双功能酶去磷酸化，FBPase-2 失活（p. 606）。"
     }
+   },
+   {
+    "effector": "Xylulose 5-phosphate",
+    "effect": "inhibit",
+    "mode": "covalent",
+    "note": {
+     "en": "After a carbohydrate meal, xylulose 5-phosphate activates PP2A, which dephosphorylates the bifunctional enzyme and inhibits FBPase-2 while activating PFK-2 (p. 606, Fig. 15-20).",
+     "zh": "高碳水进食后，木酮糖-5-磷酸激活 PP2A 使双功能酶去磷酸化，在激活 PFK-2 的同时抑制 FBPase-2（p. 606，Fig. 15-20）。"
+    }
    }
   ],
   "note": {

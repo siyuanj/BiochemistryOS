@@ -108,7 +108,11 @@
    {
     "effector": "ADP",
     "effect": "activate",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Accumulates when ATP consumption outpaces synthesis and relieves ATP inhibition of PFK-1 (Fig. 15-16, p. 604).",
+     "zh": "当 ATP 消耗快于合成时堆积，解除 ATP 对 PFK-1 的变构抑制（Fig. 15-16，p. 604）。"
+    }
    },
    {
     "effector": "Fructose 2,6-bisphosphate",
@@ -233,17 +237,29 @@
    {
     "effector": "ATP",
     "effect": "inhibit",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "High [ATP] signals abundant energy supply and allosterically inhibits all pyruvate kinase isozymes (Fig. 15-21, p. 607).",
+     "zh": "高浓度 ATP 提示能量供应充足，变构抑制所有丙酮酸激酶同工酶（Fig. 15-21，p. 607）。"
+    }
    },
    {
     "effector": "Acetyl-CoA",
     "effect": "inhibit",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Signals abundant fuel for the citric acid cycle and allosterically inhibits pyruvate kinase (Fig. 15-21, p. 607).",
+     "zh": "提示进入三羧酸循环的燃料充足，变构抑制丙酮酸激酶（Fig. 15-21，p. 607）。"
+    }
    },
    {
     "effector": "Long-chain fatty acids",
     "effect": "inhibit",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Signs of abundant energy supply; allosterically inhibits all pyruvate kinase isozymes (Fig. 15-21, p. 607).",
+     "zh": "能量供应充足的信号，变构抑制所有丙酮酸激酶同工酶（Fig. 15-21，p. 607）。"
+    }
    },
    {
     "effector": "Alanine",
@@ -343,10 +359,19 @@
    {
     "effector": "NADPH",
     "effect": "inhibit",
+    "mode": "product",
+    "note": {
+     "en": "When NADPH accumulates, it inhibits G6PD so more glucose 6-phosphate is left for glycolysis (Fig. 14-28, p. 580).",
+     "zh": "NADPH 积累时抑制 G6PD，使更多 G6P 留给糖酵解（Fig. 14-28，p. 580）。"
+    }
+   },
+   {
+    "effector": "NADP⁺",
+    "effect": "activate",
     "mode": "allosteric",
     "note": {
-     "en": "When NADPH accumulates, more glucose 6-phosphate is left for glycolysis.",
-     "zh": "NADPH 积累时，更多 G6P 留给糖酵解。"
+     "en": "When NADPH is consumed in biosynthesis, rising [NADP⁺] allosterically stimulates G6PD (p. 580).",
+     "zh": "生物合成消耗 NADPH 使 NADP⁺ 升高时，变构激活 G6PD（p. 580）。"
     }
    }
   ],
@@ -491,42 +516,74 @@
    {
     "effector": "ATP",
     "effect": "inhibit",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "High [ATP]/[ADP] strongly inhibits the PDH complex both directly and by stimulating PDH kinase (Fig. 16-19, p. 654).",
+     "zh": "高 [ATP]/[ADP] 比值直接抑制并激活 PDH 激酶磷酸化失活 PDH 复合体（Fig. 16-19，p. 654）。"
+    }
    },
    {
     "effector": "Acetyl-CoA",
     "effect": "inhibit",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Reaction product; high [acetyl-CoA]/[CoA] allosterically inhibits the PDH complex (Fig. 16-19, p. 654).",
+     "zh": "反应产物；高 [乙酰辅酶 A]/[CoA] 比值变构抑制 PDH 复合体（Fig. 16-19，p. 654）。"
+    }
    },
    {
     "effector": "NADH",
     "effect": "inhibit",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Reaction product; high [NADH]/[NAD⁺] allosterically inhibits the PDH complex (Fig. 16-19, p. 654).",
+     "zh": "反应产物；高 [NADH]/[NAD⁺] 比值变构抑制 PDH 复合体（Fig. 16-19，p. 654）。"
+    }
    },
    {
     "effector": "Fatty acids",
     "effect": "inhibit",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Allosteric inhibition of pyruvate oxidation is greatly enhanced when long-chain fatty acids are available (Fig. 16-19, p. 654).",
+     "zh": "当长链脂肪酸充足时，对丙酮酸氧化的变构抑制显著增强（Fig. 16-19，p. 654）。"
+    }
    },
    {
     "effector": "AMP",
     "effect": "activate",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Accumulates when too little acetate flows into the citric acid cycle and allosterically activates the PDH complex (Fig. 16-19, p. 654).",
+     "zh": "当进入三羧酸循环的乙酰基不足时堆积，变构激活 PDH 复合体（Fig. 16-19，p. 654）。"
+    }
    },
    {
     "effector": "CoA",
     "effect": "activate",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Free CoA rises when little acetate enters the citric acid cycle, activating PDH to supply acetyl-CoA (Fig. 16-19, p. 654).",
+     "zh": "进入三羧酸循环的乙酰基减少时游离 CoA 升高，促进 PDH 复合体生成乙酰辅酶 A（Fig. 16-19，p. 654）。"
+    }
    },
    {
     "effector": "NAD⁺",
     "effect": "activate",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Accumulates when too little acetate flows into the citric acid cycle and allosterically activates the PDH complex (Fig. 16-19, p. 654).",
+     "zh": "当进入三羧酸循环的乙酰基不足时升高，变构激活 PDH 复合体（Fig. 16-19，p. 654）。"
+    }
    },
    {
     "effector": "Ca²⁺",
     "effect": "activate",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "In vertebrate muscle, Ca²⁺ signaling contraction activates the PDH complex (Fig. 16-19, p. 655).",
+     "zh": "在脊椎动物肌肉中，收缩信号 Ca²⁺ 激活 PDH 复合体（Fig. 16-19，p. 655）。"
+    }
    },
    {
     "effector": "PDH kinase (phosphorylation of E1)",
@@ -563,27 +620,47 @@
    {
     "effector": "NADH",
     "effect": "inhibit",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Signals surplus reducing equivalents from the citric acid cycle and slows acetyl-CoA entry (Fig. 16-19, p. 655).",
+     "zh": "提示三羧酸循环还原当量过剩，抑制柠檬酸合酶以减慢乙酰辅酶 A 进入循环（Fig. 16-19，p. 655）。"
+    }
    },
    {
     "effector": "Succinyl-CoA",
     "effect": "inhibit",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Feedback inhibitor of citrate synthase when citric acid cycle intermediates accumulate (Fig. 16-19, p. 655).",
+     "zh": "三羧酸循环下游中间产物堆积时，负反馈抑制柠檬酸合酶（Fig. 16-19，p. 655）。"
+    }
    },
    {
     "effector": "Citrate",
     "effect": "inhibit",
-    "mode": "product"
+    "mode": "product",
+    "note": {
+     "en": "Direct product inhibition slows citrate synthesis when citrate is not consumed downstream (Fig. 16-19, p. 655).",
+     "zh": "当柠檬酸下游消耗减慢时，产物直接反馈抑制柠檬酸合酶（Fig. 16-19，p. 655）。"
+    }
    },
    {
     "effector": "ATP",
     "effect": "inhibit",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "End product of aerobic oxidation; allosterically inhibits citrate synthase (Fig. 16-19, p. 655).",
+     "zh": "有氧氧化终产物，变构抑制柠檬酸合酶（Fig. 16-19，p. 655）。"
+    }
    },
    {
     "effector": "ADP",
     "effect": "activate",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Allosteric activator that relieves ATP inhibition of citrate synthase when energy demand rises (Fig. 16-19, p. 655).",
+     "zh": "变构激活剂，在细胞耗能增加时解除 ATP 对柠檬酸合酶的抑制（Fig. 16-19，p. 655）。"
+    }
    }
   ],
   "ref": [
@@ -623,17 +700,38 @@
    {
     "effector": "ATP",
     "effect": "inhibit",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "High [ATP] signals energy sufficiency and allosterically inhibits isocitrate dehydrogenase (Fig. 16-19, p. 655).",
+     "zh": "高浓度 ATP 提示能量充足，变构抑制异柠檬酸脱氢酶（Fig. 16-19，p. 655）。"
+    }
+   },
+   {
+    "effector": "NADH",
+    "effect": "inhibit",
+    "mode": "product",
+    "note": {
+     "en": "High [NADH]/[NAD⁺] strongly inhibits isocitrate dehydrogenase by mass action (p. 655, Fig. 19-35).",
+     "zh": "高 [NADH]/[NAD⁺] 通过质量作用强烈抑制异柠檬酸脱氢酶（p. 655，Fig. 19-35）。"
+    }
    },
    {
     "effector": "Ca²⁺",
     "effect": "activate",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "In vertebrate muscle, Ca²⁺ triggering contraction activates isocitrate dehydrogenase to boost ATP generation (Fig. 16-19, p. 655).",
+     "zh": "在脊椎动物肌肉中，触发收缩的 Ca²⁺ 激活异柠檬酸脱氢酶以加速 ATP 再生（Fig. 16-19，p. 655）。"
+    }
    },
    {
     "effector": "ADP",
     "effect": "activate",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Allosterically activates isocitrate dehydrogenase (Fig. 16-19, p. 655).",
+     "zh": "变构激活异柠檬酸脱氢酶（Fig. 16-19，p. 655）。"
+    }
    }
   ],
   "ref": [
@@ -656,17 +754,29 @@
    {
     "effector": "Succinyl-CoA",
     "effect": "inhibit",
-    "mode": "product"
+    "mode": "product",
+    "note": {
+     "en": "Direct product inhibition prevents buildup of succinyl-CoA when downstream cycle flux slows (Fig. 16-19, p. 655).",
+     "zh": "下游反应减慢时，产物琥珀酰辅酶 A 直接反馈抑制 α-酮戊二酸脱氢酶复合体（Fig. 16-19，p. 655）。"
+    }
    },
    {
     "effector": "NADH",
     "effect": "inhibit",
-    "mode": "product"
+    "mode": "product",
+    "note": {
+     "en": "Product of α-ketoglutarate oxidation; high [NADH]/[NAD⁺] strongly inhibits the complex by mass action (Fig. 16-19, p. 655).",
+     "zh": "反应产物；高 [NADH]/[NAD⁺] 通过质量作用强烈抑制 α-酮戊二酸脱氢酶复合体（Fig. 16-19，p. 655）。"
+    }
    },
    {
     "effector": "Ca²⁺",
     "effect": "activate",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "In vertebrate muscle, Ca²⁺ released during contraction activates α-ketoglutarate dehydrogenase to match ATP demand (Fig. 16-19, p. 655).",
+     "zh": "在脊椎动物肌肉中，收缩时释放的 Ca²⁺ 激活 α-酮戊二酸脱氢酶复合体以匹配 ATP 需求（Fig. 16-19，p. 655）。"
+    }
    }
   ],
   "ref": [
@@ -900,12 +1010,20 @@
    {
     "effector": "ADP",
     "effect": "inhibit",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Allosteric inhibition of PRPP synthetase (p. 915).",
+     "zh": "变构抑制 PRPP 合成酶（p. 915）。"
+    }
    },
    {
     "effector": "GDP",
     "effect": "inhibit",
-    "mode": "allosteric"
+    "mode": "allosteric",
+    "note": {
+     "en": "Allosteric inhibition of PRPP synthetase (p. 915).",
+     "zh": "变构抑制 PRPP 合成酶（p. 915）。"
+    }
    }
   ]
  }
