@@ -116,6 +116,7 @@ python3 tools/build.py --single
 | `tools/report.py` | 生成报告到 `dist/report/report.md`；姓名和学号读自不进 Git 的 `report/members.local.json`；`--final` 时还有 TODO 或缺姓名就报错 |
 | `report/fig/`、`tools/report_figures.mjs` | 报告的插图（网页截图，1440×900、2 倍分辨率、浅色、英文）；网络有变化后先跑 `python3 tools/build.py`，再跑 `node tools/report_figures.mjs` 重截（需要 Node 22+ 和 Chrome）；`tools/report.py` 把正文引用的图复制到 `dist/report/fig/` |
 | `slides/`、`slides/build_deck.mjs` | 课堂汇报 PPT，同一份文字和截图生成两版：课件风格版 `dist/slides/BiochemistryOS.pptx`（白底，Times New Roman 加粗，蓝标题、红重点、绿次重点；封面、文字页、图页三种页型，画幅改为 16:9）和 Apple 浅色发布会版 `dist/slides/BiochemistryOS-keynote.pptx`（`--look course\|keynote` 只生成一版）；页上的数字生成时读自 `build.py --check`，姓名读自 `report/members.local.json`。截图：`node tools/report_figures.mjs --set slides`（写到 `slides/fig/`）；生成：`cd slides && npm install && node build_deck.mjs`（需要 Node 22+） |
+| `video/`、`tools/promo_clips.mjs` | 汇报开场的宣传片（约 59 秒，Apple 发布会风格，浅色）：片名、七个功能、结尾署名；功能画面是网页本身的操作录像（开机、点代谢物、看反应详情、逐步生长、示踪、能量账、细胞、病例）。`tools/promo_clips.mjs` 用无头 Chrome 按帧推进页面时间来录像，网页自己的动画因此流畅且每次一致；`video/make_bgm.mjs` 合成低音量配乐；`video/render.mjs` 生成 `dist/video/BiochemistryOS-promo.mp4`（有配乐）和 `-silent.mp4`（无声）。数字与姓名同样读自 `tools/facts.mjs`。步骤见 `video/README.md`（需要 Node 22+、Chrome、ffmpeg） |
 
 ## 怎样加内容
 

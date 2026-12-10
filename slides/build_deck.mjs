@@ -26,55 +26,18 @@
 // without it the slides show GitHub user names and the script says so.
 import pptxgen from 'pptxgenjs';
 import JSZip from 'jszip';
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { ROOT, buildStats, memberNames } from '../tools/facts.mjs';
 import { fileURLToPath } from 'node:url';
 import { deflateSync, crc32 } from 'node:zlib';
 
 const HERE = resolve(fileURLToPath(import.meta.url), '..');
-const ROOT = resolve(HERE, '..');
 const FIG = join(HERE, 'fig');
 const OUT_DIR = join(ROOT, 'dist', 'slides');
 const SITE = 'https://siyuanj.github.io/biochem-metabolic-network/';
 const W = 13.333; // 16:9 at the course decks' 7.5 in height
 const H = 7.5;
-
-// ---- Counts from the build check ----
-function buildStats() {
-  const out = execFileSync('python3', ['tools/build.py', '--check', '--require-complete', 'all'],
-    { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-  const lines = out.trim().split('\n');
-  if (lines[lines.length - 1].trim() !== 'OK') throw new Error('tools/build.py --check did not end in OK');
-  const grab = (re, what) => {
-    const m = out.match(re);
-    if (!m) throw new Error(`could not read ${what} from the build summary`);
-    return m.slice(1).map(Number);
-  };
-  const [modules, reactions, annotated, metabolites] =
-    grab(/modules (\d+), reactions (\d+) \((\d+) fully annotated\), metabolites (\d+)/, 'modules');
-  const [balanced] = grab(/mass balance verified for (\d+) reactions/, 'mass balance');
-  const [casesReady, cases] = grab(/cases ready (\d+)\/(\d+)/, 'cases');
-  const [presets, expectations] = grab(/(\d+) presets \((\d+) expectations checked\)/, 'tracing presets');
-  const [ledgers, ledgersChecked] = grab(/energy ledgers: (\d+) routes .*?; (\d+) checked/, 'ledgers');
-  const [cellTypes] = grab(/cell view: (\d+) cell types/, 'cell types');
-  const [proteins] = grab(/membrane proteins outlined from PDB structures: (\d+)/, 'PDB outlines');
-  if (annotated !== reactions || casesReady !== cases || ledgersChecked !== ledgers) {
-    throw new Error('the slides say every reaction is annotated, every case ready and every ledger checked; the data no longer agree');
-  }
-  const stages = JSON.parse(readFileSync(join(ROOT, 'data', 'stages.json'), 'utf8'));
-  const steps = (Array.isArray(stages) ? stages : stages.stages).length;
-  return { modules, reactions, metabolites, balanced, cases, presets, expectations, ledgers, cellTypes, proteins, steps };
-}
-
-function memberNames() {
-  const handles = ['siyuanj', 'quanshengjie604-beep', 'ChristAmour8', 'gjt'];
-  const file = join(ROOT, 'report', 'members.local.json');
-  const local = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
-  const missing = handles.filter((h) => !(local[h] && String(local[h].name || '').trim()));
-  if (missing.length) console.warn(`names not in report/members.local.json, GitHub user names used: ${missing.join(', ')}`);
-  return Object.fromEntries(handles.map((h) => [h, (local[h] && String(local[h].name || '').trim()) || h]));
-}
 
 // ---- The words, once. A run is { text, tone, sub?, sup?, zh? }; a line is an array of runs ----
 const t = (text, tone = 'text') => ({ text, tone });
@@ -195,13 +158,15 @@ function slides(stats, names) {
 }
 
 // ---- Shared rendering helpers ----
+// Chinese text (the members' names) takes the look's Chinese font.
+const CJK = /[\u3400-\u9fff]/;
 // Runs in a look's colors and fonts. Paragraph options (bullet, spacing) go on every run:
 // pptxgenjs reads them from more than the first run of a paragraph.
 function runs(line, look, base = {}, last = true, para = {}) {
   return line.map((r, i) => ({
     text: r.text,
     options: {
-      color: look.colors[r.tone], bold: look.bold, fontFace: r.zh ? look.zhFont : look.font,
+      color: look.colors[r.tone], bold: look.bold, fontFace: r.zh || CJK.test(r.text) ? look.zhFont : look.font,
       ...(r.sub ? { subscript: true } : {}), ...(r.sup ? { superscript: true } : {}),
       ...base, ...para, ...(i === line.length - 1 && !last ? { breakLine: true } : {}),
     },
@@ -257,7 +222,7 @@ const COURSE = {
           sl.addText(s.subtitle, { placeholder: 'subtitle' });
           sl.addText(s.key, { placeholder: 'red' });
           sl.addText(s.alt, { placeholder: 'green' });
-          sl.addText(s.team.join('      '), { placeholder: 'team' });
+          sl.addText(runs([t(s.team.join('      '))], this), { placeholder: 'team' });
         } else {
           sl.addImage({ path: join(FIG, s.image), x: (W - 3.1) / 2, y: 2.15, w: 3.1, h: 3.1, altText: s.alt });
           sl.addText(s.url, { placeholder: 'team', fontSize: 28 });
@@ -361,7 +326,7 @@ const KEYNOTE = {
         sl.addText(s.subtitle, { placeholder: 'subtitle' });
         sl.addText(s.key, { placeholder: 'key' });
         sl.addText(s.alt, { placeholder: 'alt' });
-        sl.addText(s.team.join('   ·   '), { placeholder: 'team' });
+        sl.addText(runs([t(s.team.join('   ·   '))], this, { color: this.muted }), { placeholder: 'team' });
         sl.addNotes(s.notes);
       } else if (s.kind === 'figure') {
         const sl = pres.addSlide({ masterName: 'Launch figure' });

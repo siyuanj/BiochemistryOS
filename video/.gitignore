@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Rendered frames and videos (the film itself goes to ../dist/video/)
+out
+
+# Made again by scripts: recordings of the web app, the music, and the props with the names
+public/clips/
+public/bgm.wav
+props.local.json
