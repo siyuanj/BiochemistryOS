@@ -1,5 +1,51 @@
 # STATUS
 
+## 2026-12-10 09:04 EST · 汇报开场的宣传片（Claude，宣传片工作线）
+
+### 1. 这次做了什么
+- 用户要求：“我希望在pre开头放一个很酷的apple风格的宣传片 大约30-60s 希望突出我们项目的功能 … 可以模仿Apple风格 … bgm不要太大 同时要做好可能没有bgm 就是 没声音的准备”，并给了四位组员的姓名（“你应该可以对应上”）。
+- 用户否决：我先做的一版用网页截图加缓慢推移，用户说“我不能直视截图呀 要有动画 我们网站的动画很多呀 展示这个反应如何一点一点生长的 细节如何呈现的”。截图版作废，改成全部用网页本身的操作录像。
+- 成片：`dist/video/BiochemistryOS-promo.mp4`（有配乐）和 `dist/video/BiochemistryOS-promo-silent.mp4`（无声，画面相同）。`dist/` 不进 Git，用 `video/render.mjs` 重新生成。
+- 我的判断：
+  - 浅色 Apple 风格，沿用发布会版 PPT 上“不要黑底”的结论。
+  - 九段：片名、七个功能、结尾署名。七个功能和 PPT 第 2–8 页一一对应、顺序相同，标题是 One network / Every reaction, explained / Watch it grow / Trace every atom / It does the math / Inside the cell / Ask what if。
+  - 每段先出大标题，再缩到顶部，下面的“屏幕”里播放录像；“生长”一段最长（12 秒），13 步全部走完，副标题跟着每一步换成该步的需求。
+  - 配乐用脚本合成（100 BPM，一拍 18 帧），不用现成音乐，避免版权问题；每段长度是整小节或半小节，点击落在拍子上。信息全在画面和字上，关掉声音也完整。
+  - “One network” 一段把详情窗口放在右侧：录制屏幕只有 1280×720，窗口默认在左侧，正好挡住点丙酮酸后高亮的连接。用的是网页自己“记住窗口位置”的功能（`localStorage` 的 `mn-wins`），只是录制时的设置，没有改网页。
+- 新文件：
+  - `tools/promo_clips.mjs`：用无头 Chrome 打开网页，画一个指针去移动和点击，把页面时间换成脚本控制的时钟（`performance.now`、`requestAnimationFrame`、定时器、CSS 动画），每推进一帧截一张图，再合成 30 帧每秒的录像。网页自己的动画因此流畅，每次录出来都一样。
+  - `video/`：Remotion 工程。`src/Promo.tsx` 是时间线，`src/Feature.tsx` 是功能段的共同版式，`src/scenes/` 每段一个文件，`make_bgm.mjs` 合成配乐，`render.mjs` 检查录像长度、读数字和姓名、渲染两个成片。步骤见 `video/README.md`。
+  - `tools/facts.mjs`：从校验结果读数字、从 `report/members.local.json` 读姓名，PPT 和宣传片共用。
+  - `report/members.local.json`（不进 Git）：四位组员的姓名，学号仍为空。
+- 改动：`slides/build_deck.mjs` 改用 `tools/facts.mjs`，封面按用户给的顺序列出四个姓名，中文用中文字体；两版 PPT 已重新生成。`README.md` 工具表加一行。
+- 撤回：截图版期间给 `tools/report_figures.mjs` 加的 promo 截图集已撤回，该文件与提交版一致。
+- 提交 9fd6a9f（代码）；本节和 AI 记录在随后的一次提交里。
+
+### 2. 现在真实状态
+- 成片（09:01 EST 渲染，ffprobe 实测）：1920×1080，30 帧每秒，1764 帧，58.8 秒，H.264；有声版另有 AAC 立体声，27.8 MB；无声版 25.4 MB。两个文件的画面流 MD5 相同（2b8b5fad…）。
+- 配乐响度（ffmpeg ebur128 实测）：整体 −23.7 LUFS，峰值 −10.4 dBFS，没有削波。
+- 七段录像（`video/public/clips/`，不进 Git）：network 152 帧、explain 188、grow 332、trace 152（页面时间 1.5 倍速）、count 116、cell 188、whatif 116；都是 2560×1440。
+- 片中数字在渲染时读自校验结果：15 个模块、189 个反应、152 个代谢物、16 个病例、7 种细胞。
+- 检查：`npx tsc` 和 `eslint src` 无报错；成片每 36 帧抽一帧看了全片，另外细看了“One network”“生长”和结尾三段，以及 4 张原尺寸画面；blackdetect 没有发现黑帧。
+- PPT：两版重新生成后通过 pptx 校验；第 9 页每个姓名和分工的对应用 slide_text 核对过；封面用 macOS 的 Quick Look 渲染，四个姓名显示正常（LibreOffice 里中文显示成方框或空白，是它缺字体回退）。
+- 完整性检查（09:04 EST，两次提交前各跑一次）：`python3 tools/build.py --check --require-complete all` 最后一行 `OK`。
+- Remotion 许可：`video/node_modules/remotion/LICENSE.md` 写明个人可免费使用，课程作业属于这一类。
+
+### 3. 卡在哪
+- 无阻塞。
+- 一位组员的姓名待确认（见第 5 项）；确认后改 `report/members.local.json` 一行，重跑 `node slides/build_deck.mjs` 和 `node video/render.mjs`（约 2 分钟）。
+
+### 4. 还没验证的
+- 配乐没有人耳试听，只量了响度、看了波形。
+- 没有在 PowerPoint 或教室的电脑上播放过；没有把视频嵌进 PPT。
+- 屏幕里网页的小字在投影上未必看得清；信息由大标题和副标题承担。
+- “生长”一段如实录了网页的表现：每一步新通路是一批出现、镜头滑过去，网页本身没有逐个反应画出来的动画。
+- 两版 PPT 改姓名后只核对了文字、校验和封面，没有逐页重看渲染图。
+
+### 5. 要用户定的
+- quanshengjie604-beep 的姓名：用户这次给的写法，和该组员自己的 AI 记录标题（`docs/ai-log/quanshengjie604-beep.md` 第 1 行）中间一个字不同。目前 PPT 和宣传片按用户给的写法。
+- 宣传片是单独播放，还是嵌进两版 PPT 的第一页。
+
 ## 2026-12-10 08:58 EST · 在 GitHub 上找同届和往届的作品（Claude，友链工作线）
 
 ### 1. 这次做了什么
