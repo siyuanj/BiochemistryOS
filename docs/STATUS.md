@@ -1,5 +1,33 @@
 # STATUS
 
+## 2026-12-10 08:15 EST · 汇报 PPT 加发布会版（Claude，PPT 工作线）
+
+### 1. 这次做了什么
+- 用户要求：“你在做一个高级感的发布会版本的PPT 使用同样的文字和图片就可以”；我先做了黑底版，用户改口：“需要时浅色背景的”“可以是apple或者google风格”。
+- 用户决定：发布会版用浅色背景。我的判断：选 Apple 风格，和网页本身仿 macOS 的界面一致；黑底版不保留。
+- `slides/build_deck.mjs` 重构：文字只写一次（`slides()`，用 title/key/alt/text 四种语气代替颜色），两种外观各自映射颜色和版式：
+  - `course`：原来的课件风格，输出 `dist/slides/BiochemistryOS.pptx`；重构前后用 slide_text 比对，文字逐行一致；
+  - `keynote`：Apple 浅色发布会风格，输出 `dist/slides/BiochemistryOS-keynote.pptx`。白底，顶上一层很淡的蓝光（脚本里用 zlib 现画的 PNG，pptxgenjs 不支持渐变）；Arial，标题 1D1D1F，正文 424245，重点蓝 0071E3，次重点绿 248A3D；截图加细边和软阴影；第 9 页改成 2×2 的组员卡片加一张 AI 卡片；二维码放在带阴影的白色圆角卡片里。
+  - `node build_deck.mjs` 默认两版都生成，`--look course|keynote` 只生成一版。
+- 两版共同的小改动：“Table 16-1” 用不断行连字符，避免在 “16-” 处换行。
+- `README.md`：工具表那一行改成两种外观。
+
+### 2. 现在真实状态
+- 08:12 EST 两版都生成；pptx 技能的 `validate.py` 都是 `All validations PASSED!`。大小：课件版 6.0 MB，发布会版 6.7 MB。
+- 两版的文字逐行比对，只有第 9 页的分行不同（卡片里组员名和分工分开），用词一致。
+- 发布会版用 LibreOffice 渲染逐页看过：标题都是一行，没有溢出和重叠。
+- 病例数 16，与已提交的数据一致（另一工作线 c60e35f）。
+
+### 3. 卡在哪
+- 姓名：仍需 `report/members.local.json`，建好后重跑 `node build_deck.mjs`，两版一起更新。
+
+### 4. 还没验证的
+- 两版都没在 PowerPoint 或 Keynote 里打开过。发布会版的中文用 `Microsoft YaHei`，LibreOffice 里显示为方框；Mac 上的 PowerPoint 会换成哪种字体，没核实。
+- 阴影在 PowerPoint 里的深浅可能和 LibreOffice 预览不同。
+
+### 5. 要用户定的
+- 无新增。
+
 ## 2026-12-10 08:09 EST · 病例从 10 个扩到 16 个（Claude，病例工作线）
 
 ### 1. 这次做了什么

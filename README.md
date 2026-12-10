@@ -115,7 +115,7 @@ python3 tools/build.py --single
 | `report/report.src.md` | 最终报告（英文）的源文件：正文手写，数字和复述网络的各节由脚本从数据生成 |
 | `tools/report.py` | 生成报告到 `dist/report/report.md`；姓名和学号读自不进 Git 的 `report/members.local.json`；`--final` 时还有 TODO 或缺姓名就报错 |
 | `report/fig/`、`tools/report_figures.mjs` | 报告的插图（网页截图，1440×900、2 倍分辨率、浅色、英文）；网络有变化后先跑 `python3 tools/build.py`，再跑 `node tools/report_figures.mjs` 重截（需要 Node 22+ 和 Chrome）；`tools/report.py` 把正文引用的图复制到 `dist/report/fig/` |
-| `slides/`、`slides/build_deck.mjs` | 课堂汇报 PPT，按老师课件的风格（白底，Times New Roman 加粗，蓝标题、红重点、绿次重点；封面、文字页、图页三种页型），画幅改为 16:9；生成 `dist/slides/BiochemistryOS.pptx`，页上的数字生成时读自 `build.py --check`，姓名读自 `report/members.local.json`。截图：`node tools/report_figures.mjs --set slides`（写到 `slides/fig/`）；生成：`cd slides && npm install && node build_deck.mjs`（需要 Node 22+） |
+| `slides/`、`slides/build_deck.mjs` | 课堂汇报 PPT，同一份文字和截图生成两版：课件风格版 `dist/slides/BiochemistryOS.pptx`（白底，Times New Roman 加粗，蓝标题、红重点、绿次重点；封面、文字页、图页三种页型，画幅改为 16:9）和 Apple 浅色发布会版 `dist/slides/BiochemistryOS-keynote.pptx`（`--look course\|keynote` 只生成一版）；页上的数字生成时读自 `build.py --check`，姓名读自 `report/members.local.json`。截图：`node tools/report_figures.mjs --set slides`（写到 `slides/fig/`）；生成：`cd slides && npm install && node build_deck.mjs`（需要 Node 22+） |
 
 ## 怎样加内容
 
