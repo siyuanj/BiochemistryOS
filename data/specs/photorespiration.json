@@ -1,0 +1,268 @@
+{
+ "module": "photorespiration",
+ "name": "Photorespiration",
+ "dx": 8800,
+ "dy": -3000,
+ "source": "Higher-plant route from Lehninger 6th ed., Fig. 20-21; iRC1080 reaction records used where compatible.",
+ "paths": [
+  {
+   "layout": "line",
+   "start": [
+    210,
+    440
+   ],
+   "step": 425,
+   "direction": "right",
+   "side": "left",
+   "reactions": [
+    "RBCh_1",
+    "PGLYCPh",
+    "GLYCLT_hx",
+    "GLYCOXx"
+   ]
+  },
+  {
+   "layout": "line",
+   "start_at": "glx_x",
+   "step": 435,
+   "direction": "down",
+   "side": "right",
+   "reactions": [
+    "GGATx",
+    "GLY_xm",
+    "GCS_SHMTm"
+   ]
+  },
+  {
+   "layout": "line",
+   "start_at": "ser__L_m",
+   "step": 425,
+   "direction": "left",
+   "side": "left",
+   "reactions": [
+    "SER_mx",
+    "SGATx",
+    "HPYRRx",
+    "GLYC_xh"
+   ]
+  },
+  {
+   "layout": "line",
+   "start_at": "glyc__R_h",
+   "step": 430,
+   "direction": "up",
+   "side": "right",
+   "reactions": [
+    "GLYCKh"
+   ]
+  }
+ ],
+ "main": {
+  "RBCh_1": [
+   "rb15bp_h",
+   "2pglyc_h"
+  ],
+  "PGLYCPh": [
+   "2pglyc_h",
+   "glyclt_h"
+  ],
+  "GLYCLT_hx": [
+   "glyclt_h",
+   "glyclt_x"
+  ],
+  "GLYCOXx": [
+   "glyclt_x",
+   "glx_x"
+  ],
+  "GGATx": [
+   "glx_x",
+   "gly_x"
+  ],
+  "GLY_xm": [
+   "gly_x",
+   "gly_m"
+  ],
+  "GCS_SHMTm": [
+   "gly_m",
+   "ser__L_m"
+  ],
+  "SER_mx": [
+   "ser__L_m",
+   "ser__L_x"
+  ],
+  "SGATx": [
+   "ser__L_x",
+   "hpyr_x"
+  ],
+  "HPYRRx": [
+   "hpyr_x",
+   "glyc__R_x"
+  ],
+  "GLYC_xh": [
+   "glyc__R_x",
+   "glyc__R_h"
+  ],
+  "GLYCKh": [
+   "glyc__R_h",
+   "3pg_h"
+  ]
+ },
+ "reactions": {
+  "RBCh_1": {
+   "name": "Rubisco (oxygenase reaction)",
+   "metabolites": {
+    "rb15bp_h": -1,
+    "o2_h": -1,
+    "2pglyc_h": 1,
+    "3pg_h": 1,
+    "h_h": 2
+   },
+   "reversible": false
+  },
+  "PGLYCPh": {
+   "name": "2-Phosphoglycolate phosphatase",
+   "metabolites": {
+    "2pglyc_h": -1,
+    "h2o_h": -1,
+    "glyclt_h": 1,
+    "pi_h": 1
+   },
+   "reversible": false
+  },
+  "GLYCLT_hx": {
+   "name": "Glycolate transfer to the peroxisome",
+   "metabolites": {
+    "glyclt_h": -1,
+    "glyclt_x": 1
+   },
+   "reversible": false
+  },
+  "GLYCOXx": {
+   "name": "Glycolate oxidase",
+   "metabolites": {
+    "glyclt_x": -1,
+    "o2_x": -1,
+    "glx_x": 1,
+    "h2o2_x": 1
+   },
+   "reversible": false
+  },
+  "GGATx": {
+   "name": "Glutamate–glyoxylate aminotransferase",
+   "metabolites": {
+    "glx_x": -1,
+    "glu__L_x": -1,
+    "gly_x": 1,
+    "akg_x": 1
+   },
+   "reversible": true
+  },
+  "GLY_xm": {
+   "name": "Glycine transfer to the mitochondrion",
+   "metabolites": {
+    "gly_x": -1,
+    "gly_m": 1
+   },
+   "reversible": false
+  },
+  "GCS_SHMTm": {
+   "name": "Glycine cleavage and serine hydroxymethyltransferase",
+   "metabolites": {
+    "gly_m": -2,
+    "nad_m": -1,
+    "h2o_m": -1,
+    "ser__L_m": 1,
+    "co2_m": 1,
+    "nh4_m": 1,
+    "nadh_m": 1
+   },
+   "reversible": false
+  },
+  "SER_mx": {
+   "name": "Serine transfer to the peroxisome",
+   "metabolites": {
+    "ser__L_m": -1,
+    "ser__L_x": 1
+   },
+   "reversible": false
+  },
+  "SGATx": {
+   "name": "Serine–glyoxylate aminotransferase",
+   "metabolites": {
+    "ser__L_x": -1,
+    "glx_x": -1,
+    "hpyr_x": 1,
+    "gly_x": 1
+   },
+   "reversible": true
+  },
+  "HPYRRx": {
+   "name": "Hydroxypyruvate reductase",
+   "metabolites": {
+    "hpyr_x": -1,
+    "nadh_x": -1,
+    "h_x": -1,
+    "glyc__R_x": 1,
+    "nad_x": 1
+   },
+   "reversible": true
+  },
+  "GLYC_xh": {
+   "name": "Glycerate transfer to the chloroplast",
+   "metabolites": {
+    "glyc__R_x": -1,
+    "glyc__R_h": 1
+   },
+   "reversible": false
+  },
+  "GLYCKh": {
+   "name": "Glycerate kinase",
+   "metabolites": {
+    "glyc__R_h": -1,
+    "atp_h": -1,
+    "3pg_h": 1,
+    "adp_h": 1,
+    "h_h": 1
+   },
+   "reversible": false
+  }
+ },
+ "metabolites": {
+  "rb15bp_h": {
+   "name": "D-Ribulose 1,5-bisphosphate",
+   "formula": "C5H8O11P2"
+  },
+  "2pglyc_h": {
+   "name": "2-Phosphoglycolate",
+   "formula": "C2H2O6P"
+  },
+  "glyclt_h": {
+   "name": "Glycolate",
+   "formula": "C2H3O3"
+  },
+  "glyclt_x": {
+   "name": "Glycolate",
+   "formula": "C2H3O3"
+  },
+  "glx_x": {
+   "name": "Glyoxylate",
+   "formula": "C2HO3"
+  },
+  "h2o2_x": {
+   "name": "Hydrogen peroxide",
+   "formula": "H2O2"
+  },
+  "hpyr_x": {
+   "name": "Hydroxypyruvate",
+   "formula": "C3H3O4"
+  },
+  "glyc__R_x": {
+   "name": "(R)-Glycerate",
+   "formula": "C3H5O4"
+  },
+  "glyc__R_h": {
+   "name": "(R)-Glycerate",
+   "formula": "C3H5O4"
+  }
+ }
+}

@@ -44,6 +44,12 @@
   "chebi": "CHEBI:58289",
   "smiles": "O=C([O-])[C@@H](CO)OP(=O)([O-])[O-]"
  },
+ "2pglyc": {
+  "en": "2-Phosphoglycolate",
+  "zh": "2-磷酸乙醇酸",
+  "label": "2-PGly",
+  "formula": "C2H2O6P"
+ },
  "34hpp": {
   "en": "p-Hydroxyphenylpyruvate",
   "zh": "对羟苯丙酮酸",
@@ -147,6 +153,12 @@
   "formula": "C3H6O",
   "chebi": "CHEBI:15347",
   "smiles": "CC(C)=O"
+ },
+ "acon_C": {
+  "en": "cis-Aconitate",
+  "zh": "顺乌头酸",
+  "label": "cis-Aconitate",
+  "formula": "C6H3O6"
  },
  "adp": {
   "label": "ADP",
@@ -595,6 +607,12 @@
   "chebi": "CHEBI:29985",
   "smiles": "[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]"
  },
+ "glx": {
+  "en": "Glyoxylate",
+  "zh": "乙醛酸",
+  "label": "Glyoxylate",
+  "formula": "C2HO3"
+ },
  "gly": {
   "en": "Glycine",
   "zh": "甘氨酸",
@@ -610,6 +628,18 @@
   "formula": "C3H7O6P",
   "chebi": "CHEBI:57597",
   "smiles": "O=P([O-])([O-])OC[C@H](O)CO"
+ },
+ "glyc__R": {
+  "en": "(R)-Glycerate",
+  "zh": "甘油酸",
+  "label": "Glycerate",
+  "formula": "C3H5O4"
+ },
+ "glyclt": {
+  "en": "Glycolate",
+  "zh": "乙醇酸",
+  "label": "Glycolate",
+  "formula": "C2H3O3"
  },
  "glycogen1": {
   "en": "Glycogen (one glucose residue)",
@@ -673,6 +703,12 @@
   "chebi": "CHEBI:15377",
   "smiles": "[H]O[H]"
  },
+ "h2o2": {
+  "en": "Hydrogen peroxide",
+  "zh": "过氧化氢",
+  "label": "H₂O₂",
+  "formula": "H2O2"
+ },
  "hco3": {
   "label": "HCO₃⁻",
   "en": "Bicarbonate",
@@ -721,6 +757,12 @@
   "formula": "C27H39N7O20P3S",
   "chebi": "CHEBI:43074",
   "smiles": "CC(C)(COP(=O)([O-])OP(=O)([O-])OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)([O-])[O-])[C@@H](O)C(=O)NCCC(=O)NCCSC(=O)C[C@@](C)(O)CC(=O)[O-]"
+ },
+ "hpyr": {
+  "en": "Hydroxypyruvate",
+  "zh": "羟基丙酮酸",
+  "label": "Hydroxypyruvate",
+  "formula": "C3H3O4"
  },
  "icit": {
   "label": "Isocitrate",
@@ -904,6 +946,26 @@
    "en": "ChEBI's SMILES omits the ring N–H next to C=O (e.g. uracil N3, guanine N1); added back in the lactam form, which then matches the formula."
   }
  },
+ "pcox": {
+  "en": "Oxidized plastocyanin",
+  "zh": "氧化型质体蓝素",
+  "label": "PC ox",
+  "formula": "",
+  "structure_note": {
+   "en": "Electron carrier protein; a small-molecule structure is not applicable.",
+   "zh": "电子载体蛋白，无对应的小分子结构式。"
+  }
+ },
+ "pcrd": {
+  "en": "Reduced plastocyanin",
+  "zh": "还原型质体蓝素",
+  "label": "PC red",
+  "formula": "",
+  "structure_note": {
+   "en": "Electron carrier protein; a small-molecule structure is not applicable.",
+   "zh": "电子载体蛋白，无对应的小分子结构式。"
+  }
+ },
  "pep": {
   "label": "PEP",
   "en": "Phosphoenolpyruvate",
@@ -919,6 +981,26 @@
   "formula": "C9H11NO2",
   "chebi": "CHEBI:58095",
   "smiles": "[NH3+][C@@H](Cc1ccccc1)C(=O)[O-]"
+ },
+ "photon673": {
+  "en": "Photon (photosystem II)",
+  "zh": "光子（光系统 II）",
+  "label": "hν II",
+  "formula": "",
+  "structure_note": {
+   "en": "Light quantum; no molecular formula or structure.",
+   "zh": "光量子，无分子式或结构式。"
+  }
+ },
+ "photon680": {
+  "en": "Photon (photosystem I)",
+  "zh": "光子（光系统 I）",
+  "label": "hν I",
+  "formula": "",
+  "structure_note": {
+   "en": "Light quantum; no molecular formula or structure.",
+   "zh": "光量子，无分子式或结构式。"
+  }
  },
  "pi": {
   "label": "Pi",
@@ -961,6 +1043,18 @@
   "currency": true,
   "chebi": "CHEBI:33019",
   "smiles": "O=P([O-])([O-])OP(=O)([O-])O"
+ },
+ "pq": {
+  "en": "Plastoquinone",
+  "zh": "质体醌",
+  "label": "PQ",
+  "formula": ""
+ },
+ "pqh2": {
+  "en": "Plastoquinol",
+  "zh": "质体醌醇",
+  "label": "PQH₂",
+  "formula": ""
  },
  "pram": {
   "en": "5-Phosphoribosylamine",
@@ -1036,6 +1130,12 @@
   "chebi": "CHEBI:78346",
   "smiles": "O=P([O-])([O-])OC[C@H]1OC(O)[C@H](O)[C@@H]1O"
  },
+ "rb15bp": {
+  "en": "D-Ribulose 1,5-bisphosphate",
+  "zh": "核酮糖-1,5-二磷酸",
+  "label": "RuBP",
+  "formula": "C5H8O11P2"
+ },
  "ru5p__D": {
   "label": "Ru5P",
   "en": "Ribulose 5-phosphate",
@@ -1051,6 +1151,12 @@
   "formula": "C7H13O10P",
   "chebi": "CHEBI:57483",
   "smiles": "O=C(CO)[C@@H](O)[C@H](O)[C@H](O)[C@H](O)COP(=O)([O-])[O-]"
+ },
+ "sbp": {
+  "en": "D-Sedoheptulose 1,7-bisphosphate",
+  "zh": "景天庚酮糖-1,7-二磷酸",
+  "label": "SBP",
+  "formula": "C7H12O13P2"
  },
  "ser__L": {
   "en": "L-Serine",

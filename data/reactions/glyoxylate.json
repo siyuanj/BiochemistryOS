@@ -1,0 +1,129 @@
+{
+ "CS": {
+  "enzyme": {
+   "en": "Citrate synthase",
+   "zh": "柠檬酸合酶",
+   "short": "Citrate synthase"
+  },
+  "pathway": "glyoxylate",
+  "stage": 8,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 16-22"
+  ],
+  "ec": "2.3.3.1"
+ },
+ "ACONTa": {
+  "enzyme": {
+   "en": "Aconitate hydratase",
+   "zh": "顺乌头酸水合酶",
+   "short": "Aconitase"
+  },
+  "pathway": "glyoxylate",
+  "stage": 8,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "p. 641-642",
+   "Fig. 16-22"
+  ],
+  "ec": "4.2.1.3",
+  "note": {
+   "en": "Citrate is dehydrated to cis-aconitate in the first half-reaction.",
+   "zh": "第一半反应把柠檬酸脱水成顺乌头酸。"
+  }
+ },
+ "ACONTb": {
+  "enzyme": {
+   "en": "Aconitate hydratase",
+   "zh": "顺乌头酸水合酶",
+   "short": "Aconitase"
+  },
+  "pathway": "glyoxylate",
+  "stage": 8,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "p. 641-642",
+   "Fig. 16-22"
+  ],
+  "ec": "4.2.1.3",
+  "note": {
+   "en": "Rehydration of cis-aconitate yields isocitrate.",
+   "zh": "顺乌头酸重新水合，生成异柠檬酸。"
+  }
+ },
+ "ICL": {
+  "enzyme": {
+   "en": "Isocitrate lyase",
+   "zh": "异柠檬酸裂解酶",
+   "short": "ICL"
+  },
+  "pathway": "glyoxylate",
+  "stage": 8,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Intermediates of glycolysis and the citric acid cycle",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "These intermediates inhibit isocitrate lyase in E. coli and favor active isocitrate dehydrogenase via regulation of its kinase/phosphatase.",
+     "zh": "在大肠杆菌中，这些中间体抑制异柠檬酸裂解酶，并经激酶/磷酸酶促进异柠檬酸脱氢酶处于活化状态。"
+    }
+   }
+  ],
+  "ref": [
+   "Fig. 16-22",
+   "Fig. 16-24",
+   "Fig. 16-25",
+   "p. 658-659"
+  ],
+  "ec": "4.1.3.1",
+  "note": {
+   "en": "In E. coli, phosphorylation inactivates the competing isocitrate dehydrogenase and diverts isocitrate to the glyoxylate cycle. Dephosphorylation directs it back to the citric acid cycle.",
+   "zh": "在大肠杆菌中，磷酸化使竞争同一底物的异柠檬酸脱氢酶失活，将异柠檬酸导向乙醛酸循环；去磷酸化则使其流向三羧酸循环。"
+  }
+ },
+ "MALS": {
+  "enzyme": {
+   "en": "Malate synthase",
+   "zh": "苹果酸合酶",
+   "short": "Malate synthase"
+  },
+  "pathway": "glyoxylate",
+  "stage": 8,
+  "key": true,
+  "regulation": [],
+  "ref": [
+   "Fig. 16-22",
+   "Fig. 16-24",
+   "p. 659"
+  ],
+  "ec": "2.3.3.9",
+  "note": {
+   "en": "Condensing glyoxylate with a second acetyl-CoA bypasses the two decarboxylations. The cycle yields net succinate for gluconeogenesis in germinating seeds and some microbes. Vertebrates lack this bypass.",
+   "zh": "乙醛酸和第二分子乙酰辅酶 A 缩合，绕过三羧酸循环的两次脱羧。萌发种子和一些微生物可净生成琥珀酸，继而进行糖异生。脊椎动物缺少这条旁路。"
+  }
+ },
+ "MDH_glyoxylate": {
+  "enzyme": {
+   "en": "Malate dehydrogenase",
+   "zh": "苹果酸脱氢酶",
+   "short": "MDH"
+  },
+  "pathway": "glyoxylate",
+  "stage": 8,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 16-22"
+  ],
+  "ec": "1.1.1.37",
+  "note": {
+   "en": "Oxidation of malate regenerates the oxaloacetate needed by citrate synthase.",
+   "zh": "苹果酸氧化后再生草酰乙酸，供柠檬酸合酶使用。"
+  }
+ }
+}

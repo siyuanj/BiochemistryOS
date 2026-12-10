@@ -1,0 +1,380 @@
+{
+ "module": "photosynthesis",
+ "name": "Light reactions and the Calvin cycle",
+ "dx": 6600,
+ "dy": -3000,
+ "source": "Lehninger 6th ed., Figs. 19-58 and 20-4 to 20-19; BiGG iRC1080 reaction IDs. Light-reaction bookkeeping follows the textbook.",
+ "paths": [
+  {
+   "layout": "line",
+   "start": [
+    190,
+    330
+   ],
+   "direction": "right",
+   "step": 448,
+   "side": "left",
+   "reactions": [
+    "PSIIred",
+    "CBFC",
+    "PSIred",
+    "FNORh"
+   ]
+  },
+  {
+   "layout": "line",
+   "start": [
+    1390,
+    760
+   ],
+   "direction": "right",
+   "side": "left",
+   "reactions": [
+    "ATPSh"
+   ]
+  },
+  {
+   "layout": "cycle",
+   "center": [
+    1030,
+    1630
+   ],
+   "radius": 590,
+   "start_angle": 135,
+   "reactions": [
+    "RBPCh",
+    "PGKh",
+    "GAPDH_nadp_hi",
+    "FBAh",
+    "BFBPh",
+    "TKT2h",
+    "FBA3hi",
+    "SBP_1",
+    "TKT1h",
+    "RPIh",
+    "PRUK_1"
+   ]
+  },
+  {
+   "layout": "line",
+   "start_at": "g3p_h",
+   "direction": "right",
+   "step": 280,
+   "reactions": [
+    "TPIh"
+   ]
+  },
+  {
+   "layout": "line",
+   "end_at": "ru5p__D_h",
+   "direction": "up",
+   "step": 280,
+   "reactions": [
+    "RPEh"
+   ]
+  }
+ ],
+ "main": {
+  "RBPCh": [
+   "rb15bp_h",
+   "3pg_h"
+  ],
+  "PGKh": [
+   "3pg_h",
+   "13dpg_h"
+  ],
+  "GAPDH_nadp_hi": [
+   "13dpg_h",
+   "g3p_h"
+  ],
+  "FBAh": [
+   "g3p_h",
+   "fdp_h"
+  ],
+  "BFBPh": [
+   "fdp_h",
+   "f6p_h"
+  ],
+  "TKT2h": [
+   "f6p_h",
+   "e4p_h"
+  ],
+  "FBA3hi": [
+   "e4p_h",
+   "sbp_h"
+  ],
+  "SBP_1": [
+   "sbp_h",
+   "s7p_h"
+  ],
+  "TKT1h": [
+   "s7p_h",
+   "r5p_h"
+  ],
+  "RPIh": [
+   "r5p_h",
+   "ru5p__D_h"
+  ],
+  "PRUK_1": [
+   "ru5p__D_h",
+   "rb15bp_h"
+  ],
+  "TPIh": [
+   "g3p_h",
+   "dhap_h"
+  ],
+  "RPEh": [
+   "xu5p__D_h",
+   "ru5p__D_h"
+  ],
+  "PSIIred": [
+   "pq_u",
+   "pqh2_u"
+  ],
+  "CBFC": [
+   "pqh2_u",
+   "pcrd_u"
+  ],
+  "PSIred": [
+   "pcrd_u",
+   "fdxrd_h"
+  ],
+  "FNORh": [
+   "fdxrd_h",
+   "nadph_h"
+  ],
+  "ATPSh": [
+   "adp_h",
+   "atp_h"
+  ]
+ },
+ "reactions": {
+  "RBPCh": {
+   "name": "Rubisco",
+   "metabolites": {
+    "rb15bp_h": -1,
+    "co2_h": -1,
+    "h2o_h": -1,
+    "3pg_h": 2,
+    "h_h": 2
+   },
+   "reversible": false
+  },
+  "PGKh": {
+   "name": "Phosphoglycerate kinase",
+   "metabolites": {
+    "3pg_h": -1,
+    "atp_h": -1,
+    "13dpg_h": 1,
+    "adp_h": 1
+   },
+   "reversible": true
+  },
+  "GAPDH_nadp_hi": {
+   "name": "NADP-dependent glyceraldehyde-3-phosphate dehydrogenase",
+   "metabolites": {
+    "13dpg_h": -1,
+    "nadph_h": -1,
+    "h_h": -1,
+    "g3p_h": 1,
+    "nadp_h": 1,
+    "pi_h": 1
+   },
+   "reversible": false
+  },
+  "FBAh": {
+   "name": "Fructose-bisphosphate aldolase",
+   "metabolites": {
+    "g3p_h": -1,
+    "dhap_h": -1,
+    "fdp_h": 1
+   },
+   "reversible": true
+  },
+  "BFBPh": {
+   "name": "Fructose-1,6-bisphosphatase",
+   "metabolites": {
+    "fdp_h": -1,
+    "h2o_h": -1,
+    "f6p_h": 1,
+    "pi_h": 1
+   },
+   "reversible": false
+  },
+  "TKT2h": {
+   "name": "Transketolase",
+   "metabolites": {
+    "f6p_h": -1,
+    "g3p_h": -1,
+    "e4p_h": 1,
+    "xu5p__D_h": 1
+   },
+   "reversible": true
+  },
+  "FBA3hi": {
+   "name": "Sedoheptulose-bisphosphate aldolase",
+   "metabolites": {
+    "e4p_h": -1,
+    "dhap_h": -1,
+    "sbp_h": 1
+   },
+   "reversible": true
+  },
+  "SBP_1": {
+   "name": "Sedoheptulose-1,7-bisphosphatase",
+   "metabolites": {
+    "sbp_h": -1,
+    "h2o_h": -1,
+    "s7p_h": 1,
+    "pi_h": 1
+   },
+   "reversible": false
+  },
+  "TKT1h": {
+   "name": "Transketolase",
+   "metabolites": {
+    "s7p_h": -1,
+    "g3p_h": -1,
+    "r5p_h": 1,
+    "xu5p__D_h": 1
+   },
+   "reversible": true
+  },
+  "RPIh": {
+   "name": "Ribose-5-phosphate isomerase",
+   "metabolites": {
+    "r5p_h": -1,
+    "ru5p__D_h": 1
+   },
+   "reversible": true
+  },
+  "PRUK_1": {
+   "name": "Phosphoribulokinase",
+   "metabolites": {
+    "ru5p__D_h": -1,
+    "atp_h": -1,
+    "rb15bp_h": 1,
+    "adp_h": 1,
+    "h_h": 1
+   },
+   "reversible": false
+  },
+  "TPIh": {
+   "name": "Triose-phosphate isomerase",
+   "metabolites": {
+    "g3p_h": -1,
+    "dhap_h": 1
+   },
+   "reversible": true
+  },
+  "RPEh": {
+   "name": "Ribulose-5-phosphate 3-epimerase",
+   "metabolites": {
+    "xu5p__D_h": -1,
+    "ru5p__D_h": 1
+   },
+   "reversible": true
+  },
+  "PSIIred": {
+   "name": "Photosystem II",
+   "metabolites": {
+    "pq_u": -2,
+    "h2o_u": -2,
+    "h_h": -4,
+    "photon673_u": -4,
+    "pqh2_u": 2,
+    "o2_u": 1,
+    "h_u": 4
+   },
+   "reversible": false
+  },
+  "CBFC": {
+   "name": "Cytochrome b6f complex",
+   "metabolites": {
+    "pqh2_u": -1,
+    "pcox_u": -2,
+    "h_h": -2,
+    "pq_u": 1,
+    "pcrd_u": 2,
+    "h_u": 4
+   },
+   "reversible": false
+  },
+  "PSIred": {
+   "name": "Photosystem I",
+   "metabolites": {
+    "pcrd_u": -2,
+    "fdxox_h": -2,
+    "photon680_u": -2,
+    "pcox_u": 2,
+    "fdxrd_h": 2
+   },
+   "reversible": false
+  },
+  "FNORh": {
+   "name": "Ferredoxin–NADP⁺ reductase",
+   "metabolites": {
+    "fdxrd_h": -2,
+    "h_h": -1,
+    "nadp_h": -1,
+    "fdxox_h": 2,
+    "nadph_h": 1
+   },
+   "reversible": false
+  },
+  "ATPSh": {
+   "name": "Chloroplast ATP synthase",
+   "metabolites": {
+    "adp_h": -1,
+    "pi_h": -1,
+    "h_u": -4,
+    "atp_h": 1,
+    "h2o_h": 1,
+    "h_h": 3
+   },
+   "reversible": false
+  }
+ },
+ "metabolites": {
+  "rb15bp_h": {
+   "name": "D-Ribulose 1,5-bisphosphate",
+   "formula": "C5H8O11P2"
+  },
+  "sbp_h": {
+   "name": "D-Sedoheptulose 1,7-bisphosphate",
+   "formula": "C7H12O13P2"
+  },
+  "pq_u": {
+   "name": "Plastoquinone",
+   "formula": ""
+  },
+  "pqh2_u": {
+   "name": "Plastoquinol",
+   "formula": ""
+  },
+  "pcox_u": {
+   "name": "Oxidized plastocyanin",
+   "formula": ""
+  },
+  "pcrd_u": {
+   "name": "Reduced plastocyanin",
+   "formula": ""
+  },
+  "fdxox_h": {
+   "name": "Oxidized ferredoxin",
+   "formula": ""
+  },
+  "fdxrd_h": {
+   "name": "Reduced ferredoxin",
+   "formula": ""
+  },
+  "photon673_u": {
+   "name": "Photon (photosystem II)",
+   "formula": ""
+  },
+  "photon680_u": {
+   "name": "Photon (photosystem I)",
+   "formula": ""
+  }
+ }
+}

@@ -1,0 +1,406 @@
+{
+ "RBPCh": {
+  "enzyme": {
+   "en": "Ribulose-1,5-bisphosphate carboxylase/oxygenase",
+   "zh": "核酮糖-1,5-二磷酸羧化酶/加氧酶",
+   "short": "Rubisco"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "CO₂ and Mg²⁺",
+    "effect": "activate",
+    "mode": "covalent",
+    "note": {
+     "en": "A separate CO₂ carbamylates an active-site lysine. The carbamate coordinates catalytic Mg²⁺.",
+     "zh": "另一分子 CO₂ 使活性位点赖氨酸氨甲酰化，形成的氨基甲酸基配位催化所需的 Mg²⁺。"
+    }
+   }
+  ],
+  "ref": [
+   "Fig. 20-4",
+   "Fig. 20-7",
+   "Fig. 20-8",
+   "Fig. 20-20",
+   "p. 802-803"
+  ],
+  "ec": "4.1.1.39",
+  "note": {
+   "en": "Carbon fixation: RuBP forms an enediolate that attacks CO₂. The resulting six-carbon intermediate hydrates and splits into two 3-phosphoglycerates. Rubisco turns over slowly and also reacts with O₂.",
+   "zh": "碳固定：RuBP 形成烯二醇负离子并进攻 CO₂，所得六碳中间体水合后裂解成两分子 3-磷酸甘油酸。Rubisco 周转较慢，也能与 O₂ 反应。"
+  }
+ },
+ "PGKh": {
+  "enzyme": {
+   "en": "Phosphoglycerate kinase",
+   "zh": "磷酸甘油酸激酶",
+   "short": "PGK"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-9"
+  ],
+  "ec": "2.7.2.3",
+  "note": {
+   "en": "Reduction stage: ATP phosphorylates 3-phosphoglycerate. The Calvin cycle runs this step in the direction opposite to glycolysis.",
+   "zh": "还原阶段：ATP 磷酸化 3-磷酸甘油酸。Calvin 循环中这一步的方向与糖酵解相反。"
+  }
+ },
+ "GAPDH_nadp_hi": {
+  "enzyme": {
+   "en": "NADP-dependent glyceraldehyde-3-phosphate dehydrogenase",
+   "zh": "NADP 依赖型甘油醛-3-磷酸脱氢酶",
+   "short": "NADP-GAPDH"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Reduced thioredoxin",
+    "effect": "activate",
+    "mode": "covalent",
+    "note": {
+     "en": "Light-reduced ferredoxin supplies electrons via ferredoxin–thioredoxin reductase. Thioredoxin reduces the enzyme's regulatory disulfide.",
+     "zh": "光还原的铁氧还蛋白经铁氧还蛋白–硫氧还蛋白还原酶供电子。硫氧还蛋白还原该酶的调节性二硫键。"
+    }
+   }
+  ],
+  "ref": [
+   "Fig. 20-9",
+   "Fig. 20-14",
+   "Fig. 20-19"
+  ],
+  "ec": "1.2.1.13",
+  "note": {
+   "en": "NADPH reduces 1,3-bisphosphoglycerate to triose phosphate. The sum for fixing 3 CO₂ and exporting one glyceraldehyde 3-phosphate equivalent is 9 ATP and 6 NADPH.",
+   "zh": "NADPH 将 1,3-二磷酸甘油酸还原成丙糖磷酸。固定 3 个 CO₂ 并净输出 1 个甘油醛-3-磷酸当量，共消耗 9 个 ATP 和 6 个 NADPH。"
+  }
+ },
+ "FBAh": {
+  "enzyme": {
+   "en": "Fructose-bisphosphate aldolase",
+   "zh": "果糖二磷酸醛缩酶",
+   "short": "Aldolase"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-10"
+  ],
+  "ec": "4.1.2.13",
+  "note": {
+   "en": "Regeneration begins with the condensation of two triose phosphates.",
+   "zh": "再生阶段由两个丙糖磷酸缩合开始。"
+  }
+ },
+ "BFBPh": {
+  "enzyme": {
+   "en": "Fructose-1,6-bisphosphatase",
+   "zh": "果糖-1,6-二磷酸酶",
+   "short": "FBPase"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Reduced thioredoxin",
+    "effect": "activate",
+    "mode": "covalent",
+    "note": {
+     "en": "Light-reduced ferredoxin supplies electrons via ferredoxin–thioredoxin reductase. Thioredoxin reduces the enzyme's regulatory disulfide.",
+     "zh": "光还原的铁氧还蛋白经铁氧还蛋白–硫氧还蛋白还原酶供电子。硫氧还蛋白还原该酶的调节性二硫键。"
+    }
+   },
+   {
+    "effector": "Higher stromal pH and Mg²⁺",
+    "effect": "activate",
+    "mode": "substrate",
+    "note": {
+     "en": "Illumination alkalinizes the stroma and raises stromal Mg²⁺, both of which favor FBPase activity.",
+     "zh": "光照使基质 pH 上升、Mg²⁺ 浓度升高，两者都促进 FBPase 活性。"
+    }
+   }
+  ],
+  "ref": [
+   "Fig. 20-10",
+   "Fig. 20-18",
+   "Fig. 20-19",
+   "p. 811"
+  ],
+  "ec": "3.1.3.11",
+  "note": {
+   "en": "Hydrolysis yields fructose 6-phosphate for transketolase.",
+   "zh": "水解生成果糖-6-磷酸，供转酮酶使用。"
+  }
+ },
+ "TKT2h": {
+  "enzyme": {
+   "en": "Transketolase",
+   "zh": "转酮酶",
+   "short": "Transketolase"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-10",
+   "p. 805"
+  ],
+  "ec": "2.2.1.1",
+  "note": {
+   "en": "The first transfer moves two carbons from fructose 6-phosphate to glyceraldehyde 3-phosphate, yielding erythrose 4-phosphate and xylulose 5-phosphate.",
+   "zh": "第一次转移把两个碳从果糖-6-磷酸转给甘油醛-3-磷酸，生成赤藓糖-4-磷酸和木酮糖-5-磷酸。"
+  }
+ },
+ "FBA3hi": {
+  "enzyme": {
+   "en": "Sedoheptulose-bisphosphate aldolase",
+   "zh": "景天庚酮糖二磷酸醛缩酶",
+   "short": "Aldolase"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-10",
+   "p. 805"
+  ],
+  "ec": "4.1.2.13",
+  "note": {
+   "en": "The aldolase condenses erythrose 4-phosphate with dihydroxyacetone phosphate.",
+   "zh": "醛缩酶催化赤藓糖-4-磷酸与磷酸二羟丙酮缩合。"
+  }
+ },
+ "SBP_1": {
+  "enzyme": {
+   "en": "Sedoheptulose-1,7-bisphosphatase",
+   "zh": "景天庚酮糖-1,7-二磷酸酶",
+   "short": "SBPase"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Reduced thioredoxin",
+    "effect": "activate",
+    "mode": "covalent",
+    "note": {
+     "en": "Light-reduced ferredoxin supplies electrons via ferredoxin–thioredoxin reductase. Thioredoxin reduces the enzyme's regulatory disulfide.",
+     "zh": "光还原的铁氧还蛋白经铁氧还蛋白–硫氧还蛋白还原酶供电子。硫氧还蛋白还原该酶的调节性二硫键。"
+    }
+   }
+  ],
+  "ref": [
+   "Fig. 20-10",
+   "Fig. 20-19"
+  ],
+  "ec": "3.1.3.37"
+ },
+ "TKT1h": {
+  "enzyme": {
+   "en": "Transketolase",
+   "zh": "转酮酶",
+   "short": "Transketolase"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-10",
+   "p. 806"
+  ],
+  "ec": "2.2.1.1",
+  "note": {
+   "en": "The second transfer yields two pentose phosphates, ribose 5-phosphate and xylulose 5-phosphate.",
+   "zh": "第二次转移生成两个戊糖磷酸，即核糖-5-磷酸和木酮糖-5-磷酸。"
+  }
+ },
+ "RPIh": {
+  "enzyme": {
+   "en": "Ribose-5-phosphate isomerase",
+   "zh": "核糖-5-磷酸异构酶",
+   "short": "RPI"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-10"
+  ],
+  "ec": "5.3.1.6"
+ },
+ "RPEh": {
+  "enzyme": {
+   "en": "Ribulose-5-phosphate 3-epimerase",
+   "zh": "核酮糖-5-磷酸 3-差向异构酶",
+   "short": "RPE"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-10"
+  ],
+  "ec": "5.1.3.1"
+ },
+ "PRUK_1": {
+  "enzyme": {
+   "en": "Phosphoribulokinase",
+   "zh": "磷酸核酮糖激酶",
+   "short": "PRK"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Reduced thioredoxin",
+    "effect": "activate",
+    "mode": "covalent",
+    "note": {
+     "en": "Light-reduced ferredoxin supplies electrons via ferredoxin–thioredoxin reductase. Thioredoxin reduces the enzyme's regulatory disulfide.",
+     "zh": "光还原的铁氧还蛋白经铁氧还蛋白–硫氧还蛋白还原酶供电子。硫氧还蛋白还原该酶的调节性二硫键。"
+    }
+   }
+  ],
+  "ref": [
+   "Fig. 20-10",
+   "Fig. 20-19"
+  ],
+  "ec": "2.7.1.19",
+  "note": {
+   "en": "ATP restores RuBP, the acceptor for another round of carbon fixation.",
+   "zh": "消耗 ATP 再生 RuBP，使其能够接受下一轮固定的 CO₂。"
+  }
+ },
+ "TPIh": {
+  "enzyme": {
+   "en": "Triose-phosphate isomerase",
+   "zh": "丙糖磷酸异构酶",
+   "short": "TPI"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 20-10"
+  ],
+  "ec": "5.3.1.1"
+ },
+ "PSIIred": {
+  "enzyme": {
+   "en": "Photosystem II",
+   "zh": "光系统 II",
+   "short": "PSII"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": true,
+  "regulation": [],
+  "ref": [
+   "Fig. 19-58",
+   "Fig. 19-59"
+  ],
+  "ec": "1.10.3.9",
+  "note": {
+   "en": "Light drives transfer of four electrons from water to two plastoquinones per O₂ released. Water oxidation releases protons into the lumen, while plastoquinone reduction takes them up from the stroma.",
+   "zh": "每释放一分子 O₂，光驱动水提供四个电子以还原两分子质体醌。水氧化向类囊体腔释放质子，质体醌还原从基质摄取质子。"
+  }
+ },
+ "CBFC": {
+  "enzyme": {
+   "en": "Cytochrome b6f complex",
+   "zh": "细胞色素 b₆f 复合体",
+   "short": "Cyt b₆f"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 19-58",
+   "p. 779-781"
+  ],
+  "ec": "7.1.1.6",
+  "note": {
+   "en": "The Q cycle transfers electrons from plastoquinol to plastocyanin and increases the proton gradient across the thylakoid membrane.",
+   "zh": "Q 循环把电子由质体醌醇传给质体蓝素，并增加跨类囊体膜的质子梯度。"
+  }
+ },
+ "PSIred": {
+  "enzyme": {
+   "en": "Photosystem I",
+   "zh": "光系统 I",
+   "short": "PSI"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": true,
+  "regulation": [],
+  "ref": [
+   "Fig. 19-58"
+  ],
+  "ec": "1.97.1.12",
+  "note": {
+   "en": "Light drives one-electron transfer from plastocyanin to ferredoxin on the stromal side.",
+   "zh": "光照驱动单电子从质体蓝素传给基质侧的铁氧还蛋白。"
+  }
+ },
+ "FNORh": {
+  "enzyme": {
+   "en": "Ferredoxin–NADP⁺ reductase",
+   "zh": "铁氧还蛋白–NADP⁺ 还原酶",
+   "short": "FNR"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "ref": [
+   "Fig. 19-58",
+   "Fig. 20-17"
+  ],
+  "ec": "1.18.1.2",
+  "note": {
+   "en": "Two reduced ferredoxins donate the two electrons needed to make one NADPH. Linear electron flow supplies NADPH and builds the gradient used to make ATP.",
+   "zh": "两分子还原型铁氧还蛋白为生成一个 NADPH 提供两个电子。线性电子流供应 NADPH，也建立 ATP 合成所需的质子梯度。"
+  }
+ },
+ "ATPSh": {
+  "enzyme": {
+   "en": "Chloroplast ATP synthase",
+   "zh": "叶绿体 ATP 合酶",
+   "short": "ATP synthase"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": true,
+  "regulation": [],
+  "ref": [
+   "Fig. 19-58",
+   "Fig. 20-17",
+   "p. 783-785"
+  ],
+  "ec": "7.1.2.2",
+  "note": {
+   "en": "Proton flow from the lumen to the stroma drives ATP synthesis. The displayed equation uses the iRC1080 approximation of four translocated protons per ATP.",
+   "zh": "质子从类囊体腔流向基质，驱动 ATP 合成。所示反应沿用 iRC1080 的近似值，每合成一个 ATP 转运四个质子。"
+  }
+ }
+}

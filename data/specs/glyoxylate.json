@@ -1,0 +1,126 @@
+{
+ "module": "glyoxylate",
+ "name": "Glyoxylate cycle",
+ "dx": 0,
+ "dy": 6000,
+ "source": "BiGG e_coli_core reaction records and Lehninger 6th ed., Fig. 16-22. MDH is shown as MDH_glyoxylate for the stage-8 module.",
+ "paths": [
+  {
+   "layout": "cycle",
+   "center": [
+    1000,
+    1000
+   ],
+   "radius": 550,
+   "start_angle": 180,
+   "reactions": [
+    "CS",
+    "ACONTa",
+    "ACONTb",
+    "ICL",
+    "MALS",
+    "MDH_glyoxylate"
+   ]
+  }
+ ],
+ "main": {
+  "CS": [
+   "oaa_c",
+   "cit_c"
+  ],
+  "ACONTa": [
+   "cit_c",
+   "acon_C_c"
+  ],
+  "ACONTb": [
+   "acon_C_c",
+   "icit_c"
+  ],
+  "ICL": [
+   "icit_c",
+   "glx_c"
+  ],
+  "MALS": [
+   "glx_c",
+   "mal__L_c"
+  ],
+  "MDH_glyoxylate": [
+   "mal__L_c",
+   "oaa_c"
+  ]
+ },
+ "reactions": {
+  "CS": {
+   "name": "Citrate synthase",
+   "metabolites": {
+    "oaa_c": -1,
+    "accoa_c": -1,
+    "h2o_c": -1,
+    "cit_c": 1,
+    "coa_c": 1,
+    "h_c": 1
+   },
+   "reversible": false
+  },
+  "ACONTa": {
+   "name": "Aconitate hydratase",
+   "metabolites": {
+    "cit_c": -1,
+    "acon_C_c": 1,
+    "h2o_c": 1
+   },
+   "reversible": true
+  },
+  "ACONTb": {
+   "name": "Aconitate hydratase",
+   "metabolites": {
+    "acon_C_c": -1,
+    "h2o_c": -1,
+    "icit_c": 1
+   },
+   "reversible": true
+  },
+  "ICL": {
+   "name": "Isocitrate lyase",
+   "metabolites": {
+    "icit_c": -1,
+    "succ_c": 1,
+    "glx_c": 1
+   },
+   "reversible": false
+  },
+  "MALS": {
+   "name": "Malate synthase",
+   "metabolites": {
+    "glx_c": -1,
+    "accoa_c": -1,
+    "h2o_c": -1,
+    "mal__L_c": 1,
+    "coa_c": 1,
+    "h_c": 1
+   },
+   "reversible": false
+  },
+  "MDH_glyoxylate": {
+   "name": "Malate dehydrogenase",
+   "metabolites": {
+    "mal__L_c": -1,
+    "nad_c": -1,
+    "oaa_c": 1,
+    "nadh_c": 1,
+    "h_c": 1
+   },
+   "reversible": true
+  }
+ },
+ "metabolites": {
+  "acon_C_c": {
+   "name": "cis-Aconitate",
+   "formula": "C6H3O6"
+  },
+  "glx_c": {
+   "name": "Glyoxylate",
+   "formula": "C2HO3"
+  }
+ }
+}
