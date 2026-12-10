@@ -11,3 +11,11 @@
 - AI 做了什么：使用 `tools/textbook_grep.py` 检索并提取 Lehninger 第 6 版 p. 920、p. 923–925 及 p. 575 原文，编写了 `chemotherapy` 案例的 `summary`、氟尿嘧啶代表性 `effects`（`TMDS` 为 `block`，`dump` 升、`dtmp` 降）以及 4 步双语因果步骤（dTMP 合成与 THF 循环、FdUMP 自杀性抑制胸苷酸合酶、甲氨蝶呤竞争性抑制 DHFR、快速分裂细胞敏感性与副作用），并为第 3、4 步补充分步 `effects`（使图上按步高亮 `DHFR`/`GHMT2r`/`TMDS` 并在全图反应面板建立反链），同时清理了步骤正文中的内部反应 ID。
 - 我核对和修改了什么：已通过脚本提取对照 Lehninger 6th Fig. 22-46、Fig. 22-47、Fig. 22-52、Fig. 22-53 与 p. 920–925 原文及课件 Ch22 slide 86/89/96；第 4 步关于正常快速分裂组织副作用的临床表述已明确标注“推断”。
 - 还不确定的地方：建议推送 PR 前对照教材 Fig. 22-52 与 Fig. 22-53 原图再复核一遍机制图细节及第 4 步临床副作用推断表述。
+
+## 2026-12-08 任务：B2 他汀（`statins`）
+
+- 工具和模型：Google Antigravity（Gemini）
+- 关键提示词：按 `docs/12-07 第二组任务说明（ChristAmour8）.md` 完成任务 B2，新建分支 `b-statins`，只修改 `data/cases.json` 中的 `statins` 条目与 `docs/ai-log/ChristAmour8.md`，对照 Lehninger 第 6 版及阅读材料核对。
+- AI 做了什么：使用 `tools/textbook_grep.py` 提取 Lehninger 第 6 版 p. 861、p. 869–873（含 Fig. 21-34、Fig. 21-43、Fig. 21-44、Box 21-3）并检索阅读材料《The origin of the statins》背景；补全了 `statins` 的 `summary`、`effects`（`HMGCOAR` 为 `block`，`hmgcoa` 升、`mev__R` 降）及 5 步双语流程（限速步骤、竞争性抑制机制、SREBP 激活与 LDL 受体上调、发现史、多效获益与肌痛副作用），并说明图中只画到甲羟戊酸。
+- 我核对和修改了什么：已对照教材 p. 869–873、Box 21-3 原文与课件 Ch21 slide 64–67 核对限速步、SREBP/Insig/SCAP 通路、远藤章（compactin）与 Merck（lovastatin）发现史及 30% 降胆固醇数据。
+- 还不确定的地方：本地未找到课程阅读材料原文 PDF（《The origin of the statins》），发现史与机制主要依据 Lehninger Box 21-3 及网络检索摘要，建议推送前对照课程阅读原文 PDF 复核一遍细节（如具体真菌株与年份）。
