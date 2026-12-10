@@ -497,7 +497,7 @@ def source_of(entry, info):
 # ---------------------------------------------------------------- checks for tools/build.py
 
 KEYS = {'about', 'skip_cells', 'proteins'}
-PROTEIN_KEYS = {'id', 'pdb', 'reactions', 'name', 'anchor', 'view', 'shape', 'source'}
+PROTEIN_KEYS = {'id', 'pdb', 'reactions', 'name', 'anchor', 'view', 'skip_cells', 'shape', 'source'}
 ANCHOR_KEYS = {'entity', 'residues', 'side', 'why'}
 PDB_ID = re.compile(r'^[0-9][A-Z0-9]{3}$')
 
@@ -552,6 +552,9 @@ def validate(data, equation, report, check_text):
         if view is not None and not (isinstance(view, dict) and isinstance(view.get('turn'), (int, float))
                                      and view.get('why') and set(view) <= {'turn', 'why'}):
             report.error(pw, '"view" must be {"turn": degrees, "why": "..."}')
+        pskip = entry.get('skip_cells')
+        if pskip is not None and not (isinstance(pskip, list) and all(isinstance(c, str) and c for c in pskip)):
+            report.error(pw, '"skip_cells" must be a list of cell ids')
         shape = entry.get('shape')
         ok = isinstance(shape, dict) and isinstance(shape.get('paths'), list) and shape['paths'] \
             and all(isinstance(lp, list) and len(lp) >= 3 and all(isinstance(pt, list) and len(pt) == 2
@@ -561,7 +564,10 @@ def validate(data, equation, report, check_text):
         if not ok or not isinstance(entry.get('source'), dict):
             report.error(pw, 'no outline yet; run python3 tools/protein_shapes.py fetch, then python3 tools/protein_shapes.py')
             continue
-        out.append({k: entry[k] for k in ('id', 'pdb', 'reactions', 'name', 'shape', 'source')})
+        item = {k: entry[k] for k in ('id', 'pdb', 'reactions', 'name', 'shape', 'source')}
+        if pskip:
+            item['skip_cells'] = list(pskip)
+        out.append(item)
     return {'about': data.get('about'), 'skip_cells': sorted(skip), 'proteins': out} if out else None
 
 

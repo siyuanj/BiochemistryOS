@@ -1,0 +1,14 @@
+{
+ "module": "bpg_shunt",
+ "name": "Erythrocyte 2,3-bisphosphoglycerate shunt",
+ "model": "recon1",
+ "dx": 6600,
+ "dy": 7300,
+ "paths": [
+  {"layout": "line", "start": [250, 300], "direction": "right", "reactions": ["DPGM", "DPGase"]}
+ ],
+ "main": {
+  "DPGM": ["13dpg_c", "23dpg_c"],
+  "DPGase": ["23dpg_c", "3pg_c"]
+ }
+}

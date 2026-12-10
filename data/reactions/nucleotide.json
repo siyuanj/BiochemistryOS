@@ -528,5 +528,57 @@
    "Fig. 22-38"
   ],
   "regulation": []
+ },
+ "XAO2x": {
+  "enzyme": {
+   "en": "Xanthine oxidase (hypoxanthine to xanthine)",
+   "zh": "黄嘌呤氧化酶（次黄嘌呤 → 黄嘌呤）",
+   "short": "Xanthine oxidase (1)"
+  },
+  "ec": "1.17.3.2",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "First oxidation step of purine catabolism catalyzed by xanthine oxidase (a Mo/Fe-S flavoenzyme using O₂), converting hypoxanthine to xanthine and H₂O₂ (Fig. 22-48, p. 921). Drawn in cytosol as in mammalian purine catabolism (RECON1 places XAO2x in peroxisomes).",
+   "zh": "嘌呤分解中由黄嘌呤氧化酶（含钼和铁硫簇的黄素酶，以 O₂ 为电子受体）催化的第一步氧化，将次黄嘌呤氧化为黄嘌呤并产生 H₂O₂（Fig. 22-48，p. 921）。按哺乳动物定位画在胞质（RECON1 模型记在过氧化物酶体）。"
+  },
+  "ref": [
+   "Fig. 22-48",
+   "p. 921"
+  ]
+ },
+ "XAOx": {
+  "enzyme": {
+   "en": "Xanthine oxidase (xanthine to uric acid)",
+   "zh": "黄嘌呤氧化酶（黄嘌呤 → 尿酸）",
+   "short": "Xanthine oxidase (2)"
+  },
+  "ec": "1.17.3.2",
+  "pathway": "nucleotide",
+  "stage": 11,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Allopurinol (oxypurinol)",
+    "effect": "inhibit",
+    "mode": "competitive",
+    "note": {
+     "en": "Mechanism-based drug used to treat gout: xanthine oxidase converts allopurinol at its active site to oxypurinol, a strong competitive inhibitor that remains tightly bound to the reduced enzyme and blocks uric acid formation (Fig. 22-50, p. 923).",
+     "zh": "治疗痛风的机制型药物：黄嘌呤氧化酶在活性位点将别嘌醇转化为氧嘌醇，后者是紧密结合还原态酶的强竞争性抑制剂，阻断尿酸生成（Fig. 22-50，p. 923）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Oxidizes xanthine to uric acid, the excreted end product of purine catabolism in primates and birds (Fig. 22-48, p. 921). Excess uric acid causes gout; inhibited by allopurinol via its product oxypurinol (Fig. 22-50, p. 923).",
+   "zh": "将黄嘌呤氧化为尿酸——灵长类和鸟类嘌呤分解的排泄终产物（Fig. 22-48，p. 921）。尿酸过多导致痛风；别嘌醇经转化生成的氧嘌醇强烈抑制此酶（Fig. 22-50，p. 923）。"
+  },
+  "ref": [
+   "Fig. 22-48",
+   "Fig. 22-50",
+   "p. 921",
+   "p. 923"
+  ]
  }
 }

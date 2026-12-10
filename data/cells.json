@@ -914,6 +914,14 @@
             "en": "The fructose module is the liver's fructose 1-phosphate route, drawn from the human model; it is left out of the plant cell."
           },
           "ref": ["Fig. 14-11", "p. 561"]
+        },
+        {
+          "reactions": ["DPGM", "DPGase", "HSL"],
+          "why": {
+            "zh": "2,3-BPG 支路（红细胞血红蛋白调节）和脂肪细胞激素敏感性脂肪酶（HSL）属于动物组织特有过程，植物细胞里不写。",
+            "en": "The erythrocyte 2,3-BPG shunt (hemoglobin regulation) and adipocyte hormone-sensitive lipase are animal-specific processes and are left out of the plant cell."
+          },
+          "ref": ["Fig. 5-17", "Fig. 17-3"]
         }
       ],
       "only": {
@@ -949,8 +957,8 @@
         {
           "comps": ["hu"],
           "line": [
-            [1095, 434],
-            [1365, 434]
+            [1385, 424],
+            [1075, 424]
           ],
           "label": {
             "zh": "类囊体膜",

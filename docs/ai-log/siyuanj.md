@@ -685,3 +685,41 @@
 - 由我决定的部分：要一个 30–60 秒的 Apple 风格宣传片；配乐要小、无声也要能用；不能用静态截图，要用网站的动画，展示网络怎样一步步生长、细节怎样呈现。
 - AI 自己核对过的：成片的分辨率、帧数、时长和响度（ffprobe、ffmpeg 实测）；两个文件画面相同；抽帧看过全片；片中的数字在渲染时从校验脚本读取。
 - 还需要人工核对的：听一遍配乐；在教室电脑上试播；片尾和 PPT 上一位组员姓名的写法。
+
+## 2026-12-10 任务：新模块数据融进全系统、交互加分项（调控反查/找路径/预设闪卡）、友链窗口与 Dock 文字标签
+
+- 工具和模型：Antigravity（Gemini），调用 Python 校验与生成脚本（`tools/new_map.py`、`tools/structures.py`、`tools/tracing.py`、`tools/ledger.py`、`tools/protein_shapes.py`、`tools/build.py`）、ExPASy / ChEBI / RCSB API 以及无头 Chrome 端到端测试。
+- 我给的提示词（原话）：
+  1. “我们这个项目你觉得还有什么地方可以进行优化吗”
+  2. 在 AI 给出四类建议后选定执行“二、让新合并模块真正‘融进系统’的数据补强”与“三、交互功能加分项”，并补充：“然后 我是觉得可以加一个友链的窗口 里面存放友联 / 然后下面icon我觉得可以加入一些文字 不然看logo容易看不懂”
+- AI 做了什么：
+  - 补齐 3 个高价值短通路（6 个反应、6 个代谢物）：`beta_oxidation` 加入 `HSL`（脂解）与 `GLYK`（甘油激酶），`nucleotide` 加入 `XAO2x` / `XAOx`（黄嘌呤氧化酶生成尿酸），新建 `bpg_shunt` 模块加入红细胞 `DPGM` / `DPGase`（2,3-BPG 旁路）；补全对应 ChEBI 结构式、词根、组织切换与细胞视图配置，课件通路覆盖从 37/65 提升至 41/65。
+  - 将近期合并的果糖、光合作用（卡尔文循环）、乙醛酸循环与新通路完整融入全系统：在 `data/tracing.json` 补全 26 条原子映射和 2 个教材预设（卡尔文循环 ¹⁴CO₂、乙醛酸循环 [2-¹⁴C]乙酰 CoA，总计 17 预设 / 61 预期）；在 `data/ledgers.json` 增加卡尔文循环与乙醛酸循环能量账（总计 13 条）；更新 `data/stages.json` 5 个生长步骤的叙述。
+  - 在 `tools/protein_shapes.py` 与 `data/proteins.json` 中为植物叶肉细胞类囊体膜加入 4 个 PDB 实测膜蛋白轮廓（PSII `3JCU`、Cyt b₆f `6RQF`、PSI `5L8R`、叶绿体 ATP 合酶 `6FKF`，总计 12 个膜蛋白），并调整植物细胞类囊体膜方向使 N 侧朝向叶绿体基质。
+  - 在网页端新增：Dock 图标下方文字标签；独立“友链”窗口（`data/peers.json`，含 Since 2018 时间线与 8 个已确认作品链接）；全图“调控”页签（按效应物/激素反查并绿/红高亮全网靶酶）；全图“找路径”页签（基于原子映射追踪碳骨架的最短路径搜索，含 6 条预设与右键快捷入口）；笔记 16 张一键导入示例问答卡。
+- 自己发现并改正的问题：
+  - 核查 ExPASy 时发现 `3.1.3.13` 已被删除，改用经确认的双功能 BPGM（EC `5.4.2.4`）标注 `DPGM`/`DPGase`；通过 ChEBI/OLS4 实时接口修正了初稿猜错的 2 个 ChEBI 编号。
+  - 加入乙醛酸循环原子映射后，脊椎动物示踪预设 `glc1`/`pyr3` 经胞质 `ICL`/`MALS` 出现跨物种绕行，改为在脊椎动物预设中关闭这两个植物/微生物特有反应。
+  - 路径查找初版未按碳原子追踪时会出现转氨酶氨基跳步或柠檬酸裂解丢碳的假路径，升级为基于 `TR.maps` 与 `TR.atoms` 对称性的 `(bigg, atom)` 状态空间搜索后，6 条预设全部给出教材经典路径。
+  - 修复 `web/app.js` 此前缺失 `comp_h`/`comp_u` 中英文区室名称译文的遗留问题，以及带 hash 打开友链窗口时与全图窗口重叠的布局问题。
+- 由我决定的部分：选定执行数据补强与交互加分项；要求友链独立成窗而非塞进“资料”应用；要求底部 Dock 图标加文字标签。
+- AI 自己核对过的：
+  - `python3 tools/build.py --single --require-complete all` 与 `--check --require-complete all` 均 0 错误、0 警告、最后一行 `OK`；
+  - `structures.py check`、`tracing.py`（17 预设 / 61 预期）、`ledger.py`（13/13）全部通过；4 个植物 PDB 膜蛋白全部通过正电荷在内法则验证；
+  - 无头 Chrome 覆盖桌面（1440×900）和手机（390×844）7 组场景的自动化测试与截图目检，控制台 0 报错。
+- 还需要人工核对的：
+  - 新加的 6 条反应注释、2 个示踪预设、2 条能量账、生长步骤改动和 16 张示例问答卡的生化细节；
+  - 友链收录范围及发布前是否先知会同届作者；
+  - Safari / Firefox 与真机触屏上的视觉和交互体验。
+
+
+## 2026-12-10 任务：Codex 代码评审与修复 6 项 P2（Codex + Antigravity 复测提交）
+
+- 工具和模型：Codex CLI（`codex review --uncommitted` 与 `codex exec -m gpt-6.1-sol -s workspace-write`，`xhigh` 推理）；Antigravity（Gemini）补充无头 Chrome 真浏览器复测与提交。
+- 我给的提示词（原话）：
+  1. “let codex to do the code review”
+  2. “你让call带直接修一下，然后可密的”（语音转写，意为让 Codex 直接修复并 commit）
+- AI 做了什么：Codex 评审出 6 项 P2 后直接定点修复——删除 `update()` 循环内重复 overlay 绘制；合并激素/代谢物别名并保留限定词和不同 note；禁止无映射多骨架反应的歧义连接，补 `HSL` 51 碳映射以保留反向甘油 → TAG；按 Lehninger 6th p. 923 / Fig. 22-50 将别嘌醇抑制模式改为 `competitive` 并同步 schema 与中英标签；完整保存/恢复 URL 路径选项、设置 `tried = true` 并切至结果页签。
+- 用户决定：交由 Codex 评审、直接修复并提交；不手改生成文件。AI 判断：无映射多骨架反应保守跳过，HSL 按 Fig. 17-3 / pp. 669–670 显式映射；其他没有明确错标的药物说明不改。
+- 核对结果：语法通过；示踪 17 预设 / 61 断言通过；能量账 13 条通过；`tools/report.py` 兼容通过；构建 0 错误 / 0 警告、末行 `OK`；程序化核验与 Antigravity 无头 Chrome 真浏览器回归（6 项 P2 专项 + 7 组全量 UI 场景，含 Glucagon 合并 10 靶酶截屏目检）全部 0 报错通过。
+- 还需要人工核对的：HSL 碳编号与别嘌醇说明等生化修改的最终人工复核；Safari / Firefox 与真机触屏体验。复核脚本与初始快照位于 `.cache/p2-fixes/`（Git 忽略）。

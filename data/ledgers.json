@@ -561,6 +561,104 @@
      "p. 601"
     ]
    }
+  },
+  {
+   "id": "calvin_cycle",
+   "stage": 7,
+   "title": {
+    "zh": "Calvin 循环：3 CO₂ → 1 甘油醛-3-磷酸",
+    "en": "Calvin cycle: 3 CO₂ → 1 glyceraldehyde 3-phosphate"
+   },
+   "summary": {
+    "zh": "固定 3 分子 CO₂ 并再生全部 3 分子核酮糖-1,5-二磷酸，净产 1 分子甘油醛-3-磷酸；需消耗 9 ATP 和 6 NADPH。",
+    "en": "Fixing 3 CO₂ while regenerating all 3 ribulose 1,5-bisphosphate nets 1 glyceraldehyde 3-phosphate at a cost of 9 ATP and 6 NADPH."
+   },
+   "reactions": [
+    "RBPCh",
+    "PGKh",
+    "GAPDH_nadp_hi",
+    "TPIh",
+    "FBAh",
+    "BFBPh",
+    "TKT2h",
+    "FBA3hi",
+    "SBP_1",
+    "TKT1h",
+    "RPIh",
+    "RPEh",
+    "PRUK_1"
+   ],
+   "boundary": [
+    "g3p_h"
+   ],
+   "basis": [
+    "RBPCh",
+    3
+   ],
+   "expect": {
+    "text": {
+     "zh": "3 CO₂ + 9 ATP + 6 NADPH + 5 H₂O → 甘油醛-3-磷酸 + 9 ADP + 8 Pi + 6 NADP⁺ + 3 H⁺（Fig. 20-14）",
+     "en": "3 CO₂ + 9 ATP + 6 NADPH + 5 H₂O → glyceraldehyde 3-phosphate + 9 ADP + 8 Pi + 6 NADP⁺ + 3 H⁺ (Fig. 20-14)"
+    },
+    "species": {
+     "co2": -3,
+     "atp": -9,
+     "nadph": -6,
+     "g3p": 1,
+     "adp": 9,
+     "pi": 8,
+     "nadp": 6
+    },
+    "ref": [
+     "Fig. 20-14",
+     "p. 808"
+    ]
+   }
+  },
+  {
+   "id": "glyoxylate_cycle",
+   "stage": 8,
+   "title": {
+    "zh": "乙醛酸循环：2 乙酰辅酶 A → 1 琥珀酸",
+    "en": "Glyoxylate cycle: 2 acetyl-CoA → 1 succinate"
+   },
+   "summary": {
+    "zh": "绕过三羧酸循环的两次脱羧，把两分子乙酰辅酶 A 净转化为一分子四碳的琥珀酸，同时生成 1 NADH，不释放 CO₂。",
+    "en": "Bypasses both decarboxylations of the citric acid cycle to convert two acetyl-CoA into one four-carbon succinate plus 1 NADH, with no CO₂ lost."
+   },
+   "reactions": [
+    "CS",
+    "ACONTa",
+    "ACONTb",
+    "ICL",
+    "MALS",
+    "MDH_glyoxylate"
+   ],
+   "boundary": [
+    "accoa_c",
+    "succ_c"
+   ],
+   "basis": [
+    "ICL",
+    1
+   ],
+   "expect": {
+    "text": {
+     "zh": "2 乙酰辅酶 A + NAD⁺ + 2 H₂O → 琥珀酸 + 2 CoA + NADH + H⁺（p. 657）",
+     "en": "2 Acetyl-CoA + NAD⁺ + 2 H₂O → succinate + 2 CoA + NADH + H⁺ (p. 657)"
+    },
+    "species": {
+     "accoa": -2,
+     "nad": -1,
+     "succ": 1,
+     "coa": 2,
+     "nadh": 1
+    },
+    "ref": [
+     "Fig. 16-22",
+     "p. 657"
+    ]
+   }
   }
  ]
 }

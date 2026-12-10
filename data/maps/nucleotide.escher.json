@@ -2293,6 +2293,192 @@
       }
      }
     }
+   },
+   "381": {
+    "name": "Xanthine oxidase (hypoxanthine to xanthine)",
+    "bigg_id": "XAO2x",
+    "reversibility": false,
+    "label_x": 370.0,
+    "label_y": 3130.0,
+    "gene_reaction_rule": "",
+    "genes": [],
+    "metabolites": [
+     {
+      "bigg_id": "h2o2_c",
+      "coefficient": 1.0
+     },
+     {
+      "bigg_id": "h2o_c",
+      "coefficient": -1.0
+     },
+     {
+      "bigg_id": "hxan_c",
+      "coefficient": -1.0
+     },
+     {
+      "bigg_id": "o2_c",
+      "coefficient": -1.0
+     },
+     {
+      "bigg_id": "xan_c",
+      "coefficient": 1.0
+     }
+    ],
+    "segments": {
+     "371": {
+      "from_node_id": "365",
+      "to_node_id": "369",
+      "b1": null,
+      "b2": null
+     },
+     "372": {
+      "from_node_id": "369",
+      "to_node_id": "368",
+      "b1": null,
+      "b2": null
+     },
+     "373": {
+      "from_node_id": "368",
+      "to_node_id": "370",
+      "b1": null,
+      "b2": null
+     },
+     "374": {
+      "from_node_id": "370",
+      "to_node_id": "366",
+      "b1": null,
+      "b2": null
+     },
+     "376": {
+      "from_node_id": "375",
+      "to_node_id": "369",
+      "b1": {
+       "x": 346.4939879804468,
+       "y": 2993.7600919708493
+      },
+      "b2": {
+       "x": 333.75,
+       "y": 3060.0
+      }
+     },
+     "378": {
+      "from_node_id": "377",
+      "to_node_id": "369",
+      "b1": {
+       "x": 385.84122227158457,
+       "y": 2942.1213146342566
+      },
+      "b2": {
+       "x": 327.44999999999993,
+       "y": 3060.0
+      }
+     },
+     "380": {
+      "from_node_id": "370",
+      "to_node_id": "379",
+      "b1": {
+       "x": 486.25000000000006,
+       "y": 3060.0
+      },
+      "b2": {
+       "x": 473.5060120195532,
+       "y": 2993.7600919708493
+      }
+     }
+    }
+   },
+   "395": {
+    "name": "Xanthine oxidase (xanthine to urate)",
+    "bigg_id": "XAOx",
+    "reversibility": false,
+    "label_x": 790.0,
+    "label_y": 3130.0,
+    "gene_reaction_rule": "",
+    "genes": [],
+    "metabolites": [
+     {
+      "bigg_id": "h2o2_c",
+      "coefficient": 1.0
+     },
+     {
+      "bigg_id": "h2o_c",
+      "coefficient": -1.0
+     },
+     {
+      "bigg_id": "o2_c",
+      "coefficient": -1.0
+     },
+     {
+      "bigg_id": "urate_c",
+      "coefficient": 1.0
+     },
+     {
+      "bigg_id": "xan_c",
+      "coefficient": -1.0
+     }
+    ],
+    "segments": {
+     "385": {
+      "from_node_id": "366",
+      "to_node_id": "383",
+      "b1": null,
+      "b2": null
+     },
+     "386": {
+      "from_node_id": "383",
+      "to_node_id": "382",
+      "b1": null,
+      "b2": null
+     },
+     "387": {
+      "from_node_id": "382",
+      "to_node_id": "384",
+      "b1": null,
+      "b2": null
+     },
+     "388": {
+      "from_node_id": "384",
+      "to_node_id": "367",
+      "b1": null,
+      "b2": null
+     },
+     "390": {
+      "from_node_id": "389",
+      "to_node_id": "383",
+      "b1": {
+       "x": 766.4939879804467,
+       "y": 2993.7600919708493
+      },
+      "b2": {
+       "x": 753.75,
+       "y": 3060.0
+      }
+     },
+     "392": {
+      "from_node_id": "391",
+      "to_node_id": "383",
+      "b1": {
+       "x": 805.8412222715846,
+       "y": 2942.1213146342566
+      },
+      "b2": {
+       "x": 747.4499999999999,
+       "y": 3060.0
+      }
+     },
+     "394": {
+      "from_node_id": "384",
+      "to_node_id": "393",
+      "b1": {
+       "x": 906.25,
+       "y": 3060.0
+      },
+      "b2": {
+       "x": 893.5060120195533,
+       "y": 2993.7600919708493
+      }
+     }
+    }
    }
   },
   "nodes": {
@@ -3695,6 +3881,126 @@
     "label_x": 496.9539335824078,
     "label_y": 2139.238428864871,
     "node_is_primary": false
+   },
+   "365": {
+    "node_type": "metabolite",
+    "x": 200.0,
+    "y": 3060.0,
+    "bigg_id": "hxan_c",
+    "name": "Hypoxanthine",
+    "label_x": 167.0,
+    "label_y": 3128.0,
+    "node_is_primary": true
+   },
+   "366": {
+    "node_type": "metabolite",
+    "x": 620.0,
+    "y": 3060.0,
+    "bigg_id": "xan_c",
+    "name": "Xanthine",
+    "label_x": 592.5,
+    "label_y": 3128.0,
+    "node_is_primary": true
+   },
+   "367": {
+    "node_type": "metabolite",
+    "x": 1040.0,
+    "y": 3060.0,
+    "bigg_id": "urate_c",
+    "name": "Uric acid (urate)",
+    "label_x": 1001.5,
+    "label_y": 3128.0,
+    "node_is_primary": true
+   },
+   "368": {
+    "node_type": "midmarker",
+    "x": 410.0,
+    "y": 3060.0
+   },
+   "369": {
+    "node_type": "multimarker",
+    "x": 390.0,
+    "y": 3060.0
+   },
+   "370": {
+    "node_type": "multimarker",
+    "x": 430.0,
+    "y": 3060.0
+   },
+   "375": {
+    "node_type": "metabolite",
+    "x": 283.9939879804468,
+    "y": 2993.7600919708493,
+    "bigg_id": "h2o_c",
+    "name": "H2O",
+    "label_x": 205.61110221106122,
+    "label_y": 2969.964936116857,
+    "node_is_primary": false
+   },
+   "377": {
+    "node_type": "metabolite",
+    "x": 316.3412222715845,
+    "y": 2942.1213146342566,
+    "bigg_id": "o2_c",
+    "name": "O2",
+    "label_x": 262.5460664175923,
+    "label_y": 2899.238428864871,
+    "node_is_primary": false
+   },
+   "379": {
+    "node_type": "metabolite",
+    "x": 536.0060120195533,
+    "y": 2993.7600919708493,
+    "bigg_id": "h2o2_c",
+    "name": "Hydrogen peroxide",
+    "label_x": 553.8888977889388,
+    "label_y": 2969.964936116857,
+    "node_is_primary": false
+   },
+   "382": {
+    "node_type": "midmarker",
+    "x": 830.0,
+    "y": 3060.0
+   },
+   "383": {
+    "node_type": "multimarker",
+    "x": 810.0,
+    "y": 3060.0
+   },
+   "384": {
+    "node_type": "multimarker",
+    "x": 850.0,
+    "y": 3060.0
+   },
+   "389": {
+    "node_type": "metabolite",
+    "x": 703.9939879804467,
+    "y": 2993.7600919708493,
+    "bigg_id": "h2o_c",
+    "name": "H2O",
+    "label_x": 625.6111022110612,
+    "label_y": 2969.964936116857,
+    "node_is_primary": false
+   },
+   "391": {
+    "node_type": "metabolite",
+    "x": 736.3412222715845,
+    "y": 2942.1213146342566,
+    "bigg_id": "o2_c",
+    "name": "O2",
+    "label_x": 682.5460664175922,
+    "label_y": 2899.238428864871,
+    "node_is_primary": false
+   },
+   "393": {
+    "node_type": "metabolite",
+    "x": 956.0060120195533,
+    "y": 2993.7600919708493,
+    "bigg_id": "h2o2_c",
+    "name": "Hydrogen peroxide",
+    "label_x": 973.8888977889388,
+    "label_y": 2969.964936116857,
+    "node_is_primary": false
    }
   },
   "text_labels": {},
@@ -3702,7 +4008,7 @@
    "x": -100.0,
    "y": -332.8709743062392,
    "width": 2660.591345526126,
-   "height": 3470.7496596719825
+   "height": 3692.870974306239
   }
  }
 ]

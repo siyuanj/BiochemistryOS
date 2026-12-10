@@ -221,5 +221,68 @@
    "Fig. 17-8",
    "p. 679"
   ]
+ },
+ "HSL": {
+  "enzyme": {
+   "en": "Lipolysis: ATGL, hormone-sensitive lipase and MGL (lumped)",
+   "zh": "脂肪动员：ATGL、激素敏感性脂肪酶与 MGL（合并）",
+   "short": "ATGL / HSL / MGL"
+  },
+  "ec": "3.1.1.79",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "kind": "lumped",
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Glucagon, epinephrine",
+    "effect": "activate",
+    "mode": "hormonal",
+    "note": {
+     "en": "Stimulate adenylyl cyclase → cAMP → PKA, which phosphorylates perilipin (releasing CGI to activate ATGL) and hormone-sensitive lipase (Fig. 17-3, p. 669-670).",
+     "zh": "经 cAMP/PKA 磷酸化脂滴包被蛋白 perilipin（释放 CGI 激活 ATGL）和激素敏感性脂肪酶（HSL），动员脂肪（Fig. 17-3，p. 669-670）。"
+    }
+   },
+   {
+    "effector": "Insulin",
+    "effect": "inhibit",
+    "mode": "hormonal",
+    "note": {
+     "en": "Counterbalances epinephrine/glucagon and decreases lipase activity in adipose tissue (p. 944).",
+     "zh": "拮抗肾上腺素/胰高血糖素的作用，降低脂肪组织脂肪酶活性（p. 944）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Lumped three-step hydrolysis of triacylglycerol (shown as tripalmitin) by adipose triacylglycerol lipase (ATGL), hormone-sensitive lipase (HSL) and monoacylglycerol lipase (MGL), releasing three fatty acids and glycerol (Fig. 17-3, p. 669-670).",
+   "zh": "三酰甘油（以三软脂酸甘油酯为例）经脂肪三酰甘油脂肪酶（ATGL）、激素敏感性脂肪酶（HSL）和单酰甘油脂肪酶（MGL）依次水解为三分子脂肪酸和一分子甘油的合并表示（Fig. 17-3，p. 669-670）。"
+  },
+  "ref": [
+   "Fig. 17-3",
+   "p. 669-670",
+   "p. 944"
+  ]
+ },
+ "GLYK": {
+  "enzyme": {
+   "en": "Glycerol kinase",
+   "zh": "甘油激酶",
+   "short": "Glycerol kinase"
+  },
+  "ec": "2.7.1.30",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "Phosphorylates glycerol released by lipolysis to L-glycerol 3-phosphate, which glycerol 3-phosphate dehydrogenase oxidizes to DHAP for glycolysis or gluconeogenesis (Fig. 17-4, p. 670-671). Adipocytes lack glycerol kinase, so glycerol goes to the liver (p. 944).",
+   "zh": "将脂解释放的甘油磷酸化为 L-甘油-3-磷酸，再经甘油-3-磷酸脱氢酶氧化为 DHAP 进入糖酵解或糖异生（Fig. 17-4，p. 670-671）。脂肪细胞缺乏此酶，甘油运往肝利用（p. 944）。"
+  },
+  "ref": [
+   "Fig. 17-4",
+   "Fig. 21-22",
+   "p. 670-671",
+   "p. 944"
+  ]
  }
 }

@@ -122,9 +122,9 @@
       results: '搜索结果', noResults: '没有匹配项。', introHint: '从一张白纸开始。点“下一步”，或按键盘 → 键。',
       act_prologue: '序', act_catabolism: '第一幕 取能', act_anabolism: '第二幕 建造', act_integration: '第三幕 协调',
       source: '底图来源', generated: '数据生成于', clickHint: '点击代谢物或酶查看详情，与它相连的部分保持高亮；拖动平移，滚轮或双击缩放；⌘K 或 / 搜索，Esc 取消选择。',
-      mode_allosteric: '变构', mode_covalent: '共价修饰', mode_hormonal: '激素', mode_transcriptional: '转录',
+      mode_allosteric: '变构', mode_competitive: '竞争性抑制', mode_covalent: '共价修饰', mode_hormonal: '激素', mode_transcriptional: '转录',
       mode_product: '产物抑制', mode_substrate: '底物', mode_sequestration: '隔离',
-      comp_c: '胞质', comp_m: '线粒体', comp_e: '胞外', comp_x: '过氧化物酶体', comp_r: '内质网', comp_n: '细胞核', comp_g: '高尔基体', comp_l: '溶酶体',
+      comp_c: '胞质', comp_m: '线粒体', comp_e: '胞外', comp_x: '过氧化物酶体', comp_r: '内质网', comp_h: '叶绿体基质', comp_u: '类囊体腔', comp_n: '细胞核', comp_g: '高尔基体', comp_l: '溶酶体',
       currency: [['ATP', '能量货币：水解放能，驱动耗能反应。'], ['NADH · FADH₂', '收集分解代谢中的电子，送去呼吸链产能。'],
         ['NADPH', '为生物合成提供还原力。'], ['CoA', '携带酰基，例如乙酰辅酶 A。']],
       trace: '示踪', traceTitle: '同位素示踪', traceHint: '给某个代谢物的某个原子打上 ¹⁴C 或 ¹⁵N，看它一步步走到哪里。可以选教材里的标记实验，也可以自己标记。',
@@ -166,20 +166,37 @@
       osName: 'BiochemistryOS', menuView: '显示', menuGo: '前往', menuWindow: '窗口', searchShort: '搜索', zoomIn: '放大', zoomOut: '缩小',
       spotHint: '搜索代谢物、酶、案例、示踪实验、能量账，或打开应用…', spotFoot: '↑ ↓ 选择 · 回车打开 · Esc 关闭', spotNone: '没有匹配项。',
       kind_app: '应用', kind_met: '代谢物', kind_rxn: '酶 / 反应', kind_case: '案例', kind_preset: '示踪实验',
-      kind_ledger: '能量账', kind_tissue: '组织', kind_setting: '设置', kind_cell: '细胞',
-      app_library: '资料', app_inspect: '详情',
-      app_overview: '概览', app_ledgers: '能量账', app_tissues: '组织', app_roots: '词根', app_coverage: '课件覆盖', app_extras: '独立页面', app_about: '关于本机',
-      desc_build: '从一张白纸开始，{n} 步长出整张网络', desc_atlas: '整张网络，按能量账、组织、词根来看',
+      kind_ledger: '能量账', kind_tissue: '组织', kind_setting: '设置', kind_cell: '细胞', kind_signal: '调控信号', kind_peer: '同学作品',
+      app_library: '资料', app_inspect: '详情', app_peers: '友链',
+      app_overview: '概览', app_regulation: '调控', app_path: '找路径', app_ledgers: '能量账', app_tissues: '组织', app_roots: '词根', app_coverage: '课件覆盖', app_extras: '独立页面', app_about: '关于本机',
+      desc_build: '从一张白纸开始，{n} 步长出整张网络', desc_atlas: '整张网络，按调控信号、找路径、能量账、组织、词根来看',
       desc_case: '用病例和药物检验这张网络', desc_trace: '给一个原子打上标记，看它走到哪里', desc_library: '课件覆盖、组员的独立页面、本机信息',
+      desc_peers: '2018 年至今的历届与同届同学代谢网络作品友链',
       cell: '细胞', desc_cell: '把反应写在细胞里它发生的地方：胞质、线粒体、叶绿体……',
       cellRegions: '区室', cellCount: '{n} 个反应', cellEmpty: '网络里还没有画这里的反应', cellShow: '在图上看',
       cellHide: '不写在这种细胞里', cellOnly: '只写这些', cellFaint: '其余淡色：教材没有明说', cellOnMap: '在全图上看{name}的分工',
       cellWhere: '在细胞里', cellNotHere: '不在这种细胞里', cellInTissue: '在{name}里看',
       cellChip: '区室里的反应（底物 → 产物）', cellBadge: '膜上的转运蛋白和复合体', cellProtein: '按 PDB 结构描出的蛋白（等比例）',
       proteinH: '蛋白质结构（PDB）', sideMatrix: '基质（N 侧）', sideIms: '膜间隙（P 侧）', sideCytosol: '胞质（N 侧）', sideOutside: '细胞外（P 侧）',
+      sideStroma: '叶绿体基质（N 侧）', sideLumen: '类囊体腔（P 侧）',
       method_em: '冷冻电镜', method_xray: 'X 射线晶体学', proteinSize: '{w} × {h} Å',
-      lensH: '换个角度看全图', lens_ledgers: '每条路线的总反应式和 ATP 账，由网络算出', lens_tissues: '肝、肌肉、脑等组织各自开着哪些通路',
+      lensH: '换个角度看全图', lens_regulation: '点选信号分子或激素，一眼看它在全图同时激活和抑制哪些酶',
+      lens_path: '在任意两个代谢物之间找最短代谢路线，看跨通路与跨区室连接',
+      lens_ledgers: '每条路线的总反应式和 ATP 账，由网络算出', lens_tissues: '肝、肌肉、脑等组织各自开着哪些通路',
       lens_roots: '按词根词缀找出名字里含它的酶和代谢物',
+      regH: '协调调控信号总览', regSub: '点击任一效应物或激素，在图上绿亮它激活的酶、红亮它抑制的酶。双向调控（同时激活与抑制不同通路）的信号排在前面。',
+      regBidir: '双向协调信号', regSingle: '单向 / 专一信号', regFilter: '筛选信号分子或激素…',
+      regAct: '激活的酶（⊕）', regInh: '抑制的酶（⊖）', regClear: '清除信号高亮', regNone: '没有匹配的调控信号。',
+      regTargets: '{a} 激活 · {i} 抑制', regLegendAct: '激活（⊕）', regLegendInh: '抑制（⊖）',
+      pathH: '两点代谢路径查找', pathSub: '在当前网络中搜索从一个代谢物到另一个代谢物的最短反应路径，直观展示通路间联系与跨膜转运。',
+      pathFrom: '起点代谢物', pathTo: '终点代谢物', pathSwap: '互换起点与终点', pathGo: '查找路径', pathClear: '清除路径',
+      pathSkipCof: '忽略辅因子（沿主碳氮骨架）', pathRevAll: '允许逆向穿过不可逆反应', pathAnimalOnly: '仅限动物通路（不含光合/乙醛酸）',
+      pathPresets: '经典路线示例', pathNone: '当前条件下未找到可达路径（可尝试关闭“仅限动物通路”或允许逆向）。',
+      pathSteps: '共 {n} 步', pathComps: '跨越区室', pathSame: '起点与终点相同，请选择不同的代谢物。',
+      cx_pathFrom: '设为路径起点', cx_pathTo: '查找到此处的路径',
+      peersEyebrow: 'Since 2018 · 清华生化(2)大作业', peersTitle: '历届与同届同学作品友链',
+      peersAll: '全部', peersLive: '在线网页', peersRepo: '开源仓库', peersVisit: '访问网页 ↗', peersGitHub: 'GitHub 仓库 ↗',
+      peersSince: '作业演进脉络（Since 2018）', peersNone: '该分类下暂无条目。', about_peers: '收录同学作品',
       win_min: '最小化', win_max: '最大化 / 还原', win_close: '关闭',
       tidy: '重排窗口', reboot: '重新开机', zoomTitle: '缩放 {n}%，点击适应窗口',
       st_modules: '{n} 个模块运行中', st_rx: '{n} 个反应', st_met: '{n} 个代谢物',
@@ -207,7 +224,7 @@
       ],
       keysH: '键盘快捷键', keysSub: '在文本框里输入时，这些快捷键不起作用。', mouseH: '鼠标与触控板',
       keys: [
-        ['⌘K · /', '搜索'], ['1 · 2 · 3 · 4', '打开 生长 · 全图 · 检验 · 示踪'], ['5 · 6 · 7 · 8', '打开 资料 · 文件 · 笔记 · 细胞'],
+        ['⌘K · /', '搜索'], ['1 · 2 · 3 · 4', '打开 生长 · 全图 · 检验 · 示踪'], ['5 · 6 · 7 · 8 · 9', '打开 资料 · 文件 · 笔记 · 细胞 · 友链'],
         [',', '系统设置'], ['?', '快捷键（本页）'], ['← · →', '上一步 / 下一步（生长、示踪）'],
         ['+ · − · 0', '放大 · 缩小 · 适应窗口'], ['Esc', '取消选择，关闭菜单'],
         ['⌘C', '没有选中文字时，复制选中的代谢物或反应'],
@@ -261,6 +278,8 @@
       nb_mine: '我的笔记', nb_addHere: '给它加一条笔记', cx_note: '添加笔记', cx_newNote: '新建笔记',
       n_nbDeleted: '已删除笔记', n_nbRestore: '点这里恢复', n_nbExported: '已导出 {n} 条笔记', n_nbImported: '已导入 {n} 条笔记',
       n_nbBadFile: '这个文件不是 BiochemistryOS 的笔记', n_nbImageFail: '有图片读不出来', n_nbFull: '本机存储满了，笔记没有保存', n_nbSaveFail: '笔记没能保存',
+      nb_starter: '导入 16 张高频复习问答卡', nb_starterShort: '示例卡', nb_starterHint: '涵盖互逆调控、能量账、穿梭、示踪、经典病例与 Box 16-2 酶名辨析（不覆盖你自己的笔记）。',
+      n_nbStarterAdded: '已导入 {n} 张示例问答卡', n_nbStarterDone: '示例问答卡已在你的笔记中',
     },
     en: {
       build: 'Grow', atlas: 'Atlas', case: 'Stress-test',
@@ -284,9 +303,9 @@
       results: 'Search results', noResults: 'No matches.', introHint: 'Start from a blank page. Click “Next” or press the → key.',
       act_prologue: 'Prologue', act_catabolism: 'Act 1 · Fuel', act_anabolism: 'Act 2 · Build', act_integration: 'Act 3 · Coordinate',
       source: 'Base map', generated: 'Data built', clickHint: 'Click a metabolite or enzyme for details; what it connects to stays highlighted. Drag to pan, scroll or double-click to zoom; ⌘K or / to search, Esc to deselect.',
-      mode_allosteric: 'allosteric', mode_covalent: 'covalent modification', mode_hormonal: 'hormonal', mode_transcriptional: 'transcriptional',
+      mode_allosteric: 'allosteric', mode_competitive: 'competitive inhibition', mode_covalent: 'covalent modification', mode_hormonal: 'hormonal', mode_transcriptional: 'transcriptional',
       mode_product: 'product inhibition', mode_substrate: 'substrate', mode_sequestration: 'sequestration',
-      comp_c: 'cytosol', comp_m: 'mitochondrion', comp_e: 'extracellular', comp_x: 'peroxisome', comp_r: 'ER', comp_n: 'nucleus', comp_g: 'Golgi', comp_l: 'lysosome',
+      comp_c: 'cytosol', comp_m: 'mitochondrion', comp_e: 'extracellular', comp_x: 'peroxisome', comp_r: 'ER', comp_h: 'chloroplast stroma', comp_u: 'thylakoid lumen', comp_n: 'nucleus', comp_g: 'Golgi', comp_l: 'lysosome',
       currency: [['ATP', 'The energy currency: its hydrolysis drives energy-requiring reactions.'], ['NADH · FADH₂', 'Collect electrons from catabolism and deliver them to the respiratory chain.'],
         ['NADPH', 'Supplies reducing power for biosynthesis.'], ['CoA', 'Carries acyl groups, as in acetyl-CoA.']],
       trace: 'Trace', traceTitle: 'Isotope tracing', traceHint: 'Put ¹⁴C or ¹⁵N on one atom of a metabolite and watch where it goes, step by step. Start from a textbook labeling experiment or label atoms yourself.',
@@ -328,20 +347,37 @@
       osName: 'BiochemistryOS', menuView: 'Display', menuGo: 'Go', menuWindow: 'Window', searchShort: 'Search', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
       spotHint: 'Search metabolites, enzymes, cases, tracer experiments, ledgers, or open an app…', spotFoot: '↑ ↓ to choose · Enter to open · Esc to close', spotNone: 'No match.',
       kind_app: 'App', kind_met: 'Metabolite', kind_rxn: 'Enzyme', kind_case: 'Case', kind_preset: 'Tracer',
-      kind_ledger: 'Ledger', kind_tissue: 'Tissue', kind_setting: 'Setting', kind_cell: 'Cell',
-      app_library: 'Library', app_inspect: 'Details',
-      app_overview: 'Overview', app_ledgers: 'Energy', app_tissues: 'Tissues', app_roots: 'Word roots', app_coverage: 'Coverage', app_extras: 'Pages', app_about: 'About',
-      desc_build: 'Start from a blank page and grow the network in {n} steps', desc_atlas: 'The whole network, by energy ledger, tissue or word root',
+      kind_ledger: 'Ledger', kind_tissue: 'Tissue', kind_setting: 'Setting', kind_cell: 'Cell', kind_signal: 'Signal', kind_peer: 'Peer work',
+      app_library: 'Library', app_inspect: 'Details', app_peers: 'Peers',
+      app_overview: 'Overview', app_regulation: 'Regulation', app_path: 'Path', app_ledgers: 'Energy', app_tissues: 'Tissues', app_roots: 'Word roots', app_coverage: 'Coverage', app_extras: 'Pages', app_about: 'About',
+      desc_build: 'Start from a blank page and grow the network in {n} steps', desc_atlas: 'The whole network, by regulation signals, path finder, energy ledger, tissue or word root',
       desc_case: 'Stress-test the network with cases and drugs', desc_trace: 'Label one atom and follow where it goes', desc_library: 'Course coverage, pages by group members, about this system',
+      desc_peers: 'Directory of classmate and alumni Biochemistry II metabolic networks since 2018',
       cell: 'Cell', desc_cell: 'Each reaction written where it happens in a cell: cytosol, mitochondria, chloroplasts …',
       cellRegions: 'Compartments', cellCount: '{n} reactions', cellEmpty: 'No reaction of the network is drawn here yet', cellShow: 'Show',
       cellHide: 'Left out of this cell', cellOnly: 'Only these are written', cellFaint: 'Faint: the textbook says neither', cellOnMap: 'The {name} profile on the whole map',
       cellWhere: 'In the cell', cellNotHere: 'Not in this cell', cellInTissue: 'See it in a {name}',
       cellChip: 'Reaction in a compartment (substrate → product)', cellBadge: 'Transporter or complex in a membrane', cellProtein: 'Protein outlined from its PDB structure (to scale)',
       proteinH: 'Protein structure (PDB)', sideMatrix: 'Matrix (N side)', sideIms: 'Intermembrane space (P side)', sideCytosol: 'Cytosol (N side)', sideOutside: 'Outside the cell (P side)',
+      sideStroma: 'Chloroplast stroma (N side)', sideLumen: 'Thylakoid lumen (P side)',
       method_em: 'cryo-EM', method_xray: 'X-ray crystallography', proteinSize: '{w} × {h} Å',
-      lensH: 'Other ways to look at the map', lens_ledgers: 'Net equation and ATP account of each route, summed from the network', lens_tissues: 'Which pathways liver, muscle, brain and other tissues run',
+      lensH: 'Other ways to look at the map', lens_regulation: 'Click any effector or hormone to highlight every enzyme it activates (green) or inhibits (red)',
+      lens_path: 'Find the shortest metabolic route between any two metabolites across pathways and compartments',
+      lens_ledgers: 'Net equation and ATP account of each route, summed from the network', lens_tissues: 'Which pathways liver, muscle, brain and other tissues run',
       lens_roots: 'Find the enzymes and metabolites whose names share a root or affix',
+      regH: 'Coordinated regulation signals', regSub: 'Click any effector or hormone to light up its activated enzymes (green) and inhibited enzymes (red) on the map. Reciprocal signals come first.',
+      regBidir: 'Reciprocal / coordinating signals', regSingle: 'Single-direction signals', regFilter: 'Filter effectors or hormones…',
+      regAct: 'Activated enzymes (⊕)', regInh: 'Inhibited enzymes (⊖)', regClear: 'Clear highlight', regNone: 'No matching regulation signal.',
+      regTargets: '{a} activate · {i} inhibit', regLegendAct: 'Activates (⊕)', regLegendInh: 'Inhibits (⊖)',
+      pathH: 'Two-metabolite path finder', pathSub: 'Find the shortest sequence of reactions linking two metabolites, revealing cross-pathway and inter-compartment links.',
+      pathFrom: 'Start metabolite', pathTo: 'Target metabolite', pathSwap: 'Swap start and target', pathGo: 'Find path', pathClear: 'Clear path',
+      pathSkipCof: 'Skip cofactors (follow main C/N backbone)', pathRevAll: 'Allow reversing irreversible steps', pathAnimalOnly: 'Animal pathways only (skip plant/glyoxylate)',
+      pathPresets: 'Textbook route examples', pathNone: 'No path found under these rules (try unchecking Animal-only or allowing reverse steps).',
+      pathSteps: '{n} steps', pathComps: 'Compartments crossed', pathSame: 'Start and target are the same metabolite.',
+      cx_pathFrom: 'Set as path start', cx_pathTo: 'Find path to here',
+      peersEyebrow: 'Since 2018 · Tsinghua Biochemistry II', peersTitle: 'Classmate & Alumni Works',
+      peersAll: 'All', peersLive: 'Live sites', peersRepo: 'Repositories', peersVisit: 'Visit site ↗', peersGitHub: 'GitHub ↗',
+      peersSince: 'Homework evolution (Since 2018)', peersNone: 'No entries in this filter.', about_peers: 'Peer works linked',
       win_min: 'Minimize', win_max: 'Maximize / restore', win_close: 'Close',
       tidy: 'Tidy windows', reboot: 'Restart', zoomTitle: 'Zoom {n}%; click to fit',
       st_modules: '{n} modules running', st_rx: '{n} reactions', st_met: '{n} metabolites',
@@ -369,7 +405,7 @@
       ],
       keysH: 'Keyboard shortcuts', keysSub: 'They do not apply while you type in a text field.', mouseH: 'Mouse and trackpad',
       keys: [
-        ['⌘K · /', 'Search'], ['1 · 2 · 3 · 4', 'Open Grow · Atlas · Stress-test · Tracing'], ['5 · 6 · 7 · 8', 'Open Library · Files · Notes · Cell'],
+        ['⌘K · /', 'Search'], ['1 · 2 · 3 · 4', 'Open Grow · Atlas · Stress-test · Tracing'], ['5 · 6 · 7 · 8 · 9', 'Open Library · Files · Notes · Cell · Peers'],
         [',', 'Settings'], ['?', 'Shortcuts (this page)'], ['← · →', 'Previous / next step (Grow, Tracing)'],
         ['+ · − · 0', 'Zoom in · out · fit'], ['Esc', 'Clear the selection, close a menu'],
         ['⌘C', 'With no text selected: copy the selected metabolite or reaction'],
@@ -422,6 +458,8 @@
       nb_mine: 'My notes', nb_addHere: 'Add a note to it', cx_note: 'Add a note', cx_newNote: 'New note',
       n_nbDeleted: 'Note deleted', n_nbRestore: 'click to restore', n_nbExported: '{n} notes exported', n_nbImported: '{n} notes imported',
       n_nbBadFile: 'This file is not a BiochemistryOS notes file', n_nbImageFail: 'Some pictures could not be read', n_nbFull: 'Local storage is full; the note was not saved', n_nbSaveFail: 'The note could not be saved',
+      nb_starter: 'Import 16 starter flashcards', nb_starterShort: 'Starter', nb_starterHint: 'High-yield cards on reciprocal regulation, energy ledgers, shuttles, tracing, cases & Box 16-2 (keeps your own notes).',
+      n_nbStarterAdded: '{n} starter flashcards added', n_nbStarterDone: 'Starter flashcards are already in your notes',
     },
   };
 
@@ -431,6 +469,9 @@
     mode: 'build', stage: 0, caseId: null, step: -1,
     lang: stored || D.meta.defaultLang || 'zh',
     sel: null, pathway: null, cofactors: true, regulation: true, formula: false, query: '', root: null, ledger: null, tissue: null,
+    signal: null, regFilter: '',
+    path: { from: 'ala__L', to: 'glc__D', skipCof: true, ignoreDir: false, animalOnly: false, tried: false, res: null },
+    peersFilter: 'all',
     cell: null,  // the cell type shown in the cell view (a data/cells.json id; null = the first)
     trace: { preset: null, label: null, off: [], step: 0, result: null, back: false },
     atlasTab: 'overview', libTab: 'coverage', helpTab: 'start',
@@ -441,16 +482,17 @@
   // The scene apps are the modes: the one in front decides what the map shows. The cell view comes
   // with data/cells.json.
   const SCENES = ['build', 'atlas', 'case', 'trace'].concat(D.cells && (D.cells.cells || []).length ? ['cell'] : []);
-  // Every app has one window. The tools (library, notes, files, settings) and the inspector float beside
+  const HAS_PEERS = !!(D.peers && (D.peers.works || []).length);
+  // Every app has one window. The tools (library, notes, peers, files, settings) and the inspector float beside
   // the scene app in front; help, the web page viewer and the inspector are in the Dock only while open.
-  const APPS = SCENES.concat(['library', 'notes', 'files', 'settings', 'help', 'viewer', 'inspect']);
+  const APPS = SCENES.concat(['library', 'notes'], HAS_PEERS ? ['peers'] : [], ['files', 'settings', 'help', 'viewer', 'inspect']);
   const TRANSIENT = ['help', 'viewer', 'inspect'];
   // Left to right in the Dock, Files first as on a Mac; a divider before the tools and before the transient apps.
-  const DOCK_APPS = ['files'].concat(SCENES, ['library', 'notes', 'settings'], TRANSIENT);
+  const DOCK_APPS = ['files'].concat(SCENES, ['library', 'notes'], HAS_PEERS ? ['peers'] : [], ['settings'], TRANSIENT);
   // Number keys that bring an app to the front.
   const KEY_APPS = Object.assign({ 1: 'build', 2: 'atlas', 3: 'case', 4: 'trace', 5: 'library', 6: 'files', 7: 'notes' },
-    SCENES.includes('cell') ? { 8: 'cell' } : {});
-  const ATLAS_TABS = ['overview', 'ledgers', 'tissues', 'roots'];
+    SCENES.includes('cell') ? { 8: 'cell' } : {}, HAS_PEERS ? { 9: 'peers' } : {});
+  const ATLAS_TABS = ['overview', 'regulation', 'path', 'ledgers', 'tissues', 'roots'];
   const LIB_TABS = ['coverage', 'extras', 'about'];
   const HELP_TABS = ['start', 'keys'];
   // Settings kept per browser: theme ('light' | 'dark' | 'auto'), Dock magnification, reduced
@@ -519,13 +561,28 @@
     if (p.get('root') && D.roots && D.roots.morphemes[p.get('root')]) state.root = p.get('root');
     if (state.mode === 'atlas' && !state.root && ledgerById.has(p.get('ledger'))) state.ledger = p.get('ledger');
     if (state.mode === 'atlas' && !state.root && !state.ledger && tissueById.has(p.get('tissue'))) state.tissue = p.get('tissue');
+    if (state.mode === 'atlas' && !state.root && !state.ledger && !state.tissue && p.get('signal') && regSignalById.has(p.get('signal'))) state.signal = p.get('signal');
+    if (state.mode === 'atlas' && !state.root && !state.ledger && !state.tissue && !state.signal && p.get('path')) {
+      const [a, b] = p.get('path').split('>');
+      if (a && b && model.nodesByMet.has(a) && model.nodesByMet.has(b)) {
+        state.path.from = a; state.path.to = b;
+        state.path.skipCof = p.get('skipCof') !== '0';
+        state.path.animalOnly = p.get('animalOnly') === '1';
+        state.path.ignoreDir = p.get('ignoreDir') === '1';
+        state.path.tried = true;
+        state.path.res = findMetabolicPath(a, b, state.path);
+      }
+    }
     if (state.mode === 'atlas') {
-      if (ATLAS_TABS.includes(p.get('tab'))) state.atlasTab = p.get('tab');
+      if (state.path.tried) state.atlasTab = 'path';
+      else if (ATLAS_TABS.includes(p.get('tab'))) state.atlasTab = p.get('tab');
       else if (state.root) state.atlasTab = 'roots';
       else if (state.ledger) state.atlasTab = 'ledgers';
       else if (state.tissue) state.atlasTab = 'tissues';
+      else if (state.signal) state.atlasTab = 'regulation';
     }
     if (LIB_TABS.includes(p.get('lib'))) { state.libTab = p.get('lib'); wins.library.open = true; }
+    if (HAS_PEERS && p.get('peers') === '1') showApp('peers');
     if ((D.extras || []).some((x) => x.id === p.get('page'))) { state.page = p.get('page'); wins.viewer.open = true; }
     const sel = p.get('sel') || '';
     if (sel.startsWith('r.') && model.rxById.has(sel.slice(2))) state.sel = { type: 'rxn', id: sel.slice(2) };
@@ -572,8 +629,16 @@
     if (state.root && state.mode === 'atlas') p.set('root', state.root);
     if (state.ledger && state.mode === 'atlas') p.set('ledger', state.ledger);
     if (state.tissue && state.mode === 'atlas') p.set('tissue', state.tissue);
+    if (state.signal && state.mode === 'atlas') p.set('signal', state.signal);
+    if (state.path.tried && state.mode === 'atlas' && state.atlasTab === 'path') {
+      p.set('path', state.path.from + '>' + state.path.to);
+      if (!state.path.skipCof) p.set('skipCof', '0');
+      if (state.path.animalOnly) p.set('animalOnly', '1');
+      if (state.path.ignoreDir) p.set('ignoreDir', '1');
+    }
     if (state.mode === 'atlas' && state.atlasTab !== 'overview') p.set('tab', state.atlasTab);
     if (wins.library.open && !wins.library.min) p.set('lib', state.libTab);
+    if (HAS_PEERS && wins.peers.open && !wins.peers.min) p.set('peers', '1');
     if (state.page && wins.viewer.open && !wins.viewer.min) p.set('page', state.page);
     if (state.sel) p.set('sel', (state.sel.type === 'rxn' ? 'r.' : 'm.') + state.sel.id);
     p.set('lang', state.lang);
@@ -1681,6 +1746,12 @@
     const route = state.mode === 'atlas' && !rootIdx && state.ledger ? ledgerById.get(state.ledger) : null;
     const routeCoef = new Map(route ? route.reactions : []);
     const marks = state.mode === 'atlas' && !rootIdx && !route && state.tissue ? tissueMarks.get(state.tissue) : null;
+    const sig = state.mode === 'atlas' && !rootIdx && !route && !marks && state.signal ? regSignalById.get(state.signal) : null;
+    const sigAct = new Set(sig ? sig.act.map((x) => x.rid) : []);
+    const sigInh = new Set(sig ? sig.inh.map((x) => x.rid) : []);
+    const pres = state.mode === 'atlas' && !rootIdx && !route && !marks && !sig ? state.path.res : null;
+    const pathRxs = pres ? pres.rxs : null;
+    const pathNodes = pres ? pres.nodes : null;
     const tres = state.mode === 'trace' ? state.trace.result : null;
     const tstep = state.trace.step;
     // Selection focus (build and atlas): the selected item and its direct neighbours stay bright.
@@ -1707,6 +1778,8 @@
         else if (rootIdx) dim = !rootRx.has(rx.id);
         else if (route) dim = !routeCoef.has(rx.id);
         else if (marks) dim = !marks.has(rx.id);
+        else if (sig) dim = !(sigAct.has(rx.id) || sigInh.has(rx.id));
+        else if (pathRxs) dim = !pathRxs.has(rx.id);
         else if (state.mode === 'atlas' && state.pathway) dim = rx.ann.pathway !== state.pathway;
       }
       rx.dim = dim;
@@ -1729,6 +1802,9 @@
         const mark = marks && !querying && vis ? marks.get(rx.id) : null;
         cl.toggle('x-on', !!mark && mark.state === 'on');
         cl.toggle('x-off', !!mark && mark.state === 'off');
+        cl.toggle('reg-act', !!sig && !querying && vis && sigAct.has(rx.id));
+        cl.toggle('reg-inh', !!sig && !querying && vis && sigInh.has(rx.id));
+        cl.toggle('p-on', !!pathRxs && !querying && vis && pathRxs.has(rx.id));
       });
       rx.cofEls.forEach((el) => el.classList.toggle('hidden', !state.cofactors));
       rx.blobEls.forEach((el) => el.classList.toggle('hidden', !vis));
@@ -1747,10 +1823,15 @@
       const tLab = !!(atoms && atoms.length);
       const exitStep = tres ? tres.exits.get(node.bigg) : null;
       const tExit = exitStep != null && exitStep <= tstep;
+      const pOn = !!(pathNodes && pathRxs && !querying && pathNodes.has(node.bigg) && node.reactions.some((rx) => pathRxs.has(rx.id)));
       const dim = vis && (tres ? !(tLab || tExit)
+        : pathNodes && !querying ? !pOn
         : !effect && live.every((rx) => rx.dim) && !(querying && metMatches(node.uid)) && !rootMet.has(node.uid));
       const cl = node.el.classList;
       cl.toggle('unfocus', !!focusIds && vis && node.uid !== selMet && !live.some((rx) => focusIds.has(rx.id)));
+      cl.toggle('p-on', pOn);
+      cl.toggle('p-start', !!(pres && !querying && node.bigg === pres.startBigg));
+      cl.toggle('p-end', !!(pres && !querying && node.bigg === pres.endBigg));
       cl.toggle('t-lab', tLab);
       cl.toggle('t-n', tLab && atoms.every((a) => atomElement(node.bigg, a) === 'N'));
       cl.toggle('t-new', !!(fresh && fresh.length));
@@ -1811,6 +1892,32 @@
         badge.textContent = (c < 0 ? t('reverse') + ' ' : '') + '×' + num(Math.abs(c));
       });
     }
+    if (sig && !querying) {
+      model.reactions.forEach((rx) => {
+        if (!rx.mid || !rx.vis) return;
+        const a = sigAct.has(rx.id);
+        const inh = sigInh.has(rx.id);
+        if (!a && !inh) return;
+        const badge = svgEl('text', { class: 'badge ' + (a && inh ? 'reg-both' : a ? 'up' : 'block'), x: fmt(rx.mid.x), y: fmt(rx.mid.y), 'text-anchor': 'middle', 'dominant-baseline': 'central' }, layers.overlay);
+        badge.textContent = a && inh ? '⊕⊖' : a ? '⊕' : '⊖';
+      });
+    }
+    if (pres && !querying) {
+      const stepNum = new Map();
+      pres.steps.forEach((st, i) => { if (!stepNum.has(st.rx.id)) stepNum.set(st.rx.id, i + 1); });
+      const seenStep = new Set();
+      model.reactions.forEach((rx) => {
+        if (!stepNum.has(rx.id) || seenStep.has(rx.id) || !rx.mid || !rx.vis) return;
+        seenStep.add(rx.id);
+        const badge = svgEl('text', { class: 'badge path-step', x: fmt(rx.mid.x), y: fmt(rx.mid.y), 'text-anchor': 'middle', 'dominant-baseline': 'central' }, layers.overlay);
+        badge.textContent = String(stepNum.get(rx.id));
+      });
+      model.nodes.forEach((node) => {
+        if ((node.bigg !== pres.startBigg && node.bigg !== pres.endBigg) || node.el.classList.contains('hidden')) return;
+        const ring = svgEl('circle', { class: 'focus-ring ' + (node.bigg === pres.startBigg ? 'path-start' : 'path-end'), cx: fmt(node.x), cy: fmt(node.y) }, layers.overlay);
+        ring.style.r = `calc(var(${node.primary ? '--r-primary' : '--r-secondary'}) * 2)`;
+      });
+    }
     if (tres) {
       // Rings on the labeled starting metabolites.
       model.nodes.forEach((node) => {
@@ -1842,6 +1949,10 @@
           model.nodes.filter((n) => n.primary && rootMet.has(n.uid) && !n.el.classList.contains('hidden')));
       } else if (options.fit === 'tissue' && marks) {
         box = boxOf(model.reactions.filter((rx) => rx.vis && marks.has(rx.id)), []);
+      } else if (options.fit === 'signal' && sig) {
+        box = boxOf(model.reactions.filter((rx) => rx.vis && (sigAct.has(rx.id) || sigInh.has(rx.id))), []);
+      } else if (options.fit === 'path' && pres) {
+        box = boxOf(ledgerHome(pathRxs), model.nodes.filter((n) => pathNodes.has(n.bigg) && !n.el.classList.contains('hidden')));
       } else if (options.fit === 'ledger' && route) {
         box = boxOf(ledgerHome(routeCoef), []);
       } else if (options.fit === 'trace' && tres) {
@@ -1894,6 +2005,9 @@
     ledgers: `<path d="M13.5 2.5 5 13.5h6.2L10 21.5l8.5-11h-6.2z" ${TONE}/>`,
     tissues: `<path d="M8 3l3.5 2v4L8 11 4.5 9V5z" ${TONE}/><path d="M15.5 8l3.5 2v4l-3.5 2-3.5-2v-4z"/><path d="M8 13l3.5 2v4L8 21l-3.5-2v-4z"/>`,
     roots: '<text x="12" y="16.2" text-anchor="middle">Aa</text>',
+    regulation: `<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" ${TONE}/><circle cx="15" cy="17" r="2.5" ${TONE}/>`,
+    path: `<circle cx="5.5" cy="17.5" r="2.6" ${TONE}/><circle cx="18.5" cy="6.5" r="2.6" ${TONE}/><path d="M8 16c2.5-1.5 3.5-6.5 8-8"/><path d="M13.5 6.5h2.8v2.8"/>`,
+    peers: `<circle cx="8" cy="9" r="3" ${TONE}/><circle cx="16.5" cy="9.5" r="2.5" ${TONE}/><path d="M3.5 19c0-2.8 2.2-4.8 4.8-4.8s4.7 2 4.7 4.8"/><path d="M14 18.8c.2-2 1.6-3.4 3.5-3.4 1.6 0 2.9 1.1 3.2 2.8"/>`,
     coverage: '<path d="M4 6.5l2 2 3.5-3.5"/><path d="M12.5 7h7.5"/><path d="M4 13.5l2 2 3.5-3.5"/><path d="M12.5 14h7.5"/><path d="M5 20h2"/><path d="M12.5 20h7.5"/>',
     extras: PAGE,
     about: `<circle cx="12" cy="12" r="8.5" ${TONE}/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.8" ${SOLID}/>`,
@@ -1943,7 +2057,7 @@
         const sep = id === 'library' ? 'tools' : id === TRANSIENT[0] ? 'transient' : '';
         return (sep ? `<span class="dock-sep" data-sep="${sep}" aria-hidden="true"></span>` : '')
           + `<button type="button" class="dock-app" data-task="${id}" aria-label="${esc(appName(id))}">`
-          + `<span class="tip" aria-hidden="true">${esc(appName(id))}${key ? `<kbd>${key}</kbd>` : ''}</span>${icon(id)}</button>`;
+          + `<span class="tip" aria-hidden="true">${esc(appName(id))}${key ? `<kbd>${key}</kbd>` : ''}</span>${icon(id)}<span class="dock-lbl" aria-hidden="true">${esc(appName(id))}</span></button>`;
       }).join('');
       renderChromeTexts();
     }
@@ -2134,7 +2248,7 @@
       $('#legend').innerHTML = '<div class="lg-row">'
         + `<span class="key"><svg class="ckey" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5H18"/><path class="h" d="M17 1.8L23 5L17 8.2Z"/></svg>${esc(t('cellChip'))}</span>`
         + `<span class="key"><span class="ckey badge"></span>${esc(t('cellBadge'))}</span>`
-        + (PROTEINS.length && cell && !(D.proteins.skip_cells || []).includes(cell.id) ? `<span class="key">${proteinIcon()}${esc(t('cellProtein'))}</span>` : '')
+        + (PROTEINS.some((pr) => !(pr.skip_cells || []).includes(cell.id)) && !(D.proteins.skip_cells || []).includes(cell.id) ? `<span class="key">${proteinIcon()}${esc(t('cellProtein'))}</span>` : '')
         + (tz ? `<span class="key"><b style="color:var(--good)">✓</b> ${esc(t('tissueOn'))}</span>`
           + `<span class="key"><b style="color:var(--bad)">✕</b> ${esc(t('tissueOff'))}</span>` : '')
         + '</div>';
@@ -2147,6 +2261,20 @@
         + `<span class="key"><span class="dot tc"></span>${esc(t('traceC'))}</span>`
         + `<span class="key"><span class="dot tn"></span>${esc(t('traceN'))}</span>`
         + `<span class="key"><span class="dot faint"></span>${esc(t('traceDim'))}</span></div>`;
+      return;
+    }
+    if (state.mode === 'atlas' && state.signal && regSignalById.has(state.signal)) {
+      $('#legend').innerHTML = '<div class="lg-row">'
+        + `<span class="key"><b style="color:var(--up)">━ ⊕</b> ${esc(t('regLegendAct'))}</span>`
+        + `<span class="key"><b style="color:var(--bad)">┅ ⊖</b> ${esc(t('regLegendInh'))}</span>`
+        + `<span class="key"><span class="dot faint"></span>${esc(t('traceDim'))}</span></div>`;
+      return;
+    }
+    if (state.mode === 'atlas' && state.path.res) {
+      $('#legend').innerHTML = '<div class="lg-row">'
+        + `<span class="key"><span class="dot path-s"></span>${esc(t('pathFrom'))}</span>`
+        + `<span class="key"><span class="dot path-e"></span>${esc(t('pathTo'))}</span>`
+        + `<span class="key"><span class="tline path-l"></span>${esc(t('pathSteps', { n: state.path.res.steps.length }))}</span></div>`;
       return;
     }
     const present = new Set();
@@ -2317,6 +2445,9 @@
     const { box, band, paths } = pr.shape;
     const src = pr.source;
     const mito = rx.mets.some((m) => splitId(m.b).comp === 'm');
+    const chl = rx.mets.some((m) => ['h', 'u'].includes(splitId(m.b).comp));
+    const sideN = chl ? 'sideStroma' : mito ? 'sideMatrix' : 'sideCytosol';
+    const sideP = chl ? 'sideLumen' : mito ? 'sideIms' : 'sideOutside';
     const pad = 6; const fs = 10;
     const vx = box[0] - pad; const vy = -box[3] - pad - fs * 1.4;
     const W = box[2] - box[0] + 2 * pad; const H = box[3] - box[1] + 2 * pad + fs * 2.8;
@@ -2327,8 +2458,8 @@
     const svg = `<svg class="pshape" viewBox="${fmt(vx)} ${fmt(vy)} ${fmt(W)} ${fmt(H)}" width="${fmt(W)}" role="img" aria-label="${esc(T(pr.name))}">`
       + `<rect class="ps-band" x="${fmt(vx)}" y="${fmt(-band[1])}" width="${fmt(W)}" height="${fmt(band[1] - band[0])}"/>`
       + `<path d="${outlinePath(flip)}" fill-rule="evenodd" style="fill:${fill};stroke:${color}"/>`
-      + `<text x="${fmt(vx + 2)}" y="${fmt(vy + fs)}" font-size="${fs}">${esc(t(mito ? 'sideMatrix' : 'sideCytosol'))}</text>`
-      + `<text x="${fmt(vx + 2)}" y="${fmt(vy + H - 3)}" font-size="${fs}">${esc(t(mito ? 'sideIms' : 'sideOutside'))}</text></svg>`;
+      + `<text x="${fmt(vx + 2)}" y="${fmt(vy + fs)}" font-size="${fs}">${esc(t(sideN))}</text>`
+      + `<text x="${fmt(vx + 2)}" y="${fmt(vy + H - 3)}" font-size="${fs}">${esc(t(sideP))}</text></svg>`;
     const method = /MICROSCOPY/.test(src.method) ? t('method_em') : /X-RAY/.test(src.method) ? t('method_xray') : src.method;
     const c = src.citation || {};
     const cite = [c.journal_abbrev, c.year].filter(Boolean).join(' ');
@@ -2639,6 +2770,359 @@
       + `${g.state === 'on' ? '✓' : '✕'} ${esc(tissueName(tz))} · ${esc(T(g.title))}</button>`)).join('') + '</p>';
   }
 
+  // ------------------------------------------------------------------ regulation signals
+  // Aggregated across all reactions so clicking one effector/hormone lights up every enzyme it
+  // activates (green) or inhibits (red) on the map — directly showing coordinated regulation.
+  const SIGNAL_ALIASES = {
+    epinephrine: 'Epinephrine', glucagon: 'Glucagon', insulin: 'Insulin',
+    'fructose 2,6-bisphosphate': 'Fructose 2,6-bisphosphate',
+    'f2,6bp': 'Fructose 2,6-bisphosphate', 'f2,6-bp': 'Fructose 2,6-bisphosphate', 'f-2,6-bp': 'Fructose 2,6-bisphosphate',
+    'glucose 6-phosphate': 'Glucose 6-phosphate', g6p: 'Glucose 6-phosphate',
+    ala: 'Alanine', alanine: 'Alanine', gly: 'Glycine',
+    'acetyl-coa': 'Acetyl-CoA', 'malonyl-coa': 'Malonyl-CoA',
+    'succinyl-coa': 'Succinyl-CoA', 'palmitoyl-coa': 'Palmitoyl-CoA',
+    'long-chain fatty acyl-coa': 'Long-chain acyl-CoA',
+    citrate: 'Citrate', 'ca2+': 'Ca²⁺', 'ca²⁺': 'Ca²⁺', 'nad+': 'NAD⁺', 'nad⁺': 'NAD⁺',
+    nadh: 'NADH', nadph: 'NADPH', 'nadp+': 'NADP⁺', atp: 'ATP', adp: 'ADP', amp: 'AMP',
+    gtp: 'GTP', gdp: 'GDP', gmp: 'GMP', imp: 'IMP', ctp: 'CTP', utp: 'UTP', datp: 'dATP', dgtp: 'dGTP',
+    pi: 'Pi', ampk: 'AMPK', 'n-acetylglutamate': 'N-Acetylglutamate',
+    'reduced thioredoxin': 'Reduced thioredoxin',
+  };
+  const SIGNAL_ZH = {
+    Insulin: '胰岛素', Glucagon: '胰高血糖素', Epinephrine: '肾上腺素',
+    'Fructose 2,6-bisphosphate': '果糖-2,6-二磷酸 (F-2,6-BP)', 'Glucose 6-phosphate': '葡萄糖-6-磷酸 (G6P)',
+    'Acetyl-CoA': '乙酰辅酶 A', 'Malonyl-CoA': '丙二酸单酰辅酶 A', 'Succinyl-CoA': '琥珀酰辅酶 A',
+    'Palmitoyl-CoA': '软脂酰辅酶 A', 'Long-chain acyl-CoA': '长链脂酰辅酶 A',
+    Citrate: '柠檬酸', 'Ca²⁺': '钙离子', 'N-Acetylglutamate': 'N-乙酰谷氨酸',
+    AMPK: 'AMP 活化蛋白激酶', ATP: 'ATP（三磷酸腺苷）', AMP: 'AMP（一磷酸腺苷）',
+    ADP: 'ADP（二磷酸腺苷）', Glucose: '葡萄糖', Alanine: '丙氨酸', Glycine: '甘氨酸',
+    'Fructose 1,6-bisphosphate': '果糖-1,6-二磷酸', 'Xylulose 5-phosphate': '木酮糖-5-磷酸',
+    CoA: '辅酶 A', 'Fatty acids': '脂肪酸', 'Long-chain fatty acids': '长链脂肪酸',
+    Cholesterol: '胆固醇', 'Reduced thioredoxin': '还原型硫氧还蛋白',
+    'Higher stromal pH and Mg²⁺': '基质 pH 升高和镁离子',
+    'Adenylylation': '腺苷酰化', 'PDH kinase': '丙酮酸脱氢酶激酶',
+    'Regulatory protein': '调节蛋白', 'Rubisco activase': 'Rubisco 活化酶',
+    'End products': '终产物', 'Intermediates of glycolysis and the citric acid cycle': '糖酵解与三羧酸循环中间产物',
+    'Allopurinol': '别嘌醇',
+  };
+  function splitEffectors(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return [];
+    // Keep parenthetical lists intact while splitting comma-separated pairs like "Glucagon, epinephrine".
+    const parts = [];
+    let depth = 0; let start = 0;
+    for (let i = 0; i < s.length; i += 1) {
+      const ch = s[i];
+      if (ch === '(') depth += 1;
+      else if (ch === ')' && depth > 0) depth -= 1;
+      else if (ch === ',' && depth === 0 && s[i + 1] === ' ') {
+        parts.push(s.slice(start, i).trim());
+        start = i + 2;
+      }
+    }
+    parts.push(s.slice(start).trim());
+    return parts.filter(Boolean).map((p) => {
+      const qualifiers = [];
+      const base = p.replace(/\s*\(([^()]*)\)/g, (_, q) => { qualifiers.push(q.trim()); return ''; }).trim() || p;
+      const name = SIGNAL_ALIASES[base.toLowerCase()] || (base[0].toUpperCase() + base.slice(1));
+      return { name, qualifier: qualifiers.join('; '), raw: p };
+    });
+  }
+  const REG_SIGNALS = (() => {
+    const map = new Map();
+    model.rxById.forEach((list, rid) => {
+      const rx = list[0];
+      if (!rx || rx.ann.hidden) return;
+      (rx.ann.regulation || []).forEach((r) => {
+        splitEffectors(r.effector).forEach(({ name, qualifier, raw }) => {
+          const id = name.toLowerCase().replace(/[^a-z0-9²⁺+]+/g, '_').replace(/^_|_$/g, '');
+          if (!map.has(id)) map.set(id, { id, name, aliases: new Set(), act: [], inh: [], seen: new Map() });
+          const entry = map.get(id);
+          entry.aliases.add(raw);
+          const key = rid + '|' + r.effect;
+          if (!entry.seen.has(key)) {
+            const rec = { rid, details: [] };
+            entry.seen.set(key, rec);
+            if (r.effect === 'activate') entry.act.push(rec);
+            else if (r.effect === 'inhibit') entry.inh.push(rec);
+          }
+          const rec = entry.seen.get(key);
+          if (!rec.details.some((d) => d.mode === r.mode && d.qualifier === qualifier && JSON.stringify(d.note) === JSON.stringify(r.note))) {
+            rec.details.push({ mode: r.mode, note: r.note, qualifier });
+          }
+        });
+      });
+    });
+    return Array.from(map.values()).map((s) => {
+      delete s.seen;
+      s.aliases = Array.from(s.aliases);
+      s.bidir = s.act.length > 0 && s.inh.length > 0;
+      s.total = s.act.length + s.inh.length;
+      return s;
+    }).sort((a, b) => (b.bidir - a.bidir) || (b.total - a.total) || a.name.localeCompare(b.name));
+  })();
+  const regSignalById = new Map(REG_SIGNALS.map((s) => [s.id, s]));
+  const signalLabel = (s) => (state.lang === 'zh' && SIGNAL_ZH[s.name] ? SIGNAL_ZH[s.name] : s.name);
+
+  function regSignalCard(id) {
+    const sig = regSignalById.get(id);
+    if (!sig) return '';
+    const renderList = (items, cls, sign) => (!items.length ? '' : `<div class="tgroup ${cls}"><b>${esc(t(cls === 'on' ? 'regAct' : 'regInh'))} (${items.length})</b><ul class="plain reg-targets">`
+      + items.map((it) => {
+        const rx = (model.rxById.get(it.rid) || [])[0];
+        if (!rx) return '';
+        return `<li><span class="sign ${cls === 'on' ? 'plus' : 'minus'}">${sign}</span>`
+          + `<span>${rxButton(rx)}` + it.details.map((d) => ` <span class="tag">${esc(t('mode_' + d.mode))}</span>`
+            + (d.qualifier ? ` <span class="sub">(${esc(d.qualifier)})</span>` : '')
+            + (d.note ? `<br><span class="sub">${esc(T(d.note))}</span>` : '')).join('<br>') + '</span></li>';
+      }).join('') + '</ul></div>');
+    let html = navStack.length ? backButton() : '';
+    html += `<div class="rootcard regcard"><div class="eyebrow">${esc(sig.bidir ? t('regBidir') : t('regSingle'))}</div>`;
+    html += `<h3 class="rootform">${esc(signalLabel(sig))}${state.lang === 'zh' && SIGNAL_ZH[sig.name] ? ` <span>${esc(sig.name)}</span>` : ''}</h3>`;
+    html += renderList(sig.act, 'on', '⊕') + renderList(sig.inh, 'off', '⊖');
+    html += `<p><button type="button" class="tag" data-signal-clear>${esc(t('regClear'))}</button></p></div>`;
+    return html;
+  }
+  function regSignalList() {
+    const q = state.regFilter.trim().toLowerCase();
+    const shown = REG_SIGNALS.filter((s) => !q || s.name.toLowerCase().includes(q)
+      || s.aliases.some((a) => a.toLowerCase().includes(q))
+      || (SIGNAL_ZH[s.name] && SIGNAL_ZH[s.name].toLowerCase().includes(q)));
+    const bidir = shown.filter((s) => s.bidir);
+    const single = shown.filter((s) => !s.bidir);
+    const chip = (s) => `<button type="button" class="sigbtn${s.id === state.signal ? ' on' : ''}${s.bidir ? ' bidir' : ''}" data-signal="${esc(s.id)}">`
+      + `<b>${esc(signalLabel(s))}</b><span class="sig-cnt">`
+      + (s.act.length ? `<i class="plus">⊕${s.act.length}</i>` : '')
+      + (s.inh.length ? `<i class="minus">⊖${s.inh.length}</i>` : '') + '</span></button>';
+    let html = `<h3>${esc(t('regH'))} · ${REG_SIGNALS.length}</h3><p class="sub">${esc(t('regSub'))}</p>`;
+    html += `<input type="search" class="panel-search" data-reg-filter data-keep="reg-filter" value="${esc(state.regFilter)}" placeholder="${esc(t('regFilter'))}" aria-label="${esc(t('regFilter'))}">`;
+    if (!shown.length) return html + `<p class="sub">${esc(t('regNone'))}</p>`;
+    if (bidir.length) html += `<h4>${esc(t('regBidir'))} (${bidir.length})</h4><div class="siggrid">${bidir.map(chip).join('')}</div>`;
+    if (single.length) html += `<h4>${esc(t('regSingle'))} (${single.length})</h4><div class="siggrid">${single.map(chip).join('')}</div>`;
+    return html;
+  }
+
+  // ------------------------------------------------------------------ path finder
+  const PLANT_ONLY_PW = new Set(['photosynthesis', 'glyoxylate']);
+  const PLANT_ONLY_RX = new Set(['NIT', 'GLUSy']);
+  const PATH_PRESETS = [
+    { from: 'ala__L', to: 'glc__D', animalOnly: true, zh: '丙氨酸 → 葡萄糖（糖异生）', en: 'Alanine → Glucose (gluconeogenesis)' },
+    { from: 'lac__L', to: 'glc__D', animalOnly: true, zh: '乳酸 → 葡萄糖（Cori 循环）', en: 'Lactate → Glucose (Cori cycle)' },
+    { from: 'glc__D', to: 'hdca', animalOnly: true, zh: '葡萄糖 → 软脂酸（脂肪酸合成）', en: 'Glucose → Palmitate (lipogenesis)' },
+    { from: 'glyc', to: 'glc__D', animalOnly: true, zh: '甘油 → 葡萄糖（脂解甘油糖异生）', en: 'Glycerol → Glucose (via glycerol kinase)' },
+    { from: 'asp__L', to: 'ump', animalOnly: true, zh: '天冬氨酸 → UMP（嘧啶合成）', en: 'Aspartate → UMP (pyrimidine synthesis)' },
+    { from: 'co2', to: 'g3p', animalOnly: false, zh: 'CO₂ → G3P（Calvin 循环）', en: 'CO₂ → G3P (Calvin cycle)' },
+  ];
+  function findMetabolicPath(fromUid, toUid, opts) {
+    if (!fromUid || !toUid || fromUid === toUid) return null;
+    const o = opts || {};
+    const skipCof = o.skipCof !== false;
+    const ignoreDir = !!o.ignoreDir;
+    const animalOnly = !!o.animalOnly;
+    const okNode = (bigg) => {
+      const uid = splitId(bigg).uid;
+      if (uid === fromUid || uid === toUid) return true;
+      return !skipCof || !metInfo(uid).currency;
+    };
+    const needN = (uid) => {
+      const sp = TR.atoms[uid];
+      return sp && (!sp.C || !sp.C.length) && sp.N && sp.N.length > 0;
+    };
+    const allowNOnly = needN(fromUid) || needN(toUid);
+    // Track exact (bigg, atom) states whenever atom maps exist so every carbon hop is chemically
+    // unbroken (e.g., Ala -> Pyr -> PCm -> OAA -> PEPCK -> Glc, never the impossible PDH -> CS -> ACLY -> OAA).
+    const atomSet = (bigg) => {
+      const all = traceAtoms(bigg);
+      if (!all.length) return ['*'];
+      const filtered = allowNOnly ? all : all.filter((a) => atomElement(bigg, a) === 'C');
+      return filtered.length ? filtered : ['*'];
+    };
+    const adj = new Map();
+    const addEdge = (k1, k2, toBigg, rx, rev) => {
+      if (!adj.has(k1)) adj.set(k1, []);
+      adj.get(k1).push({ key: k2, bigg: toBigg, rx, rev });
+    };
+    model.rxById.forEach((list) => {
+      const rx = list[0];
+      if (!rx || rx.ann.hidden || rx.ann.kind === 'exchange') return;
+      if (animalOnly && (PLANT_ONLY_PW.has(rx.ann.pathway) || PLANT_ONLY_RX.has(rx.id))) return;
+      const pairs = TR.maps[rx.id];
+      if (pairs && pairs.length && skipCof) {
+        const seen = new Set();
+        const pushPair = (sm, sa, dm, da, rev) => {
+          if (!sm || !dm || sm === dm || !okNode(sm) || !okNode(dm)) return;
+          if (!allowNOnly && sa && atomElement(sm, sa) !== 'C') return;
+          const a1 = sa || '*';
+          const a2 = da || '*';
+          const k1 = sm + '|' + a1;
+          const k2 = dm + '|' + a2;
+          const ek = k1 + '>' + k2 + '|' + rx.id;
+          if (seen.has(ek)) return;
+          seen.add(ek);
+          addEdge(k1, k2, dm, rx, rev);
+          // Propagate across symmetric atoms (e.g. succinate/fumarate C1<->C4, C2<->C3).
+          if (da) {
+            const spec = TR.atoms[splitId(dm).uid];
+            ((spec && spec.sym) || []).forEach((group) => {
+              if (!group.includes(da)) return;
+              group.forEach((pa) => {
+                if (pa === da) return;
+                const kp = dm + '|' + pa;
+                const ekp = k1 + '>' + kp + '|' + rx.id;
+                if (!seen.has(ekp)) { seen.add(ekp); addEdge(k1, kp, dm, rx, rev); }
+              });
+            });
+          }
+        };
+        pairs.forEach(([sm, sa, dm, da]) => {
+          pushPair(sm, sa, dm, da, false);
+          if (rx.rev || ignoreDir) pushPair(dm, da, sm, sa, true);
+        });
+        return;
+      }
+      // Without an atom map, only a single backbone on each side is unambiguous. Ignore
+      // carbon-free participants (H₂O₂, photons, etc.); never invent transaminase cross-links.
+      const hasBackbone = (bigg) => /C(?![a-z])/.test(metInfo(splitId(bigg).uid).formula || '')
+        || (allowNOnly && /N(?![a-z])/.test(metInfo(splitId(bigg).uid).formula || ''));
+      const participants = (sign) => rx.mets.filter((m) => m.c * sign > 0).map((m) => m.b)
+        .filter((b) => okNode(b) && (!skipCof || hasBackbone(b)));
+      const subs = participants(-1);
+      const prods = participants(1);
+      if (!subs.length || !prods.length) return;
+      if (skipCof && (subs.length !== 1 || prods.length !== 1)) return;
+      const bridge = (aList, bList, rev) => aList.forEach((s) => bList.forEach((p) => {
+        if (s === p) return;
+        atomSet(s).forEach((sa) => atomSet(p).forEach((pa) => addEdge(s + '|' + sa, p + '|' + pa, p, rx, rev)));
+      }));
+      bridge(subs, prods, false);
+      if (rx.rev || ignoreDir) bridge(prods, subs, true);
+    });
+    const starts = Array.from(new Set((model.nodesByMet.get(fromUid) || []).map((n) => n.bigg)));
+    const goals = new Set((model.nodesByMet.get(toUid) || []).map((n) => n.bigg));
+    if (!starts.length || !goals.size) return null;
+    const prev = new Map();
+    const queue = [];
+    starts.forEach((b) => atomSet(b).forEach((a) => {
+      const k = b + '|' + a;
+      if (!prev.has(k)) { prev.set(k, null); queue.push({ key: k, bigg: b }); }
+    }));
+    let hit = null;
+    for (let qi = 0; qi < queue.length; qi += 1) {
+      const cur = queue[qi];
+      if (goals.has(cur.bigg)) { hit = cur; break; }
+      (adj.get(cur.key) || []).forEach((edge) => {
+        if (prev.has(edge.key)) return;
+        prev.set(edge.key, { fromKey: cur.key, fromBigg: cur.bigg, toBigg: edge.bigg, rx: edge.rx, rev: edge.rev });
+        queue.push({ key: edge.key, bigg: edge.bigg });
+      });
+    }
+    if (!hit) return null;
+    const steps = [];
+    const nodes = new Set([hit.bigg]);
+    const rxs = new Set();
+    let k = hit.key;
+    let startBigg = hit.bigg;
+    while (prev.get(k)) {
+      const e = prev.get(k);
+      steps.push({ rx: e.rx, fromBigg: e.fromBigg, toBigg: e.toBigg, rev: e.rev });
+      nodes.add(e.fromBigg);
+      rxs.add(e.rx.id);
+      startBigg = e.fromBigg;
+      k = e.fromKey;
+    }
+    steps.reverse();
+    const comps = Array.from(new Set(Array.from(nodes).map((b) => splitId(b).comp).filter(Boolean)));
+    return { from: fromUid, to: toUid, startBigg, endBigg: hit.bigg, steps, nodes, rxs, comps };
+  }
+  function pathMetOptions(selected) {
+    const items = [];
+    model.nodesByMet.forEach((nodes, uid) => {
+      if (!nodes.some((n) => n.primary) && uid !== 'co2' && uid !== 'nh4') return;
+      const m = metInfo(uid);
+      const label = state.lang === 'zh' ? `${m.zh || m.en || uid} (${m.label || uid})` : `${m.en || uid} (${m.label || uid})`;
+      items.push([uid, label]);
+    });
+    items.sort((a, b) => a[1].localeCompare(b[1], state.lang === 'zh' ? 'zh-Hans-CN' : 'en'));
+    return items.map(([uid, label]) => `<option value="${esc(uid)}"${uid === selected ? ' selected' : ''}>${esc(label)}</option>`).join('');
+  }
+  function panelPath() {
+    const pf = state.path;
+    let html = `<h3>${esc(t('pathH'))}</h3><p class="sub">${esc(t('pathSub'))}</p>`;
+    html += '<div class="path-form">'
+      + `<label><span>${esc(t('pathFrom'))}</span><select data-path-from>${pathMetOptions(pf.from)}</select></label>`
+      + `<div class="path-mid"><button type="button" class="tag" data-path-swap title="${esc(t('pathSwap'))}">⇅ ${esc(t('pathSwap'))}</button></div>`
+      + `<label><span>${esc(t('pathTo'))}</span><select data-path-to>${pathMetOptions(pf.to)}</select></label>`
+      + '<div class="path-opts">'
+      + `<label class="toggle"><input type="checkbox" data-path-opt="skipCof"${pf.skipCof ? ' checked' : ''}> ${esc(t('pathSkipCof'))}</label>`
+      + `<label class="toggle"><input type="checkbox" data-path-opt="animalOnly"${pf.animalOnly ? ' checked' : ''}> ${esc(t('pathAnimalOnly'))}</label>`
+      + `<label class="toggle"><input type="checkbox" data-path-opt="ignoreDir"${pf.ignoreDir ? ' checked' : ''}> ${esc(t('pathRevAll'))}</label>`
+      + '</div><div class="path-acts">'
+      + `<button type="button" class="sbtn primary" data-path-run>${esc(t('pathGo'))}</button>`
+      + (pf.res ? `<button type="button" class="sbtn" data-path-clear>${esc(t('pathClear'))}</button>` : '')
+      + '</div></div>';
+    if (pf.tried) {
+      if (pf.from === pf.to) html += `<div class="notice">${esc(t('pathSame'))}</div>`;
+      else if (!pf.res) html += `<div class="notice">${esc(t('pathNone'))}</div>`;
+      else {
+        const res = pf.res;
+        html += `<div class="rootcard pathcard"><div class="eyebrow">${esc(t('pathSteps', { n: res.steps.length }))}</div>`;
+        html += `<h3 class="rootform">${esc(metText(res.from))} → ${esc(metText(res.to))}</h3>`;
+        if (res.comps.length) {
+          html += `<p class="sub">${esc(t('pathComps'))}: ` + res.comps.map((c) => `<span class="tag">${esc(t('comp_' + c))}</span>`).join(' ') + '</p>';
+        }
+        html += '<ol class="path-steps">' + res.steps.map((st, i) => {
+          const fu = splitId(st.fromBigg); const tu = splitId(st.toBigg);
+          const sameU = fu.uid === tu.uid;
+          const hop = sameU
+            ? `${esc(metInfo(fu.uid).label || fu.uid)}<sub>${esc(fu.comp)}</sub> → <sub>${esc(tu.comp)}</sub>`
+            : `${esc(metInfo(fu.uid).label || fu.uid)}<sub>${esc(fu.comp)}</sub> → ${esc(metInfo(tu.uid).label || tu.uid)}<sub>${esc(tu.comp)}</sub>`;
+          return `<li><span class="pnum">${i + 1}</span><div>${rxButton(st.rx)}${st.rev ? ` <span class="tag">${esc(t('reverse'))}</span>` : ''}<div class="sub">${hop}</div></div></li>`;
+        }).join('') + '</ol></div>';
+      }
+    }
+    html += `<h4>${esc(t('pathPresets'))}</h4><div class="caselist">`
+      + PATH_PRESETS.map((p, i) => `<button type="button" data-path-preset="${i}">${esc(T(p))}</button>`).join('') + '</div>';
+    return html;
+  }
+
+  // ------------------------------------------------------------------ peers (classmate & alumni works)
+  function panelPeers() {
+    const P = D.peers;
+    if (!P) return '';
+    const works = P.works || [];
+    const liveCount = works.filter((w) => w.web_url).length;
+    const repoCount = works.length - liveCount;
+    const cur = state.peersFilter || 'all';
+    const shown = works.filter((w) => (cur === 'live' ? !!w.web_url : cur === 'repo' ? !w.web_url : true));
+    let html = `<div class="eyebrow">${esc(t('peersEyebrow'))}</div><h2>${esc(t('peersTitle'))}</h2>`;
+    html += `<p class="sub">${esc(T(P.about))}</p>`;
+    if (P.timeline && P.timeline.length) {
+      html += `<h3>${esc(t('peersSince'))}</h3><div class="peer-tl">`
+        + P.timeline.map((m) => `<div class="peer-tl-it"><span class="yr">${esc(m.year)}</span><b>${esc(T(m.title))}</b><p>${esc(T(m.note))}</p></div>`).join('')
+        + '</div>';
+    }
+    html += '<div class="seg peer-seg" role="tablist">'
+      + [['all', `${t('peersAll')} (${works.length})`], ['live', `${t('peersLive')} (${liveCount})`], ['repo', `${t('peersRepo')} (${repoCount})`]]
+        .map(([k, lbl]) => `<button type="button" role="tab" class="${cur === k ? 'on' : ''}" data-peers-filter="${k}">${esc(lbl)}</button>`).join('')
+      + '</div>';
+    if (!shown.length) html += `<p class="sub">${esc(t('peersNone'))}</p>`;
+    else {
+      html += '<div class="peer-grid">' + shown.map((w) => (
+        `<article class="peer-card${w.web_url ? ' live' : ''}">`
+        + `<div class="peer-top"><span class="peer-yr${w.year >= 2026 ? ' now' : ''}">${esc(w.year)}</span><span class="peer-repo">${esc(w.repo)}</span></div>`
+        + `<p>${esc(T(w.summary))}</p>`
+        + (w.tags && w.tags.length ? `<div class="peer-tags">${w.tags.map((g) => `<span class="tag">${esc(g)}</span>`).join('')}</div>` : '')
+        + (w.notice ? `<p class="peer-notice">${esc(T(w.notice))}</p>` : '')
+        + '<div class="peer-links">'
+        + (w.web_url ? `<a class="peer-btn primary" href="${esc(w.web_url)}" target="_blank" rel="noopener noreferrer">${esc(t('peersVisit'))}</a>` : '')
+        + `<a class="peer-btn" href="${esc(w.repo_url)}" target="_blank" rel="noopener noreferrer">${esc(t('peersGitHub'))}</a>`
+        + '</div></article>'
+      )).join('') + '</div>';
+    }
+    if (P.disclaimer) html += `<footer>${esc(T(P.disclaimer))}</footer>`;
+    return html;
+  }
+
   // ------------------------------------------------------------------ cell view
   // data/cells.json, compiled by tools/cells.py: per cell type a drawing ("art": the cell and its
   // organelles, drawn here as vector shapes) on a frame of CELL_FRAME pixels, and regions on it. A
@@ -2935,11 +3419,13 @@
       }
     });
   }
-  function badgeItem(rx, outlines) {
+  function badgeItem(rx, outlines, cellId) {
     const name = wrapPieces(rxShort(rx).split(' '), 600, CB.max);
     const w = Math.max(...name.map((s) => cellTextWidth(s, 600))) + 2 * CB.pad;
     const h = name.length * CB.line + CB.pad * 0.9;
-    return { rx, name, w, h, prot: (outlines && proteinOf.get(rx.id)) || null };
+    const pr = outlines ? proteinOf.get(rx.id) : null;
+    const prot = pr && !(pr.skip_cells || []).includes(cellId) ? pr : null;
+    return { rx, name, w, h, prot };
   }
   // The box a badge covers at (x, y) on a membrane running along t, at font b: its name, and a
   // protein's outline turned so that its matrix or cytosolic side faces in (inward = (-ty, tx)).
@@ -3484,7 +3970,7 @@
         const g = svgEl('g', { class: 'cmembrane' }, regLayer);
         // The outlines are of animal proteins; a cell listed in skip_cells keeps the capsules.
         const outlines = !((D.proteins && D.proteins.skip_cells) || []).includes(cell.id);
-        const items = rxs.map((rx) => badgeItem(rx, outlines));
+        const items = rxs.map((rx) => badgeItem(rx, outlines, cell.id));
         let placed = null;
         // Badges keep clear of the chips already written (regions are drawn in data order).
         const avoid = cellEls.map((e) => e.box);
@@ -3588,7 +4074,7 @@
     state.cell = cell.id;
     if (switching) {
       state.mode = 'cell'; state.step = -1; navStack.length = 0;
-      state.pathway = null; state.root = null; state.ledger = null; state.tissue = null;
+      state.pathway = null; state.root = null; state.ledger = null; state.tissue = null; state.signal = null; state.path.res = null;
       if (!keepSel) state.sel = null;
     }
     showApp('cell');
@@ -3972,6 +4458,7 @@
       ['about_trace', st.tracing_maps], ['about_presets', st.tracing_presets], ['about_ledgers', st.ledgers], ['about_tissues', st.tissues],
       ['about_roots', st.roots_morphemes], ['about_cov', `${st.coverage_covered}/${st.coverage_total}`],
       ['about_paths', `${st.pathways_covered}/${st.pathways_total}`], ['about_extras', st.extras],
+      ['about_peers', st.peers],
     ].filter(([, v]) => v != null);
     const sources = D.modules.map((m) => m.source).filter(Boolean);
     return `<div class="eyebrow">${esc(t('osName'))}</div><h2>${esc(t('aboutH'))}</h2><p class="sub">${esc(T(D.meta.title))}</p>`
@@ -4005,6 +4492,7 @@
     if (state.root && ROOTS && ROOTS.morphemes[state.root]) html += rootCard(state.root);
     else if (state.ledger && ledgerById.has(state.ledger)) html += ledgerCard(state.ledger);
     else if (state.tissue && tissueById.has(state.tissue)) html += tissueCard(state.tissue);
+    else if (state.signal && regSignalById.has(state.signal)) html += regSignalCard(state.signal);
     if (tab === 'overview') {
       html += `<div class="eyebrow">${esc(t('atlas'))}</div><h2>${esc(t('overview'))}</h2>`;
       html += `<p class="sub">${esc(t('clickHint'))}</p>`;
@@ -4016,7 +4504,9 @@
         html += `<h3>${esc(t('lensH'))}</h3><div class="caselist">` + lenses.map((key) => (
           `<button type="button" data-tab="atlas:${key}">${esc(t('app_' + key))}<small>${esc(t('lens_' + key))}</small></button>`)).join('') + '</div>';
       }
-    } else if (tab === 'ledgers') html += ledgerList();
+    } else if (tab === 'regulation') html += regSignalList();
+    else if (tab === 'path') html += panelPath();
+    else if (tab === 'ledgers') html += ledgerList();
     else if (tab === 'tissues') html += tissueSwitch();
     else if (tab === 'roots') html += rootsGlossary(true);
     return html;
@@ -4137,9 +4627,60 @@
       state.pathway = null;
       state.ledger = null;
       state.tissue = null;
+      state.signal = null;
+      state.path.res = null;
       if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
     }
     update({ fit: state.root ? 'root' : false });
+  }
+  // Highlight every enzyme regulated by one signal (atlas mode); null clears it.
+  function setSignal(id) {
+    stopPlay();
+    const next = id && regSignalById.has(id) ? id : null;
+    if (next && state.mode !== 'atlas') navStack.length = 0;
+    else if (next && next !== state.signal) pushNav();
+    state.signal = next;
+    if (next) {
+      state.atlasTab = 'regulation';
+      showApp('atlas');
+      state.query = '';
+      $('#search').value = '';
+      state.sel = null;
+      state.pathway = null;
+      state.root = null;
+      state.ledger = null;
+      state.tissue = null;
+      state.path.res = null;
+      if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
+    }
+    update({ fit: next ? 'signal' : false });
+    panelOf('atlas').scrollTop = 0;
+  }
+  function runPathFinder(fromUid, toUid, opts) {
+    stopPlay();
+    if (fromUid) state.path.from = fromUid;
+    if (toUid) state.path.to = toUid;
+    if (opts) Object.assign(state.path, opts);
+    state.path.tried = true;
+    state.path.res = findMetabolicPath(state.path.from, state.path.to, state.path);
+    state.atlasTab = 'path';
+    showApp('atlas');
+    state.query = '';
+    $('#search').value = '';
+    state.sel = null;
+    state.pathway = null;
+    state.root = null;
+    state.ledger = null;
+    state.tissue = null;
+    state.signal = null;
+    if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
+    update({ fit: state.path.res ? 'path' : false });
+    panelOf('atlas').scrollTop = 0;
+  }
+  function clearPath() {
+    state.path.res = null;
+    state.path.tried = false;
+    update();
   }
   // Show one energy ledger on the whole map (atlas mode); null clears it.
   function setLedger(id) {
@@ -4157,6 +4698,8 @@
       state.pathway = null;
       state.root = null;
       state.tissue = null;
+      state.signal = null;
+      state.path.res = null;
       if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
     }
     update({ fit: next ? 'ledger' : false });
@@ -4178,6 +4721,8 @@
       state.pathway = null;
       state.root = null;
       state.ledger = null;
+      state.signal = null;
+      state.path.res = null;
       if (state.mode !== 'atlas') { state.mode = 'atlas'; state.step = -1; }
     }
     update({ fit: next ? 'tissue' : false });
@@ -4484,6 +5029,8 @@
       state.mode !== 'atlas' && { label: t('cx_atlas'), run: () => showInAtlas(sel) },
       from && { label: t('cx_traceFwd'), run: () => traceFrom(from, false) },
       from && { label: t('cx_traceBack'), run: () => traceFrom(from, true) },
+      { label: t('cx_pathFrom'), run: () => { state.path.from = uid; state.path.tried = false; state.path.res = null; openTab('atlas', 'path'); } },
+      { label: t('cx_pathTo'), run: () => runPathFinder(null, uid) },
       { label: t('cx_note'), run: () => nbNew('text', sel) },
       '-',
       { label: t('cx_copyName'), run: () => copyText(metText(uid)) },
@@ -5028,6 +5575,7 @@
     if (id === 'library') return middle(600, 660, 0, 0);
     if (id === 'files') return middle(780, 520, -24, -16);
     if (id === 'notes') return middle(800, 580, 24, 12);
+    if (id === 'peers') return box.width >= 1280 ? middle(700, 620, -150, 12) : middle(700, 620, -18, 18);
     if (id === 'settings') return middle(540, 640, 36, 0);
     if (id === 'help') return middle(580, 620, -36, 12);
     if (id === 'viewer') return middle(1040, 760, 0, 0);
@@ -5133,6 +5681,7 @@
       return `${t('app_files')} · ${mod ? moduleTitle(mod) : t('f_' + state.files.folder)}`;
     }
     if (id === 'settings') return t('app_settings');
+    if (id === 'peers') return t('app_peers');
     if (id === 'notes') return nbCur() ? `${t('app_notes')} · ${nbTitle(nbCur())}` : t('app_notes');
     if (id === 'help') return `${t('app_help')} · ${t('app_' + state.helpTab)}`;
     if (id === 'viewer') return pageOf(state.page) ? T(pageOf(state.page).title) : t('app_viewer');
@@ -5149,7 +5698,7 @@
   }
   const APP_VIEWS = {
     build: panelBuild, atlas: panelAtlas, case: panelCase, trace: panelTrace, cell: panelCell, library: panelLibrary,
-    files: panelFiles, settings: panelSettings, help: panelHelp, viewer: panelViewer, notes: nbHost,
+    files: panelFiles, settings: panelSettings, help: panelHelp, viewer: panelViewer, notes: nbHost, peers: panelPeers,
     inspect: () => (!state.sel ? '' : state.sel.type === 'rxn' ? panelReaction(state.sel.id) : panelMetabolite(state.sel.id)),
   };
   // Fill the windows on screen. A window whose content did not change is left alone, so its
@@ -5251,6 +5800,8 @@
       if (key !== 'roots') state.root = null;
       if (key !== 'ledgers') state.ledger = null;
       if (key !== 'tissues') state.tissue = null;
+      if (key !== 'regulation') state.signal = null;
+      if (key !== 'path') state.path.res = null;
       showApp('atlas');
       update({ fit: switching });
       panelOf('atlas').scrollTop = 0;
@@ -5265,7 +5816,7 @@
     if (id === 'viewer') { state.page = null; w.html = null; panelOf('viewer').innerHTML = ''; }
     if (id === 'atlas' && state.mode === 'atlas') {
       // Closing the atlas clears what it highlighted; the map stays as the plain desktop.
-      state.root = null; state.ledger = null; state.tissue = null; state.pathway = null;
+      state.root = null; state.ledger = null; state.tissue = null; state.signal = null; state.path.res = null; state.pathway = null;
       state.atlasTab = 'overview';
       update();
     } else if (SCENES.includes(id) && state.mode === id) {
@@ -5479,7 +6030,7 @@
   // ledgers, tissues and settings. Exact matches rank first, then prefixes, then substrings.
   const spot = { items: [], idx: 0 };
   const spotOpen = () => !$('#spotlight').hidden;
-  const KIND_ORDER = { app: 0, note: 1, case: 2, met: 3, rxn: 4, ledger: 5, preset: 6, tissue: 7, cell: 8, page: 9, setting: 10 };
+  const KIND_ORDER = { app: 0, note: 1, case: 2, met: 3, rxn: 4, signal: 5, ledger: 6, preset: 7, tissue: 8, cell: 9, page: 10, peer: 11, setting: 12 };
   function spotApps() {
     const both = (key) => [UI.zh[key], UI.en[key]];
     const item = (ic, label, keys, run) => ({ kind: 'app', ic, label, keys, run });
@@ -5528,10 +6079,16 @@
       kind: 'ledger', ic: 'ledgers', label: ledgerName(r), keys: [r.id].concat(names(r.title)), run: () => setLedger(r.id) }));
     TISSUES.forEach((tz) => out.push({
       kind: 'tissue', ic: 'tissues', label: tissueName(tz), keys: [tz.id].concat(names(tz.title)), run: () => setTissue(tz.id) }));
+    REG_SIGNALS.filter((s) => s.total >= 2 || s.bidir).forEach((s) => out.push({
+      kind: 'signal', ic: 'regulation', label: signalLabel(s), sub: t('regTargets', { a: s.act.length, i: s.inh.length }),
+      keys: [s.name, SIGNAL_ZH[s.name], s.id], run: () => setSignal(s.id) }));
     CELLS.forEach((c) => out.push({
       kind: 'cell', ic: 'cell', label: T(c.title), sub: T(c.role), keys: [c.id].concat(names(c.title)), run: () => setCell(c.id) }));
     (D.extras || []).forEach((x) => out.push({
       kind: 'page', ic: 'page', label: T(x.title), sub: x.author, keys: [x.id, x.author].concat(names(x.title)), run: () => openPage(x.id) }));
+    ((D.peers && D.peers.works) || []).forEach((w) => out.push({
+      kind: 'peer', ic: 'peers', label: w.repo, sub: String(w.year),
+      keys: [w.repo, String(w.year), w.id].concat(w.tags || [], names(w.summary)), run: () => openApp('peers') }));
     nb.list.forEach((n) => out.push({
       kind: 'note', ic: 'nb_' + n.kind, label: nbTitle(n), sub: nbSnippet(n),
       keys: [n.title, n.body, n.front, n.back].concat(n.items.map((it) => it.t)), run: () => nbOpen(n.id) }));
@@ -5688,6 +6245,20 @@
     else if (el.hasAttribute('data-ledger')) setLedger(el.getAttribute('data-ledger'));
     else if (el.hasAttribute('data-ledger-clear')) setLedger(null);
     else if (el.hasAttribute('data-tissue')) setTissue(el.getAttribute('data-tissue'));
+    else if (el.hasAttribute('data-signal')) setSignal(el.getAttribute('data-signal'));
+    else if (el.hasAttribute('data-signal-clear')) setSignal(null);
+    else if (el.hasAttribute('data-path-run')) runPathFinder();
+    else if (el.hasAttribute('data-path-clear')) clearPath();
+    else if (el.hasAttribute('data-path-swap')) {
+      const tmp = state.path.from; state.path.from = state.path.to; state.path.to = tmp;
+      if (state.path.tried) runPathFinder(); else refreshShell();
+    } else if (el.hasAttribute('data-path-preset')) {
+      const p = PATH_PRESETS[parseInt(el.getAttribute('data-path-preset'), 10)];
+      if (p) runPathFinder(p.from, p.to, { animalOnly: p.animalOnly, skipCof: true, ignoreDir: false });
+    } else if (el.hasAttribute('data-peers-filter')) {
+      state.peersFilter = el.getAttribute('data-peers-filter');
+      refreshShell();
+    }
     else if (el.hasAttribute('data-cell')) setCell(el.getAttribute('data-cell'));
     else if (el.hasAttribute('data-cell-region')) { const box = cellBoxes[el.getAttribute('data-cell-region')]; if (box) fitTo(box, true); }
     else if (el.hasAttribute('data-cell-find')) setCell(state.cell, true);
@@ -5730,19 +6301,36 @@
       state.root = null;
       state.ledger = null;
       state.tissue = null;
+      state.signal = null;
+      state.path.res = null;
       update();
     } else if (el.id === 'fit') fitTo(visibleBox(), true);
     else if (el.id === 'lang') toggleLang();
   });
   document.addEventListener('change', (ev) => {
-    if (!ev.target.matches('[data-trace-off]')) return;
-    const off = Array.from(document.querySelectorAll('[data-trace-off]')).filter((box) => box.checked).map((box) => box.getAttribute('data-trace-off'));
-    setTrace(state.trace.preset, null, off, { step: state.trace.step });
+    const el = ev.target;
+    if (el.matches('[data-trace-off]')) {
+      const off = Array.from(document.querySelectorAll('[data-trace-off]')).filter((box) => box.checked).map((box) => box.getAttribute('data-trace-off'));
+      setTrace(state.trace.preset, null, off, { step: state.trace.step });
+    } else if (el.matches('[data-path-from]')) {
+      state.path.from = el.value;
+      if (state.path.tried) runPathFinder();
+    } else if (el.matches('[data-path-to]')) {
+      state.path.to = el.value;
+      if (state.path.tried) runPathFinder();
+    } else if (el.matches('[data-path-opt]')) {
+      state.path[el.getAttribute('data-path-opt')] = el.checked;
+      if (state.path.tried) runPathFinder();
+    }
   });
   document.addEventListener('input', (ev) => {
-    if (ev.target.id !== 'trace-range') return;
-    stopPlay();
-    setTraceStep(parseInt(ev.target.value, 10));
+    if (ev.target.id === 'trace-range') {
+      stopPlay();
+      setTraceStep(parseInt(ev.target.value, 10));
+    } else if (ev.target.hasAttribute && ev.target.hasAttribute('data-reg-filter')) {
+      state.regFilter = ev.target.value;
+      refreshShell();
+    }
   });
   $('#toggle-cofactors').addEventListener('change', (ev) => { state.cofactors = ev.target.checked; update(); });
   $('#toggle-regulation').addEventListener('change', (ev) => { state.regulation = ev.target.checked; update(); });
@@ -5783,6 +6371,8 @@
       if (!state.sel && state.root) setRoot(null);
       else if (!state.sel && state.ledger) setLedger(null);
       else if (!state.sel && state.tissue) setTissue(null);
+      else if (!state.sel && state.signal) setSignal(null);
+      else if (!state.sel && state.path.res) clearPath();
       else select(null);
     }
     else if (ev.key === '/') { ev.preventDefault(); openSpot(); }
@@ -6210,6 +6800,88 @@
     return src;
   }
 
+  const NB_STARTER_CARDS = [
+    { id: 'starter-01', color: 'green', link: { type: 'rxn', id: 'PFK' },
+      zh: ['互逆调控：F-2,6-BP 如何协调糖酵解与糖异生？', 'F-2,6-BP 强力激活 PFK-1、抑制 FBPase-1。胰高血糖素经 PKA 磷酸化双功能酶 PFK-2/FBPase-2，降低肝内 F-2,6-BP，从而关闭糖酵解、开启糖异生（pp. 605–606，Fig. 15-19）。'],
+      en: ['Reciprocal control: how does F-2,6-BP coordinate glycolysis and gluconeogenesis?', 'F-2,6-BP potently activates PFK-1 and inhibits FBPase-1. Glucagon signals via PKA to phosphorylate PFK-2/FBPase-2, lowering hepatic F-2,6-BP so glycolysis slows and gluconeogenesis turns on (pp. 605–606, Fig. 15-19).'] },
+    { id: 'starter-02', color: 'blue', link: { type: 'rxn', id: 'C160CPT1' },
+      zh: ['丙二酸单酰辅酶 A（Malonyl-CoA）如何防止脂肪酸边合成边氧化？', 'ACC 生成的丙二酸单酰辅酶 A 变构抑制肉碱酰基转移酶 I（CAT I），阻断长链脂酰辅酶 A 经肉碱穿梭进入线粒体基质（p. 679，Fig. 17-13）。'],
+      en: ['How does malonyl-CoA prevent simultaneous fatty acid synthesis and oxidation?', 'Malonyl-CoA made by ACC inhibits carnitine acyltransferase I (CAT I), blocking entry of long-chain acyl-CoAs into the mitochondrial matrix via the carnitine shuttle (p. 679, Fig. 17-13).'] },
+    { id: 'starter-03', color: 'yellow', link: { type: 'rxn', id: 'ACCOAC' },
+      zh: ['柠檬酸（Citrate）如何充当跨通路协调信号？', '线粒体 ATP 与乙酰辅酶 A 充裕时，柠檬酸经柠檬酸转运体进入胞质：一方面抑制 PFK-1（减缓糖酵解），另一方面变构激活 ACC（启动脂肪酸合成）（pp. 604, 841）。'],
+      en: ['How does citrate act as a cross-pathway coordinating signal?', 'When mitochondrial ATP and acetyl-CoA are abundant, citrate exports to the cytosol, where it inhibits PFK-1 (slowing glycolysis) and allosterically activates ACC (promoting fatty acid synthesis) (pp. 604, 841).'] },
+    { id: 'starter-04', color: 'pink', link: { type: 'rxn', id: 'PCm' },
+      zh: ['乙酰辅酶 A 升高时如何同时调度 PDH 与丙酮酸羧化酶（PC）？', '乙酰辅酶 A 抑制 PDH 复合体（减少丙酮酸继续氧化成乙酰辅酶 A），同时是丙酮酸羧化酶的必需变构激活剂（将丙酮酸导向草酰乙酸用于回补或糖异生）（p. 608，Fig. 15-22）。'],
+      en: ['How does high acetyl-CoA coordinate PDH and pyruvate carboxylase (PC)?', 'Acetyl-CoA inhibits the PDH complex while acting as an obligate allosteric activator of pyruvate carboxylase, redirecting pyruvate to oxaloacetate for anaplerosis or gluconeogenesis (p. 608, Fig. 15-22).'] },
+    { id: 'starter-05', color: 'purple', link: { type: 'met', id: 'atp' },
+      zh: ['一分子葡萄糖彻底氧化产生多少 ATP？为什么是 30–32 区间？', '净产 2 ATP、2 GTP、10 NADH（8 线粒体 + 2 胞质）、2 FADH₂。若胞质 NADH 走甘油-3-磷酸穿梭（1.5 ATP/NADH，肌与脑）共 30 ATP；走苹果酸-天冬氨酸穿梭（2.5 ATP/NADH，肝与心）共 32 ATP（Table 19-5，p. 760）。'],
+      en: ['Why does complete oxidation of one glucose yield 30–32 ATP?', 'It nets 2 ATP, 2 GTP, 2 FADH₂, 8 matrix NADH and 2 cytosolic NADH. Cytosolic NADH yields 1.5 ATP via the glycerol 3-phosphate shuttle (muscle/brain → 30 ATP) or 2.5 ATP via the malate–aspartate shuttle (liver/heart → 32 ATP) (Table 19-5, p. 760).'] },
+    { id: 'starter-06', color: 'yellow', link: { type: 'met', id: 'hdca' },
+      zh: ['一分子软脂酸（C16:0）彻底氧化净得多少 ATP？', '7 轮 β-氧化产 7 FADH₂ + 7 NADH + 8 乙酰辅酶 A（8 × 10 = 80 ATP），总计 108 ATP；减去活化步（ATP → AMP + PPi，折合 2 ATP），净得 106 ATP（Table 17-1，p. 676）。'],
+      en: ['What is the net ATP yield from complete oxidation of palmitate (C16:0)?', '7 rounds of β-oxidation yield 7 FADH₂, 7 NADH and 8 acetyl-CoA (8 × 10 = 80 ATP) = 108 ATP; minus 2 ATP equivalents for activation (ATP → AMP + PPi) = 106 ATP net (Table 17-1, p. 676).'] },
+    { id: 'starter-07', color: 'green', link: { type: 'rxn', id: 'RBPCh' },
+      zh: ['Calvin 循环每净合成 1 分子甘油醛-3-磷酸（G3P）消耗多少 CO₂、ATP 和 NADPH？', '需固定 3 分子 CO₂，消耗 9 ATP 和 6 NADPH，同时把其余 5/6 的丙糖磷酸再生为 3 分子核酮糖-1,5-二磷酸（RuBP）（Fig. 20-14，p. 808）。'],
+      en: ['What is the stoichiometry of the Calvin cycle per net glyceraldehyde 3-phosphate?', '3 CO₂ + 9 ATP + 6 NADPH → 1 G3P (with 5/6 of the triose phosphate recycled to regenerate 3 RuBP) (Fig. 20-14, p. 808).'] },
+    { id: 'starter-08', color: 'blue', link: { type: 'rxn', id: 'ICL' },
+      zh: ['为什么动物不能由脂肪酸净合成葡萄糖，而发芽种子可以？', '动物 PDH 不可逆且三羧酸循环每进入 2 碳（乙酰-CoA）就脱去 2 个 CO₂；植物与细菌有乙醛酸循环（异柠檬酸裂合酶 ICL + 苹果酸合酶 MALS），绕过两次脱羧，把 2 乙酰-CoA 净转为琥珀酸（p. 657，Fig. 16-22）。'],
+      en: ['Why can germinating seeds—but not animals—make net glucose from fatty acids?', 'PDH is irreversible and the citric acid cycle loses 2 CO₂ per 2-carbon acetyl-CoA. Plants and bacteria possess the glyoxylate cycle (isocitrate lyase + malate synthase), bypassing both decarboxylations to convert 2 acetyl-CoA into net succinate (p. 657, Fig. 16-22).'] },
+    { id: 'starter-09', color: 'purple', link: { type: 'met', id: 'glc__D' },
+      zh: ['[1-¹⁴C]葡萄糖经糖酵解与三羧酸循环，标记先出现在丙酮酸哪个碳？第一轮循环会放出 ¹⁴CO₂ 吗？', '葡萄糖 C-1（与 C-6）成为丙酮酸 C-3（甲基），再成乙酰辅酶 A 的 C-2（甲基）。第一轮三羧酸循环放出的两个 CO₂ 来自草酰乙酸，因此第一轮不放出 ¹⁴CO₂（Ch. 16 #18）。'],
+      en: ['In [1-¹⁴C]glucose catabolism, which pyruvate carbon is labeled and is ¹⁴CO₂ released in turn 1 of the TCA cycle?', 'Glucose C-1 becomes pyruvate C-3 (methyl) → acetyl-CoA C-2. The two CO₂ released in the first turn come from oxaloacetate, so no ¹⁴CO₂ is released in turn 1 (Ch. 16 Problem 18).'] },
+    { id: 'starter-10', color: 'green', link: { type: 'rxn', id: 'G6PPer' },
+      zh: ['为什么只有肝（和肾）能维持血糖，而骨骼肌不能把肌糖原释放为血糖？', '骨骼肌缺乏内质网膜上的葡萄糖-6-磷酸酶（G6Pase），肌糖原分解生成的 G6P 只能留在肌细胞内供自身糖酵解（p. 615，p. 626）。'],
+      en: ['Why can the liver (and kidney) release glucose to blood while skeletal muscle cannot?', 'Skeletal muscle lacks glucose 6-phosphatase (G6Pase), so G6P from muscle glycogen breakdown stays inside the myocyte for its own glycolysis (pp. 615, 626).'] },
+    { id: 'starter-11', color: 'yellow', link: { type: 'rxn', id: 'OCOAT1m' },
+      zh: ['为什么肝大量生成酮体，却自己不消耗酮体？', '肝细胞线粒体缺乏 β-酮脂酰辅酶 A 转移酶（硫转移酶 / thiophorase），无法将乙酰乙酸活化为乙酰乙酰辅酶 A，确保酮体专供脑、心肌与骨骼肌等肝外组织（p. 687，Fig. 17-20）。'],
+      en: ['Why does the liver produce ketone bodies without consuming them?', 'Hepatocytes lack β-ketoacyl-CoA transferase (thiophorase), so they cannot activate acetoacetate to acetoacetyl-CoA, reserving ketone bodies for extrahepatic tissues (p. 687, Fig. 17-20).'] },
+    { id: 'starter-12', color: 'pink', link: { type: 'rxn', id: 'GLYK' },
+      zh: ['脂肪细胞缺乏甘油激酶有什么代谢后果？', '脂解释放的甘油不能在脂肪细胞内直接重新磷酸化，只能运往肝经甘油激酶利用；脂肪细胞合成 TAG 所需的甘油-3-磷酸改由丙酮酸经 PEPCK 走甘油新生（glyceroneogenesis）生成（p. 944，Fig. 21-22）。'],
+      en: ['What is the metabolic consequence of adipocytes lacking glycerol kinase?', 'Glycerol from lipolysis leaves for the liver instead of being reused locally; adipocytes instead synthesize glycerol 3-phosphate for TAG re-esterification from pyruvate via PEPCK (glyceroneogenesis) (p. 944, Fig. 21-22).'] },
+    { id: 'starter-13', color: 'blue', link: { type: 'rxn', id: 'G6PDH2r' },
+      zh: ['为什么红细胞对 G6PD 缺陷（蚕豆病）格外敏感？', '成熟红细胞没有线粒体，磷酸戊糖途径的 G6PD 是其唯一 NADPH 来源；缺 NADPH 导致还原型谷胱甘肽（GSH）无法再生，氧化应激下膜脂过氧化并发生溶血（Box 14-4，p. 575）。'],
+      en: ['Why are erythrocytes uniquely vulnerable to G6PD deficiency (favism)?', 'Erythrocytes lack mitochondria and rely solely on G6PD/PPP for NADPH; without NADPH to keep glutathione reduced, oxidative stress damages membranes and triggers hemolysis (Box 14-4, p. 575).'] },
+    { id: 'starter-14', color: 'pink', link: { type: 'rxn', id: 'TMDS' },
+      zh: ['抗癌药 5-氟尿嘧啶（5-FU）与甲氨蝶呤（MTX）分别阻断哪一步？', '5-FU 在体内转为 FdUMP，自杀性抑制胸苷酸合酶（TMDS）；甲氨蝶呤竞争性抑制二氢叶酸还原酶（DHFR），耗竭 N⁵,N¹⁰-亚甲基四氢叶酸，两者均阻断 dTMP 合成与 DNA 复制（pp. 923–925，Fig. 22-52）。'],
+      en: ['Which enzymes do the anticancer drugs 5-fluorouracil and methotrexate block?', '5-FU (as FdUMP) is a suicide inhibitor of thymidylate synthase; methotrexate competitively inhibits dihydrofolate reductase (DHFR), depleting N⁵,N¹⁰-methylene-THF—both blocking dTMP and DNA synthesis (pp. 923–925, Fig. 22-52).'] },
+    { id: 'starter-15', color: 'yellow', link: { type: 'rxn', id: 'XAOx' },
+      zh: ['别嘌醇（Allopurinol）如何治疗痛风？', '别嘌醇是次黄嘌呤类似物，经黄嘌呤氧化酶催化转化为氧嘌醇（oxypurinol），后者紧密结合还原态酶并阻断黄嘌呤氧化为尿酸，使排泄物停留在更易溶的次黄嘌呤和黄嘌呤（p. 923，Fig. 22-50）。'],
+      en: ['How does allopurinol treat gout?', 'Xanthine oxidase converts allopurinol into oxypurinol, which binds tightly to the reduced enzyme and blocks uric acid formation; purines are excreted instead as more soluble hypoxanthine and xanthine (p. 923, Fig. 22-50).'] },
+    { id: 'starter-16', color: 'purple', link: null,
+      zh: ['Box 16-2 酶名辨析：Synthase 与 Synthetase、Phosphorylase 与 Phosphatase 有何区别？', 'Synthase（合酶）缩合不耗 NTP，Synthetase（合成酶）耗 ATP/NTP；Phosphorylase（磷酸化酶）用 Pi 磷酸解断键，Phosphatase（磷酸酶）用 H₂O 水解脱去磷酸基（Box 16-2）。'],
+      en: ['Box 16-2 enzyme naming: synthase vs. synthetase, and phosphorylase vs. phosphatase?', 'A synthase catalyzes condensation without an NTP, whereas a synthetase uses ATP/NTP. A phosphorylase cleaves a bond with Pi (phosphorolysis), whereas a phosphatase removes phosphate by hydrolysis with H₂O (Box 16-2).'] },
+  ];
+  function nbImportStarter() {
+    const now = Date.now();
+    let added = 0;
+    NB_STARTER_CARDS.forEach((c, idx) => {
+      if (nbById(c.id)) return;
+      const pair = state.lang === 'zh' ? c.zh : c.en;
+      const n = nbClean({
+        id: c.id, kind: 'card', title: '', front: pair[0], back: pair[1],
+        color: c.color, link: c.link && nbLinkOn(c.link) ? c.link : null,
+        created: now - (NB_STARTER_CARDS.length - idx) * 1000,
+        updated: now - (NB_STARTER_CARDS.length - idx) * 1000,
+      });
+      if (n) { nb.list.push(n); nbPut(n); added += 1; }
+    });
+    if (added) {
+      nbSort();
+      nb.kind = 'card';
+      nb.cur = NB_STARTER_CARDS[0].id;
+      nb.review = null;
+      nb.flip = false;
+      nbRenderAll();
+      nbPins();
+      nbChanged();
+      notify({ title: t('n_nbStarterAdded', { n: added }), icon: 'notes' });
+    } else {
+      nb.kind = 'card';
+      nbRenderAll();
+      notify({ title: t('n_nbStarterDone'), icon: 'notes' });
+    }
+  }
+  const nbHasAllStarter = () => NB_STARTER_CARDS.every((c) => !!nbById(c.id));
+
   // ---- the window
   // A fixed host; a new language gives a new string, so renderWins refills the window in that language.
   function nbHost() { return `<div class="nb" data-nb-lang="${state.lang}"></div>`; }
@@ -6225,6 +6897,7 @@
       + `<button type="button" class="nb-newbtn" data-nb-newmenu title="${esc(t('nb_new'))}" aria-label="${esc(t('nb_new'))}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button></div>`
       + '<div class="nb-kinds" role="radiogroup"></div><div class="nb-list"></div>'
       + `<div class="nb-foot"><button type="button" data-nb-export>${esc(t('nb_export'))}</button><button type="button" data-nb-import>${esc(t('nb_import'))}</button>`
+      + `<button type="button" data-nb-starter title="${esc(t('nb_starter'))}">${esc(t('nb_starterShort'))}</button>`
       + `<span class="nb-store${nb.ok ? '' : ' warn'}" title="${esc(store)}">${esc(t(nb.ok ? 'nb_localShort' : 'nb_noStoreShort'))}</span></div>`
       + '<input type="file" accept="application/json,.json" hidden data-nb-file><input type="file" accept="image/*" multiple hidden data-nb-imgfile>'
       + '</aside><section class="nb-main"></section>';
@@ -6277,7 +6950,9 @@
     if (!n) {
       return `<div class="nb-blank"><p>${esc(t(nb.list.length ? 'nb_pick' : 'nb_empty'))}</p><div class="nb-starts">`
         + NB_KINDS.map((k) => `<button type="button" data-nb-new-kind="${k}">${icon('nb_' + k)}<b>${esc(t('nb_k_' + k))}</b><small>${esc(t('nb_d_' + k))}</small></button>`).join('')
-        + `</div><p class="nb-hint${nb.ok ? '' : ' warn'}">${esc(t(nb.ok ? 'nb_local' : 'nb_noStore'))}</p></div>`;
+        + `</div>`
+        + (!nbHasAllStarter() ? `<div class="nb-starter-box"><button type="button" class="sbtn primary" data-nb-starter>${icon('nb_card')}<span>${esc(t('nb_starter'))}</span></button><p class="nb-hint">${esc(t('nb_starterHint'))}</p></div>` : '')
+        + `<p class="nb-hint${nb.ok ? '' : ' warn'}">${esc(t(nb.ok ? 'nb_local' : 'nb_noStore'))}</p></div>`;
     }
     const colors = NB_COLORS.map((c) => `<button type="button" class="nb-dot nb-c-${c}${n.color === c ? ' on' : ''}" data-nb-color="${c}" aria-pressed="${n.color === c}"`
       + ` title="${esc(t('nb_col_' + c))}" aria-label="${esc(t('nb_col_' + c))}"></button>`).join('');
@@ -6435,7 +7110,7 @@
   const NB_CLICKS = '[data-nb-pick], [data-nb-kind], [data-nb-newmenu], [data-nb-new-kind], [data-nb-export], [data-nb-import], [data-nb-back],'
     + ' [data-nb-color], [data-nb-del], [data-nb-show], [data-nb-unlink], [data-nb-linksel], [data-nb-additem], [data-nb-addimg], [data-nb-imgdel],'
     + ' [data-nb-zoom], [data-nb-zoomed], [data-nb-pen], [data-nb-size], [data-nb-erase], [data-nb-undo], [data-nb-clear], [data-nb-flip],'
-    + ' [data-nb-review], [data-nb-rv], [data-nb-rv-exit]';
+    + ' [data-nb-review], [data-nb-rv], [data-nb-rv-exit], [data-nb-starter]';
   function nbClick(ev) {
     const el = ev.target.closest(NB_CLICKS);
     if (!el) return;
@@ -6451,6 +7126,7 @@
     if (has('data-nb-new-kind')) { nbNew(val('data-nb-new-kind'), null); return; }
     if (has('data-nb-export')) { nbExport(); return; }
     if (has('data-nb-import')) { $('[data-nb-file]', nb.host).click(); return; }
+    if (has('data-nb-starter')) { nbImportStarter(); return; }
     if (has('data-nb-back')) { nbLeave(null); nb.cur = null; nb.review = null; nbRenderAll(); refreshShell(); return; }
     if (has('data-nb-flip')) { nbFlip(); return; }
     if (has('data-nb-rv')) { nbStep(parseInt(val('data-nb-rv'), 10)); return; }
@@ -6810,6 +7486,8 @@
   if (state.mode === 'trace' && state.trace.result) startFit = 'trace';
   if (state.mode === 'atlas' && state.ledger && !state.sel) startFit = 'ledger';
   if (state.mode === 'atlas' && state.tissue && !state.sel) startFit = 'tissue';
+  if (state.mode === 'atlas' && state.signal && !state.sel) startFit = 'signal';
+  if (state.mode === 'atlas' && state.path.res && !state.sel) startFit = 'path';
   update({ fit: startFit, animate: false });
   if (state.sel) reveal(state.sel);
   setInterval(renderClock, 20000);
@@ -6823,7 +7501,7 @@
   }
   window.__network = {
     state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger,
-    setTissue, setCell, setTraceDir, goBack, wins, openApp, openTab, taskClick, winAction, tidyWins, openSpot, prefs, setPref, notify,
-    openItem, openPage, setFolder, notes, nb, nbNew, nbOpen,
+    setTissue, setSignal, runPathFinder, clearPath, setCell, setTraceDir, goBack, wins, openApp, openTab, taskClick, winAction, tidyWins, openSpot, prefs, setPref, notify,
+    openItem, openPage, setFolder, notes, nb, nbNew, nbOpen, nbImportStarter,
   };
 })();

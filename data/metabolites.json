@@ -28,6 +28,14 @@
   "chebi": "CHEBI:17388",
   "smiles": "[H][C@@]1(C(=O)[O-])CCC=N1"
  },
+ "23dpg": {
+  "en": "2,3-Bisphosphoglycerate",
+  "zh": "2,3-二磷酸甘油酸",
+  "label": "2,3-BPG",
+  "formula": "C3H3O10P2",
+  "chebi": "CHEBI:58248",
+  "smiles": "O=C([O-])[C@@H](COP(=O)([O-])[O-])OP(=O)([O-])[O-]"
+ },
  "2obut": {
   "en": "2-Oxobutanoate",
   "zh": "α-酮丁酸",
@@ -651,6 +659,14 @@
   "chebi": "CHEBI:17378",
   "smiles": "[H]C(=O)[C@H](O)CO"
  },
+ "glyc": {
+  "en": "Glycerol",
+  "zh": "甘油",
+  "label": "Glycerol",
+  "formula": "C3H8O3",
+  "chebi": "CHEBI:17754",
+  "smiles": "OCC(O)CO"
+ },
  "glyc3p": {
   "en": "Glycerol 3-phosphate",
   "zh": "甘油-3-磷酸",
@@ -801,6 +817,18 @@
   "formula": "C3H3O4",
   "chebi": "CHEBI:17180",
   "smiles": "O=C([O-])C(=O)CO"
+ },
+ "hxan": {
+  "en": "Hypoxanthine",
+  "zh": "次黄嘌呤",
+  "label": "Hypoxanthine",
+  "formula": "C5H4N4O",
+  "chebi": "CHEBI:17368",
+  "smiles": "O=c1[nH]cnc2[nH]cnc12",
+  "smiles_note": {
+   "zh": "ChEBI 的 SMILES 漏写了环上紧挨 C=O 的 N–H 或咪唑 N–H，已按内酰胺/9H 互变异构式补上，补后与分子式一致。",
+   "en": "ChEBI's SMILES omits ring N–H hydrogens on the purine lactam/imidazole nitrogens; added back in the lactam/9H tautomer form, which then matches the formula."
+  }
  },
  "icit": {
   "label": "Isocitrate",
@@ -1228,6 +1256,19 @@
   "chebi": "CHEBI:57292",
   "smiles": "CC(C)(COP(=O)([O-])OP(=O)([O-])OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)([O-])[O-])[C@@H](O)C(=O)NCCC(=O)NCCSC(=O)CCC(=O)[O-]"
  },
+ "tag": {
+  "en": "Triacylglycerol (tripalmitin)",
+  "zh": "三酰甘油（三软脂酸甘油酯）",
+  "label": "TAG",
+  "formula": "C51H98O6",
+  "chebi": "CHEBI:77393",
+  "smiles": "CCCCCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCC",
+  "smiles_source": "manual",
+  "smiles_note": {
+   "zh": "三酰甘油以三软脂酸甘油酯（tripalmitin，CHEBI:77393，三条 C16:0 酰链）为代表绘制，使脂解反应（HSL）与三分子软脂酸和一分子甘油严格守恒。",
+   "en": "Drawn as tripalmitin (CHEBI:77393, three C16:0 palmitoyl chains) as a representative triacylglycerol so that lipolysis balances cleanly to three palmitate and one glycerol."
+  }
+ },
  "tdcoa": {
   "en": "Myristoyl-CoA (C14)",
   "zh": "肉豆蔻酰辅酶 A（C14）",
@@ -1316,6 +1357,18 @@
    "en": "ChEBI's SMILES omits the ring N–H next to C=O (e.g. uracil N3, guanine N1); added back in the lactam form, which then matches the formula."
   }
  },
+ "urate": {
+  "en": "Uric acid (urate)",
+  "zh": "尿酸",
+  "label": "Urate",
+  "formula": "C5H4N4O3",
+  "chebi": "CHEBI:17775",
+  "smiles": "O=c1[nH]c(=O)c2[nH]c(=O)[nH]c2[nH]1",
+  "smiles_note": {
+   "zh": "ChEBI 的 SMILES 漏写了环上紧挨 C=O 的 N–H（如尿嘧啶 N3、鸟嘌呤 N1），已按内酰胺式补上，补后与分子式一致。",
+   "en": "ChEBI's SMILES omits the ring N–H next to C=O (e.g. uracil N3, guanine N1); added back in the lactam form, which then matches the formula."
+  }
+ },
  "urea": {
   "label": "Urea",
   "en": "Urea",
@@ -1335,6 +1388,18 @@
   "smiles_note": {
    "zh": "ChEBI 的 SMILES 漏写了环上紧挨 C=O 的 N–H（如尿嘧啶 N3、鸟嘌呤 N1），已按内酰胺式补上，补后与分子式一致。",
    "en": "ChEBI's SMILES omits the ring N–H next to C=O (e.g. uracil N3, guanine N1); added back in the lactam form, which then matches the formula."
+  }
+ },
+ "xan": {
+  "en": "Xanthine",
+  "zh": "黄嘌呤",
+  "label": "Xanthine",
+  "formula": "C5H4N4O2",
+  "chebi": "CHEBI:17712",
+  "smiles": "O=c1[nH]c(=O)c2[nH]cnc2[nH]1",
+  "smiles_note": {
+   "zh": "ChEBI 的 SMILES 漏写了环上紧挨 C=O 的 N–H 或咪唑 N–H，已按内酰胺/9H 互变异构式补上，补后与分子式一致。",
+   "en": "ChEBI's SMILES omits ring N–H hydrogens on the purine lactam/imidazole nitrogens; added back in the lactam/9H tautomer form, which then matches the formula."
   }
  },
  "xmp": {

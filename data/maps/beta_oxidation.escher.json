@@ -8,7 +8,193 @@
  },
  {
   "reactions": {
-   "20": {
+   "17": {
+    "name": "Lipolysis: ATGL, hormone-sensitive lipase and MGL (lumped)",
+    "bigg_id": "HSL",
+    "reversibility": false,
+    "label_x": 420.0,
+    "label_y": -110.0,
+    "gene_reaction_rule": "",
+    "genes": [],
+    "metabolites": [
+     {
+      "bigg_id": "glyc_c",
+      "coefficient": 1.0
+     },
+     {
+      "bigg_id": "h2o_c",
+      "coefficient": -3.0
+     },
+     {
+      "bigg_id": "h_c",
+      "coefficient": 3.0
+     },
+     {
+      "bigg_id": "hdca_c",
+      "coefficient": 3.0
+     },
+     {
+      "bigg_id": "tag_c",
+      "coefficient": -1.0
+     }
+    ],
+    "segments": {
+     "7": {
+      "from_node_id": "1",
+      "to_node_id": "5",
+      "b1": null,
+      "b2": null
+     },
+     "8": {
+      "from_node_id": "5",
+      "to_node_id": "4",
+      "b1": null,
+      "b2": null
+     },
+     "9": {
+      "from_node_id": "4",
+      "to_node_id": "6",
+      "b1": null,
+      "b2": null
+     },
+     "10": {
+      "from_node_id": "6",
+      "to_node_id": "2",
+      "b1": null,
+      "b2": null
+     },
+     "12": {
+      "from_node_id": "11",
+      "to_node_id": "5",
+      "b1": {
+       "x": 396.4939879804468,
+       "y": -246.23990802915063
+      },
+      "b2": {
+       "x": 383.75,
+       "y": -180.0
+      }
+     },
+     "14": {
+      "from_node_id": "6",
+      "to_node_id": "13",
+      "b1": {
+       "x": 588.0,
+       "y": -180.0
+      },
+      "b2": {
+       "x": 538.3547581145747,
+       "y": -19.408654473874037
+      }
+     },
+     "16": {
+      "from_node_id": "6",
+      "to_node_id": "15",
+      "b1": {
+       "x": 536.25,
+       "y": -180.0
+      },
+      "b2": {
+       "x": 523.5060120195533,
+       "y": -246.23990802915063
+      }
+     }
+    }
+   },
+   "31": {
+    "name": "Glycerol kinase",
+    "bigg_id": "GLYK",
+    "reversibility": false,
+    "label_x": 840.0,
+    "label_y": -110.0,
+    "gene_reaction_rule": "",
+    "genes": [],
+    "metabolites": [
+     {
+      "bigg_id": "adp_c",
+      "coefficient": 1.0
+     },
+     {
+      "bigg_id": "atp_c",
+      "coefficient": -1.0
+     },
+     {
+      "bigg_id": "glyc3p_c",
+      "coefficient": 1.0
+     },
+     {
+      "bigg_id": "glyc_c",
+      "coefficient": -1.0
+     },
+     {
+      "bigg_id": "h_c",
+      "coefficient": 1.0
+     }
+    ],
+    "segments": {
+     "21": {
+      "from_node_id": "2",
+      "to_node_id": "19",
+      "b1": null,
+      "b2": null
+     },
+     "22": {
+      "from_node_id": "19",
+      "to_node_id": "18",
+      "b1": null,
+      "b2": null
+     },
+     "23": {
+      "from_node_id": "18",
+      "to_node_id": "20",
+      "b1": null,
+      "b2": null
+     },
+     "24": {
+      "from_node_id": "20",
+      "to_node_id": "3",
+      "b1": null,
+      "b2": null
+     },
+     "26": {
+      "from_node_id": "25",
+      "to_node_id": "19",
+      "b1": {
+       "x": 816.4939879804467,
+       "y": -246.23990802915063
+      },
+      "b2": {
+       "x": 803.75,
+       "y": -180.0
+      }
+     },
+     "28": {
+      "from_node_id": "20",
+      "to_node_id": "27",
+      "b1": {
+       "x": 956.25,
+       "y": -180.0
+      },
+      "b2": {
+       "x": 943.5060120195533,
+       "y": -246.23990802915063
+      }
+     },
+     "30": {
+      "from_node_id": "20",
+      "to_node_id": "29",
+      "b1": {
+       "x": 962.55,
+       "y": -180.0
+      },
+      "b2": {
+       "x": 904.1587777284155,
+       "y": -297.8786853657432
+      }
+     }
+    }
+   },
+   "51": {
     "name": "Fatty acid  CoA ligase  hexadecanoate ",
     "bigg_id": "FACOAL160",
     "reversibility": false,
@@ -43,33 +229,33 @@
      }
     ],
     "segments": {
-     "8": {
-      "from_node_id": "1",
-      "to_node_id": "6",
+     "39": {
+      "from_node_id": "32",
+      "to_node_id": "37",
       "b1": null,
       "b2": null
      },
-     "9": {
-      "from_node_id": "6",
-      "to_node_id": "5",
+     "40": {
+      "from_node_id": "37",
+      "to_node_id": "36",
       "b1": null,
       "b2": null
      },
-     "10": {
-      "from_node_id": "5",
-      "to_node_id": "7",
+     "41": {
+      "from_node_id": "36",
+      "to_node_id": "38",
       "b1": null,
       "b2": null
      },
-     "11": {
-      "from_node_id": "7",
-      "to_node_id": "2",
+     "42": {
+      "from_node_id": "38",
+      "to_node_id": "33",
       "b1": null,
       "b2": null
      },
-     "13": {
-      "from_node_id": "12",
-      "to_node_id": "6",
+     "44": {
+      "from_node_id": "43",
+      "to_node_id": "37",
       "b1": {
        "x": 396.4939879804468,
        "y": 233.76009197084937
@@ -79,9 +265,9 @@
        "y": 300.0
       }
      },
-     "15": {
-      "from_node_id": "14",
-      "to_node_id": "6",
+     "46": {
+      "from_node_id": "45",
+      "to_node_id": "37",
       "b1": {
        "x": 435.8412222715845,
        "y": 182.1213146342568
@@ -91,9 +277,9 @@
        "y": 300.0
       }
      },
-     "17": {
-      "from_node_id": "7",
-      "to_node_id": "16",
+     "48": {
+      "from_node_id": "38",
+      "to_node_id": "47",
       "b1": {
        "x": 536.25,
        "y": 300.0
@@ -103,9 +289,9 @@
        "y": 233.76009197084937
       }
      },
-     "19": {
-      "from_node_id": "7",
-      "to_node_id": "18",
+     "50": {
+      "from_node_id": "38",
+      "to_node_id": "49",
       "b1": {
        "x": 542.55,
        "y": 300.0
@@ -117,7 +303,7 @@
      }
     }
    },
-   "32": {
+   "63": {
     "name": "C160CPT1",
     "bigg_id": "C160CPT1",
     "reversibility": false,
@@ -144,33 +330,33 @@
      }
     ],
     "segments": {
-     "24": {
-      "from_node_id": "2",
-      "to_node_id": "22",
+     "55": {
+      "from_node_id": "33",
+      "to_node_id": "53",
       "b1": null,
       "b2": null
      },
-     "25": {
-      "from_node_id": "22",
-      "to_node_id": "21",
+     "56": {
+      "from_node_id": "53",
+      "to_node_id": "52",
       "b1": null,
       "b2": null
      },
-     "26": {
-      "from_node_id": "21",
-      "to_node_id": "23",
+     "57": {
+      "from_node_id": "52",
+      "to_node_id": "54",
       "b1": null,
       "b2": null
      },
-     "27": {
-      "from_node_id": "23",
-      "to_node_id": "3",
+     "58": {
+      "from_node_id": "54",
+      "to_node_id": "34",
       "b1": null,
       "b2": null
      },
-     "29": {
-      "from_node_id": "28",
-      "to_node_id": "22",
+     "60": {
+      "from_node_id": "59",
+      "to_node_id": "53",
       "b1": {
        "x": 816.4939879804467,
        "y": 233.76009197084937
@@ -180,9 +366,9 @@
        "y": 300.0
       }
      },
-     "31": {
-      "from_node_id": "23",
-      "to_node_id": "30",
+     "62": {
+      "from_node_id": "54",
+      "to_node_id": "61",
       "b1": {
        "x": 956.25,
        "y": 300.0
@@ -194,7 +380,7 @@
      }
     }
    },
-   "40": {
+   "71": {
     "name": "C160CRNt",
     "bigg_id": "C160CRNt",
     "reversibility": false,
@@ -213,33 +399,33 @@
      }
     ],
     "segments": {
-     "36": {
-      "from_node_id": "3",
-      "to_node_id": "34",
-      "b1": null,
-      "b2": null
-     },
-     "37": {
+     "67": {
       "from_node_id": "34",
-      "to_node_id": "33",
+      "to_node_id": "65",
       "b1": null,
       "b2": null
      },
-     "38": {
-      "from_node_id": "33",
+     "68": {
+      "from_node_id": "65",
+      "to_node_id": "64",
+      "b1": null,
+      "b2": null
+     },
+     "69": {
+      "from_node_id": "64",
+      "to_node_id": "66",
+      "b1": null,
+      "b2": null
+     },
+     "70": {
+      "from_node_id": "66",
       "to_node_id": "35",
-      "b1": null,
-      "b2": null
-     },
-     "39": {
-      "from_node_id": "35",
-      "to_node_id": "4",
       "b1": null,
       "b2": null
      }
     }
    },
-   "53": {
+   "84": {
     "name": "C160CPT2",
     "bigg_id": "C160CPT2",
     "reversibility": false,
@@ -266,33 +452,33 @@
      }
     ],
     "segments": {
-     "45": {
-      "from_node_id": "4",
-      "to_node_id": "43",
+     "76": {
+      "from_node_id": "35",
+      "to_node_id": "74",
       "b1": null,
       "b2": null
      },
-     "46": {
-      "from_node_id": "43",
-      "to_node_id": "42",
+     "77": {
+      "from_node_id": "74",
+      "to_node_id": "73",
       "b1": null,
       "b2": null
      },
-     "47": {
-      "from_node_id": "42",
-      "to_node_id": "44",
+     "78": {
+      "from_node_id": "73",
+      "to_node_id": "75",
       "b1": null,
       "b2": null
      },
-     "48": {
-      "from_node_id": "44",
-      "to_node_id": "41",
+     "79": {
+      "from_node_id": "75",
+      "to_node_id": "72",
       "b1": null,
       "b2": null
      },
-     "50": {
-      "from_node_id": "49",
-      "to_node_id": "43",
+     "81": {
+      "from_node_id": "80",
+      "to_node_id": "74",
       "b1": {
        "x": 1576.2399080291507,
        "y": 446.4939879804468
@@ -302,9 +488,9 @@
        "y": 433.75
       }
      },
-     "52": {
-      "from_node_id": "44",
-      "to_node_id": "51",
+     "83": {
+      "from_node_id": "75",
+      "to_node_id": "82",
       "b1": {
        "x": 1510.0,
        "y": 586.25
@@ -316,7 +502,7 @@
      }
     }
    },
-   "68": {
+   "99": {
     "name": "Acyl-CoA dehydrogenase (VLCAD), C16",
     "bigg_id": "ACOAD16m",
     "reversibility": false,
@@ -343,33 +529,33 @@
      }
     ],
     "segments": {
-     "60": {
-      "from_node_id": "41",
-      "to_node_id": "58",
+     "91": {
+      "from_node_id": "72",
+      "to_node_id": "89",
       "b1": null,
       "b2": null
      },
-     "61": {
-      "from_node_id": "58",
-      "to_node_id": "57",
+     "92": {
+      "from_node_id": "89",
+      "to_node_id": "88",
       "b1": null,
       "b2": null
      },
-     "62": {
-      "from_node_id": "57",
-      "to_node_id": "59",
+     "93": {
+      "from_node_id": "88",
+      "to_node_id": "90",
       "b1": null,
       "b2": null
      },
-     "63": {
-      "from_node_id": "59",
-      "to_node_id": "54",
+     "94": {
+      "from_node_id": "90",
+      "to_node_id": "85",
       "b1": null,
       "b2": null
      },
-     "65": {
-      "from_node_id": "64",
-      "to_node_id": "58",
+     "96": {
+      "from_node_id": "95",
+      "to_node_id": "89",
       "b1": {
        "x": 1363.5060120195533,
        "y": 786.2399080291506
@@ -379,9 +565,9 @@
        "y": 720.0
       }
      },
-     "67": {
-      "from_node_id": "59",
-      "to_node_id": "66",
+     "98": {
+      "from_node_id": "90",
+      "to_node_id": "97",
       "b1": {
        "x": 1223.75,
        "y": 720.0
@@ -393,7 +579,7 @@
      }
     }
    },
-   "78": {
+   "109": {
     "name": "Enoyl-CoA hydratase, C16",
     "bigg_id": "ECOAH16m",
     "reversibility": true,
@@ -416,33 +602,33 @@
      }
     ],
     "segments": {
-     "72": {
-      "from_node_id": "54",
-      "to_node_id": "70",
+     "103": {
+      "from_node_id": "85",
+      "to_node_id": "101",
       "b1": null,
       "b2": null
      },
-     "73": {
-      "from_node_id": "70",
-      "to_node_id": "69",
+     "104": {
+      "from_node_id": "101",
+      "to_node_id": "100",
       "b1": null,
       "b2": null
      },
-     "74": {
-      "from_node_id": "69",
-      "to_node_id": "71",
+     "105": {
+      "from_node_id": "100",
+      "to_node_id": "102",
       "b1": null,
       "b2": null
      },
-     "75": {
-      "from_node_id": "71",
-      "to_node_id": "55",
+     "106": {
+      "from_node_id": "102",
+      "to_node_id": "86",
       "b1": null,
       "b2": null
      },
-     "77": {
-      "from_node_id": "76",
-      "to_node_id": "70",
+     "108": {
+      "from_node_id": "107",
+      "to_node_id": "101",
       "b1": {
        "x": 943.5060120195533,
        "y": 786.2399080291506
@@ -454,7 +640,7 @@
      }
     }
    },
-   "92": {
+   "123": {
     "name": "β-Hydroxyacyl-CoA dehydrogenase, C16",
     "bigg_id": "HACD16m",
     "reversibility": true,
@@ -485,33 +671,33 @@
      }
     ],
     "segments": {
-     "82": {
-      "from_node_id": "55",
-      "to_node_id": "80",
-      "b1": null,
-      "b2": null
-     },
-     "83": {
-      "from_node_id": "80",
-      "to_node_id": "79",
-      "b1": null,
-      "b2": null
-     },
-     "84": {
-      "from_node_id": "79",
-      "to_node_id": "81",
-      "b1": null,
-      "b2": null
-     },
-     "85": {
-      "from_node_id": "81",
-      "to_node_id": "56",
-      "b1": null,
-      "b2": null
-     },
-     "87": {
+     "113": {
       "from_node_id": "86",
-      "to_node_id": "80",
+      "to_node_id": "111",
+      "b1": null,
+      "b2": null
+     },
+     "114": {
+      "from_node_id": "111",
+      "to_node_id": "110",
+      "b1": null,
+      "b2": null
+     },
+     "115": {
+      "from_node_id": "110",
+      "to_node_id": "112",
+      "b1": null,
+      "b2": null
+     },
+     "116": {
+      "from_node_id": "112",
+      "to_node_id": "87",
+      "b1": null,
+      "b2": null
+     },
+     "118": {
+      "from_node_id": "117",
+      "to_node_id": "111",
       "b1": {
        "x": 523.5060120195533,
        "y": 786.2399080291506
@@ -521,9 +707,9 @@
        "y": 720.0
       }
      },
-     "89": {
-      "from_node_id": "81",
-      "to_node_id": "88",
+     "120": {
+      "from_node_id": "112",
+      "to_node_id": "119",
       "b1": {
        "x": 383.75,
        "y": 720.0
@@ -533,9 +719,9 @@
        "y": 786.2399080291506
       }
      },
-     "91": {
-      "from_node_id": "81",
-      "to_node_id": "90",
+     "122": {
+      "from_node_id": "112",
+      "to_node_id": "121",
       "b1": {
        "x": 377.45,
        "y": 720.0
@@ -547,7 +733,7 @@
      }
     }
    },
-   "106": {
+   "137": {
     "name": "Acyl-CoA acetyltransferase (thiolase), C16",
     "bigg_id": "ACAA16m",
     "reversibility": false,
@@ -574,33 +760,33 @@
      }
     ],
     "segments": {
-     "98": {
-      "from_node_id": "56",
-      "to_node_id": "96",
+     "129": {
+      "from_node_id": "87",
+      "to_node_id": "127",
       "b1": null,
       "b2": null
      },
-     "99": {
-      "from_node_id": "96",
-      "to_node_id": "95",
+     "130": {
+      "from_node_id": "127",
+      "to_node_id": "126",
       "b1": null,
       "b2": null
      },
-     "100": {
-      "from_node_id": "95",
-      "to_node_id": "97",
+     "131": {
+      "from_node_id": "126",
+      "to_node_id": "128",
       "b1": null,
       "b2": null
      },
-     "101": {
-      "from_node_id": "97",
-      "to_node_id": "93",
+     "132": {
+      "from_node_id": "128",
+      "to_node_id": "124",
       "b1": null,
       "b2": null
      },
-     "103": {
-      "from_node_id": "102",
-      "to_node_id": "96",
+     "134": {
+      "from_node_id": "133",
+      "to_node_id": "127",
       "b1": {
        "x": 316.2399080291506,
        "y": 866.4939879804467
@@ -610,9 +796,9 @@
        "y": 853.75
       }
      },
-     "105": {
-      "from_node_id": "97",
-      "to_node_id": "104",
+     "136": {
+      "from_node_id": "128",
+      "to_node_id": "135",
       "b1": {
        "x": 250.0,
        "y": 1058.0
@@ -624,7 +810,7 @@
      }
     }
    },
-   "128": {
+   "159": {
     "name": "FAOXC140",
     "bigg_id": "FAOXC140",
     "reversibility": false,
@@ -671,33 +857,33 @@
      }
     ],
     "segments": {
-     "110": {
-      "from_node_id": "93",
-      "to_node_id": "108",
+     "141": {
+      "from_node_id": "124",
+      "to_node_id": "139",
       "b1": null,
       "b2": null
      },
-     "111": {
-      "from_node_id": "108",
-      "to_node_id": "107",
+     "142": {
+      "from_node_id": "139",
+      "to_node_id": "138",
       "b1": null,
       "b2": null
      },
-     "112": {
-      "from_node_id": "107",
-      "to_node_id": "109",
+     "143": {
+      "from_node_id": "138",
+      "to_node_id": "140",
       "b1": null,
       "b2": null
      },
-     "113": {
-      "from_node_id": "109",
-      "to_node_id": "94",
+     "144": {
+      "from_node_id": "140",
+      "to_node_id": "125",
       "b1": null,
       "b2": null
      },
-     "115": {
-      "from_node_id": "114",
-      "to_node_id": "108",
+     "146": {
+      "from_node_id": "145",
+      "to_node_id": "139",
       "b1": {
        "x": 316.2399080291506,
        "y": 1286.4939879804467
@@ -707,9 +893,9 @@
        "y": 1273.75
       }
      },
-     "117": {
-      "from_node_id": "116",
-      "to_node_id": "108",
+     "148": {
+      "from_node_id": "147",
+      "to_node_id": "139",
       "b1": {
        "x": 183.76009197084937,
        "y": 1286.4939879804467
@@ -719,9 +905,9 @@
        "y": 1273.75
       }
      },
-     "119": {
-      "from_node_id": "118",
-      "to_node_id": "108",
+     "150": {
+      "from_node_id": "149",
+      "to_node_id": "139",
       "b1": {
        "x": 367.8786853657432,
        "y": 1325.8412222715845
@@ -731,9 +917,9 @@
        "y": 1267.45
       }
      },
-     "121": {
-      "from_node_id": "120",
-      "to_node_id": "108",
+     "152": {
+      "from_node_id": "151",
+      "to_node_id": "139",
       "b1": {
        "x": 132.1213146342568,
        "y": 1325.8412222715845
@@ -743,9 +929,9 @@
        "y": 1267.45
       }
      },
-     "123": {
-      "from_node_id": "109",
-      "to_node_id": "122",
+     "154": {
+      "from_node_id": "140",
+      "to_node_id": "153",
       "b1": {
        "x": 250.0,
        "y": 1426.25
@@ -755,9 +941,9 @@
        "y": 1413.5060120195533
       }
      },
-     "125": {
-      "from_node_id": "109",
-      "to_node_id": "124",
+     "156": {
+      "from_node_id": "140",
+      "to_node_id": "155",
       "b1": {
        "x": 250.0,
        "y": 1426.25
@@ -767,9 +953,9 @@
        "y": 1413.5060120195533
       }
      },
-     "127": {
-      "from_node_id": "109",
-      "to_node_id": "126",
+     "158": {
+      "from_node_id": "140",
+      "to_node_id": "157",
       "b1": {
        "x": 250.0,
        "y": 1432.55
@@ -781,7 +967,7 @@
      }
     }
    },
-   "142": {
+   "173": {
     "name": "ETF and ETF:ubiquinone oxidoreductase",
     "bigg_id": "ETFQ16m",
     "reversibility": false,
@@ -808,33 +994,33 @@
      }
     ],
     "segments": {
-     "134": {
-      "from_node_id": "129",
-      "to_node_id": "132",
+     "165": {
+      "from_node_id": "160",
+      "to_node_id": "163",
       "b1": null,
       "b2": null
      },
-     "135": {
-      "from_node_id": "132",
-      "to_node_id": "131",
+     "166": {
+      "from_node_id": "163",
+      "to_node_id": "162",
       "b1": null,
       "b2": null
      },
-     "136": {
-      "from_node_id": "131",
-      "to_node_id": "133",
+     "167": {
+      "from_node_id": "162",
+      "to_node_id": "164",
       "b1": null,
       "b2": null
      },
-     "137": {
-      "from_node_id": "133",
-      "to_node_id": "130",
+     "168": {
+      "from_node_id": "164",
+      "to_node_id": "161",
       "b1": null,
       "b2": null
      },
-     "139": {
-      "from_node_id": "138",
-      "to_node_id": "132",
+     "170": {
+      "from_node_id": "169",
+      "to_node_id": "163",
       "b1": {
        "x": 1046.4939879804467,
        "y": 1933.7600919708493
@@ -844,9 +1030,9 @@
        "y": 2000.0
       }
      },
-     "141": {
-      "from_node_id": "133",
-      "to_node_id": "140",
+     "172": {
+      "from_node_id": "164",
+      "to_node_id": "171",
       "b1": {
        "x": 1186.25,
        "y": 2000.0
@@ -863,6 +1049,126 @@
    "1": {
     "node_type": "metabolite",
     "x": 250.0,
+    "y": -180.0,
+    "bigg_id": "tag_c",
+    "name": "Triacylglycerol (tripalmitin)",
+    "label_x": 222.5,
+    "label_y": -112.0,
+    "node_is_primary": true
+   },
+   "2": {
+    "node_type": "metabolite",
+    "x": 670.0,
+    "y": -180.0,
+    "bigg_id": "glyc_c",
+    "name": "Glycerol",
+    "label_x": 637.0,
+    "label_y": -112.0,
+    "node_is_primary": true
+   },
+   "3": {
+    "node_type": "metabolite",
+    "x": 1090.0,
+    "y": -180.0,
+    "bigg_id": "glyc3p_c",
+    "name": "Glycerol 3-phosphate",
+    "label_x": 1046.0,
+    "label_y": -112.0,
+    "node_is_primary": true
+   },
+   "4": {
+    "node_type": "midmarker",
+    "x": 460.0,
+    "y": -180.0
+   },
+   "5": {
+    "node_type": "multimarker",
+    "x": 440.0,
+    "y": -180.0
+   },
+   "6": {
+    "node_type": "multimarker",
+    "x": 480.0,
+    "y": -180.0
+   },
+   "11": {
+    "node_type": "metabolite",
+    "x": 333.9939879804468,
+    "y": -246.23990802915063,
+    "bigg_id": "h2o_c",
+    "name": "H2O",
+    "label_x": 255.61110221106122,
+    "label_y": -270.0350638831429,
+    "node_is_primary": false
+   },
+   "13": {
+    "node_type": "metabolite",
+    "x": 658.3547581145747,
+    "y": -19.408654473874037,
+    "bigg_id": "hdca_c",
+    "name": "Hexadecanoate (n-C16:0)",
+    "label_x": 669.9434476432183,
+    "label_y": 28.739181907657446,
+    "node_is_primary": true
+   },
+   "15": {
+    "node_type": "metabolite",
+    "x": 586.0060120195533,
+    "y": -246.23990802915063,
+    "bigg_id": "h_c",
+    "name": "H+",
+    "label_x": 620.3888977889388,
+    "label_y": -270.0350638831429,
+    "node_is_primary": false
+   },
+   "18": {
+    "node_type": "midmarker",
+    "x": 880.0,
+    "y": -180.0
+   },
+   "19": {
+    "node_type": "multimarker",
+    "x": 860.0,
+    "y": -180.0
+   },
+   "20": {
+    "node_type": "multimarker",
+    "x": 900.0,
+    "y": -180.0
+   },
+   "25": {
+    "node_type": "metabolite",
+    "x": 753.9939879804467,
+    "y": -246.23990802915063,
+    "bigg_id": "atp_c",
+    "name": "ATP",
+    "label_x": 675.6111022110612,
+    "label_y": -270.0350638831429,
+    "node_is_primary": false
+   },
+   "27": {
+    "node_type": "metabolite",
+    "x": 1006.0060120195533,
+    "y": -246.23990802915063,
+    "bigg_id": "adp_c",
+    "name": "ADP",
+    "label_x": 1029.388897788939,
+    "label_y": -270.0350638831429,
+    "node_is_primary": false
+   },
+   "29": {
+    "node_type": "metabolite",
+    "x": 973.6587777284155,
+    "y": -297.8786853657432,
+    "bigg_id": "h_c",
+    "name": "H+",
+    "label_x": 988.9539335824079,
+    "label_y": -340.76157113512875,
+    "node_is_primary": false
+   },
+   "32": {
+    "node_type": "metabolite",
+    "x": 250.0,
     "y": 300.0,
     "bigg_id": "hdca_c",
     "name": "Hexadecanoate (n-C16:0)",
@@ -870,7 +1176,7 @@
     "label_y": 368.0,
     "node_is_primary": true
    },
-   "2": {
+   "33": {
     "node_type": "metabolite",
     "x": 670.0,
     "y": 300.0,
@@ -880,7 +1186,7 @@
     "label_y": 368.0,
     "node_is_primary": true
    },
-   "3": {
+   "34": {
     "node_type": "metabolite",
     "x": 1090.0,
     "y": 300.0,
@@ -890,7 +1196,7 @@
     "label_y": 368.0,
     "node_is_primary": true
    },
-   "4": {
+   "35": {
     "node_type": "metabolite",
     "x": 1510.0,
     "y": 300.0,
@@ -900,22 +1206,22 @@
     "label_y": 368.0,
     "node_is_primary": true
    },
-   "5": {
+   "36": {
     "node_type": "midmarker",
     "x": 460.0,
     "y": 300.0
    },
-   "6": {
+   "37": {
     "node_type": "multimarker",
     "x": 440.0,
     "y": 300.0
    },
-   "7": {
+   "38": {
     "node_type": "multimarker",
     "x": 480.0,
     "y": 300.0
    },
-   "12": {
+   "43": {
     "node_type": "metabolite",
     "x": 333.9939879804468,
     "y": 233.76009197084937,
@@ -925,7 +1231,7 @@
     "label_y": 209.96493611685707,
     "node_is_primary": false
    },
-   "14": {
+   "45": {
     "node_type": "metabolite",
     "x": 366.3412222715845,
     "y": 182.1213146342568,
@@ -935,7 +1241,7 @@
     "label_y": 139.23842886487125,
     "node_is_primary": false
    },
-   "16": {
+   "47": {
     "node_type": "metabolite",
     "x": 586.0060120195533,
     "y": 233.76009197084937,
@@ -945,7 +1251,7 @@
     "label_y": 209.96493611685707,
     "node_is_primary": false
    },
-   "18": {
+   "49": {
     "node_type": "metabolite",
     "x": 553.6587777284155,
     "y": 182.1213146342568,
@@ -955,22 +1261,22 @@
     "label_y": 139.23842886487125,
     "node_is_primary": false
    },
-   "21": {
+   "52": {
     "node_type": "midmarker",
     "x": 880.0,
     "y": 300.0
    },
-   "22": {
+   "53": {
     "node_type": "multimarker",
     "x": 860.0,
     "y": 300.0
    },
-   "23": {
+   "54": {
     "node_type": "multimarker",
     "x": 900.0,
     "y": 300.0
    },
-   "28": {
+   "59": {
     "node_type": "metabolite",
     "x": 753.9939879804467,
     "y": 233.76009197084937,
@@ -980,7 +1286,7 @@
     "label_y": 209.96493611685707,
     "node_is_primary": false
    },
-   "30": {
+   "61": {
     "node_type": "metabolite",
     "x": 1006.0060120195533,
     "y": 233.76009197084937,
@@ -990,22 +1296,22 @@
     "label_y": 209.96493611685707,
     "node_is_primary": false
    },
-   "33": {
+   "64": {
     "node_type": "midmarker",
     "x": 1300.0,
     "y": 300.0
    },
-   "34": {
+   "65": {
     "node_type": "multimarker",
     "x": 1280.0,
     "y": 300.0
    },
-   "35": {
+   "66": {
     "node_type": "multimarker",
     "x": 1320.0,
     "y": 300.0
    },
-   "41": {
+   "72": {
     "node_type": "metabolite",
     "x": 1510.0,
     "y": 720.0,
@@ -1015,22 +1321,22 @@
     "label_y": 728.0,
     "node_is_primary": true
    },
-   "42": {
+   "73": {
     "node_type": "midmarker",
     "x": 1510.0,
     "y": 510.0
    },
-   "43": {
+   "74": {
     "node_type": "multimarker",
     "x": 1510.0,
     "y": 490.0
    },
-   "44": {
+   "75": {
     "node_type": "multimarker",
     "x": 1510.0,
     "y": 530.0
    },
-   "49": {
+   "80": {
     "node_type": "metabolite",
     "x": 1576.2399080291507,
     "y": 383.9939879804468,
@@ -1040,7 +1346,7 @@
     "label_y": 341.1111022110612,
     "node_is_primary": false
    },
-   "51": {
+   "82": {
     "node_type": "metabolite",
     "x": 1576.2399080291507,
     "y": 636.0060120195533,
@@ -1050,7 +1356,7 @@
     "label_y": 694.8888977889388,
     "node_is_primary": false
    },
-   "54": {
+   "85": {
     "node_type": "metabolite",
     "x": 1090.0,
     "y": 720.0,
@@ -1060,7 +1366,7 @@
     "label_y": 668.0,
     "node_is_primary": true
    },
-   "55": {
+   "86": {
     "node_type": "metabolite",
     "x": 670.0,
     "y": 720.0,
@@ -1070,7 +1376,7 @@
     "label_y": 668.0,
     "node_is_primary": true
    },
-   "56": {
+   "87": {
     "node_type": "metabolite",
     "x": 250.0,
     "y": 720.0,
@@ -1080,22 +1386,22 @@
     "label_y": 668.0,
     "node_is_primary": true
    },
-   "57": {
+   "88": {
     "node_type": "midmarker",
     "x": 1300.0,
     "y": 720.0
    },
-   "58": {
+   "89": {
     "node_type": "multimarker",
     "x": 1320.0,
     "y": 720.0
    },
-   "59": {
+   "90": {
     "node_type": "multimarker",
     "x": 1280.0,
     "y": 720.0
    },
-   "64": {
+   "95": {
     "node_type": "metabolite",
     "x": 1426.0060120195533,
     "y": 786.2399080291506,
@@ -1105,7 +1411,7 @@
     "label_y": 826.0350638831428,
     "node_is_primary": false
    },
-   "66": {
+   "97": {
     "node_type": "metabolite",
     "x": 1173.9939879804467,
     "y": 786.2399080291506,
@@ -1115,22 +1421,22 @@
     "label_y": 826.0350638831428,
     "node_is_primary": false
    },
-   "69": {
+   "100": {
     "node_type": "midmarker",
     "x": 880.0,
     "y": 720.0
    },
-   "70": {
+   "101": {
     "node_type": "multimarker",
     "x": 900.0,
     "y": 720.0
    },
-   "71": {
+   "102": {
     "node_type": "multimarker",
     "x": 860.0,
     "y": 720.0
    },
-   "76": {
+   "107": {
     "node_type": "metabolite",
     "x": 1006.0060120195533,
     "y": 786.2399080291506,
@@ -1140,22 +1446,22 @@
     "label_y": 826.0350638831428,
     "node_is_primary": false
    },
-   "79": {
+   "110": {
     "node_type": "midmarker",
     "x": 460.0,
     "y": 720.0
    },
-   "80": {
+   "111": {
     "node_type": "multimarker",
     "x": 480.0,
     "y": 720.0
    },
-   "81": {
+   "112": {
     "node_type": "multimarker",
     "x": 440.0,
     "y": 720.0
    },
-   "86": {
+   "117": {
     "node_type": "metabolite",
     "x": 586.0060120195533,
     "y": 786.2399080291506,
@@ -1165,7 +1471,7 @@
     "label_y": 826.0350638831428,
     "node_is_primary": false
    },
-   "88": {
+   "119": {
     "node_type": "metabolite",
     "x": 333.9939879804468,
     "y": 786.2399080291506,
@@ -1175,7 +1481,7 @@
     "label_y": 826.0350638831428,
     "node_is_primary": false
    },
-   "90": {
+   "121": {
     "node_type": "metabolite",
     "x": 366.3412222715845,
     "y": 837.8786853657432,
@@ -1185,7 +1491,7 @@
     "label_y": 896.7615711351287,
     "node_is_primary": false
    },
-   "93": {
+   "124": {
     "node_type": "metabolite",
     "x": 250.0,
     "y": 1140.0,
@@ -1195,7 +1501,7 @@
     "label_y": 1148.0,
     "node_is_primary": true
    },
-   "94": {
+   "125": {
     "node_type": "metabolite",
     "x": 250.0,
     "y": 1560.0,
@@ -1205,22 +1511,22 @@
     "label_y": 1568.0,
     "node_is_primary": true
    },
-   "95": {
+   "126": {
     "node_type": "midmarker",
     "x": 250.0,
     "y": 930.0
    },
-   "96": {
+   "127": {
     "node_type": "multimarker",
     "x": 250.0,
     "y": 910.0
    },
-   "97": {
+   "128": {
     "node_type": "multimarker",
     "x": 250.0,
     "y": 950.0
    },
-   "102": {
+   "133": {
     "node_type": "metabolite",
     "x": 316.2399080291506,
     "y": 803.9939879804467,
@@ -1230,7 +1536,7 @@
     "label_y": 761.1111022110612,
     "node_is_primary": false
    },
-   "104": {
+   "135": {
     "node_type": "metabolite",
     "x": 89.40865447387404,
     "y": 1128.3547581145747,
@@ -1240,22 +1546,22 @@
     "label_y": 1180.9434476432184,
     "node_is_primary": true
    },
-   "107": {
+   "138": {
     "node_type": "midmarker",
     "x": 250.0,
     "y": 1350.0
    },
-   "108": {
+   "139": {
     "node_type": "multimarker",
     "x": 250.0,
     "y": 1330.0
    },
-   "109": {
+   "140": {
     "node_type": "multimarker",
     "x": 250.0,
     "y": 1370.0
    },
-   "114": {
+   "145": {
     "node_type": "metabolite",
     "x": 316.2399080291506,
     "y": 1223.9939879804467,
@@ -1265,7 +1571,7 @@
     "label_y": 1181.111102211061,
     "node_is_primary": false
    },
-   "116": {
+   "147": {
     "node_type": "metabolite",
     "x": 183.76009197084937,
     "y": 1223.9939879804467,
@@ -1275,7 +1581,7 @@
     "label_y": 1181.111102211061,
     "node_is_primary": false
    },
-   "118": {
+   "149": {
     "node_type": "metabolite",
     "x": 367.8786853657432,
     "y": 1256.3412222715845,
@@ -1285,7 +1591,7 @@
     "label_y": 1232.546066417592,
     "node_is_primary": false
    },
-   "120": {
+   "151": {
     "node_type": "metabolite",
     "x": 132.1213146342568,
     "y": 1256.3412222715845,
@@ -1295,7 +1601,7 @@
     "label_y": 1232.546066417592,
     "node_is_primary": false
    },
-   "122": {
+   "153": {
     "node_type": "metabolite",
     "x": 316.2399080291506,
     "y": 1476.0060120195533,
@@ -1305,7 +1611,7 @@
     "label_y": 1534.888897788939,
     "node_is_primary": false
    },
-   "124": {
+   "155": {
     "node_type": "metabolite",
     "x": 183.76009197084937,
     "y": 1476.0060120195533,
@@ -1315,7 +1621,7 @@
     "label_y": 1534.888897788939,
     "node_is_primary": false
    },
-   "126": {
+   "157": {
     "node_type": "metabolite",
     "x": 367.8786853657432,
     "y": 1443.6587777284155,
@@ -1325,7 +1631,7 @@
     "label_y": 1483.453933582408,
     "node_is_primary": false
    },
-   "129": {
+   "160": {
     "node_type": "metabolite",
     "x": 900.0,
     "y": 2000.0,
@@ -1335,7 +1641,7 @@
     "label_y": 2068.0,
     "node_is_primary": true
    },
-   "130": {
+   "161": {
     "node_type": "metabolite",
     "x": 1320.0,
     "y": 2000.0,
@@ -1345,22 +1651,22 @@
     "label_y": 2068.0,
     "node_is_primary": true
    },
-   "131": {
+   "162": {
     "node_type": "midmarker",
     "x": 1110.0,
     "y": 2000.0
    },
-   "132": {
+   "163": {
     "node_type": "multimarker",
     "x": 1090.0,
     "y": 2000.0
    },
-   "133": {
+   "164": {
     "node_type": "multimarker",
     "x": 1130.0,
     "y": 2000.0
    },
-   "138": {
+   "169": {
     "node_type": "metabolite",
     "x": 983.9939879804467,
     "y": 1933.7600919708493,
@@ -1370,7 +1676,7 @@
     "label_y": 1909.964936116857,
     "node_is_primary": false
    },
-   "140": {
+   "171": {
     "node_type": "metabolite",
     "x": 1236.0060120195533,
     "y": 1933.7600919708493,
@@ -1384,9 +1690,9 @@
   "text_labels": {},
   "canvas": {
    "x": -210.59134552612596,
-   "y": -117.8786853657432,
+   "y": -597.8786853657432,
    "width": 2086.831253555277,
-   "height": 2417.878685365743
+   "height": 2897.878685365743
   }
  }
 ]

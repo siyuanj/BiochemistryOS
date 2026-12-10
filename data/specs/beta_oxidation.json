@@ -5,6 +5,7 @@
  "dx": 6600,
  "dy": 3300,
  "paths": [
+  {"layout": "line", "start": [250, -180], "direction": "right", "reactions": ["HSL", "GLYK"]},
   {"layout": "line", "start": [250, 300], "direction": "right", "reactions": ["FACOAL160", "C160CPT1", "C160CRNt"]},
   {"layout": "line", "start_at": "pmtcrn_m", "direction": "down", "reactions": ["C160CPT2"]},
   {"layout": "line", "start_at": "pmtcoa_m", "direction": "left", "reactions": ["ACOAD16m", "ECOAH16m", "HACD16m"]},
@@ -12,6 +13,8 @@
   {"layout": "line", "start": [900, 2000], "direction": "right", "reactions": ["ETFQ16m"]}
  ],
  "main": {
+  "HSL": ["tag_c", "glyc_c"],
+  "GLYK": ["glyc_c", "glyc3p_c"],
   "FACOAL160": ["hdca_c", "pmtcoa_c"],
   "C160CPT1": ["pmtcoa_c", "pmtcrn_c"],
   "C160CRNt": ["pmtcrn_c", "pmtcrn_m"],
@@ -24,6 +27,11 @@
   "ETFQ16m": ["fadh2_m", "q10h2_m"]
  },
  "reactions": {
+  "HSL": {
+   "name": "Lipolysis: ATGL, hormone-sensitive lipase and MGL (lumped)",
+   "reversible": false,
+   "metabolites": {"tag_c": -1, "h2o_c": -3, "hdca_c": 3, "glyc_c": 1, "h_c": 3}
+  },
   "ACOAD16m": {
    "name": "Acyl-CoA dehydrogenase (VLCAD), C16",
    "reversible": false,
@@ -51,6 +59,7 @@
   }
  },
  "metabolites": {
+  "tag_c": {"name": "Triacylglycerol (tripalmitin)", "formula": "C51H98O6"},
   "3hhdcoa_m": {"name": "L-3-Hydroxyhexadecanoyl-CoA", "formula": "C37H62N7O18P3S"},
   "3ohdcoa_m": {"name": "3-Oxohexadecanoyl-CoA", "formula": "C37H60N7O18P3S"}
  }

@@ -47,7 +47,7 @@ REF_PAGE = re.compile(r'^p\. \d{1,4}(-\d{1,4})?$')
 REF_FREE = re.compile(r'^(Slides|Reading): .+')
 
 EFFECTS = {'activate', 'inhibit'}
-MODES = {'allosteric', 'covalent', 'hormonal', 'transcriptional', 'product', 'substrate', 'sequestration'}
+MODES = {'allosteric', 'competitive', 'covalent', 'hormonal', 'transcriptional', 'product', 'substrate', 'sequestration'}
 CASE_EFFECTS = {'up', 'down', 'block'}
 # lumped: several enzymes drawn as one step; spontaneous: a non-enzymatic step (no EC number)
 KINDS = {None, 'transport', 'exchange', 'lumped', 'spontaneous'}
@@ -512,6 +512,43 @@ def validate(args, report):
     # ---- standalone pages under extras/ ----
     extra_list = extras.validate(EXTRAS, {c.get('id') for c in cases}, report, check_text)
 
+    # ---- peer / alumni classmate works directory ----
+    peers_bundle = None
+    peers_path = DATA / 'peers.json'
+    if peers_path.exists():
+        peers_raw = read_json(peers_path, report) or {}
+        if isinstance(peers_raw, dict):
+            check_text(peers_raw.get('about'), 'peers.json about', report)
+            check_text(peers_raw.get('disclaimer'), 'peers.json disclaimer', report)
+            for i, item in enumerate(peers_raw.get('timeline') or []):
+                where = f'peers.json timeline[{i}]'
+                if not isinstance(item, dict) or not item.get('year'):
+                    report.error(where, 'needs year, title and note')
+                else:
+                    check_text(item.get('title'), f'{where} title', report)
+                    check_text(item.get('note'), f'{where} note', report)
+            seen_peers = set()
+            for i, work in enumerate(peers_raw.get('works') or []):
+                where = f'peers.json works[{i}]'
+                wid = work.get('id') if isinstance(work, dict) else None
+                if not isinstance(wid, str) or not wid or wid in seen_peers:
+                    report.error(where, 'needs a unique "id"')
+                    continue
+                seen_peers.add(wid)
+                if not isinstance(work.get('year'), int):
+                    report.error(where, 'needs integer "year"')
+                if not isinstance(work.get('repo'), str) or '/' not in work['repo']:
+                    report.error(where, 'needs "owner/repo"')
+                if not isinstance(work.get('repo_url'), str) or not work['repo_url'].startswith('https://'):
+                    report.error(where, 'needs https "repo_url"')
+                web_url = work.get('web_url') or ''
+                if web_url and not web_url.startswith('https://'):
+                    report.error(where, '"web_url" must start with https:// or be empty')
+                check_text(work.get('summary'), f'{where} summary', report)
+                if work.get('notice'):
+                    check_text(work['notice'], f'{where} notice', report)
+            peers_bundle = peers_raw
+
     stats = {
         'modules': len(maps),
         'reactions': len(equation),
@@ -541,9 +578,12 @@ def validate(args, report):
         'cell_placed': sum(c['placed'] for c in (cell_bundle or {}).get('cells', [])),
         'proteins': len((protein_bundle or {}).get('proteins', [])),
         'extras': len(extra_list),
+        'peers': len((peers_bundle or {}).get('works', [])),
+        'peers_live': sum(1 for w in (peers_bundle or {}).get('works', []) if w.get('web_url')),
     }
     bundle_parts = (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle,
-                    roots_bundle, ledger_bundle, tissue_bundle, cell_bundle, protein_bundle, extra_list, reaction_changes)
+                    roots_bundle, ledger_bundle, tissue_bundle, cell_bundle, protein_bundle, extra_list,
+                    peers_bundle, reaction_changes)
     return stats, bundle_parts, incomplete
 
 
@@ -618,7 +658,7 @@ def slim_map(body):
 
 def write_bundle(stats, parts):
     (meta, metabolites, stages, cases, coverage, figures, annotations, maps, tracing_bundle, roots_bundle,
-     ledger_bundle, tissue_bundle, cell_bundle, protein_bundle, extra_list, reaction_changes) = parts
+     ledger_bundle, tissue_bundle, cell_bundle, protein_bundle, extra_list, peers_bundle, reaction_changes) = parts
     modules = []
     for module in meta.get('modules', []):
         if module['id'] in maps:
@@ -646,6 +686,7 @@ def write_bundle(stats, parts):
         'cells': cell_bundle,
         'proteins': protein_bundle,
         'extras': extra_list,
+        'peers': peers_bundle,
         'build': {'generated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'stats': stats},
     }
     text = 'window.NETWORK_DATA = ' + json.dumps(bundle, ensure_ascii=False, separators=(',', ':')) + ';\n'
@@ -721,6 +762,8 @@ def main():
     print(f'  cell view: {stats["cells"]} cell types, {stats["cell_placed"]} reaction placements')
     print(f'  membrane proteins outlined from PDB structures: {stats["proteins"]}')
     print(f'  standalone pages under extras/: {stats["extras"]}')
+    if stats.get('peers'):
+        print(f'  peer works linked: {stats["peers"]} ({stats["peers_live"]} with live pages)')
     for module_id, items in sorted(incomplete.items()):
         print(f'  module {module_id}: {len(items)} reaction(s) still incomplete')
 

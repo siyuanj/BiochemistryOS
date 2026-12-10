@@ -78,11 +78,22 @@
           "state": "on",
           "title": {"zh": "氧化脂肪酸供能", "en": "Burns fatty acids for ATP"},
           "pathways": ["beta_oxidation"],
+          "except": ["HSL", "GLYK"],
           "why": {
             "zh": "肝细胞产 ATP 通常首选脂肪酸作燃料。",
             "en": "Fatty acids are normally the preferred fuel for ATP production in hepatocytes."
           },
           "ref": ["p. 941", "Fig. 23-14"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "利用脂肪组织送来的甘油", "en": "Phosphorylates glycerol from adipose tissue"},
+          "reactions": ["GLYK"],
+          "why": {
+            "zh": "脂肪组织脂解释放的甘油经血液运到肝，由肝甘油激酶磷酸化为甘油-3-磷酸，主要用于糖异生（也可合成三酰甘油）。",
+            "en": "Glycerol freed by lipolysis in adipose tissue travels to the liver, where glycerol kinase converts it to glycerol 3-phosphate, primarily for gluconeogenesis."
+          },
+          "ref": ["Fig. 17-4", "Fig. 21-22", "p. 851"]
         },
         {
           "state": "on",
@@ -121,7 +132,7 @@
           "title": {"zh": "剧烈运动：糖原 → 乳酸", "en": "Bursts: glycogen → lactate"},
           "pathways": ["glycogen", "glycolysis", "fermentation"],
           "reactions": ["L_LACt2r", "EX_lac__L_e"],
-          "except": ["KHK", "FBA2", "TRIOK"],
+          "except": ["KHK", "FBA2", "TRIOK", "DPGM", "DPGase"],
           "why": {
             "zh": "剧烈运动时供氧跟不上，肌糖原经糖酵解变成乳酸来供 ATP；乳酸进入血液，在肝里重新变成葡萄糖（Cori 循环）。",
             "en": "In bursts of heavy activity oxygen supply cannot keep up, so muscle glycogen is fermented to lactate for ATP; the lactate is carried to the liver and made into glucose again (Cori cycle)."
@@ -132,6 +143,7 @@
           "state": "on",
           "title": {"zh": "静息：氧化脂肪酸", "en": "At rest: oxidizes fatty acids"},
           "pathways": ["beta_oxidation", "pdh_tca", "oxphos"],
+          "except": ["HSL", "GLYK"],
           "why": {
             "zh": "静息肌肉的主要燃料是脂肪组织来的游离脂肪酸和肝来的酮体，经三羧酸循环和氧化磷酸化彻底氧化。",
             "en": "In resting muscle the main fuels are free fatty acids from adipose tissue and ketone bodies from the liver, oxidized through the citric acid cycle and oxidative phosphorylation."
@@ -221,6 +233,26 @@
           "ref": ["p. 944", "Fig. 21-22"]
         },
         {
+          "state": "on",
+          "title": {"zh": "动员三酰甘油（脂解）", "en": "Mobilizes stored triacylglycerols (lipolysis)"},
+          "reactions": ["HSL"],
+          "why": {
+            "zh": "空腹或运动时，胰高血糖素和肾上腺素经 cAMP/PKA 激活脂滴上的 ATGL、激素敏感性脂肪酶（HSL）和 MGL，释放脂肪酸和甘油入血。",
+            "en": "During fasting or exercise, glucagon and epinephrine act via cAMP/PKA to activate ATGL, hormone-sensitive lipase and MGL, releasing free fatty acids and glycerol to the blood."
+          },
+          "ref": ["Fig. 17-3", "p. 669-670", "p. 944"]
+        },
+        {
+          "state": "off",
+          "title": {"zh": "缺乏甘油激酶", "en": "Lacks glycerol kinase"},
+          "reactions": ["GLYK"],
+          "why": {
+            "zh": "脂肪细胞缺乏甘油激酶，脂解放出的甘油不能直接重新磷酸化，只能送往肝利用。",
+            "en": "Adipocytes lack glycerol kinase, so glycerol liberated by lipolysis cannot be phosphorylated directly and leaves for the liver."
+          },
+          "ref": ["p. 944"]
+        },
+        {
           "state": "off",
           "title": {"zh": "不向血液放葡萄糖", "en": "Does not release glucose"},
           "reactions": ["G6PPer"],
@@ -247,7 +279,7 @@
           "title": {"zh": "葡萄糖彻底氧化", "en": "Oxidizes glucose completely"},
           "pathways": ["glycolysis", "pdh_tca", "oxphos"],
           "reactions": ["GLCt1", "PYRt2m"],
-          "except": ["KHK", "FBA2", "TRIOK"],
+          "except": ["KHK", "FBA2", "TRIOK", "DPGM", "DPGase"],
           "why": {
             "zh": "成年脑的神经元通常只用葡萄糖作燃料，经糖酵解、三羧酸循环和呼吸链彻底氧化。",
             "en": "Neurons of the adult brain normally use only glucose as fuel, oxidized through glycolysis, the citric acid cycle and the respiratory chain."
@@ -258,6 +290,7 @@
           "state": "off",
           "title": {"zh": "不用脂肪酸", "en": "Does not use fatty acids"},
           "pathways": ["beta_oxidation"],
+          "except": ["HSL", "GLYK"],
           "why": {
             "zh": "神经元不能直接用血中的游离脂肪酸：脂肪酸过不了血脑屏障（星形胶质细胞能氧化脂肪酸）。",
             "en": "Neurons cannot use free fatty acids from the blood: fatty acids do not cross the blood-brain barrier (astrocytes can oxidize fatty acids)."
@@ -321,12 +354,22 @@
           "title": {"zh": "葡萄糖 → 乳酸", "en": "Glucose → lactate"},
           "pathways": ["glycolysis", "fermentation"],
           "reactions": ["GLCt1", "L_LACt2r", "EX_lac__L_e"],
-          "except": ["KHK", "FBA2", "TRIOK"],
+          "except": ["KHK", "FBA2", "TRIOK", "DPGM", "DPGase"],
           "why": {
             "zh": "即使有氧，红细胞也把葡萄糖变成乳酸，因为没有线粒体来氧化丙酮酸。",
             "en": "Even with oxygen present, erythrocytes turn glucose into lactate, because they have no mitochondria to oxidize pyruvate."
           },
           "ref": ["p. 563", "p. 950"]
+        },
+        {
+          "state": "on",
+          "title": {"zh": "2,3-二磷酸甘油酸支路", "en": "2,3-Bisphosphoglycerate shunt"},
+          "reactions": ["DPGM", "DPGase"],
+          "why": {
+            "zh": "红细胞富含 2,3-BPG：它结合并稳定脱氧血红蛋白（T 态），降低血红蛋白对 O₂ 的亲和力，促进向组织释放氧气。",
+            "en": "Erythrocytes maintain high 2,3-BPG: it binds and stabilizes deoxyhemoglobin (T state), lowering O₂ affinity to unload oxygen in tissues."
+          },
+          "ref": ["Fig. 5-17", "p. 171-172"]
         },
         {
           "state": "on",

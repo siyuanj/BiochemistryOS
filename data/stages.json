@@ -51,8 +51,8 @@
    "en": "Get ATP from glucose even when there is no oxygen."
   },
   "adds": {
-   "zh": "糖酵解 10 步：1 葡萄糖 → 2 丙酮酸，净得 2 ATP 和 2 NADH；乳酸发酵。",
-   "en": "Ten steps of glycolysis: 1 glucose → 2 pyruvate, with a net gain of 2 ATP and 2 NADH; lactate fermentation."
+   "zh": "糖酵解 10 步：1 葡萄糖 → 2 丙酮酸，净得 2 ATP 和 2 NADH；乳酸发酵；肝果糖-1-磷酸入口（绕过 PFK-1）；红细胞 2,3-BPG 支路。",
+   "en": "Ten steps of glycolysis: 1 glucose → 2 pyruvate, with a net gain of 2 ATP and 2 NADH; lactate fermentation; hepatic fructose 1-phosphate entry (bypassing PFK-1); erythrocyte 2,3-BPG shunt."
   },
   "connects": {
    "zh": "起点是葡萄糖；终点丙酮酸是后面多条通路的岔口。",
@@ -72,6 +72,8 @@
   ],
   "ref": [
    "Fig. 14-2",
+   "Fig. 14-11",
+   "Fig. 5-17",
    "Fig. 15-16",
    "Fig. 15-21"
   ]
@@ -218,8 +220,8 @@
    "en": "Fat stores far more energy per gram than carbohydrate; cells must be able to burn it."
   },
   "adds": {
-   "zh": "脂肪酸活化成脂酰辅酶 A，经肉碱转运进线粒体；β-氧化每一轮切下一个乙酰辅酶 A；肝生成酮体。",
-   "en": "Fatty acids are activated to acyl-CoA and carried into mitochondria by carnitine; each round of β-oxidation removes one acetyl-CoA; the liver makes ketone bodies."
+   "zh": "脂肪组织脂解动员三酰甘油（ATGL/HSL/MGL），甘油经甘油激酶进入肝糖代谢；脂肪酸活化并经肉碱转运进线粒体；β-氧化每一轮切下一个乙酰辅酶 A；肝生成酮体。",
+   "en": "Adipose lipolysis mobilizes triacylglycerols (ATGL/HSL/MGL) and hepatic glycerol kinase feeds glycerol into glycolysis/gluconeogenesis; fatty acids are activated and carried into mitochondria by carnitine; each round of β-oxidation removes one acetyl-CoA; the liver makes ketone bodies."
   },
   "connects": {
    "zh": "产物乙酰辅酶 A、NADH、FADH₂ 直接接入三羧酸循环和呼吸链。",
@@ -237,6 +239,8 @@
    "accoa"
   ],
   "ref": [
+   "Fig. 17-3",
+   "Fig. 17-4",
    "Fig. 17-6",
    "Fig. 17-8",
    "Fig. 17-13",
@@ -304,20 +308,20 @@
    "en": "Who made the sugar that the earlier steps burned?"
   },
   "adds": {
-   "zh": "光反应同时产生 ATP 和 NADPH；Calvin 循环用它们把 CO₂ 固定成丙糖磷酸。",
-   "en": "The light reactions produce both ATP and NADPH; the Calvin cycle uses them to fix CO₂ into triose phosphates."
+   "zh": "类囊体光反应同时产生 ATP 和 NADPH；Calvin 循环用它们把 CO₂ 固定成丙糖磷酸（每净合成 1 个 G3P 耗 9 ATP 与 6 NADPH）；另有跨越叶绿体、过氧化物酶体与线粒体的光呼吸回收途径。",
+   "en": "Thylakoid light reactions produce both ATP and NADPH; the Calvin cycle uses them to fix CO₂ into triose phosphates (9 ATP and 6 NADPH per net G3P); photorespiration salvages 2-phosphoglycolate across chloroplast, peroxisome and mitochondrion."
   },
   "connects": {
    "zh": "丙糖磷酸与糖酵解、糖异生共用中间物。",
    "en": "The triose phosphates are shared with glycolysis and gluconeogenesis."
   },
   "conflict": {
-   "zh": "Calvin 循环与磷酸戊糖途径、糖酵解共用酶和中间物，同时开会空转。",
-   "en": "The Calvin cycle shares enzymes and intermediates with the pentose phosphate pathway and glycolysis; running both would be futile."
+   "zh": "Calvin 循环与磷酸戊糖途径、糖酵解共用酶和中间物，同时开会空转；此外 Rubisco 也会结合 O₂ 引发耗能的光呼吸。",
+   "en": "The Calvin cycle shares enzymes and intermediates with the pentose phosphate pathway and glycolysis; running both would be futile. In addition, rubisco fixes O₂ as well as CO₂, triggering costly photorespiration."
   },
   "resolution": {
-   "zh": "光通过还原酶上的二硫键等方式激活 Calvin 循环的酶，暗处则关闭。",
-   "en": "Light activates Calvin cycle enzymes, for example by reducing disulfide bonds; in the dark they are switched off."
+   "zh": "光通过硫氧还蛋白还原二硫键及基质 pH/Mg²⁺ 变化激活 Calvin 循环的关键酶，暗处则关闭；乙醇酸途径跨三种细胞器回收四分之三的碳。",
+   "en": "Light activates key Calvin cycle enzymes via thioredoxin disulfide reduction and stromal pH/Mg²⁺ shifts, shutting them off in the dark; the glycolate pathway salvages three-fourths of the carbon across three organelles."
   },
   "hubs": [
    "g3p",
@@ -325,7 +329,9 @@
   ],
   "ref": [
    "Fig. 20-4",
+   "Fig. 20-14",
    "Fig. 20-19",
+   "Fig. 20-21",
    "Fig. 19-66"
   ]
  },
@@ -345,8 +351,8 @@
    "en": "The brain and red blood cells depend on glucose; during fasting it must be made."
   },
   "adds": {
-   "zh": "从丙酮酸、乳酸、甘油和生糖氨基酸合成葡萄糖；用四个旁路酶绕过糖酵解的三个不可逆步骤。",
-   "en": "Glucose is made from pyruvate, lactate, glycerol and glucogenic amino acids; four bypass enzymes get around the three irreversible steps of glycolysis."
+   "zh": "从丙酮酸、乳酸、甘油和生糖氨基酸合成葡萄糖，用四个旁路酶绕过糖酵解的三个不可逆步骤；植物与细菌另有乙醛酸循环，把两分子乙酰辅酶 A 净转化为琥珀酸供糖异生。",
+   "en": "Glucose is made from pyruvate, lactate, glycerol and glucogenic amino acids via four bypass enzymes around the three irreversible steps of glycolysis; plants and bacteria also run the glyoxylate cycle to convert two acetyl-CoA into net succinate for gluconeogenesis."
   },
   "connects": {
    "zh": "与糖酵解共用七个可逆步骤；经草酰乙酸与三羧酸循环相连。",
@@ -357,8 +363,8 @@
    "en": "If glycolysis and gluconeogenesis ran together they would only waste ATP (a futile cycle)."
   },
   "resolution": {
-   "zh": "果糖-2,6-二磷酸激活 PFK-1、抑制 FBPase-1，使两条通路互逆调控；胰高血糖素降低它的水平。动物不能由乙酰辅酶 A 净合成葡萄糖。",
-   "en": "Fructose 2,6-bisphosphate activates PFK-1 and inhibits FBPase-1, so the two pathways are regulated reciprocally; glucagon lowers its level. Animals cannot make net glucose from acetyl-CoA."
+   "zh": "果糖-2,6-二磷酸激活 PFK-1、抑制 FBPase-1，使两条通路互逆调控；胰高血糖素降低它的水平。脊椎动物缺乏异柠檬酸裂合酶与苹果酸合酶，不能由乙酰辅酶 A 净合成葡萄糖，而植物与细菌可借乙醛酸循环做到。",
+   "en": "Fructose 2,6-bisphosphate activates PFK-1 and inhibits FBPase-1, so the two pathways are regulated reciprocally; glucagon lowers its level. Vertebrates lack isocitrate lyase and malate synthase and cannot make net glucose from acetyl-CoA, whereas plants and bacteria do so via the glyoxylate cycle."
   },
   "hubs": [
    "pyr",
@@ -370,7 +376,8 @@
    "Fig. 14-17",
    "Table 14-3",
    "Fig. 15-18",
-   "Fig. 15-19"
+   "Fig. 15-19",
+   "Fig. 16-22"
   ]
  },
  {
@@ -470,8 +477,8 @@
    "en": "To make proteins and nucleic acids the cell needs amino acids and nucleotides."
   },
   "adds": {
-   "zh": "固氮与氨的同化；氨基酸合成；嘌呤和嘧啶的从头合成；核糖核苷酸还原酶生成脱氧核苷酸；dTMP 合成。",
-   "en": "Nitrogen fixation and ammonia assimilation; amino acid biosynthesis; de novo synthesis of purines and pyrimidines; ribonucleotide reductase makes deoxyribonucleotides; dTMP synthesis."
+   "zh": "固氮与氨的同化；氨基酸合成；嘌呤和嘧啶的从头合成；核糖核苷酸还原酶生成脱氧核苷酸；dTMP 合成；以及黄嘌呤氧化酶催化嘌呤分解为尿酸（别嘌醇的痛风靶点）。",
+   "en": "Nitrogen fixation and ammonia assimilation; amino acid biosynthesis; de novo synthesis of purines and pyrimidines; ribonucleotide reductase makes deoxyribonucleotides; dTMP synthesis; plus xanthine oxidase catalyzing purine degradation to uric acid (the target of allopurinol in gout)."
   },
   "connects": {
    "zh": "碳骨架来自糖酵解、三羧酸循环和磷酸戊糖途径；PRPP 由核糖-5-磷酸生成。",
@@ -494,7 +501,8 @@
    "Fig. 22-24",
    "Fig. 22-34",
    "Fig. 22-44",
-   "Fig. 22-46"
+   "Fig. 22-46",
+   "Fig. 22-48"
   ]
  },
  {

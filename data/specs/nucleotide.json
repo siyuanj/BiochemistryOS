@@ -17,7 +17,8 @@
   {"layout": "line", "start_at": "dudp_c", "direction": "right", "reactions": ["NDPK6", "DUTPDP"]},
   {"layout": "line", "start_at": "dump_c", "direction": "down", "reactions": ["TMDS"]},
   {"layout": "line", "start": [1680, 2720], "direction": "left", "reactions": ["DHFR", "GHMT2r"]},
-  {"layout": "line", "start": [200, 2300], "direction": "right", "reactions": ["RNDR1"]}
+  {"layout": "line", "start": [200, 2300], "direction": "right", "reactions": ["RNDR1"]},
+  {"layout": "line", "start": [200, 3060], "direction": "right", "reactions": ["XAO2x", "XAOx"]}
  ],
  "main": {
   "GLUPRT": ["prpp_c", "pram_c"],
@@ -41,7 +42,9 @@
   "DUTPDP": ["dutp_c", "dump_c"],
   "TMDS": ["dump_c", "dtmp_c"],
   "DHFR": ["dhf_c", "thf_c"],
-  "GHMT2r": ["thf_c", "mlthf_c"]
+  "GHMT2r": ["thf_c", "mlthf_c"],
+  "XAO2x": ["hxan_c", "xan_c"],
+  "XAOx": ["xan_c", "urate_c"]
  },
  "reactions": {
   "PURSYN": {
@@ -54,6 +57,21 @@
    "name": "dUTP diphosphatase (dUTPase)",
    "reversible": false,
    "metabolites": {"dutp_c": -1, "h2o_c": -1, "dump_c": 1, "ppi_c": 1, "h_c": 1}
+  },
+  "XAO2x": {
+   "name": "Xanthine oxidase (hypoxanthine to xanthine)",
+   "reversible": false,
+   "metabolites": {"hxan_c": -1, "h2o_c": -1, "o2_c": -1, "xan_c": 1, "h2o2_c": 1}
+  },
+  "XAOx": {
+   "name": "Xanthine oxidase (xanthine to urate)",
+   "reversible": false,
+   "metabolites": {"xan_c": -1, "h2o_c": -1, "o2_c": -1, "urate_c": 1, "h2o2_c": 1}
   }
+ },
+ "metabolites": {
+  "hxan_c": {"name": "Hypoxanthine", "formula": "C5H4N4O"},
+  "xan_c": {"name": "Xanthine", "formula": "C5H4N4O2"},
+  "urate_c": {"name": "Uric acid (urate)", "formula": "C5H4N4O3"}
  }
 }

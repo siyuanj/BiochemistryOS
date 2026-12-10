@@ -1,11 +1,9 @@
 {
  "about": {
-  "en": "Outlines of membrane proteins seen from the side, traced from their structures in the Protein Data Bank (PDB entries are CC0). tools/protein_shapes.py finds the membrane from the transmembrane segments RCSB annotates (OPM, PDBTM), turns each protein so its matrix or cytosolic side faces in, and traces the outline of its atoms. The sizes are to scale with one another.",
-  "zh": "膜蛋白的侧面轮廓，按蛋白质数据库（PDB，CC0 许可）中的实测结构描出。tools/protein_shapes.py 用 RCSB 标注的跨膜片段（来自 OPM、PDBTM）定出膜的位置，把每个蛋白转到基质侧或胞质侧朝里，再描出原子的外轮廓。各蛋白之间大小按真实比例。"
+  "en": "Outlines of membrane proteins seen from the side, traced from their structures in the Protein Data Bank (PDB entries are CC0). tools/protein_shapes.py finds the membrane from the transmembrane segments RCSB annotates (OPM, PDBTM), turns each protein so its matrix, stromal or cytosolic side faces in, and traces the outline of its atoms. The sizes are to scale with one another.",
+  "zh": "膜蛋白的侧面轮廓，按蛋白质数据库（PDB，CC0 许可）中的实测结构描出。tools/protein_shapes.py 用 RCSB 标注的跨膜片段（来自 OPM、PDBTM）定出膜的位置，把每个蛋白转到基质侧（线粒体基质、叶绿体基质）或胞质侧朝里，再描出原子的外轮廓。各蛋白之间大小按真实比例。"
  },
- "skip_cells": {
-  "plant": "the structures are of animal proteins (human, cow, pig), so the plant cell keeps the plain badges"
- },
+ "skip_cells": {},
  "proteins": [
   {
    "id": "complex1",
@@ -139,7 +137,8 @@
      "year": 2017,
      "pdbx_database_id_DOI": "10.1016/j.cell.2017.07.050"
     }
-   }
+   },
+   "skip_cells": ["plant"]
   },
   {
    "id": "complex2",
@@ -210,7 +209,8 @@
      "year": 2005,
      "pdbx_database_id_DOI": "10.1016/j.cell.2005.05.025"
     }
-   }
+   },
+   "skip_cells": ["plant"]
   },
   {
    "id": "complex3",
@@ -309,7 +309,8 @@
      "year": 2017,
      "pdbx_database_id_DOI": "10.1016/j.cell.2017.07.050"
     }
-   }
+   },
+   "skip_cells": ["plant"]
   },
   {
    "id": "complex4",
@@ -387,7 +388,8 @@
      "year": 2018,
      "pdbx_database_id_DOI": "10.1038/s41422-018-0071-1"
     }
-   }
+   },
+   "skip_cells": ["plant"]
   },
   {
    "id": "atpsynthase",
@@ -507,7 +509,8 @@
      "year": 2020,
      "pdbx_database_id_DOI": "10.1073/pnas.2013998117"
     }
-   }
+   },
+   "skip_cells": ["plant"]
   },
   {
    "id": "aac",
@@ -563,7 +566,8 @@
      "year": 2003,
      "pdbx_database_id_DOI": "10.1038/NATURE02056"
     }
-   }
+   },
+   "skip_cells": ["plant"]
   },
   {
    "id": "glut1",
@@ -620,7 +624,8 @@
      "year": 2014,
      "pdbx_database_id_DOI": "10.1038/nature13306"
     }
-   }
+   },
+   "skip_cells": ["plant"]
   },
   {
    "id": "mct1",
@@ -695,6 +700,434 @@
      "journal_abbrev": "Cell",
      "year": 2021,
      "pdbx_database_id_DOI": "10.1016/j.cell.2020.11.043"
+    }
+   },
+   "skip_cells": ["plant"]
+  },
+  {
+   "id": "ps2",
+   "pdb": "3JCU",
+   "reactions": ["PSIIred"],
+   "name": {
+    "en": "Photosystem II (PSII–LHCII)",
+    "zh": "光系统 II（PSII–LHCII）"
+   },
+   "anchor": {
+    "entity": "Oxygen-evolving enhancer protein 1",
+    "side": "P",
+    "why": "PsbO (oxygen-evolving enhancer protein 1) binds the Mn4CaO5 water-splitting complex on the thylakoid lumen (P) side (Fig. 19-58)"
+   },
+   "shape": {
+    "paths": [
+     [
+      [-134.5, -9.5],
+      [-129.5, -14.5],
+      [-127.5, -21.5],
+      [-121.5, -23.5],
+      [-121.5, -28.5],
+      [-118.5, -31.5],
+      [-113.5, -30.5],
+      [-108.5, -25.5],
+      [-100.5, -25.5],
+      [-95.5, -30.5],
+      [-96.5, -41.5],
+      [-91.5, -45.5],
+      [-90.5, -50.5],
+      [-72.5, -57.5],
+      [-69.5, -62.5],
+      [-69.5, -68.5],
+      [-61.5, -69.5],
+      [-56.5, -75.5],
+      [-47.5, -74.5],
+      [-36.5, -80.5],
+      [-28.5, -77.5],
+      [-27.5, -70.5],
+      [-22.5, -65.5],
+      [-11.5, -65.5],
+      [1.5, -61.5],
+      [11.5, -65.5],
+      [22.5, -65.5],
+      [27.5, -70.5],
+      [28.5, -77.5],
+      [37.5, -80.5],
+      [44.5, -75.5],
+      [56.5, -75.5],
+      [61.5, -69.5],
+      [69.5, -68.5],
+      [69.5, -62.5],
+      [72.5, -57.5],
+      [90.5, -50.5],
+      [91.5, -45.5],
+      [96.5, -41.5],
+      [95.5, -30.5],
+      [100.5, -25.5],
+      [105.5, -24.5],
+      [118.5, -31.5],
+      [121.5, -28.5],
+      [121.5, -23.5],
+      [127.5, -21.5],
+      [129.5, -14.5],
+      [134.5, -8.5],
+      [131.5, -1.5],
+      [130.5, 6.5],
+      [132.5, 10.5],
+      [129.5, 15.5],
+      [130.5, 18.5],
+      [122.5, 32.5],
+      [116.5, 30.5],
+      [111.5, 32.5],
+      [106.5, 30.5],
+      [88.5, 32.5],
+      [84.5, 30.5],
+      [80.5, 32.5],
+      [74.5, 29.5],
+      [65.5, 32.5],
+      [59.5, 29.5],
+      [52.5, 33.5],
+      [43.5, 33.5],
+      [39.5, 37.5],
+      [29.5, 34.5],
+      [12.5, 38.5],
+      [5.5, 32.5],
+      [-2.5, 31.5],
+      [-14.5, 38.5],
+      [-29.5, 34.5],
+      [-39.5, 37.5],
+      [-43.5, 33.5],
+      [-52.5, 33.5],
+      [-59.5, 29.5],
+      [-65.5, 32.5],
+      [-71.5, 29.5],
+      [-80.5, 32.5],
+      [-84.5, 30.5],
+      [-88.5, 32.5],
+      [-101.5, 30.5],
+      [-122.5, 32.5],
+      [-130.5, 18.5],
+      [-129.5, 15.5],
+      [-132.5, 10.5],
+      [-130.5, 5.5]
+     ]
+    ],
+    "box": [-134.5, -80.5, 134.5, 38.5],
+    "band": [-11.5, 11.5]
+   },
+   "source": {
+    "title": "Cryo-EM structure of spinach PSII-LHCII supercomplex at 3.2 Angstrom resolution",
+    "organism": "Spinacia oleracea",
+    "method": "ELECTRON MICROSCOPY",
+    "resolution": 3.2,
+    "citation": {
+     "title": "Structure of spinach photosystem II-LHCII supercomplex at 3.2 A resolution",
+     "journal_abbrev": "Nature",
+     "year": 2016,
+     "pdbx_database_id_DOI": "10.1038/nature18020"
+    }
+   }
+  },
+  {
+   "id": "cytb6f",
+   "pdb": "6RQF",
+   "reactions": ["CBFC"],
+   "name": {
+    "en": "Cytochrome b6f complex",
+    "zh": "细胞色素 b₆f 复合体"
+   },
+   "anchor": {
+    "entity": "Cytochrome f",
+    "side": "P",
+    "why": "the soluble heme domain of cytochrome f protrudes into the thylakoid lumen (P side) to reduce plastocyanin (Fig. 19-58)"
+   },
+   "shape": {
+    "paths": [
+     [
+      [-65.5, -56.5],
+      [-62.5, -66.5],
+      [-57.5, -67.5],
+      [-53.5, -65.5],
+      [-45.5, -71.5],
+      [-40.5, -70.5],
+      [-39.5, -65.5],
+      [-35.5, -61.5],
+      [-28.5, -60.5],
+      [-22.5, -65.5],
+      [-18.5, -63.5],
+      [-10.5, -64.5],
+      [-2.5, -56.5],
+      [5.5, -57.5],
+      [9.5, -64.5],
+      [15.5, -61.5],
+      [21.5, -63.5],
+      [29.5, -59.5],
+      [41.5, -69.5],
+      [49.5, -65.5],
+      [61.5, -67.5],
+      [65.5, -56.5],
+      [62.5, -46.5],
+      [65.5, -34.5],
+      [63.5, -31.5],
+      [49.5, -26.5],
+      [48.5, -22.5],
+      [52.5, -16.5],
+      [52.5, -9.5],
+      [44.5, -4.5],
+      [42.5, 1.5],
+      [42.5, 9.5],
+      [48.5, 16.5],
+      [49.5, 26.5],
+      [32.5, 34.5],
+      [27.5, 34.5],
+      [18.5, 45.5],
+      [10.5, 41.5],
+      [5.5, 31.5],
+      [1.5, 29.5],
+      [-6.5, 31.5],
+      [-10.5, 40.5],
+      [-21.5, 44.5],
+      [-26.5, 39.5],
+      [-31.5, 38.5],
+      [-35.5, 30.5],
+      [-49.5, 27.5],
+      [-50.5, 22.5],
+      [-42.5, 9.5],
+      [-43.5, -0.5],
+      [-45.5, -5.5],
+      [-53.5, -10.5],
+      [-53.5, -15.5],
+      [-48.5, -21.5],
+      [-49.5, -27.5],
+      [-65.5, -35.5],
+      [-65.5, -43.5],
+      [-62.5, -48.5]
+     ]
+    ],
+    "box": [-65.5, -71.5, 65.5, 45.5],
+    "band": [-13.0, 12.0]
+   },
+   "source": {
+    "title": "3.6 Angstrom cryo-EM structure of the dimeric cytochrome b6f complex from Spinacia oleracea with natively bound thylakoid lipids and plastoquinone molecules",
+    "organism": "Spinacia oleracea",
+    "method": "ELECTRON MICROSCOPY",
+    "resolution": 3.58,
+    "citation": {
+     "title": "Cryo-EM structure of the spinach cytochrome b6f complex at 3.6 angstrom resolution.",
+     "journal_abbrev": "Nature",
+     "year": 2019,
+     "pdbx_database_id_DOI": "10.1038/s41586-019-1746-6"
+    }
+   }
+  },
+  {
+   "id": "ps1",
+   "pdb": "5L8R",
+   "reactions": ["PSIred"],
+   "name": {
+    "en": "Photosystem I (PSI–LHCI)",
+    "zh": "光系统 I（PSI–LHCI）"
+   },
+   "anchor": {
+    "entity": "Photosystem I iron-sulfur center",
+    "side": "N",
+    "why": "PsaC (the Fe-S center subunit) sits on the chloroplast stroma (N) side where it transfers electrons to ferredoxin (Fig. 19-58)"
+   },
+   "shape": {
+    "paths": [
+     [
+      [-85.5, 16.5],
+      [-80.5, 2.5],
+      [-84.5, -10.5],
+      [-83.5, -19.5],
+      [-80.5, -23.5],
+      [-73.5, -24.5],
+      [-71.5, -28.5],
+      [-56.5, -34.5],
+      [-48.5, -43.5],
+      [-38.5, -37.5],
+      [-28.5, -37.5],
+      [-19.5, -44.5],
+      [-11.5, -41.5],
+      [21.5, -48.5],
+      [26.5, -44.5],
+      [28.5, -38.5],
+      [39.5, -38.5],
+      [47.5, -34.5],
+      [53.5, -36.5],
+      [56.5, -32.5],
+      [60.5, -31.5],
+      [62.5, -26.5],
+      [73.5, -25.5],
+      [85.5, -15.5],
+      [82.5, -5.5],
+      [75.5, -3.5],
+      [73.5, 0.5],
+      [80.5, 16.5],
+      [80.5, 26.5],
+      [77.5, 30.5],
+      [70.5, 34.5],
+      [55.5, 32.5],
+      [50.5, 29.5],
+      [32.5, 31.5],
+      [30.5, 35.5],
+      [32.5, 43.5],
+      [29.5, 51.5],
+      [15.5, 54.5],
+      [12.5, 57.5],
+      [6.5, 57.5],
+      [0.5, 63.5],
+      [-8.5, 59.5],
+      [-16.5, 63.5],
+      [-21.5, 62.5],
+      [-22.5, 47.5],
+      [-31.5, 42.5],
+      [-32.5, 37.5],
+      [-37.5, 33.5],
+      [-46.5, 31.5],
+      [-54.5, 35.5],
+      [-63.5, 28.5],
+      [-71.5, 30.5],
+      [-83.5, 23.5]
+     ]
+    ],
+    "box": [-85.5, -48.5, 85.5, 63.5],
+    "band": [-12.5, 13.0]
+   },
+   "source": {
+    "title": "The structure of plant photosystem I super-complex at 2.6 angstrom resolution.",
+    "organism": "Pisum sativum",
+    "method": "X-RAY DIFFRACTION",
+    "resolution": 2.6,
+    "citation": {
+     "title": "Structure of the plant photosystem I supercomplex at 2.6 angstrom resolution.",
+     "journal_abbrev": "Nat Plants",
+     "year": 2017,
+     "pdbx_database_id_DOI": "10.1038/nplants.2017.14"
+    }
+   }
+  },
+  {
+   "id": "atpsynthase_chl",
+   "pdb": "6FKF",
+   "reactions": ["ATPSh"],
+   "name": {
+    "en": "Chloroplast ATP synthase (CF1Fo)",
+    "zh": "叶绿体 ATP 合酶（CF₁F₀）"
+   },
+   "anchor": {
+    "entity": "ATP synthase subunit alpha, chloroplastic",
+    "side": "N",
+    "why": "the CF1 catalytic head (alpha3-beta3) projects into the chloroplast stroma (N side), where ATP is synthesized (Fig. 19-66)"
+   },
+   "shape": {
+    "paths": [
+     [
+      [-68.5, 127.5],
+      [-60.5, 123.5],
+      [-57.5, 117.5],
+      [-60.5, 106.5],
+      [-65.5, 101.5],
+      [-64.5, 98.5],
+      [-60.5, 97.5],
+      [-57.5, 91.5],
+      [-49.5, 86.5],
+      [-48.5, 79.5],
+      [-41.5, 75.5],
+      [-34.5, 75.5],
+      [-31.5, 70.5],
+      [-34.5, 58.5],
+      [-28.5, 52.5],
+      [-27.5, 44.5],
+      [-29.5, 40.5],
+      [-34.5, 39.5],
+      [-40.5, 19.5],
+      [-35.5, 6.5],
+      [-37.5, 1.5],
+      [-36.5, -6.5],
+      [-40.5, -14.5],
+      [-36.5, -26.5],
+      [-25.5, -32.5],
+      [-8.5, -32.5],
+      [-5.5, -30.5],
+      [0.5, -32.5],
+      [3.5, -30.5],
+      [16.5, -31.5],
+      [20.5, -27.5],
+      [29.5, -25.5],
+      [37.5, -27.5],
+      [41.5, -22.5],
+      [48.5, -21.5],
+      [53.5, -14.5],
+      [51.5, -0.5],
+      [55.5, 5.5],
+      [55.5, 11.5],
+      [65.5, 17.5],
+      [60.5, 28.5],
+      [57.5, 29.5],
+      [54.5, 42.5],
+      [57.5, 47.5],
+      [56.5, 52.5],
+      [59.5, 57.5],
+      [59.5, 64.5],
+      [63.5, 68.5],
+      [62.5, 82.5],
+      [65.5, 94.5],
+      [62.5, 107.5],
+      [65.5, 120.5],
+      [63.5, 124.5],
+      [65.5, 130.5],
+      [63.5, 137.5],
+      [68.5, 148.5],
+      [65.5, 162.5],
+      [60.5, 166.5],
+      [59.5, 173.5],
+      [52.5, 176.5],
+      [51.5, 186.5],
+      [43.5, 187.5],
+      [32.5, 193.5],
+      [24.5, 192.5],
+      [23.5, 188.5],
+      [18.5, 185.5],
+      [9.5, 186.5],
+      [7.5, 190.5],
+      [-1.5, 194.5],
+      [-7.5, 191.5],
+      [-10.5, 192.5],
+      [-18.5, 184.5],
+      [-28.5, 181.5],
+      [-31.5, 171.5],
+      [-43.5, 172.5],
+      [-48.5, 151.5],
+      [-60.5, 148.5],
+      [-60.5, 134.5],
+      [-67.5, 131.5]
+     ],
+     [
+      [10.5, 65.5],
+      [12.5, 70.5],
+      [18.5, 70.5],
+      [20.5, 76.5],
+      [24.5, 78.5],
+      [32.5, 77.5],
+      [39.5, 70.5],
+      [34.5, 58.5],
+      [30.5, 56.5],
+      [26.5, 57.5],
+      [22.5, 63.5],
+      [15.5, 60.5]
+     ]
+    ],
+    "box": [-68.5, -32.5, 68.5, 194.5],
+    "band": [-13.0, 13.5]
+   },
+   "source": {
+    "title": "Chloroplast F1Fo conformation 1",
+    "organism": "Spinacia oleracea",
+    "method": "ELECTRON MICROSCOPY",
+    "resolution": 3.15,
+    "citation": {
+     "title": "Structure, mechanism, and regulation of the chloroplast ATP synthase.",
+     "journal_abbrev": "Science",
+     "year": 2018,
+     "pdbx_database_id_DOI": "10.1126/science.aat4318"
     }
    }
   }

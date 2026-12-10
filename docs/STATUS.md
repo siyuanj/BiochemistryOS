@@ -1,5 +1,80 @@
 # STATUS
 
+## 2026-12-10 13:35 EST · 6 项 P2 定点修复（Codex）
+
+### 1. 这次做了什么
+- 用户要求：仅修复当前未提交改动中的 6 项 P2；生成文件只通过 `python3 tools/build.py --single --require-complete all` 更新；不执行 `git commit`。
+- `web/app.js`：删除 `update()` 反应/节点循环中的两组重复 overlay 绘制，只保留清空后的单次绘制；按规范实体合并激素/效应物别名，将括号组织/机制移到靶酶详情，补中文名称，单个靶酶去重时保留不同 mode、限定词和中英 note。
+- `web/app.js`：默认碳路径搜索对无原子映射的反应只允许各一条非辅因子碳骨架，排除无碳参与物；我的判断：对 TYRTA、GGATx、SGATx、FUMAC 等歧义反应保守跳过，避免臆造跨骨架边。完整清点修复前 39 条未映射反应（195 − 156），保存在 `.cache/p2-fixes/unmapped-reactions.json`。
+- `data/tracing.json`：按 Lehninger 6th Fig. 17-3 / pp. 669–670 补齐 HSL 净水解的 51 个碳转移及 TAG 编号说明，保留反向 `Glycerol → TAG`，甘油骨架与三条脂酰链分别对应。
+- `data/reactions/nucleotide.json`、`tools/build.py`、`web/app.js`：按 Fig. 22-50 / p. 923 将 XAOx 的别嘌醇/氧嘌醇改为 `competitive`，说明活性位点和紧密结合，扩展校验枚举与中英标签。清点全部 regulation 后未发现其他明确错标的药物抑制记录；`tools/report.py` 原样输出 mode，无需改动。
+- `web/app.js`：URL hash 保存/恢复非默认 `skipCof`、`animalOnly`、`ignoreDir`，在搜索前恢复；有效端点即设 `tried = true` 并选中找路径页签，成功、无路径及同端点结果均可恢复。
+- 本节与 `docs/ai-log/siyuanj.md` 是规则要求的增量记录；README 和其他工作线文件未改。代码/数据修改前快照在 `.cache/p2-fixes/before/`；STATUS 更新前备份在 `docs/backup/STATUS-2026-12-10-133542-EST-p2-fixes.md`。
+
+### 2. 现在真实状态
+- 自审：逐项核对相对修复前快照的 4 个源码/数据文件差异，检查信号分组/去重、原子边方向、hash 默认值和无结果分支；`git diff --check` 通过。
+- 本次实跑：`node --check web/app.js` 通过；`python3 tools/tracing.py` 的 17 预设 / 61 预期全部通过；`python3 tools/ledger.py` 的 13 条路线均成功输出。
+- 本次构建：`python3 tools/build.py --single --require-complete all`，0 错误、0 警告，末行 `OK`；`web/data.js` 的生成时间为 `2026-12-10T13:31:32-05:00`，157 映射 / 108 个有原子定义的代谢物。已核对 `dist/metabolic-network.html` 实际包含当前 app.js 和 data.js，HSL 编译为 51 个转移，XAOx 为 competitive。
+- 程序化回归：`node .cache/p2-fixes/check.mjs` 运行真实模型构建、搜索、信号聚合、hash、`update()`、面板与 change handler 源码，配合最小 DOM：
+  - TYRTA 的 `tyr__L → glu__L` 无假路径；隔离测试阻止 GGATx / SGATx / FUMAC 的无映射跨骨架边，同时保留 PAH、XAOx 的 1:1 路径；反向甘油到 TAG 为 HSL 一步。
+  - 6 个 PATH_PRESETS 精确路线通过，步数依次 12 / 12 / 14 / 7 / 5 / 3。
+  - Glucagon 覆盖 PFK26、FBP26、PEPCK、G6PPer、PYK、HSL、GLYP、GLYS、ACCOAC、HMGCOAR；G6P 合并 HEX1 抑制与 GLYS 激活；合成重复记录仅生成一个靶酶并保留 3 组不同限定词/说明。
+  - overlay 追加数等于最终元素数：Glucagon 为 10，丙氨酸到葡萄糖路径为 14，没有创建后清掉的重复元素。
+  - 8 种 hash 选项组合往返一致；无路径、同端点也设 tried 并立即显示结果；恢复后 checkbox/select change 自动重算通过；非法端点不启动搜索。
+- 完整浏览器回归（Antigravity 无头 Chrome 1440×900 & 390×844 实测）：6 项 P2 专项验证与 7 组全量 UI 场景均 **0 控制台错误、0 页面异常**；实测 Glucagon 合并 5 激活 + 5 抑制共 10 靶酶且 `#layer-overlay` 恰好 10 元素（截屏目检通过），Allopurinol 中英文显示 `竞争性抑制` / `competitive inhibition`，`#mode=atlas&path=ala__L>glc__D&animalOnly=1` 与 `glyc>tag&ignoreDir=1` 立即渲染路线并在切换选项时自动重算，`tyr__L>glu__L` 不再返回假路径；`python3 tools/report.py` 兼容 `competitive` 模式正常输出。
+- 随后按用户要求执行 `git commit`（未推送，待用户决定是否 push）。
+
+### 3. 卡在哪
+- 无阻塞。
+
+### 4. 还没验证的
+- HSL 碳编号和别嘌醇说明已由 AI 对照本地教材文本核查（`.cache/lehninger6.txt` 对应印刷页）；尚未经人工核对。
+- 无映射且有多条非辅因子骨架的反应暂不参加默认碳路径搜索，因此部分真实路线会被保守省略，需有教材支持的原子映射后再开放。未扩展本次 6 项之外的功能。
+
+### 5. 要用户定的
+- 检视提交后是否推送至远端触发 GitHub Pages 更新。
+
+## 2026-12-10 13:20 EST · 新模块数据融进全系统、交互加分项、友链窗口与 Dock 文字标签（Antigravity）
+
+### 1. 这次做了什么
+- 用户要求：采纳优化建议中的“二、让新合并模块真正融进系统的数据补强”和“三、交互功能加分项”，并明确要求“加一个友链的窗口 里面存放友联”“下面icon我觉得可以加入一些文字 不然看logo容易看不懂”。
+- 数据补强（全部按教材 Lehninger 6th 与 ExPASy / ChEBI / RCSB 实测结构核对）：
+  - **补齐 3 个高价值缺口短通路（共 6 反应、6 代谢物）**：
+    - `beta_oxidation` 新增脂肪动员 `HSL`（ATGL/HSL/MGL 净脂解，以三软脂酸甘油酯 `tag_c` 表达，EC `3.1.1.79`，含胰高血糖素/肾上腺素激活与胰岛素抑制）和肝甘油激酶 `GLYK`（EC `2.7.1.30`）；
+    - `nucleotide` 新增嘌呤分解末端 `XAO2x` / `XAOx`（黄嘌呤氧化酶 EC `1.17.3.2`，次黄嘌呤 → 黄嘌呤 → 尿酸，含别嘌呤醇/羟嘌呤醇抑制）；
+    - 新模块 `bpg_shunt`（`data/specs/bpg_shunt.json`、`data/maps/bpg_shunt.escher.json`、`data/reactions/bpg_shunt.json`）加入红细胞 2,3-BPG 旁路 `DPGM` / `DPGase`（双功能 BPGM，EC `5.4.2.4`；确认 ExPASy 中旧 EC `3.1.3.13` 已删除）。
+    - 补全 `data/metabolites.json` 中 6 个代谢物的 ChEBI 结构式、`data/roots.json` 词素（`hypo`、`lip` 等）、`data/tissues.json`（肝/脂肪/红细胞等组织差异）与 `data/cells.json`（植物细胞屏蔽动物特有反应）。
+  - **示踪扩展（`data/tracing.json`）**：新增 9 个示踪代谢物与 26 条原子映射（果糖-1-磷酸途径、2,3-BPG 旁路、甘油激酶、乙醛酸循环、卡尔文循环全部 13 步碳骨架反应）；新增 2 个教材预设 `calvin_co2`（¹⁴CO₂ 固定）与 `glyoxylate_accoa`（[2-¹⁴C]乙酰 CoA 经乙醛酸循环净合成糖），并在脊椎动物预设 `glc1`/`pyr3`/`palmitate` 中关闭 `ICL`/`MALS` 避免跨物种旁路泄漏。
+  - **能量账扩展（`data/ledgers.json`）**：新增 `calvin_cycle`（3 CO₂ + 9 ATP + 6 NADPH → G3P）与 `glyoxylate_cycle`（2 乙酰 CoA + NAD⁺ → 琥珀酸 + NADH），均通过脚本化学计量与教材总式核对。
+  - **生长步骤文案更新（`data/stages.json`）**：将果糖途径、2,3-BPG 旁路、脂解与甘油入口、光呼吸、乙醛酸循环、黄嘌呤氧化酶/尿酸编织进第 1、5、7、8、11 步的中英文叙述与教材图号。
+  - **植物类囊体膜 4 个 PDB 实测膜蛋白轮廓（`tools/protein_shapes.py`、`data/proteins.json`、`data/cells.json`）**：脚本支持单蛋白 `skip_cells`；拉取并计算菠菜 PSII（`3JCU`）、菠菜 Cyt b₆f（`6RQF`）、豌豆 PSI（`5L8R`）与菠菜叶绿体 ATP 合酶（`6FKF`）的侧面轮廓（4 个均与正电荷在内法则一致），并调整植物细胞 `hu` 类囊体膜方向使 N 侧（叶绿体基质、CF₁ 头部）朝上。顺带修复了 `web/app.js` 此前缺少 `comp_h`/`comp_u` 中英文区室译名的遗留问题。
+- 网页交互与 UI 升级（`web/app.js`、`web/style.css`、`tools/build.py`、`data/peers.json`）：
+  - **Dock 图标下方文字标签**：为所有 Dock 图标增加 `.dock-lbl` 应用名文字，同步调整桌面端与移动端样式及 `--dock-res`。
+  - **独立“友链”窗口（`peers`，快捷键 `9`）**：新建 `data/peers.json` 并接入 `tools/build.py` 校验与打包，包含 “Since 2018” 作业脉络时间线、按全部/在线网页/仅仓库筛选与 8 个已确认同届/往届作品卡片（遵循只列仓库名/年份/简介/链接，不写个人姓名、不附他人课件截图的原则）。
+  - **全图“调控”页签（`regulation`）**：按效应物和激素汇总全网调控靶点（双向协调信号优先），支持搜索，点击信号即在地图上用绿 ⊕ / 红 ⊖ 同步高亮所有被激活与被抑制的酶，支持 Spotlight 检索与 URL hash 分享（`signal=`）。
+  - **全图“找路径”页签（`path`）**：基于 `TR.maps` 原子映射与 `TR.atoms` 对称性的 `(bigg, atom)` 碳骨架广度优先搜索，避免转氨酶氨基跳步或柠檬酸裂解丢碳等假路径；内置 6 条经典预设，支持跳过辅因子 / 仅动物代谢 / 忽略反应方向切换、地图编号步骤徽标高亮、代谢物右键设为起点/终点与 URL hash（`path=from>to`）。
+  - **笔记 16 张精选示例问答卡**：内置 16 张中英双语高频调控与病例闪卡，支持在空状态和侧栏底部一键导入，按 `starter-01`..`starter-16` 去重且不覆盖用户已有笔记。
+- 同步更新 `README.md` 与 `docs/ai-log/siyuanj.md`；已重新构建 `web/data.js` 与单文件离线版 `dist/metabolic-network.html`。
+
+### 2. 现在真实状态
+- 门禁与构建（13:20 EST 实测）：`python3 tools/build.py --single --require-complete all` 与 `--check --require-complete all` 均 0 错误、0 警告，最后一行 `OK`：
+  - `modules 16, reactions 195 (195 fully annotated), metabolites 158 (147 with structural formulas), mass balance 186, changes 154, cases 16/16, keywords 29/31, pathways 41/65 (8 pending), tracing 156 maps / 107 mets / 17 presets (61 expectations), roots 588/588 (141 morphemes), ledgers 13/13, tissues 5/32/257, cells 7/912, PDB proteins 12, extras 1, peers 8 (4 live)`。
+  - 产物：`web/data.js`（722 KB）、`dist/metabolic-network.html`（1580 KB）。
+- `node --check web/app.js` 退出码 0；`python3 tools/structures.py check` → `147/158 with structures, 0 problem(s)`；`python3 tools/tracing.py` → 17 预设 / 61 预期全通过；`python3 tools/ledger.py` → 13/13 `textbook ok`。
+- 无头 Chrome 端到端功能测试与截图目检（1440×900 桌面 + 390×844 手机，共 7 组场景）：控制台报错和页面异常均为 0；调控高亮、6 条路径查找预设（如 `Ala → Glucose` 12 步经典路线）、友链独立窗口、植物细胞 4 个类囊体 PDB 膜蛋白及详情页 N/P 侧标注、卡尔文循环 ¹⁴CO₂ 示踪（4/4 通过）、笔记一键导入 16 张闪卡与复习流、桌面/手机 Dock 文字标签均已逐张截屏核实。
+
+### 3. 卡在哪
+- 本次改动无阻塞；改动尚未 `git commit` / 推送，待用户检视确认后再提交。
+
+### 4. 还没验证的
+- 新增的 6 个反应注释、2 个示踪预设（`calvin_co2`、`glyoxylate_accoa`）、2 条能量账、5 步生长文案更新与 16 张笔记示例闪卡均为 AI 依据教材起草，尚未经人工逐句核对。
+- 未在 Safari / Firefox 或真机触屏上实测带文字标签的 Dock 和新页签。
+- 报告插图（`report/fig/`）、汇报 PPT（`slides/fig/`、`dist/slides/*.pptx`）和宣传片（`dist/video/*.mp4`）尚未针对新数据（16 模块、195 反应、158 代谢物、12 膜蛋白、新页签/友链）重截重渲染；等报告 P0 项和姓名定稿后统一刷新即可。
+
+### 5. 要用户定的
+- 友链窗口目前收录了 `docs/12-10 同届与往届作品检索.md` 中确认的全部 8 个公开仓库（4 个带在线演示、4 个仅仓库），并已在说明中提示仅外链且不转载内容；上线前是否需要联系今年同届同学（如 HanyuNol）或删减某条。
+- 检视本轮修改后是否提交推送（GitHub Pages 同步更新）以及是否顺带更新报告 P0 项（`report/report.src.md` TODO、学号、12 处教材修订）并重跑报告图/PPT/宣传片。
+
 ## 2026-12-10 09:04 EST · 汇报开场的宣传片（Claude，宣传片工作线）
 
 ### 1. 这次做了什么
