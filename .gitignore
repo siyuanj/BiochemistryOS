@@ -23,3 +23,6 @@ __pycache__/
 
 # Design reference images (screenshots and AI mockups); kept locally, see docs/STATUS.md
 资料/设计参考/**/*.png
+
+# npm packages for the presentation generator (slides/package.json)
+slides/node_modules/

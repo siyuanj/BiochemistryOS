@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Screenshots for the report's figures: serves web/, opens each view in headless Chrome at
 // 1440 x 900 (device scale 2, light theme, English) and writes report/fig/*.png.
+// With --set slides it takes the presentation's pictures instead: 1280 x 900, into slides/fig/.
 //
 // Usage:
 //   python3 tools/build.py            # web/data.js must be current
-//   node tools/report_figures.mjs [--only fig1,fig3b] [--chrome PATH]
+//   node tools/report_figures.mjs [--set report|slides] [--only fig1,fig3b] [--chrome PATH]
 //
 // Retake the figures after the network changes (new modules change Figure 1 and the cells).
 // Needs Node 22+ (built-in WebSocket) and Google Chrome.
@@ -17,9 +18,12 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '..', '..');
 const WEB = join(ROOT, 'web');
-const OUT = join(ROOT, 'report', 'fig');
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : dflt; };
+const SET = opt('set', 'report');
+if (!['report', 'slides'].includes(SET)) { console.error(`unknown --set ${SET}`); process.exit(1); }
+const OUT = SET === 'slides' ? join(ROOT, 'slides', 'fig') : join(ROOT, 'report', 'fig');
+const VIEW = SET === 'slides' ? { width: 1280, height: 900 } : { width: 1440, height: 900 };
 const ONLY = opt('only', '').split(',').filter(Boolean);
 const CHROME = opt('chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -27,7 +31,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Removes the welcome notification, which would cover part of the picture.
 const NO_TOAST = "document.querySelectorAll('.toast').forEach((t) => t.remove());";
 // Each figure: the page's URL hash, and a script run once the page is ready.
-const FIGURES = [
+const REPORT_FIGURES = [
   { name: 'fig1-atlas', hash: 'mode=atlas&lang=en', js: NO_TOAST },
   {
     // PFK-1's Details window, maximized and scrolled to the structural-formula equation and the
@@ -48,7 +52,20 @@ const FIGURES = [
     name: 'fig3b-mito', hash: 'mode=cell&cell=hepatocyte&lang=en',
     js: `document.querySelector('[data-cell-region="1"]').click(); ${NO_TOAST}`,
   },
-].filter((f) => !ONLY.length || ONLY.some((w) => f.name.startsWith(w)));
+];
+// The presentation's figure slides, one per feature (slides/build_deck.mjs places them).
+const SLIDE_FIGURES = [
+  { name: 's2-network', hash: 'mode=atlas&lang=en', js: NO_TOAST },
+  // PFK-1's Details window, maximized and scrolled to the structural-formula equation (as Figure 2).
+  { name: 's3-reaction', hash: 'mode=atlas&lang=en&sel=r.PFK', js: REPORT_FIGURES.find((f) => f.name === 'fig2-details').js },
+  { name: 's4-grow', hash: 'mode=build&stage=8&lang=en', js: NO_TOAST },
+  { name: 's5-trace', hash: 'mode=trace&preset=glc1&tstep=99&lang=en', js: NO_TOAST },
+  { name: 's6-count', hash: 'mode=atlas&tab=ledgers&ledger=glucose_oxidation&lang=en', js: NO_TOAST },
+  { name: 's7-cell', hash: 'mode=cell&cell=hepatocyte&lang=en', js: NO_TOAST },
+  { name: 's8-case', hash: 'mode=case&case=diabetes&lang=en', js: NO_TOAST },
+];
+const FIGURES = (SET === 'slides' ? SLIDE_FIGURES : REPORT_FIGURES)
+  .filter((f) => !ONLY.length || ONLY.some((w) => f.name.startsWith(w)));
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png' };
 function serve() {
@@ -91,7 +108,7 @@ try {
   };
   await cdp('Page.enable');
   await cdp('Runtime.enable');
-  await cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false });
+  await cdp('Emulation.setDeviceMetricsOverride', { ...VIEW, deviceScaleFactor: 2, mobile: false });
   await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
   mkdirSync(OUT, { recursive: true });
   for (const fig of FIGURES) {

@@ -1,0 +1,13 @@
+{
+  "name": "biochemistryos-slides",
+  "private": true,
+  "description": "Builds the class presentation (slides/build_deck.mjs).",
+  "type": "module",
+  "scripts": {
+    "build": "node build_deck.mjs"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "pptxgenjs": "^3.12.0"
+  }
+}
