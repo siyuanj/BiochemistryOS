@@ -415,6 +415,14 @@
   "chebi": "CHEBI:16897",
   "smiles": "[H]C(=O)[C@H](O)[C@H](O)COP(=O)([O-])[O-]"
  },
+ "f1p": {
+  "en": "Fructose 1-phosphate",
+  "zh": "果糖-1-磷酸",
+  "label": "F1P",
+  "formula": "C6H11O9P",
+  "chebi": "CHEBI:58674",
+  "smiles": "O=P([O-])([O-])OCC1(O)O[C@H](CO)[C@@H](O)[C@@H]1O"
+ },
  "f26bp": {
   "en": "Fructose 2,6-bisphosphate",
   "zh": "果糖-2,6-二磷酸",
@@ -510,6 +518,14 @@
    "en": "Cytochrome c is a heme protein; no structure is drawn."
   }
  },
+ "fru": {
+  "en": "Fructose",
+  "zh": "果糖",
+  "label": "Fructose",
+  "formula": "C6H12O6",
+  "chebi": "CHEBI:37721",
+  "smiles": "OC[C@H]1OC(O)(CO)[C@@H](O)[C@@H]1O"
+ },
  "fum": {
   "label": "Fumarate",
   "en": "Fumarate",
@@ -602,6 +618,14 @@
   "formula": "C2H5NO2",
   "chebi": "CHEBI:57305",
   "smiles": "[NH3+]CC(=O)[O-]"
+ },
+ "glyald": {
+  "en": "Glyceraldehyde",
+  "zh": "甘油醛",
+  "label": "Glyceraldehyde",
+  "formula": "C3H6O3",
+  "chebi": "CHEBI:17378",
+  "smiles": "[H]C(=O)[C@H](O)CO"
  },
  "glyc3p": {
   "en": "Glycerol 3-phosphate",

@@ -1,0 +1,83 @@
+{
+ "FBA2": {
+  "enzyme": {
+   "en": "Fructose 1-phosphate aldolase (aldolase B)",
+   "zh": "果糖-1-磷酸醛缩酶（醛缩酶 B）",
+   "short": "Aldolase B"
+  },
+  "ec": "4.1.2.13",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "Cleaves fructose 1-phosphate into dihydroxyacetone phosphate (which enters glycolysis via triose phosphate isomerase) and glyceraldehyde (p. 562).",
+   "zh": "将果糖-1-磷酸裂解为磷酸二羟丙酮（经磷酸丙糖异构酶进入糖酵解）和甘油醛（p. 562）。"
+  },
+  "ref": [
+   "Fig. 14-11",
+   "p. 560",
+   "p. 562"
+  ]
+ },
+ "FRUt1r": {
+  "enzyme": {
+   "en": "Fructose transporter (facilitated diffusion)",
+   "zh": "果糖转运蛋白（易化扩散）",
+   "short": "Fructose transport"
+  },
+  "ec": "",
+  "pathway": "transport",
+  "stage": 1,
+  "kind": "transport",
+  "note": {
+   "en": "Dietary fructose (from fruits and sucrose hydrolysis) enters hepatocytes.",
+   "zh": "膳食果糖（来自水果及蔗糖水解）进入肝细胞。"
+  },
+  "ref": [
+   "Fig. 14-11",
+   "p. 561"
+  ]
+ },
+ "KHK": {
+  "enzyme": {
+   "en": "Fructokinase (ketohexokinase)",
+   "zh": "果糖激酶（己酮糖激酶）",
+   "short": "Fructokinase"
+  },
+  "ec": "2.7.1.3",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "In the liver, fructokinase phosphorylates fructose at C-1 to fructose 1-phosphate, bypassing PFK-1. In muscle and kidney, hexokinase instead phosphorylates fructose at C-6 to fructose 6-phosphate (p. 561).",
+   "zh": "在肝中，果糖激酶将果糖在 C-1 磷酸化为果糖-1-磷酸，绕过 PFK-1 调控点；而在肌肉和肾中，己糖激酶将其在 C-6 磷酸化为果糖-6-磷酸（p. 561）。"
+  },
+  "ref": [
+   "Fig. 14-11",
+   "p. 560-561"
+  ]
+ },
+ "TRIOK": {
+  "enzyme": {
+   "en": "Triose kinase",
+   "zh": "丙糖激酶",
+   "short": "Triose kinase"
+  },
+  "ec": "2.7.1.28",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "Phosphorylates glyceraldehyde with ATP to glyceraldehyde 3-phosphate, funneling the second triose product into the payoff phase of glycolysis (p. 562).",
+   "zh": "消耗 ATP 将甘油醛磷酸化为甘油醛-3-磷酸，使另一半三碳产物也进入糖酵解产能阶段（p. 562）。"
+  },
+  "ref": [
+   "Fig. 14-11",
+   "p. 560",
+   "p. 562"
+  ]
+ }
+}
