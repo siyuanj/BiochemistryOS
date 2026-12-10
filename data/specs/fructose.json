@@ -1,0 +1,17 @@
+{
+ "module": "fructose",
+ "name": "Fructose entry into glycolysis",
+ "model": "recon1",
+ "dx": 6600,
+ "dy": 6000,
+ "paths": [
+  {"layout": "line", "start": [1930, 700], "direction": "left", "step": 420,
+   "reactions": ["FRUt1r", "KHK", "FBA2", "TRIOK"]}
+ ],
+ "main": {
+  "FRUt1r": ["fru_e", "fru_c"],
+  "KHK": ["fru_c", "f1p_c"],
+  "FBA2": ["f1p_c", "glyald_c"],
+  "TRIOK": ["glyald_c", "g3p_c"]
+ }
+}

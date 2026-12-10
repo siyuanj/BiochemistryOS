@@ -866,23 +866,152 @@
  },
  {
   "id": "fructose",
-  "status": "todo",
+  "status": "ready",
   "kind": "diet",
   "title": {
    "zh": "高果糖：绕过 PFK-1",
    "en": "High fructose intake: bypassing PFK-1"
   },
   "summary": {
-   "zh": "待补充。",
-   "en": "To be written."
+   "zh": "肝中果糖经果糖激酶、醛缩酶 B 和丙糖激酶生成磷酸二羟丙酮与甘油醛-3-磷酸，直接接入糖酵解下半段，绕过受 ATP 和柠檬酸抑制的限速酶 PFK-1，使过剩碳流更易转向脂肪酸合成。小鼠实验表明高果糖玉米糖浆可通过该途径促进肠道肿瘤生长。",
+   "en": "In the liver, fructose enters glycolysis as DHAP and glyceraldehyde 3-phosphate via fructokinase, aldolase B and triose kinase, bypassing PFK-1—the main feedback control point inhibited by ATP and citrate—so excess carbon readily flows into fatty acid synthesis. In mice, high-fructose corn syrup promotes intestinal tumor growth through this pathway."
   },
   "effects": {
-   "reactions": {},
-   "metabolites": {}
+   "reactions": {
+    "FRUt1r": "up",
+    "KHK": "up",
+    "FBA2": "up",
+    "TRIOK": "up",
+    "TPI": "up",
+    "GAPD": "up",
+    "PGK": "up",
+    "PGM": "up",
+    "ENO": "up",
+    "PYK": "up",
+    "PDHm": "up",
+    "ACITL": "up",
+    "ACCOAC": "up",
+    "KAS8": "up"
+   },
+   "metabolites": {
+    "fru": "up",
+    "f1p": "up",
+    "dhap": "up",
+    "g3p": "up",
+    "pyr": "up",
+    "accoa": "up",
+    "malcoa": "up",
+    "hdca": "up"
+   }
   },
-  "steps": [],
+  "steps": [
+   {
+    "text": {
+     "zh": "肝中果糖绕过 PFK-1 进入糖酵解：在肌肉和肾中，己糖激酶把果糖在 C-6 磷酸化成 F6P，仍需经过 PFK-1；而在肝中，果糖激酶将其在 C-1 磷酸化为果糖-1-磷酸（F1P），由醛缩酶 B 裂解为磷酸二羟丙酮（DHAP）和甘油醛，后者再经丙糖激酶磷酸化为甘油醛-3-磷酸（G3P），两个三碳产物直接汇入 PFK-1 下游的糖酵解。",
+     "en": "Hepatic fructose bypasses PFK-1: in muscle and kidney, hexokinase phosphorylates fructose at C-6 to F6P upstream of PFK-1, whereas in liver fructokinase phosphorylates it at C-1 to fructose 1-phosphate (F1P). Aldolase B cleaves F1P into DHAP and glyceraldehyde, and triose kinase phosphorylates glyceraldehyde to glyceraldehyde 3-phosphate (G3P), so both trioses enter glycolysis below PFK-1."
+    },
+    "focus": {
+     "reactions": [
+      "FRUt1r",
+      "KHK",
+      "FBA2",
+      "TRIOK",
+      "PFK"
+     ],
+     "metabolites": [
+      "fru",
+      "f1p",
+      "dhap",
+      "g3p"
+     ]
+    },
+    "ref": [
+     "Fig. 14-11",
+     "p. 560-562"
+    ]
+   },
+   {
+    "text": {
+     "zh": "不受 ATP 和柠檬酸的反馈制动：正常糖酵解中，细胞能量充足时高 ATP 和柠檬酸会强烈变构抑制 PFK-1，限制葡萄糖碳流继续下流（Fig. 15-16）。肝果糖途径直接绕开 PFK-1，使碳流不经过这一步的反馈控制而持续流经糖酵解下半段（磷酸丙糖异构酶至丙酮酸激酶各步）和丙酮酸脱氢酶，生成大量丙酮酸和乙酰辅酶 A（由绕过 PFK-1 调控点推出，属生理机制推断）。",
+     "en": "Bypassing ATP and citrate feedback inhibition: normally, when ATP and citrate are abundant, they allosterically inhibit PFK-1 to throttle glycolytic flux (Fig. 15-16). Because hepatic fructose entry bypasses PFK-1, carbon flows into the payoff phase of glycolysis (from triose phosphate isomerase through pyruvate kinase) and pyruvate dehydrogenase without feedback restraint at PFK-1, generating pyruvate and acetyl-CoA (inferred from bypassing PFK-1's feedback control)."
+    },
+    "focus": {
+     "reactions": [
+      "PFK",
+      "TPI",
+      "GAPD",
+      "PGK",
+      "PYK",
+      "PDHm"
+     ],
+     "metabolites": [
+      "dhap",
+      "g3p",
+      "pyr",
+      "accoa"
+     ]
+    },
+    "ref": [
+     "Fig. 15-16",
+     "p. 604",
+     "Fig. 14-11"
+    ]
+   },
+   {
+    "text": {
+     "zh": "过剩碳流转向脂肪酸从头合成：线粒体中生成的大量乙酰辅酶 A 与草酰乙酸缩合为柠檬酸并运出线粒体（柠檬酸穿梭），在胞质中由 ATP-柠檬酸裂解酶重新裂解为乙酰辅酶 A，为乙酰辅酶 A 羧化酶和脂肪酸合酶提供原料与变构激活信号，促进软脂酸等脂肪酸合成。",
+     "en": "Diversion of excess carbon to de novo fatty acid synthesis: abundant mitochondrial acetyl-CoA condenses with oxaloacetate to citrate, which exits mitochondria on the citrate shuttle and is cleaved by ATP-citrate lyase into cytosolic acetyl-CoA, supplying substrate and allosteric activation for acetyl-CoA carboxylase and fatty acid synthase to produce palmitate."
+    },
+    "focus": {
+     "reactions": [
+      "CSm",
+      "ACITL",
+      "ACCOAC",
+      "KAS8"
+     ],
+     "metabolites": [
+      "cit",
+      "accoa",
+      "malcoa",
+      "hdca"
+     ]
+    },
+    "ref": [
+     "Fig. 21-10",
+     "p. 840-841",
+     "Reading: High-fructose corn syrup enhances intestinal tumor growth in mice"
+    ]
+   },
+   {
+    "text": {
+     "zh": "课程阅读材料（Goncalves et al., Science 2019）：每日适度口服高果糖玉米糖浆（HFCS）可显著增大 Apc 突变小鼠肠道肿瘤的体积和恶性程度，且这一促瘤效应独立于肥胖和代谢综合征。肿瘤摄取果糖后由果糖激酶催化生成 F1P，激活糖酵解并大幅上调脂肪酸从头合成以提供细胞膜脂质；敲除果糖激酶或脂肪酸合酶等关键酶则可消除 HFCS 的促瘤作用。",
+     "en": "Course reading (Goncalves et al., Science 2019): moderate daily oral high-fructose corn syrup (HFCS) substantially increases intestinal tumor size and grade in Apc-mutant mice independently of obesity or metabolic syndrome. Tumors take up fructose and phosphorylate it via fructokinase to F1P, boosting glycolysis and de novo fatty acid synthesis to supply membrane lipids for proliferation; deleting fructokinase or fatty acid synthesis enzymes abolishes HFCS-driven tumor enhancement."
+    },
+    "focus": {
+     "reactions": [
+      "KHK",
+      "ACCOAC",
+      "KAS8"
+     ],
+     "metabolites": [
+      "fru",
+      "f1p",
+      "hdca"
+     ]
+    },
+    "ref": [
+     "Reading: High-fructose corn syrup enhances intestinal tumor growth in mice"
+    ]
+   }
+  ],
   "ref": [
-   "Reading: High-fructose corn syrup enhances intestinal tumor growth in mice"
+   "Reading: High-fructose corn syrup enhances intestinal tumor growth in mice",
+   "Fig. 14-11",
+   "p. 560-562",
+   "Fig. 15-16",
+   "p. 604",
+   "Fig. 21-10",
+   "p. 840-841"
   ]
  },
  {
