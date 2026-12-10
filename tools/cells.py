@@ -15,7 +15,9 @@ order of meta.json: "c" for the cytosol, "m" for the matrix, "cm" for a reaction
 The exchange reactions at the model's boundary are never placed.
 
 A cell may "hide" pathways or reactions (a list of entries, each with a reason and a textbook
-reference), or keep "only" some pathways and reactions (one entry). "absent" panels list
+reference), or keep "only" some pathways and reactions (one entry); with both, "hide" removes
+reactions from what "only" keeps (the plant cell keeps glycolysis but not the liver's fructose
+1-phosphate route, which is drawn in the glycolysis colour). "absent" panels list
 compartments the cell does not have (the erythrocyte's mitochondria); their reactions are drawn
 crossed out in a panel beside the cell. A reaction left without a
 region is a warning, so a new compartment cannot slip out of the view unnoticed.
@@ -273,8 +275,6 @@ def validate(data, equation, pathway_of, skip, pathway_order, compartment_order,
         tissue = cell.get('tissue')
         if tissue is not None and tissue not in tissue_ids:
             report.error(cw, f'tissue "{tissue}" is not in data/tissues.json')
-        if 'hide' in cell and 'only' in cell:
-            report.error(cw, 'give "hide" or "only", not both')
         hides = cell.get('hide') or []
         if not isinstance(hides, list):
             report.error(cw, '"hide" must be a list of entries')
@@ -296,8 +296,8 @@ def validate(data, equation, pathway_of, skip, pathway_order, compartment_order,
                             'why': only.get('why'), 'ref': only.get('ref', [])})
 
         def shown(rid):
-            if only is not None:
-                return pathway_of.get(rid) in only_pws or rid in only_rxs
+            if only is not None and not (pathway_of.get(rid) in only_pws or rid in only_rxs):
+                return False
             return pathway_of.get(rid) not in hide_pws and rid not in hide_rxs
 
         members = [rid for rid in placeable if shown(rid)]

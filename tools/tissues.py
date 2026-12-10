@@ -5,6 +5,8 @@ compartment or reaction id and marked "on" (the textbook names it as a main job 
 or "off" (the textbook says the tissue lacks it or has very little of it). Every group needs a
 textbook reference. A reaction named by id overrides the pathway and compartment groups, so a
 tissue can keep one enzyme of a pathway it otherwise lacks; any other disagreement is an error.
+A pathway or compartment group may list reactions under "except" to leave them unmarked (for
+example the liver's fructose 1-phosphate route, drawn in the glycolysis colour, in muscle).
 
 The web page shows a tissue by brightening its "on" reactions, crossing out its "off" ones and
 leaving the rest faint: an unmarked reaction is not a claim either way.
@@ -12,7 +14,7 @@ leaving the rest faint: an unmarked reaction is not a claim either way.
 
 KEYS = {'about', 'tissues'}
 TISSUE_KEYS = {'id', 'title', 'role', 'summary', 'ref', 'groups'}
-GROUP_KEYS = {'state', 'title', 'pathways', 'compartments', 'reactions', 'why', 'ref'}
+GROUP_KEYS = {'state', 'title', 'pathways', 'compartments', 'reactions', 'except', 'why', 'ref'}
 STATES = ('on', 'off')
 
 
@@ -102,18 +104,28 @@ def validate(data, equation, pathway_of, pathway_ids, compartment_ids, report, c
                     report.error(gw, f'reaction {rid} is already listed in group {explicit[rid][1] + 1}')
                 else:
                     explicit[rid] = (state, j)
-            parsed.append((state, set(pws), set(comps)))
+            skip = string_list(group.get('except'), gw, 'except', report)
+            if skip and not (pws or comps):
+                report.error(gw, '"except" only applies to pathway or compartment groups')
+            for rid in skip:
+                if rid not in equation:
+                    report.error(gw, f'reaction {rid} in "except" is not drawn on any map')
+                elif rid in rxs:
+                    report.error(gw, f'reaction {rid} is both listed and excepted')
+                elif pathway_of.get(rid) not in pws and not (compartments_of(equation[rid]) & set(comps)):
+                    report.error(gw, f'reaction {rid} in "except" is not in this group\'s pathways or compartments')
+            parsed.append((state, set(pws), set(comps), set(skip)))
 
         # Pass 2: pathway and compartment groups, for reactions not named one by one.
         final = dict(explicit)
         for j, entry in enumerate(parsed):
             if not entry:
                 continue
-            state, pws, comps = entry
+            state, pws, comps, skip = entry
             if not (pws or comps):
                 continue
             for rid, participants in equation.items():
-                if rid in explicit:
+                if rid in explicit or rid in skip:
                     continue
                 if pathway_of.get(rid) not in pws and not (compartments_of(participants) & comps):
                     continue

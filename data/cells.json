@@ -397,6 +397,14 @@
             "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
+        },
+        {
+          "reactions": ["KHK", "FBA2", "TRIOK"],
+          "why": {
+            "zh": "教材只在肝里讲果糖激酶、果糖-1-磷酸醛缩酶和丙糖激酶这条路；肌肉和肾主要由己糖激酶把果糖磷酸化成果糖-6-磷酸。",
+            "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate with hexokinase."
+          },
+          "ref": ["Fig. 14-11", "p. 561"]
         }
       ],
       "regions": [
@@ -523,6 +531,14 @@
             "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
+        },
+        {
+          "reactions": ["KHK", "FBA2", "TRIOK"],
+          "why": {
+            "zh": "教材只在肝里讲果糖激酶、果糖-1-磷酸醛缩酶和丙糖激酶这条路；肌肉和肾主要由己糖激酶把果糖磷酸化成果糖-6-磷酸。",
+            "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate with hexokinase."
+          },
+          "ref": ["Fig. 14-11", "p. 561"]
         }
       ],
       "regions": [
@@ -677,6 +693,14 @@
             "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
+        },
+        {
+          "reactions": ["KHK", "FBA2", "TRIOK"],
+          "why": {
+            "zh": "教材只在肝里讲果糖激酶、果糖-1-磷酸醛缩酶和丙糖激酶这条路；肌肉和肾主要由己糖激酶把果糖磷酸化成果糖-6-磷酸。",
+            "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate with hexokinase."
+          },
+          "ref": ["Fig. 14-11", "p. 561"]
         }
       ],
       "regions": [
@@ -763,6 +787,14 @@
             "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
+        },
+        {
+          "reactions": ["KHK", "FBA2", "TRIOK"],
+          "why": {
+            "zh": "教材只在肝里讲果糖激酶、果糖-1-磷酸醛缩酶和丙糖激酶这条路；肌肉和肾主要由己糖激酶把果糖磷酸化成果糖-6-磷酸。",
+            "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate with hexokinase."
+          },
+          "ref": ["Fig. 14-11", "p. 561"]
         }
       ],
       "regions": [
@@ -872,6 +904,16 @@
           "kind": "organelle",
           "type": "mito",
           "on": "cm"
+        }
+      ],
+      "hide": [
+        {
+          "reactions": ["KHK", "FBA2", "TRIOK"],
+          "why": {
+            "zh": "果糖小模块是肝的果糖-1-磷酸途径，按人体模型画出，植物细胞里不写。",
+            "en": "The fructose module is the liver's fructose 1-phosphate route, drawn from the human model; it is left out of the plant cell."
+          },
+          "ref": ["Fig. 14-11", "p. 561"]
         }
       ],
       "only": {

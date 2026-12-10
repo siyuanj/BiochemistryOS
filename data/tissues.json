@@ -46,6 +46,16 @@
         },
         {
           "state": "on",
+          "title": {"zh": "果糖经果糖-1-磷酸进入糖酵解", "en": "Fructose enters glycolysis as fructose 1-phosphate"},
+          "reactions": ["KHK", "FBA2", "TRIOK"],
+          "why": {
+            "zh": "肝的果糖激酶把果糖在 C-1 磷酸化，果糖-1-磷酸醛缩酶把它裂解成磷酸二羟丙酮和甘油醛，甘油醛再由丙糖激酶磷酸化，两者都在 PFK-1 之后进入糖酵解。肌肉和肾则主要由己糖激酶把果糖磷酸化成果糖-6-磷酸。",
+            "en": "The liver's fructokinase phosphorylates fructose at C-1; fructose 1-phosphate aldolase splits it into dihydroxyacetone phosphate and glyceraldehyde, which triose kinase phosphorylates, so both enter glycolysis after PFK-1. In muscle and kidney fructose is mainly phosphorylated by hexokinase to fructose 6-phosphate."
+          },
+          "ref": ["Fig. 14-11", "p. 561"]
+        },
+        {
+          "state": "on",
           "title": {"zh": "尿素循环", "en": "Urea cycle"},
           "reactions": ["CBPSam", "OCBTm", "CITRtm", "ARGSS", "ARGSL", "ARGN", "ORNt3m"],
           "why": {
@@ -111,6 +121,7 @@
           "title": {"zh": "剧烈运动：糖原 → 乳酸", "en": "Bursts: glycogen → lactate"},
           "pathways": ["glycogen", "glycolysis", "fermentation"],
           "reactions": ["L_LACt2r", "EX_lac__L_e"],
+          "except": ["KHK", "FBA2", "TRIOK"],
           "why": {
             "zh": "剧烈运动时供氧跟不上，肌糖原经糖酵解变成乳酸来供 ATP；乳酸进入血液，在肝里重新变成葡萄糖（Cori 循环）。",
             "en": "In bursts of heavy activity oxygen supply cannot keep up, so muscle glycogen is fermented to lactate for ATP; the lactate is carried to the liver and made into glucose again (Cori cycle)."
@@ -236,6 +247,7 @@
           "title": {"zh": "葡萄糖彻底氧化", "en": "Oxidizes glucose completely"},
           "pathways": ["glycolysis", "pdh_tca", "oxphos"],
           "reactions": ["GLCt1", "PYRt2m"],
+          "except": ["KHK", "FBA2", "TRIOK"],
           "why": {
             "zh": "成年脑的神经元通常只用葡萄糖作燃料，经糖酵解、三羧酸循环和呼吸链彻底氧化。",
             "en": "Neurons of the adult brain normally use only glucose as fuel, oxidized through glycolysis, the citric acid cycle and the respiratory chain."
@@ -309,6 +321,7 @@
           "title": {"zh": "葡萄糖 → 乳酸", "en": "Glucose → lactate"},
           "pathways": ["glycolysis", "fermentation"],
           "reactions": ["GLCt1", "L_LACt2r", "EX_lac__L_e"],
+          "except": ["KHK", "FBA2", "TRIOK"],
           "why": {
             "zh": "即使有氧，红细胞也把葡萄糖变成乳酸，因为没有线粒体来氧化丙酮酸。",
             "en": "Even with oxygen present, erythrocytes turn glucose into lactate, because they have no mitochondria to oxidize pyruvate."
