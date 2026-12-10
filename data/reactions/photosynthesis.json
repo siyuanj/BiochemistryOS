@@ -14,8 +14,17 @@
     "effect": "activate",
     "mode": "covalent",
     "note": {
-     "en": "A separate CO₂ carbamylates an active-site lysine. The carbamate coordinates catalytic Mg²⁺.",
+     "en": "A separate CO₂ carbamoylates an active-site lysine. The carbamate coordinates catalytic Mg²⁺.",
      "zh": "另一分子 CO₂ 使活性位点赖氨酸氨甲酰化，形成的氨基甲酸基配位催化所需的 Mg²⁺。"
+    }
+   },
+   {
+    "effector": "Rubisco activase (ATP)",
+    "effect": "activate",
+    "mode": "covalent",
+    "note": {
+     "en": "ATP-dependent rubisco activase removes RuBP bound to the uncarbamoylated enzyme, so that Lys201 can be carbamoylated (Fig. 20-8, p. 804).",
+     "zh": "依赖 ATP 的 rubisco 活化酶移走结合在未氨甲酰化酶上的 RuBP，Lys201 才能被氨甲酰化（Fig. 20-8，p. 804）。"
     }
    }
   ],
@@ -24,12 +33,13 @@
    "Fig. 20-7",
    "Fig. 20-8",
    "Fig. 20-20",
-   "p. 802-803"
+   "p. 802-803",
+   "p. 804"
   ],
   "ec": "4.1.1.39",
   "note": {
-   "en": "Carbon fixation: RuBP forms an enediolate that attacks CO₂. The resulting six-carbon intermediate hydrates and splits into two 3-phosphoglycerates. Rubisco turns over slowly and also reacts with O₂.",
-   "zh": "碳固定：RuBP 形成烯二醇负离子并进攻 CO₂，所得六碳中间体水合后裂解成两分子 3-磷酸甘油酸。Rubisco 周转较慢，也能与 O₂ 反应。"
+   "en": "Carbon fixation: RuBP forms an enediolate that attacks CO₂. The resulting six-carbon intermediate hydrates and splits into two 3-phosphoglycerates. Rubisco turns over slowly and also reacts with O₂. At night the transition-state analog 2-carboxyarabinitol 1-phosphate binds and inhibits it (p. 804).",
+   "zh": "碳固定：RuBP 形成烯二醇负离子并进攻 CO₂，所得六碳中间体水合后裂解成两分子 3-磷酸甘油酸。Rubisco 周转较慢，也能与 O₂ 反应。夜间，过渡态类似物 2-羧基阿拉伯糖醇-1-磷酸与之结合并抑制它（p. 804）。"
   }
  },
  "PGKh": {
@@ -123,10 +133,10 @@
    {
     "effector": "Higher stromal pH and Mg²⁺",
     "effect": "activate",
-    "mode": "substrate",
+    "mode": "allosteric",
     "note": {
-     "en": "Illumination alkalinizes the stroma and raises stromal Mg²⁺, both of which favor FBPase activity.",
-     "zh": "光照使基质 pH 上升、Mg²⁺ 浓度升高，两者都促进 FBPase 活性。"
+     "en": "Illumination alkalinizes the stroma and raises stromal Mg²⁺; FBPase activity rises more than 100-fold (p. 811, Fig. 20-18).",
+     "zh": "光照使基质 pH 上升、Mg²⁺ 浓度升高，FBPase 活性随之升高 100 倍以上（p. 811，Fig. 20-18）。"
     }
    }
   ],
@@ -164,8 +174,8 @@
  },
  "FBA3hi": {
   "enzyme": {
-   "en": "Sedoheptulose-bisphosphate aldolase",
-   "zh": "景天庚酮糖二磷酸醛缩酶",
+   "en": "Aldolase",
+   "zh": "醛缩酶",
    "short": "Aldolase"
   },
   "pathway": "photosynthesis",
@@ -178,8 +188,8 @@
   ],
   "ec": "4.1.2.13",
   "note": {
-   "en": "The aldolase condenses erythrose 4-phosphate with dihydroxyacetone phosphate.",
-   "zh": "醛缩酶催化赤藓糖-4-磷酸与磷酸二羟丙酮缩合。"
+   "en": "The same aldolase as in step 1 condenses erythrose 4-phosphate with dihydroxyacetone phosphate (p. 805).",
+   "zh": "与第 1 步相同的醛缩酶催化赤藓糖-4-磷酸与磷酸二羟丙酮缩合（p. 805）。"
   }
  },
  "SBP_1": {
@@ -260,9 +270,9 @@
  },
  "PRUK_1": {
   "enzyme": {
-   "en": "Phosphoribulokinase",
-   "zh": "磷酸核酮糖激酶",
-   "short": "PRK"
+   "en": "Ribulose 5-phosphate kinase",
+   "zh": "核酮糖-5-磷酸激酶",
+   "short": "Ru5P kinase"
   },
   "pathway": "photosynthesis",
   "stage": 7,
@@ -280,7 +290,8 @@
   ],
   "ref": [
    "Fig. 20-10",
-   "Fig. 20-19"
+   "Fig. 20-19",
+   "p. 806"
   ],
   "ec": "2.7.1.19",
   "note": {
@@ -299,7 +310,8 @@
   "key": false,
   "regulation": [],
   "ref": [
-   "Fig. 20-10"
+   "Fig. 20-9",
+   "p. 804"
   ],
   "ec": "5.3.1.1"
  },
@@ -315,7 +327,9 @@
   "regulation": [],
   "ref": [
    "Fig. 19-58",
-   "Fig. 19-59"
+   "Fig. 19-59",
+   "p. 780",
+   "p. 785"
   ],
   "ec": "1.10.3.9",
   "note": {
@@ -335,7 +349,8 @@
   "regulation": [],
   "ref": [
    "Fig. 19-58",
-   "p. 779-781"
+   "Fig. 19-61",
+   "p. 782-783"
   ],
   "ec": "7.1.1.6",
   "note": {
@@ -364,8 +379,8 @@
  },
  "FNORh": {
   "enzyme": {
-   "en": "Ferredoxin–NADP⁺ reductase",
-   "zh": "铁氧还蛋白–NADP⁺ 还原酶",
+   "en": "Ferredoxin:NADP⁺ oxidoreductase",
+   "zh": "铁氧还蛋白:NADP⁺ 氧化还原酶",
    "short": "FNR"
   },
   "pathway": "photosynthesis",
@@ -374,7 +389,8 @@
   "regulation": [],
   "ref": [
    "Fig. 19-58",
-   "Fig. 20-17"
+   "Fig. 20-17",
+   "p. 781"
   ],
   "ec": "1.18.1.2",
   "note": {
@@ -394,13 +410,14 @@
   "regulation": [],
   "ref": [
    "Fig. 19-58",
+   "Fig. 19-65",
    "Fig. 20-17",
-   "p. 783-785"
+   "p. 786-788"
   ],
   "ec": "7.1.2.2",
   "note": {
-   "en": "Proton flow from the lumen to the stroma drives ATP synthesis. The displayed equation uses the iRC1080 approximation of four translocated protons per ATP.",
-   "zh": "质子从类囊体腔流向基质，驱动 ATP 合成。所示反应沿用 iRC1080 的近似值，每合成一个 ATP 转运四个质子。"
+   "en": "Proton flow from the lumen to the stroma drives ATP synthesis. The equation counts four protons per ATP, matching the textbook estimate of about 12 H⁺ and about 3 ATP per O₂ released (p. 787).",
+   "zh": "质子从类囊体腔流回基质，驱动 ATP 合成。反应式按每个 ATP 转运 4 个 H⁺ 计，与教材每放出一个 O₂ 约 12 个 H⁺、约 3 个 ATP 的估计一致（p. 787）。"
   }
  }
 }

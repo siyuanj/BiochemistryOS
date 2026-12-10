@@ -473,8 +473,8 @@
     "effect": "activate",
     "mode": "allosteric",
     "note": {
-     "en": "Activity site (Fig. 22-44).",
-     "zh": "活性位点（Fig. 22-44）。"
+     "en": "Activity site (Fig. 22-44). ATP or a little dATP at the substrate-specificity site also favors reduction of UDP and CDP (p. 919).",
+     "zh": "活性位点（Fig. 22-44）。ATP 或少量 dATP 结合底物专一性位点时，还促进 UDP、CDP 的还原（p. 919）。"
     }
    },
    {
@@ -482,8 +482,8 @@
     "effect": "inhibit",
     "mode": "allosteric",
     "note": {
-     "en": "Activity site: inactivates the enzyme (Fig. 22-44).",
-     "zh": "活性位点：使酶失活（Fig. 22-44）。"
+     "en": "Activity site: inactivates the enzyme (Fig. 22-44). In small amounts dATP binds the substrate-specificity site instead and increases the reduction of pyrimidine nucleotides (p. 919).",
+     "zh": "活性位点：使酶失活（Fig. 22-44）。少量 dATP 则结合底物专一性位点，促进嘧啶核苷酸（UDP、CDP）的还原（p. 919）。"
     }
    }
   ]

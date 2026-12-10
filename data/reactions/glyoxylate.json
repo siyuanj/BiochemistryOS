@@ -12,7 +12,11 @@
   "ref": [
    "Fig. 16-22"
   ],
-  "ec": "2.3.3.1"
+  "ec": "2.3.3.1",
+  "note": {
+   "en": "This module takes its equations from the E. coli model (e_coli_core) and draws them in the cytosol. In germinating plant seeds the enzymes sit in glyoxysomes, specialized peroxisomes (p. 657). In vertebrates both carbons of each acetyl-CoA leave as CO₂ and this bypass is absent (p. 657), so the animal cells in the cell view leave the module out.",
+   "zh": "本模块的反应式取自大肠杆菌模型（e_coli_core），画在胞质。植物萌发种子里，这些酶位于乙醛酸循环体（一种特化的过氧化物酶体，p. 657）。脊椎动物里，每个乙酰辅酶 A 的两个碳都以 CO₂ 离开，没有这条旁路（p. 657），所以细胞视图的动物细胞不写这个模块。"
+  }
  },
  "ACONTa": {
   "enzyme": {

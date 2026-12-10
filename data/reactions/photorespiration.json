@@ -23,7 +23,7 @@
    "Fig. 20-20",
    "Fig. 20-21",
    "Fig. 20-23",
-   "p. 812-815"
+   "p. 812-818"
   ],
   "ec": "4.1.1.39",
   "note": {
@@ -77,12 +77,13 @@
   "regulation": [],
   "ref": [
    "Fig. 20-21",
-   "p. 813-814"
+   "p. 813-814",
+   "p. 840"
   ],
   "ec": "1.1.3.15",
   "note": {
-   "en": "The higher-plant peroxisomal oxidase forms H₂O₂, which is removed by catalase. The algal model uses a glycolate dehydrogenase in its route.",
-   "zh": "高等植物过氧化物酶体的乙醇酸氧化酶生成 H₂O₂，随后由过氧化氢酶清除。衣藻模型在其通路中使用乙醇酸脱氢酶。"
+   "en": "The peroxisomal oxidase forms H₂O₂, which peroxidases in the peroxisome render harmless (p. 814); plant peroxisomes also contain catalase (p. 840).",
+   "zh": "过氧化物酶体里的乙醇酸氧化酶生成 H₂O₂，由过氧化物酶体里的过氧化物酶清除（p. 814）；植物过氧化物酶体也含过氧化氢酶（p. 840）。"
   }
  },
  "GGATx": {
@@ -101,8 +102,8 @@
   ],
   "ec": "2.6.1.4",
   "note": {
-   "en": "Glutamate supplies the amino group for glycine formation.",
-   "zh": "谷氨酸为甘氨酸的生成提供氨基。"
+   "en": "The textbook says only that glyoxylate is transaminated to glycine (p. 814); glutamate as the amino donor follows the iRC1080 model and is not stated in the textbook.",
+   "zh": "教材只写乙醛酸经转氨生成甘氨酸（p. 814）；氨基供体按 iRC1080 模型写作谷氨酸，教材没有写明。"
   }
  },
  "GLY_xm": {
@@ -122,8 +123,8 @@
  },
  "GCS_SHMTm": {
   "enzyme": {
-   "en": "Glycine cleavage and serine hydroxymethyltransferase",
-   "zh": "甘氨酸裂解与丝氨酸羟甲基转移",
+   "en": "Glycine decarboxylase complex + serine hydroxymethyltransferase",
+   "zh": "甘氨酸脱羧酶复合体 + 丝氨酸羟甲基转移酶",
    "short": "GCS + SHMT"
   },
   "pathway": "photosynthesis",
@@ -132,7 +133,8 @@
   "regulation": [],
   "ref": [
    "Fig. 20-21",
-   "Fig. 20-22"
+   "Fig. 20-22",
+   "p. 814"
   ],
   "kind": "lumped",
   "note": {
@@ -188,7 +190,11 @@
   "ref": [
    "Fig. 20-21"
   ],
-  "ec": "1.1.1.29"
+  "ec": "1.1.1.29",
+  "note": {
+   "en": "Fig. 20-21 labels this step α-hydroxy acid reductase.",
+   "zh": "Fig. 20-21 把这一步标作 α-羟酸还原酶。"
+  }
  },
  "GLYC_xh": {
   "enzyme": {
