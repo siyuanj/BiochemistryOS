@@ -1,0 +1,13 @@
+# AI 使用记录（ChristAmour8）
+
+## 我负责的部分
+
+我负责代谢网络大作业第二组“案例与核对”的全部工作：编写并验证 `chemotherapy`（化疗药靶点）、`statins`（他汀）、`etc_inhibitors`（呼吸链抑制剂与解偶联）、`inborn_errors`（单酶缺陷遗传病）和 `fructose`（高果糖绕过 PFK-1）五个“检验”模式案例；新增肝果糖代谢小模块 `fructose`（`FRUt1r`、`KHK`、`FBA2`、`TRIOK`）及其结构式与注释；逐条核对主图 `central` 与尿素循环 `urea_cycle` 全部 39 个酶的 EC 编号（C1）；逐条对照 Lehninger 第 6 版核对全部 11 个模块 88 条调控注释（C2）。
+
+## 2026-12-08 任务：B1 化疗药靶点（`chemotherapy`）
+
+- 工具和模型：Google Antigravity（Gemini）
+- 关键提示词：按 `docs/12-07 第二组任务说明（ChristAmour8）.md` 完成任务 B1，新建分支 `b-chemotherapy`，只修改 `data/cases.json` 中的 `chemotherapy` 条目与 `docs/ai-log/ChristAmour8.md`，所有内容用 `tools/textbook_grep.py` 对照 Lehninger 第 6 版核对。
+- AI 做了什么：使用 `tools/textbook_grep.py` 检索并提取 Lehninger 第 6 版 p. 920、p. 923–925 及 p. 575 原文，编写了 `chemotherapy` 案例的 `summary`、氟尿嘧啶代表性 `effects`（`TMDS` 为 `block`，`dump` 升、`dtmp` 降）以及 4 步双语因果步骤（dTMP 合成与 THF 循环、FdUMP 自杀性抑制胸苷酸合酶、甲氨蝶呤竞争性抑制 DHFR、快速分裂细胞敏感性与副作用），并为第 3、4 步补充分步 `effects`（使图上按步高亮 `DHFR`/`GHMT2r`/`TMDS` 并在全图反应面板建立反链），同时清理了步骤正文中的内部反应 ID。
+- 我核对和修改了什么：已通过脚本提取对照 Lehninger 6th Fig. 22-46、Fig. 22-47、Fig. 22-52、Fig. 22-53 与 p. 920–925 原文及课件 Ch22 slide 86/89/96；第 4 步关于正常快速分裂组织副作用的临床表述已明确标注“推断”。
+- 还不确定的地方：建议推送 PR 前对照教材 Fig. 22-52 与 Fig. 22-53 原图再复核一遍机制图细节及第 4 步临床副作用推断表述。
