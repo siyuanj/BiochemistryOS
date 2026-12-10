@@ -1403,8 +1403,8 @@
    "en": "Inborn errors: single enzyme defects"
   },
   "summary": {
-   "zh": "氨基酸分解与尿素循环中单个酶的遗传缺陷会使上游底物或有毒副产物堆积，引起神经发育障碍、酸中毒或高氨血症。本案例涵盖苯丙酮尿症、尿黑酸尿症、I 型酪氨酸血症、甲基丙二酸血症与尿素循环障碍；分步查看时每步会高亮对应缺陷酶（全案总览按苯丙酮尿症标注）。",
-   "en": "A genetic defect in a single enzyme of amino acid catabolism or the urea cycle causes substrates or toxic byproducts to accumulate, leading to neurological deficits, acidemia or hyperammonemia. This case covers PKU, alkaptonuria, tyrosinemia I, methylmalonic acidemia and urea cycle defects; stepping through the case highlights each defective enzyme on the map (the overview marks phenylketonuria)."
+   "zh": "氨基酸分解与尿素循环中单个酶的遗传缺陷会使上游底物或有毒副产物堆积，引起神经发育障碍、酸中毒或高氨血症。本案例涵盖苯丙酮尿症、尿黑酸尿症、I 型酪氨酸血症、甲基丙二酸血症、同型胱氨酸尿症与尿素循环障碍；分步查看时每步会高亮对应缺陷酶（全案总览按苯丙酮尿症标注）。",
+   "en": "A genetic defect in a single enzyme of amino acid catabolism or the urea cycle causes substrates or toxic byproducts to accumulate, leading to neurological deficits, acidemia or hyperammonemia. This case covers PKU, alkaptonuria, tyrosinemia I, methylmalonic acidemia, homocystinuria and urea cycle defects; stepping through the case highlights each defective enzyme on the map (the overview marks phenylketonuria)."
   },
   "effects": {
    "reactions": {
@@ -1548,6 +1548,42 @@
    },
    {
     "text": {
+     "zh": "同型胱氨酸尿症：Table 18-2 把它列为甲硫氨酸降解缺陷（约每 10 万出生 0.5 例）。甲硫氨酸经 S-腺苷甲硫氨酸转成同型半胱氨酸（Fig. 18-18）；同型半胱氨酸与丝氨酸由胱硫醚 β-合酶缩合成胱硫醚，胱硫醚 γ-裂解酶再把它分解为半胱氨酸和 α-酮丁酸，α-酮丁酸经丙酰辅酶 A 生成琥珀酰辅酶 A（Fig. 18-27、Fig. 22-16）。教材没有点名缺陷的是哪个酶，图上按同型半胱氨酸进入胱硫醚这一步受阻标注。教材在叶酸缺乏处提到，血中同型半胱氨酸升高与心脏病、高血压和卒中有关（p. 714）。",
+     "en": "Homocystinuria: Table 18-2 lists it as a defect in methionine degradation (about 0.5 per 100,000 births). Methionine is converted via S-adenosylmethionine to homocysteine (Fig. 18-18); cystathionine β-synthase condenses homocysteine with serine to cystathionine, and cystathionine γ-lyase splits that into cysteine and α-ketobutyrate, which goes on via propionyl-CoA to succinyl-CoA (Fig. 18-27, Fig. 22-16). The textbook does not name the defective enzyme; the map marks the step that takes homocysteine into cystathionine as blocked. In discussing folate deficiency the textbook notes that high blood homocysteine is linked to heart disease, hypertension and stroke (p. 714)."
+    },
+    "effects": {
+     "reactions": {
+      "CYSTS": "block",
+      "CYSTGL": "down"
+     },
+     "metabolites": {
+      "hcys__L": "up",
+      "cyst__L": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "CYSTS",
+      "CYSTGL"
+     ],
+     "metabolites": [
+      "hcys__L",
+      "ser__L",
+      "cyst__L",
+      "2obut"
+     ]
+    },
+    "ref": [
+     "Table 18-2",
+     "Fig. 18-18",
+     "Fig. 18-27",
+     "Fig. 22-16",
+     "p. 714",
+     "p. 717"
+    ]
+   },
+   {
+    "text": {
      "zh": "尿素循环酶缺陷与高氨血症：尿素循环任一酶（如 Table 18-2 所列的氨甲酰磷酸合成酶 I、精氨琥珀酸裂解酶、精氨酸酶；图上以第一步氨甲酰磷酸合成酶 I 阻断为例）缺陷都会使肝脏无法将有毒的 NH₄⁺ 转化为尿素，导致高氨血症、呕吐、嗜睡、惊厥甚至早夭，并使对应步骤上游的循环中间物在血和尿中升高（p. 709）。因人体不能缺少必需氨基酸而无法完全无蛋白饮食，临床可用芳香酸排氮：苯甲酸转成苯甲酰辅酶 A 后与甘氨酸结合为马尿酸排出，苯丁酸经 β-氧化后与谷氨酰胺结合为苯乙酰谷氨酰胺排出（Fig. 18-14）；N-乙酰谷氨酸合酶缺陷则可用氨甲酰谷氨酸激活 CPS I（p. 710）。",
      "en": "Urea cycle defects and hyperammonemia: a genetic defect in any urea cycle enzyme (such as carbamoyl phosphate synthetase I, argininosuccinase or arginase in Table 18-2; illustrated here by blocking the entry step CPS I) prevents conversion of toxic NH₄⁺ into urea, causing hyperammonemia, vomiting, lethargy, convulsions or early death and elevating upstream cycle intermediates in blood and urine (p. 709). Since essential amino acids forbid a protein-free diet, treatment uses aromatic acids to scavenge nitrogen: benzoate forms benzoyl-CoA and exits as hippurate with glycine, and phenylbutyrate undergoes β oxidation and exits as phenylacetylglutamine with glutamine (Fig. 18-14); N-acetylglutamate synthase deficiency is treated with carbamoyl glutamate to activate CPS I (p. 710)."
     },
@@ -1601,7 +1637,11 @@
    "p. 678",
    "p. 709-710",
    "p. 717-721",
-   "p. 724"
+   "p. 724",
+   "Fig. 18-18",
+   "Fig. 18-27",
+   "Fig. 22-16",
+   "p. 714"
   ]
  },
  {
@@ -1609,12 +1649,12 @@
   "status": "ready",
   "kind": "drug",
   "title": {
-   "zh": "化疗药靶点：dTMP 合成",
-   "en": "Chemotherapy targets: dTMP synthesis"
+   "zh": "化疗药靶点：核苷酸合成",
+   "en": "Chemotherapy targets: nucleotide synthesis"
   },
   "summary": {
-   "zh": "癌细胞增殖快、对核苷酸需求高。胸苷酸合酶和二氢叶酸还原酶（DHFR）构成细胞从头合成 dTMP 的唯一途径，是氟尿嘧啶和甲氨蝶呤等经典化疗药的作用靶点。分步查看时每步会高亮对应药物的阻断位点（默认全案标注氟尿嘧啶对胸苷酸合酶的自杀性抑制）。",
-   "en": "Fast-growing cancer cells have a high demand for nucleotides. Thymidylate synthase and dihydrofolate reductase (DHFR) provide the only cellular route for de novo dTMP synthesis and are classic targets of fluorouracil and methotrexate. Stepping through the case highlights each drug's block on the map (the overview marks suicide inhibition of thymidylate synthase by fluorouracil)."
+   "zh": "癌细胞增殖快、对核苷酸需求高，对核苷酸合成抑制剂比正常细胞更敏感。胸苷酸合酶和二氢叶酸还原酶（DHFR）构成细胞合成 dTMP 的唯一途径，是氟尿嘧啶和甲氨蝶呤的靶点；谷氨酰胺类似物重氮丝氨酸和阿西维辛则抑制核苷酸合成中的多个谷氨酰胺酰胺转移酶。分步查看时每步会高亮对应药物的阻断位点（默认全案标注氟尿嘧啶对胸苷酸合酶的自杀性抑制）。",
+   "en": "Fast-growing cancer cells need more nucleotides and are more sensitive than normal cells to inhibitors of nucleotide synthesis. Thymidylate synthase and dihydrofolate reductase (DHFR) provide the only cellular route to dTMP and are targets of fluorouracil and methotrexate; the glutamine analogs azaserine and acivicin inhibit several glutamine amidotransferases of nucleotide synthesis. Stepping through the case highlights each drug's block on the map (the overview marks suicide inhibition of thymidylate synthase by fluorouracil)."
   },
   "effects": {
    "reactions": {
@@ -1712,6 +1752,46 @@
    },
    {
     "text": {
+     "zh": "谷氨酰胺类似物（重氮丝氨酸、阿西维辛）：核苷酸合成中至少有六个反应以谷氨酰胺为氮供体，这些谷氨酰胺酰胺转移酶结合谷氨酰胺和提取氨的位点、机制很相似，多数被重氮丝氨酸和阿西维辛强烈抑制。重氮丝氨酸是最早发现的基于机制的（自杀性）灭活剂之一；阿西维辛有望成为抗癌药（p. 923）。图上用谷氨酰胺的有谷氨酰胺-PRPP 酰胺转移酶、嘌呤合成合并步骤（含第 4 步）、GMP 合成酶、氨甲酰磷酸合成酶 II 和 CTP 合成酶。Fig. 22-51 图注指出，这两种类似物还干扰几条氨基酸合成途径。",
+     "en": "Glutamine analogs (azaserine, acivicin): glutamine is the nitrogen donor in at least half a dozen reactions of nucleotide synthesis, and the glutamine-binding sites and the way ammonia is extracted of these glutamine amidotransferases are quite similar; most are strongly inhibited by azaserine and acivicin. Azaserine was one of the first known mechanism-based (suicide) inactivators, and acivicin shows promise as a cancer drug (p. 923). On the map, glutamine is used by glutamine-PRPP amidotransferase, the lumped purine steps (including step 4), GMP synthetase, carbamoyl phosphate synthetase II and CTP synthetase. The legend of Fig. 22-51 notes that these analogs also interfere with several amino acid biosynthetic pathways."
+    },
+    "effects": {
+     "reactions": {
+      "GLUPRT": "down",
+      "PURSYN": "down",
+      "GMPS2": "down",
+      "CBPS": "down",
+      "CTPS2": "down"
+     },
+     "metabolites": {
+      "imp": "down",
+      "ctp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "GLUPRT",
+      "PURSYN",
+      "GMPS2",
+      "CBPS",
+      "CTPS2"
+     ],
+     "metabolites": [
+      "gln__L",
+      "imp",
+      "ctp"
+     ]
+    },
+    "ref": [
+     "Fig. 22-35",
+     "Fig. 22-36",
+     "Fig. 22-38",
+     "Fig. 22-51",
+     "p. 923"
+    ]
+   },
+   {
+    "text": {
      "zh": "快速分裂细胞的敏感性与副作用：癌细胞增殖不受正常生长调控，对 DNA 和 RNA 前体（核苷酸）的需求远高于多数正常组织，因此对核苷酸合成抑制剂更敏感（p. 923）。但所有快速生长的细胞都可能受影响（p. 925）；正常人体中骨髓、肠黏膜和皮肤等快速分裂、同样大量需要核苷酸的组织（p. 575）也会被累及，因而出现骨髓抑制、胃肠道黏膜损伤和脱发等经典化疗副作用（副作用由快速分裂正常细胞的共同核苷酸需求推断，教材未逐一列出临床不良反应）。",
      "en": "Sensitivity of rapidly dividing cells and side effects: cancer cells lack normal growth control and have far greater requirements for DNA and RNA nucleotide precursors than most normal tissues, making them more sensitive to inhibitors of nucleotide biosynthesis (p. 923). However, all fast-growing cells are potential targets (p. 925); rapidly dividing normal tissues such as bone marrow, intestinal mucosa and skin (p. 575) are also affected, accounting for classic chemotherapy toxicities such as myelosuppression, mucosal injury and hair loss (side effects on normal fast-dividing tissues inferred from their shared high nucleotide demand; not enumerated individually in the textbook)."
     },
@@ -1751,7 +1831,1050 @@
    "Fig. 22-52",
    "Fig. 22-53",
    "p. 920",
-   "p. 923-925"
+   "p. 923-925",
+   "Fig. 22-35",
+   "Fig. 22-36",
+   "Fig. 22-38",
+   "Fig. 22-51"
+  ]
+ },
+ {
+  "id": "glycogen_storage",
+  "status": "ready",
+  "kind": "enzyme_deficiency",
+  "title": {
+   "zh": "糖原贮积病：糖原代谢的酶缺陷",
+   "en": "Glycogen storage diseases: enzyme defects in glycogen metabolism"
+  },
+  "summary": {
+   "zh": "Gerty Cori 研究了肝里贮存过多糖原的一类遗传病，找出其中几种的生化缺陷，并证明可以用少量活检组织测定糖原代谢酶来诊断。Box 15-4 表 1 列出 13 型，其中 0、Ia、Ib、III、V、VI、VII 型的缺陷酶在图上。分步查看时每步高亮对应的缺陷酶（全案总览按 Ia 型 von Gierke 病标注）。",
+   "en": "Gerty Cori studied genetic diseases in which too much glycogen is stored in the liver, identified the biochemical defect in several of them and showed that they can be diagnosed by assaying glycogen enzymes in small biopsy samples. Table 1 of Box 15-4 lists 13 types; the defective enzymes of types 0, Ia, Ib, III, V, VI and VII are on the map. Stepping through the case highlights each defective enzyme (the overview marks type Ia, von Gierke disease)."
+  },
+  "effects": {
+   "reactions": {
+    "G6PPer": "block"
+   },
+   "metabolites": {
+    "g6p": "up",
+    "glycogen1": "up",
+    "glc__D": "down"
+   }
+  },
+  "steps": [
+   {
+    "text": {
+     "zh": "0 型：糖原合酶缺陷，主要累及肝。肝不能用 UDP-葡萄糖合成糖原，症状是低血糖、酮体升高、早夭（Box 15-4 表 1）。",
+     "en": "Type 0: glycogen synthase deficiency, affecting mainly the liver. The liver cannot build glycogen from UDP-glucose; symptoms are low blood glucose, high ketone bodies and early death (Box 15-4, Table 1)."
+    },
+    "effects": {
+     "reactions": {
+      "GLYS": "block"
+     },
+     "metabolites": {
+      "glycogen1": "down",
+      "acac": "up",
+      "bhb": "up"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "GALUi",
+      "GLYS"
+     ],
+     "metabolites": [
+      "udpg",
+      "glycogen1"
+     ]
+    },
+    "ref": [
+     "Box 15-4",
+     "p. 617"
+    ]
+   },
+   {
+    "text": {
+     "zh": "Ia 型（von Gierke 病）：葡萄糖-6-磷酸酶缺陷。这个酶的活性位点在内质网腔里：G6P 先由转运体 T1 运进内质网再水解，生成的葡萄糖经 GLUT2 离开肝细胞（Fig. 15-30）。酶缺陷时，糖原分解和糖异生得到的 G6P 都不能变成游离葡萄糖；患者肝肿大、肾衰竭（Box 15-4 表 1）。图上 G6P 堆积、肝输出的葡萄糖减少是由这一步的位置推出的。",
+     "en": "Type Ia (von Gierke disease): glucose 6-phosphatase deficiency. The active site of this enzyme faces the ER lumen: transporter T1 carries G6P into the ER, where it is hydrolyzed, and the glucose leaves the hepatocyte via GLUT2 (Fig. 15-30). Without the enzyme, G6P from glycogen breakdown and from gluconeogenesis cannot become free glucose; patients have an enlarged liver and kidney failure (Box 15-4, Table 1). The rise in G6P and the fall in glucose output shown on the map are inferred from where this step sits."
+    },
+    "effects": {
+     "reactions": {
+      "G6PPer": "block"
+     },
+     "metabolites": {
+      "g6p": "up",
+      "glycogen1": "up",
+      "glc__D": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "PGMT",
+      "G6Pter",
+      "G6PPer",
+      "GLCter"
+     ],
+     "metabolites": [
+      "g6p",
+      "glc__D"
+     ]
+    },
+    "ref": [
+     "Box 15-4",
+     "Fig. 15-30",
+     "p. 615"
+    ]
+   },
+   {
+    "text": {
+     "zh": "Ib 型：内质网 G6P 转运体（T1）缺陷，症状同 Ia 型，另外容易发生细菌感染；Ic 型是内质网 Pi 转运体缺陷，症状也同 Ia 型（Box 15-4 表 1；Pi 转运体不在图上）。p. 615 正文把 T1 缺陷也算作 Ia 型，表 1 则把它单列为 Ib 型。",
+     "en": "Type Ib: defect in the microsomal G6P transporter (T1), with the symptoms of type Ia plus high susceptibility to bacterial infections. Type Ic, a defect in the microsomal Pi transporter, also resembles type Ia (Box 15-4, Table 1; the Pi transporter is not drawn). The text on p. 615 counts T1 defects as type Ia, whereas Table 1 lists them separately as type Ib."
+    },
+    "effects": {
+     "reactions": {
+      "G6Pter": "block",
+      "G6PPer": "down"
+     },
+     "metabolites": {
+      "g6p": "up",
+      "glycogen1": "up",
+      "glc__D": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "G6Pter",
+      "G6PPer"
+     ],
+     "metabolites": [
+      "g6p"
+     ]
+    },
+    "ref": [
+     "Box 15-4",
+     "Fig. 15-30",
+     "p. 615"
+    ]
+   },
+   {
+    "text": {
+     "zh": "III 型（Cori 病或 Forbes 病）：脱支酶缺陷。糖原磷酸化酶磷酸解到离 α(1→6) 分支点 4 个葡萄糖残基处就停下，要等脱支酶转移分支、水解 C-6 上的葡萄糖残基后才能继续（p. 614，Fig. 15-28）。IIIa 型累及肝、骨骼肌和心肌，婴儿期肝肿大，并有肌病；IIIb 型只缺肝脏的脱支酶，表现为婴儿期肝肿大（Box 15-4 表 1）。图上磷酸化酶减慢是由这一机制推出的。",
+     "en": "Type III (Cori or Forbes disease): debranching enzyme deficiency. Glycogen phosphorylase stops four glucose residues away from an (α1→6) branch point and can continue only after the debranching enzyme transfers the branch and hydrolyzes the glucosyl residue at C-6 (p. 614, Fig. 15-28). Type IIIa affects liver, skeletal and cardiac muscle (enlarged liver in infants, myopathy); type IIIb lacks only the liver enzyme (enlarged liver in infants) (Box 15-4, Table 1). The slower phosphorylase on the map is inferred from this mechanism."
+    },
+    "effects": {
+     "reactions": {
+      "GLYDB": "block",
+      "GLYP": "down"
+     },
+     "metabolites": {
+      "glycogen1": "up"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "GLYP",
+      "GLYDB"
+     ],
+     "metabolites": [
+      "glycogen1",
+      "glc__D"
+     ]
+    },
+    "ref": [
+     "Box 15-4",
+     "Fig. 15-28",
+     "p. 614"
+    ]
+   },
+   {
+    "text": {
+     "zh": "V 型（McArdle 病）缺肌肉的糖原磷酸化酶，运动时肌肉痉挛、疼痛，尿中出现肌红蛋白；VI 型（Hers 病）缺肝脏的磷酸化酶，表现为肝肿大（Box 15-4 表 1）。骨骼肌和肝的糖原磷酸化酶是调节性质不同的同工酶（p. 602），图上只画了一个 GLYP。",
+     "en": "Type V (McArdle disease) lacks muscle glycogen phosphorylase: exercise brings cramps and pain, and myoglobin appears in the urine. Type VI (Hers disease) lacks liver phosphorylase and causes an enlarged liver (Box 15-4, Table 1). Skeletal muscle and liver phosphorylases are isozymes with different regulatory properties (p. 602); the map draws a single GLYP."
+    },
+    "effects": {
+     "reactions": {
+      "GLYP": "block",
+      "PGMT": "down"
+     },
+     "metabolites": {
+      "glycogen1": "up",
+      "g1p": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "GLYP",
+      "PGMT"
+     ],
+     "metabolites": [
+      "glycogen1",
+      "g1p"
+     ]
+    },
+    "ref": [
+     "Box 15-4",
+     "Fig. 15-27",
+     "p. 602"
+    ]
+   },
+   {
+    "text": {
+     "zh": "VII 型（Tarui 病）：肌肉 PFK-1 缺陷，累及肌肉和红细胞，症状同 V 型，另有溶血性贫血（Box 15-4 表 1）。图上 PFK-1 上游的 F6P 堆积、果糖-1,6-二磷酸减少是由这一步的位置推出的。",
+     "en": "Type VII (Tarui disease): muscle PFK-1 deficiency, affecting muscle and erythrocytes, with the symptoms of type V plus hemolytic anemia (Box 15-4, Table 1). The build-up of F6P above PFK-1 and the fall in fructose 1,6-bisphosphate shown on the map are inferred from where this step sits."
+    },
+    "effects": {
+     "reactions": {
+      "PFK": "block"
+     },
+     "metabolites": {
+      "f6p": "up",
+      "fdp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "PGI",
+      "PFK",
+      "FBA"
+     ],
+     "metabolites": [
+      "f6p",
+      "fdp"
+     ]
+    },
+    "ref": [
+     "Box 15-4"
+    ]
+   },
+   {
+    "text": {
+     "zh": "其余几型的缺陷不在图上：II 型（Pompe 病）缺溶酶体葡糖苷酶，婴儿型 2 岁前死亡；IV 型（Andersen 病）缺分支酶，肝脾肿大；VIb、VIII、IX 型缺磷酸化酶激酶，肝肿大；XI 型（Fanconi-Bickel 综合征）缺葡萄糖转运体 GLUT2，生长迟缓、肝肿大、佝偻病、肾功能障碍（Box 15-4 表 1）。肌肉和脂肪组织本来就没有葡萄糖-6-磷酸酶，不能把糖原分解得到的 G6P 变成葡萄糖，所以不向血液提供葡萄糖（p. 615）。",
+     "en": "The remaining types involve enzymes that are not drawn: type II (Pompe) lacks lysosomal glucosidase (infantile form: death by age 2); type IV (Andersen) lacks the branching enzyme (enlarged liver and spleen); types VIb, VIII and IX lack phosphorylase kinase (enlarged liver); type XI (Fanconi-Bickel) lacks the glucose transporter GLUT2 (failure to thrive, enlarged liver, rickets, kidney dysfunction) (Box 15-4, Table 1). Muscle and adipose tissue have no glucose 6-phosphatase anyway, so they cannot turn the G6P from glycogen breakdown into glucose and do not contribute glucose to the blood (p. 615)."
+    },
+    "effects": {},
+    "focus": {
+     "reactions": [
+      "GLYS",
+      "GLYP"
+     ],
+     "metabolites": [
+      "glycogen1"
+     ]
+    },
+    "ref": [
+     "Box 15-4",
+     "p. 615"
+    ]
+   }
+  ],
+  "ref": [
+   "Box 15-4",
+   "Fig. 15-27",
+   "Fig. 15-28",
+   "Fig. 15-30",
+   "p. 602",
+   "p. 613-617"
+  ]
+ },
+ {
+  "id": "tca_poisons",
+  "status": "ready",
+  "kind": "toxin",
+  "title": {
+   "zh": "三羧酸循环的毒物与维生素 B₁ 缺乏",
+   "en": "Citric acid cycle poisons and thiamine deficiency"
+  },
+  "summary": {
+   "zh": "三羧酸循环的几个酶是经典毒物的靶点：氟乙酸在细胞内生成氟柠檬酸，抑制乌头酸酶；丙二酸竞争性抑制琥珀酸脱氢酶；砷酸盐抑制 α-酮戊二酸脱氢酶。缺乏维生素 B₁（脚气病）时，以焦磷酸硫胺素为辅基的丙酮酸脱氢酶和 α-酮戊二酸脱氢酶复合体活性下降。循环受阻后 NADH 生成停止，电子传递和呼吸随之停止。分步查看时每步高亮对应的受阻位点（全案总览按氟乙酸中毒标注）。",
+   "en": "Several citric acid cycle enzymes are targets of classic poisons: fluoroacetate becomes fluorocitrate in the cell and inhibits aconitase, malonate competitively inhibits succinate dehydrogenase, and arsenate inhibits α-ketoglutarate dehydrogenase. In thiamine deficiency (beriberi) the pyruvate and α-ketoglutarate dehydrogenase complexes, which use thiamine pyrophosphate, lose activity. A block in the cycle stops NADH formation, which stops electron transfer and respiration. Stepping through the case highlights each block (the overview marks fluoroacetate poisoning)."
+  },
+  "effects": {
+   "reactions": {
+    "ACONTm": "block",
+    "ICDHxm": "down",
+    "AKGDm": "down",
+    "SUCOAS1m": "down",
+    "SUCD1m": "down",
+    "FUMm": "down",
+    "MDHm": "down",
+    "GLCt1": "down",
+    "PFK": "down",
+    "NADH2_u10m": "down",
+    "ATPS3m": "down"
+   },
+   "metabolites": {
+    "cit": "up",
+    "g6p": "up",
+    "f6p": "up",
+    "akg": "down",
+    "succ": "down",
+    "mal__L": "down",
+    "atp": "down"
+   }
+  },
+  "steps": [
+   {
+    "text": {
+     "zh": "氟乙酸是灭鼠药，南非的一种植物也能合成。进入细胞后由乙酸硫激酶转成氟乙酰辅酶 A，进入三羧酸循环生成氟柠檬酸。氟柠檬酸与柠檬酸竞争，强烈抑制乌头酸酶：离体大鼠心脏灌注实验中，柠檬酸升到正常的 10 倍，其余循环中间物都低于正常（p. 663 第 22 题，答案 p. 1216、p. 1218）。没有循环提供的还原当量，氧化磷酸化减慢到致命的程度（p. 1218）。",
+     "en": "Fluoroacetate is a rodenticide, also made by a South African plant. In the cell, acetate thiokinase converts it to fluoroacetyl-CoA, which enters the citric acid cycle and forms fluorocitrate. Fluorocitrate competes with citrate and strongly inhibits aconitase: in perfused rat hearts citrate rose to 10 times normal while the other cycle intermediates fell below normal (Problem 22 on p. 663; answers on p. 1216 and p. 1218). Without reducing equivalents from the cycle, oxidative phosphorylation slows fatally (p. 1218)."
+    },
+    "focus": {
+     "reactions": [
+      "CSm",
+      "ACONTm",
+      "ICDHxm"
+     ],
+     "metabolites": [
+      "accoa",
+      "cit"
+     ]
+    },
+    "ref": [
+     "Fig. 16-7",
+     "p. 663",
+     "p. 1216",
+     "p. 1218"
+    ]
+   },
+   {
+    "text": {
+     "zh": "同一实验中，心脏摄取葡萄糖和糖酵解都减慢，G6P 和 F6P 堆积（p. 663）。原因是柠檬酸和氟柠檬酸都抑制 PFK-1（答案 p. 1216）；柠檬酸本来就是 PFK-1 的变构抑制剂（Fig. 15-16，p. 762）。大量柠檬酸可以抵消氟柠檬酸对乌头酸酶的竞争性抑制，但产生 ATP 所需的分解代谢全部停下，所以中毒是致命的（p. 1216）。",
+     "en": "In the same experiment, glucose uptake and glycolysis slowed and G6P and F6P accumulated (p. 663). Citrate and fluorocitrate both inhibit PFK-1 (answer, p. 1216); citrate is a normal allosteric inhibitor of PFK-1 (Fig. 15-16, p. 762). A large excess of citrate can overcome the competition at aconitase, but all the catabolic processes needed to make ATP shut down, which is why the poisoning is fatal (p. 1216)."
+    },
+    "focus": {
+     "reactions": [
+      "GLCt1",
+      "HEX1",
+      "PGI",
+      "PFK"
+     ],
+     "metabolites": [
+      "g6p",
+      "f6p",
+      "cit"
+     ]
+    },
+    "ref": [
+     "Fig. 15-16",
+     "p. 663",
+     "p. 762",
+     "p. 1216"
+    ]
+   },
+   {
+    "text": {
+     "zh": "丙二酸是琥珀酸的结构类似物，细胞里通常没有，是琥珀酸脱氢酶的强竞争性抑制剂，加到线粒体里会阻断三羧酸循环（p. 646-647）。以丙酮酸为燃料的线粒体加入丙二酸后琥珀酸堆积，呼吸很快停止：循环受阻，NADH 不再生成，电子传递和呼吸都停下来；加入大量底物琥珀酸可以抵消这种竞争性抑制（p. 663 第 15 题，答案 p. 1216）。",
+     "en": "Malonate, an analog of succinate not normally present in cells, is a strong competitive inhibitor of succinate dehydrogenase and blocks the citric acid cycle when added to mitochondria (p. 646-647). Mitochondria respiring on pyruvate accumulate succinate and soon stop respiring: the block stops NADH formation, which stops electron transfer and respiration. A large excess of the substrate succinate overcomes the competitive inhibition (Problem 15 on p. 663; answer on p. 1216)."
+    },
+    "effects": {
+     "reactions": {
+      "SUCD1m": "block",
+      "SUCDQm": "down",
+      "FUMm": "down",
+      "MDHm": "down",
+      "NADH2_u10m": "down",
+      "CYOOm": "down"
+     },
+     "metabolites": {
+      "succ": "up",
+      "fum": "down",
+      "mal__L": "down",
+      "oaa": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "SUCD1m",
+      "SUCDQm",
+      "FUMm"
+     ],
+     "metabolites": [
+      "succ",
+      "fum"
+     ]
+    },
+    "ref": [
+     "Fig. 16-7",
+     "p. 646-647",
+     "p. 663",
+     "p. 1216"
+    ]
+   },
+   {
+    "text": {
+     "zh": "砷酸盐：Krebs 之前的研究者发现砷酸盐抑制 α-酮戊二酸脱氢酶、丙二酸抑制琥珀酸脱氢酶。Krebs 的实验中，有砷酸盐时 5.48 mmol 柠檬酸转成 5.07 mmol α-酮戊二酸；有丙二酸时柠檬酸大量转成琥珀酸，只有少量 α-酮戊二酸（p. 665 数据分析题）。",
+     "en": "Arsenate: researchers before Krebs had found that arsenate inhibits α-ketoglutarate dehydrogenase and malonate inhibits succinate dehydrogenase. In Krebs's experiments, with arsenate present 5.48 mmol of citrate was converted to 5.07 mmol of α-ketoglutarate; with malonate present citrate was converted to large amounts of succinate and small amounts of α-ketoglutarate (data analysis problem, p. 665)."
+    },
+    "effects": {
+     "reactions": {
+      "AKGDm": "block",
+      "SUCOAS1m": "down",
+      "SUCD1m": "down",
+      "FUMm": "down",
+      "MDHm": "down"
+     },
+     "metabolites": {
+      "akg": "up",
+      "succoa": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "ICDHxm",
+      "AKGDm"
+     ],
+     "metabolites": [
+      "akg",
+      "succoa"
+     ]
+    },
+    "ref": [
+     "Fig. 16-7",
+     "p. 665"
+    ]
+   },
+   {
+    "text": {
+     "zh": "维生素 B₁（硫胺素）缺乏与脚气病：硫胺素用于合成焦磷酸硫胺素（TPP），TPP 是丙酮酸脱氢酶和 α-酮戊二酸脱氢酶复合体的辅基；缺乏时这两个复合体活性下降，血中丙酮酸和 α-酮戊二酸升高（p. 663 第 19 题，答案 p. 1216）。脑通常完全靠葡萄糖的有氧氧化供能，必须经过丙酮酸氧化，所以脚气病表现为神经功能丧失。多见于以精白米为主食的人群（米的硫胺素大多在米糠里），长期大量饮酒的人也会缺乏（p. 637）。",
+     "en": "Thiamine deficiency and beriberi: thiamine is needed to make thiamine pyrophosphate (TPP), the prosthetic group of the pyruvate and α-ketoglutarate dehydrogenase complexes. Deficiency lowers the activity of both complexes, and pyruvate and α-ketoglutarate rise in the blood (Problem 19 on p. 663; answer on p. 1216). The brain usually gets all its energy from aerobic oxidation of glucose, which requires pyruvate oxidation, so beriberi shows as loss of neural function. It occurs mainly where people eat mostly polished rice (most of the thiamine is in the hulls) and in heavy drinkers (p. 637)."
+    },
+    "effects": {
+     "reactions": {
+      "PDHm": "down",
+      "AKGDm": "down"
+     },
+     "metabolites": {
+      "pyr": "up",
+      "akg": "up"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "PDHm",
+      "AKGDm"
+     ],
+     "metabolites": [
+      "pyr",
+      "akg"
+     ]
+    },
+    "ref": [
+     "Fig. 16-7",
+     "p. 637",
+     "p. 663",
+     "p. 1216"
+    ]
+   }
+  ],
+  "ref": [
+   "Fig. 15-16",
+   "Fig. 16-7",
+   "p. 637",
+   "p. 646-647",
+   "p. 663",
+   "p. 665",
+   "p. 762",
+   "p. 1216",
+   "p. 1218"
+  ]
+ },
+ {
+  "id": "fao_defects",
+  "status": "ready",
+  "kind": "enzyme_deficiency",
+  "title": {
+   "zh": "脂肪酸氧化缺陷：MCAD、三功能蛋白与肉碱缺乏",
+   "en": "Fatty acid oxidation defects: MCAD, trifunctional protein and carnitine deficiency"
+  },
+  "summary": {
+   "zh": "储存的三酰甘油通常是肌肉收缩的主要能源，不能氧化脂肪酸会严重损害健康（p. 682）。美国和北欧人群中最常见的脂肪酸分解遗传缺陷是中链酰基辅酶 A 脱氢酶（MCAD）缺陷；三功能蛋白的长链 β-羟酰辅酶 A 脱氢酶缺陷是最严重的一类之一；肉碱缺乏使脂肪酰基难以进入线粒体。空腹、运动等需要脂肪供能的时候，这些缺陷就会显现。分步查看时每步高亮对应的缺陷位点（全案总览按 MCAD 缺陷标注）。",
+   "en": "Stored triacylglycerols are typically the chief source of energy for muscle contraction, and an inability to oxidize fatty acids has serious consequences for health (p. 682). The most common genetic defect in fatty acid catabolism in U.S. and northern European populations is in medium-chain acyl-CoA dehydrogenase (MCAD); loss of the long-chain β-hydroxyacyl-CoA dehydrogenase activity of the trifunctional protein is among the most severe; carnitine deficiency slows the entry of fatty acyl groups into mitochondria. The defects show when the body turns to fat for energy, as in fasting or exercise. Stepping through the case highlights each defect (the overview marks MCAD deficiency)."
+  },
+  "effects": {
+   "reactions": {
+    "FAOXC140": "block",
+    "HMGCOASim": "down",
+    "HMGLm": "down"
+   },
+   "metabolites": {
+    "acac": "down",
+    "bhb": "down"
+   }
+  },
+  "steps": [
+   {
+    "text": {
+     "zh": "MCAD 缺陷：北欧人群中携带者约占 1/40，约 1 万人中有 1 人带两个突变等位基因而患病，不能氧化 6～12 个碳的脂肪酸。发作时脂肪在肝里堆积，血中辛酸（8:0）升高，伴低血糖、嗜睡、呕吐和昏迷；尿中 6～10 碳二羧酸多、酮体少，可据此诊断（p. 682）。图上把棕榈酰辅酶 A 第一轮之后的六轮合并成 FAOXC140，MCAD 负责其中中链的几轮，所以按这条合并反应受阻标注；酮体生成减少是由乙酰辅酶 A 来源减少推出的。",
+     "en": "MCAD deficiency: among northern Europeans about 1 in 40 people carry the recessive mutation, and about 1 in 10,000 has two mutant alleles and cannot oxidize fatty acids of 6 to 12 carbons. Episodes include fat accumulation in the liver, high blood octanoate (8:0), low blood glucose, sleepiness, vomiting and coma; the urine has high levels of 6- to 10-carbon dicarboxylic acids and low levels of ketone bodies, which helps diagnosis (p. 682). The map lumps the six rounds after the first palmitoyl-CoA round into FAOXC140, and MCAD acts in its medium-chain rounds, so that lumped reaction is marked as blocked; the lower ketone body synthesis is inferred from the smaller supply of acetyl-CoA."
+    },
+    "focus": {
+     "reactions": [
+      "ACOAD16m",
+      "FAOXC140",
+      "HMGCOASim"
+     ],
+     "metabolites": [
+      "accoa",
+      "acac",
+      "bhb"
+     ]
+    },
+    "ref": [
+     "Fig. 17-8",
+     "p. 682"
+    ]
+   },
+   {
+    "text": {
+     "zh": "ω 氧化在肝和肾的内质网中进行，从离羧基最远的 ω 碳开始，产物是二羧酸。哺乳动物平时很少走这条路，β 氧化有缺陷（突变或肉碱缺乏等）时它变得重要（p. 685，Fig. 17-17），MCAD 患者尿中的二羧酸就来自 ω 氧化（p. 682）。患者在两次发作之间可以没有症状；早期发现、低脂高糖饮食、避免两餐间隔过长，预后良好（p. 682）。",
+     "en": "ω oxidation in the endoplasmic reticulum of liver and kidney starts at the carbon most distant from the carboxyl group and yields dicarboxylic acids. It is normally a minor pathway in mammals but becomes more important when β oxidation is defective, through mutation or carnitine deficiency for example (p. 685, Fig. 17-17); the dicarboxylic acids in the urine of MCAD patients come from it (p. 682). Patients may have no symptoms between episodes; with early detection, a low-fat high-carbohydrate diet and no long intervals between meals, the prognosis is good (p. 682)."
+    },
+    "focus": {
+     "reactions": [
+      "FAOXC140"
+     ],
+     "metabolites": []
+    },
+    "ref": [
+     "Fig. 17-17",
+     "p. 682",
+     "p. 685"
+    ]
+   },
+   {
+    "text": {
+     "zh": "12 个碳以上的脂肪酰基，β 氧化的后三步（水合、脱氢、硫解）由线粒体内膜上的三功能蛋白（TFP）完成（p. 674）。失去 TFP 的长链 β-羟酰辅酶 A 脱氢酶活性是最严重的脂肪酸氧化病之一；α 或 β 亚基的缺陷会同时影响三种活性，引起严重的心脏病和骨骼肌异常（p. 682）。其他脂肪酸转运或氧化缺陷也有记录，但都比 MCAD 缺陷少见得多（p. 682）。",
+     "en": "For fatty acyl chains of 12 or more carbons, the last three steps of each β-oxidation round (hydration, dehydrogenation, thiolysis) are catalyzed by the trifunctional protein (TFP) on the inner mitochondrial membrane (p. 674). Loss of the long-chain β-hydroxyacyl-CoA dehydrogenase activity of TFP is one of the most severe fatty acid oxidation disorders; defects in the α or β subunit affect all three activities and cause serious heart disease and abnormal skeletal muscle (p. 682). Other defects in fatty acid transport or oxidation have been documented, most much less common than MCAD deficiency (p. 682)."
+    },
+    "effects": {
+     "reactions": {
+      "HACD16m": "block",
+      "ECOAH16m": "down",
+      "ACAA16m": "down",
+      "FAOXC140": "down"
+     },
+     "metabolites": {
+      "3hhdcoa": "up"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "ECOAH16m",
+      "HACD16m",
+      "ACAA16m"
+     ],
+     "metabolites": [
+      "3hhdcoa"
+     ]
+    },
+    "ref": [
+     "Fig. 17-8",
+     "p. 674",
+     "p. 682"
+    ]
+   },
+   {
+    "text": {
+     "zh": "肉碱缺乏：一位患者进行性肌无力、肌肉疼痛性痉挛，空腹、运动和高脂饮食时加重；患者肌肉匀浆氧化油酸比正常人慢，加入肉碱后恢复正常（p. 691 第 12 题）。肉碱介导的脂肪酸进入线粒体是脂肪酸氧化的限速步骤，肉碱不足就减慢脂肪酸氧化；空腹、运动和高脂饮食都增加对脂肪酸氧化的需求。肉碱缺乏可能来自其前体赖氨酸不足，或肉碱合成中某个酶的缺陷（答案 p. 1218）。",
+     "en": "Carnitine deficiency: a patient had progressive muscle weakness and aching cramps, made worse by fasting, exercise and a high-fat diet; the patient's muscle homogenate oxidized oleate more slowly than normal, and added carnitine restored the rate (Problem 12 on p. 691). Carnitine-mediated entry of fatty acids into mitochondria is the rate-limiting step in fatty acid oxidation, so carnitine deficiency slows it; fasting, exercise and a high-fat diet all raise the need for fatty acid oxidation. The deficiency might result from a lack of lysine, its precursor, or from a defect in an enzyme of carnitine synthesis (answer on p. 1218)."
+    },
+    "effects": {
+     "reactions": {
+      "C160CPT1": "down",
+      "C160CRNt": "down",
+      "C160CPT2": "down",
+      "ACOAD16m": "down",
+      "FAOXC140": "down"
+     },
+     "metabolites": {
+      "crn": "down",
+      "pmtcrn": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "FACOAL160",
+      "C160CPT1",
+      "C160CRNt",
+      "C160CPT2"
+     ],
+     "metabolites": [
+      "crn",
+      "pmtcrn"
+     ]
+    },
+    "ref": [
+     "Fig. 17-6",
+     "p. 691",
+     "p. 1218"
+    ]
+   }
+  ],
+  "ref": [
+   "Fig. 17-6",
+   "Fig. 17-8",
+   "Fig. 17-17",
+   "p. 674",
+   "p. 682",
+   "p. 685",
+   "p. 691",
+   "p. 1218"
+  ]
+ },
+ {
+  "id": "mito_dna",
+  "status": "ready",
+  "kind": "disease",
+  "title": {
+   "zh": "线粒体 DNA 突变：LHON、MERRF 与线粒体糖尿病",
+   "en": "Mitochondrial DNA mutations: LHON, MERRF and mitochondrial diabetes"
+  },
+  "summary": {
+   "zh": "人线粒体 DNA 有 37 个基因，其中 13 个编码呼吸链蛋白的亚基（Table 19-6）。胚胎的线粒体全部来自卵细胞，这类病总是母系遗传；同一组织里突变和正常线粒体的比例不同（异质性），同一突变的患者轻重不一。神经元、骨骼肌和心肌细胞、胰岛 β 细胞最难耐受 ATP 生成下降。分步查看时每步高亮受影响的复合体（全案总览按 LHON 的复合体 I 缺陷标注）。",
+   "en": "Human mitochondrial DNA has 37 genes, 13 of which encode subunits of respiratory chain proteins (Table 19-6). An embryo gets all its mitochondria from the egg, so these diseases are inherited from the mother; cells differ in their proportion of mutant mitochondria (heteroplasmy), so people with the same mutation differ in severity. Neurons, skeletal and cardiac myocytes and pancreatic β cells are least able to tolerate lowered ATP production. Stepping through the case highlights the affected complexes (the overview marks the Complex I defect of LHON)."
+  },
+  "effects": {
+   "reactions": {
+    "NADH2_u10m": "down",
+    "ATPS3m": "down"
+   },
+   "metabolites": {
+    "atp": "down"
+   }
+  },
+  "steps": [
+   {
+    "text": {
+     "zh": "线粒体基因组是环状双链 DNA（16,569 bp），37 个基因中 13 个编码呼吸链蛋白的亚基，其余编码 rRNA 和 tRNA；约 1,100 种线粒体蛋白由核基因编码（p. 765）。按 Table 19-6，复合体 I 有 7 个亚基、复合体 III 有 1 个、复合体 IV 有 3 个、ATP 合酶有 2 个由线粒体 DNA 编码，复合体 II 全部由核基因编码。受精卵的线粒体全部来自母亲；突变线粒体在细胞分裂中随机分配，各细胞突变比例不同，表型从接近正常到明显异常（Fig. 19-43，p. 766-767）。",
+     "en": "The mitochondrial genome is a circular double-stranded DNA of 16,569 bp; 13 of its 37 genes encode subunits of respiratory chain proteins and the rest encode rRNAs and tRNAs, while about 1,100 mitochondrial proteins are encoded by nuclear genes (p. 765). By Table 19-6, mitochondrial DNA encodes 7 subunits of Complex I, 1 of Complex III, 3 of Complex IV and 2 of ATP synthase; Complex II is entirely nuclear-encoded. All mitochondria of the zygote are maternal; mutant mitochondria are distributed randomly at cell division, so cells differ in their proportion of mutants and phenotypes range from almost normal to abnormal (Fig. 19-43, p. 766-767)."
+    },
+    "effects": {},
+    "focus": {
+     "reactions": [
+      "NADH2_u10m",
+      "SUCDQm",
+      "CYOR_u10m",
+      "CYOOm",
+      "ATPS3m"
+     ],
+     "metabolites": []
+    },
+    "ref": [
+     "Fig. 19-40",
+     "Fig. 19-43",
+     "Table 19-6",
+     "p. 765-767"
+    ]
+   },
+   {
+    "text": {
+     "zh": "Leber 遗传性视神经病（LHON）累及中枢神经系统和视神经，成年早期双眼失明。线粒体 ND4 基因的一个碱基替换使复合体 I 一个亚基的 Arg 变成 His，电子从 NADH 到泛醌的传递部分受阻。这些线粒体仍能靠琥珀酸的电子生成一些 ATP，但不足以支持神经元旺盛的代谢，结果视神经受损（p. 767-768）。细胞色素 b（复合体 III）基因的一个碱基替换也能引起 LHON，说明病因是线粒体功能的整体下降，而不只是复合体 I 的电子传递缺陷（p. 768）。",
+     "en": "Leber's hereditary optic neuropathy (LHON) affects the central nervous system, including the optic nerves, causing bilateral loss of vision in early adulthood. A single base change in the mitochondrial gene ND4 changes an Arg to a His in a Complex I polypeptide, and electron transfer from NADH to ubiquinone is partially defective. These mitochondria can still make some ATP with electrons from succinate, but not enough for the very active metabolism of neurons, and the optic nerve is damaged (p. 767-768). A single base change in the gene for cytochrome b (Complex III) also produces LHON, showing that the pathology results from a general reduction of mitochondrial function, not specifically from a defect in electron transfer through Complex I (p. 768)."
+    },
+    "effects": {
+     "reactions": {
+      "NADH2_u10m": "down",
+      "ATPS3m": "down"
+     },
+     "metabolites": {
+      "atp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "NADH2_u10m",
+      "SUCDQm",
+      "CYOR_u10m"
+     ],
+     "metabolites": [
+      "nadh",
+      "q10"
+     ]
+    },
+    "ref": [
+     "Fig. 19-40",
+     "p. 767-768"
+    ]
+   },
+   {
+    "text": {
+     "zh": "ATP6 基因的突变影响 ATP 合酶的质子通道：呼吸链完好，但 ATP 合成很慢。NADH 的电子继续进入呼吸链，造成氧化应激，活性氧（ROS）增多；ROS 损伤线粒体，形成恶性循环。携带这一突变的人有一半在出生后几天到几个月内死亡（p. 768）。",
+     "en": "A mutation in ATP6 that affects the proton pore of ATP synthase leads to low rates of ATP synthesis while leaving the respiratory chain intact. The continued supply of electrons from NADH causes oxidative stress and more ROS, and ROS damage to mitochondria sets up a vicious cycle. Half of individuals with this mutation die within days or months of birth (p. 768)."
+    },
+    "effects": {
+     "reactions": {
+      "ATPS3m": "down"
+     },
+     "metabolites": {
+      "atp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "ATPS3m",
+      "NADH2_u10m"
+     ],
+     "metabolites": [
+      "atp"
+     ]
+    },
+    "ref": [
+     "Fig. 19-40",
+     "p. 768"
+    ]
+   },
+   {
+    "text": {
+     "zh": "肌阵挛癫痫伴破碎红纤维病（MERRF）由编码赖氨酸 tRNA 的线粒体基因突变引起，表现为无法控制的肌肉抽动；需要线粒体 tRNA 才能合成的几种蛋白都受影响。患者骨骼肌纤维里的线粒体形状异常，有时含类晶体结构（p. 768，Fig. 19-40b）。图上按 Table 19-6 把含线粒体编码亚基的复合体 I、III、IV 和 ATP 合酶都标为减慢，全部由核基因编码的复合体 II 不受影响（由表推出）。",
+     "en": "Myoclonic epilepsy with ragged-red fiber disease (MERRF) is caused by a mutation in the mitochondrial gene for a lysine tRNA. It is characterized by uncontrollable muscular jerking and apparently results from defective production of several proteins that require mitochondrial tRNAs for their synthesis. Skeletal muscle fibers of patients have abnormally shaped mitochondria that sometimes contain paracrystalline structures (p. 768, Fig. 19-40b). Following Table 19-6, the map slows Complexes I, III and IV and ATP synthase, which have mitochondrially encoded subunits, and leaves the entirely nuclear-encoded Complex II unchanged (inferred from the table)."
+    },
+    "effects": {
+     "reactions": {
+      "NADH2_u10m": "down",
+      "CYOR_u10m": "down",
+      "CYOOm": "down",
+      "ATPS3m": "down"
+     },
+     "metabolites": {
+      "atp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "NADH2_u10m",
+      "SUCDQm",
+      "CYOR_u10m",
+      "CYOOm",
+      "ATPS3m"
+     ],
+     "metabolites": [
+      "atp"
+     ]
+    },
+    "ref": [
+     "Fig. 19-40",
+     "Table 19-6",
+     "p. 768"
+    ]
+   },
+   {
+    "text": {
+     "zh": "线粒体缺陷还能引起糖尿病：血糖升高时 β 细胞生成的 ATP 增加，ATP 关闭 K⁺ 通道，质膜去极化，电压门控 Ca²⁺ 通道打开，Ca²⁺ 内流触发含胰岛素的分泌囊泡胞吐。β 细胞的氧化磷酸化有缺陷时，ATP 始终达不到触发所需的浓度，胰岛素不释放（Fig. 19-44）。有这类缺陷的人常患 2 型糖尿病，但这些病例只占全部糖尿病的很小一部分（p. 768）。",
+     "en": "Mitochondrial defects can also cause diabetes. When blood glucose rises, ATP production in β cells increases; ATP blocks K⁺ channels, depolarizing the plasma membrane and opening voltage-gated Ca²⁺ channels, and the Ca²⁺ influx triggers exocytosis of insulin-containing vesicles. When oxidative phosphorylation in β cells is defective, [ATP] is never high enough to trigger this, and insulin is not released (Fig. 19-44). Type 2 diabetes is common among individuals with these defects, although they are a very small fraction of all cases of diabetes (p. 768)."
+    },
+    "effects": {
+     "reactions": {
+      "ATPS3m": "down"
+     },
+     "metabolites": {
+      "atp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "ATPS3m"
+     ],
+     "metabolites": [
+      "atp"
+     ]
+    },
+    "ref": [
+     "Fig. 19-44",
+     "p. 768"
+    ]
+   }
+  ],
+  "ref": [
+   "Fig. 19-40",
+   "Fig. 19-43",
+   "Fig. 19-44",
+   "Table 19-6",
+   "p. 765-768"
+  ]
+ },
+ {
+  "id": "dcmu",
+  "status": "ready",
+  "kind": "toxin",
+  "title": {
+   "zh": "除草剂 DCMU：阻断光合电子传递",
+   "en": "The herbicide DCMU: blocking photosynthetic electron flow"
+  },
+  "summary": {
+   "zh": "DCMU（敌草隆）是一种强效除草剂，在 Table 19-4 中列为电子传递抑制剂。它阻断光系统 II 与第一个 ATP 生成位点之间的电子传递，叶绿体的 O₂ 释放和光合磷酸化随之停止（p. 796，答案 p. 1221）。线性电子流不再供应 NADPH 和 ATP，卡尔文循环也跟着停下来（推断）。这是唯一的植物病例，看植物细胞或全图里的光合模块。分步查看时每步高亮相应反应（全案总览标注光系统 II 之后的阻断）。",
+   "en": "DCMU (diuron) is a potent herbicide listed in Table 19-4 as an inhibitor of electron transfer. It blocks electron transfer between photosystem II and the first site of ATP production, so O₂ evolution and photophosphorylation in chloroplasts stop (p. 796; answer on p. 1221). Linear electron flow no longer supplies NADPH and ATP, and the Calvin cycle stops as well (inferred). This is the only plant case; view it in the plant cell or the photosynthesis module of the full map. Stepping through the case highlights the reactions involved (the overview marks the block after photosystem II)."
+  },
+  "effects": {
+   "reactions": {
+    "PSIIred": "block",
+    "CBFC": "down",
+    "PSIred": "down",
+    "FNORh": "down",
+    "ATPSh": "down"
+   },
+   "metabolites": {
+    "pqh2": "down"
+   }
+  },
+  "steps": [
+   {
+    "text": {
+     "zh": "用 DCMU 处理叶绿体后，O₂ 释放和光合磷酸化都停止（p. 796 第 32 题）。教材答案：DCMU 阻断光系统 II 与第一个 ATP 生成位点之间的电子传递（p. 1221）。对照 Fig. 19-58，这一段是光系统 II 把电子交给质体醌、质体醌再交给细胞色素 b₆f 复合体；b₆f 是线性电子流中泵质子的复合体，下游的光系统 I、生成 NADPH 的铁氧还蛋白-NADP⁺ 还原酶和 ATP 合酶因此都得不到电子或质子梯度（由图推出）。",
+     "en": "When chloroplasts are treated with DCMU, O₂ evolution and photophosphorylation cease (Problem 32 on p. 796). The textbook answer: DCMU blocks electron transfer between PSII and the first site of ATP production (p. 1221). In Fig. 19-58 this is where PSII passes electrons to plastoquinone and plastoquinone passes them to the cytochrome b₆f complex, the proton pump of linear electron flow; downstream PSI, the ferredoxin-NADP⁺ reductase that makes NADPH, and ATP synthase are therefore left without electrons or a proton gradient (inferred from the figure)."
+    },
+    "focus": {
+     "reactions": [
+      "PSIIred",
+      "CBFC",
+      "PSIred",
+      "FNORh",
+      "ATPSh"
+     ],
+     "metabolites": [
+      "pq",
+      "pqh2"
+     ]
+    },
+    "ref": [
+     "Table 19-4",
+     "Fig. 19-58",
+     "p. 739",
+     "p. 796",
+     "p. 1221"
+    ]
+   },
+   {
+    "text": {
+     "zh": "同一题中，加入外源电子受体（Hill 试剂）可以恢复 O₂ 释放，但不能恢复光合磷酸化（p. 796）。Hill 试剂是一种人工电子受体（例如二氯酚靛酚），光照下叶绿体把水的电子交给它并放出 O₂（p. 770）。推断：Hill 试剂在阻断点之前从光系统 II 接走电子，水的裂解得以继续，但电子不经过 b₆f 复合体，不建立质子梯度，所以没有 ATP。",
+     "en": "In the same problem, adding an external electron acceptor (a Hill reagent) restores O₂ evolution but not photophosphorylation (p. 796). A Hill reagent is an artificial electron acceptor, such as dichlorophenolindophenol, that illuminated chloroplasts reduce with electrons from water while evolving O₂ (p. 770). Inferred: the reagent takes electrons from PSII before the block, so water splitting continues, but the electrons bypass the b₆f complex, no proton gradient forms and no ATP is made."
+    },
+    "focus": {
+     "reactions": [
+      "PSIIred",
+      "CBFC",
+      "ATPSh"
+     ],
+     "metabolites": []
+    },
+    "ref": [
+     "p. 770",
+     "p. 796"
+    ]
+   },
+   {
+    "text": {
+     "zh": "卡尔文循环每固定 3 个 CO₂ 生成 1 个丙糖磷酸，要消耗 9 个 ATP 和 6 个 NADPH（Fig. 20-14），二者都来自光反应（Fig. 20-17）；卡尔文循环的几个酶还要靠光还原的铁氧还蛋白经硫氧还蛋白激活（Fig. 20-19）。推断（教材答案只写了阻断位置）：DCMU 切断线性电子流后，磷酸甘油酸激酶、NADP⁺-甘油醛-3-磷酸脱氢酶和核酮糖-5-磷酸激酶缺少 ATP 和 NADPH，光激活的酶也回到无活性状态，RuBP 不能再生，碳固定停止。",
+     "en": "For every three CO₂ fixed, the Calvin cycle makes one triose phosphate and consumes nine ATP and six NADPH (Fig. 20-14), both supplied by the light reactions (Fig. 20-17); several Calvin cycle enzymes are also activated by light-reduced ferredoxin through thioredoxin (Fig. 20-19). Inferred (the textbook answer gives only the site of the block): once DCMU cuts linear electron flow, phosphoglycerate kinase, NADP⁺-glyceraldehyde 3-phosphate dehydrogenase and ribulose 5-phosphate kinase lack ATP and NADPH, the light-activated enzymes return to their inactive forms, RuBP is not regenerated and carbon fixation stops."
+    },
+    "effects": {
+     "reactions": {
+      "PSIIred": "block",
+      "FNORh": "down",
+      "ATPSh": "down",
+      "PGKh": "down",
+      "GAPDH_nadp_hi": "down",
+      "PRUK_1": "down",
+      "RBPCh": "down",
+      "BFBPh": "down",
+      "SBP_1": "down"
+     },
+     "metabolites": {
+      "rb15bp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "PGKh",
+      "GAPDH_nadp_hi",
+      "PRUK_1",
+      "RBPCh"
+     ],
+     "metabolites": [
+      "rb15bp"
+     ]
+    },
+    "ref": [
+     "Fig. 20-14",
+     "Fig. 20-17",
+     "Fig. 20-19",
+     "p. 808",
+     "p. 811"
+    ]
+   },
+   {
+    "text": {
+     "zh": "循环电子流只经过光系统 I：电子从铁氧还蛋白经 b₆f 复合体回到质体蓝素和 P700，伴随质子泵送和 ATP 合成，但不生成 NADPH，也不放出 O₂（p. 783，Fig. 19-58）。教材第 30 题：抑制电子经过脱镁叶绿素的传递时，光系统 II 的电子流停止，光系统 I 的电子流减慢，一部分经循环途径继续（答案 p. 1221）。图上没有画循环电子流；第 32 题的离体叶绿体实验中，加 DCMU 后光合磷酸化是停止的（p. 796）。",
+     "en": "Cyclic electron flow involves only PSI: electrons pass from ferredoxin back through the b₆f complex to plastocyanin and P700, pumping protons and making ATP without forming NADPH or evolving O₂ (p. 783, Fig. 19-58). In Problem 30, an inhibitor of electron passage through pheophytin stops electron flow through PSII and slows flow through PSI, with some flow continuing by the cyclic pathway (answer on p. 1221). Cyclic flow is not drawn on the map, and in the isolated chloroplasts of Problem 32 photophosphorylation stopped with DCMU (p. 796)."
+    },
+    "focus": {
+     "reactions": [
+      "PSIred",
+      "CBFC",
+      "ATPSh"
+     ],
+     "metabolites": []
+    },
+    "ref": [
+     "Fig. 19-58",
+     "p. 783",
+     "p. 796",
+     "p. 1221"
+    ]
+   }
+  ],
+  "ref": [
+   "Table 19-4",
+   "Fig. 19-58",
+   "Fig. 20-14",
+   "Fig. 20-17",
+   "Fig. 20-19",
+   "p. 739",
+   "p. 770",
+   "p. 783",
+   "p. 796",
+   "p. 808",
+   "p. 811",
+   "p. 1221"
+  ]
+ },
+ {
+  "id": "hyperinsulinism_hyperammonemia",
+  "status": "ready",
+  "kind": "disease",
+  "title": {
+   "zh": "高胰岛素-高血氨综合征：谷氨酸脱氢酶失去 GTP 抑制",
+   "en": "Hyperinsulinism-hyperammonemia syndrome: glutamate dehydrogenase escapes GTP inhibition"
+  },
+  "summary": {
+   "zh": "哺乳动物的谷氨酸脱氢酶受 ADP 激活、GTP 抑制。改变 GTP 变构结合位点或以其他方式使酶持续活化的突变，引起人类遗传病高胰岛素-高血氨综合征：血氨升高并伴低血糖（p. 702）。分步依次看谷氨酸脱氢酶、血氨、胰岛素分泌和低血糖；教材没有讲的中间机制已标为推断（全案总览按谷氨酸脱氢酶持续活化标注）。",
+   "en": "Mammalian glutamate dehydrogenase is activated by ADP and inhibited by GTP. Mutations that alter the allosteric GTP site or otherwise cause permanent activation of the enzyme lead to the human genetic disorder hyperinsulinism-hyperammonemia syndrome: elevated blood ammonia with hypoglycemia (p. 702). The steps cover the enzyme, blood ammonia, insulin secretion and hypoglycemia; links the textbook does not explain are marked as inferred (the overview marks permanently active glutamate dehydrogenase)."
+  },
+  "effects": {
+   "reactions": {
+    "GLUDym": "up"
+   },
+   "metabolites": {
+    "nh4": "up",
+    "akg": "up"
+   }
+  },
+  "steps": [
+   {
+    "text": {
+     "zh": "肝细胞中，谷氨酸从胞质运进线粒体，由 L-谷氨酸脱氢酶氧化脱氨，生成 α-酮戊二酸和 NH₄⁺（p. 700，Fig. 18-7）；哺乳动物肝脏的这个酶既能用 NAD⁺ 也能用 NADP⁺。它受一组复杂的变构调节物影响，研究最清楚的是正调节物 ADP 和负调节物 GTP。改变 GTP 结合位点或使酶持续活化的突变引起高胰岛素-高血氨综合征（p. 702）。",
+     "en": "In hepatocytes, glutamate is transported from the cytosol into mitochondria, where L-glutamate dehydrogenase deaminates it oxidatively to α-ketoglutarate and NH₄⁺ (p. 700, Fig. 18-7); the mammalian liver enzyme can use either NAD⁺ or NADP⁺. It responds to a complicated array of allosteric modulators, the best studied being the positive modulator ADP and the negative modulator GTP. Mutations that alter the GTP site or otherwise cause permanent activation lead to hyperinsulinism-hyperammonemia syndrome (p. 702)."
+    },
+    "focus": {
+     "reactions": [
+      "GLUt2m",
+      "GLUDym"
+     ],
+     "metabolites": [
+      "glu__L",
+      "akg",
+      "nh4"
+     ]
+    },
+    "ref": [
+     "Fig. 18-7",
+     "p. 700-702"
+    ]
+   },
+   {
+    "text": {
+     "zh": "血氨升高是这个综合征的特征之一（p. 702）。氨对动物组织毒性很大，血中氨的水平受到调节（p. 702）；肝线粒体里释放的 NH₄⁺ 正常情况下由氨甲酰磷酸合成酶 I 引入尿素循环（Fig. 18-10）。",
+     "en": "Elevated blood ammonia is one hallmark of the syndrome (p. 702). Ammonia is quite toxic to animal tissues and its level in blood is regulated (p. 702); NH₄⁺ released in liver mitochondria normally enters the urea cycle through carbamoyl phosphate synthetase I (Fig. 18-10)."
+    },
+    "focus": {
+     "reactions": [
+      "GLUDym",
+      "CBPSam"
+     ],
+     "metabolites": [
+      "nh4"
+     ]
+    },
+    "ref": [
+     "Fig. 18-10",
+     "p. 702"
+    ]
+   },
+   {
+    "text": {
+     "zh": "胰岛素分泌：β 细胞中葡萄糖代谢使 ATP 升高，ATP 关闭 ATP 门控 K⁺ 通道，质膜去极化，Ca²⁺ 进入，触发胰岛素分泌（Fig. 23-27、Fig. 23-28）。推断（p. 702 只写了症状，没有讲机制）：β 细胞里谷氨酸脱氢酶持续活化，更多 α-酮戊二酸进入三羧酸循环，ATP 升高，血糖不高时也分泌胰岛素。可以对照 p. 955：Kir6.2 或 SUR1 突变使 K⁺ 通道持续关闭、胰岛素持续释放，引起婴儿先天性高胰岛素血症，严重低血糖会造成不可逆的脑损伤。",
+     "en": "Insulin secretion: glucose metabolism in β cells raises ATP, which closes ATP-gated K⁺ channels, depolarizes the membrane and lets Ca²⁺ in, triggering insulin release (Fig. 23-27, Fig. 23-28). Inferred (p. 702 gives only the symptoms): permanently active glutamate dehydrogenase in β cells feeds more α-ketoglutarate into the citric acid cycle, ATP rises and insulin is released even when blood glucose is not high. Compare p. 955: Kir6.2 or SUR1 mutations that keep the K⁺ channels closed cause continuous insulin release and congenital hyperinsulinism, whose severe hypoglycemia can cause irreversible brain damage."
+    },
+    "effects": {
+     "reactions": {
+      "GLUDym": "up",
+      "AKGDm": "up"
+     },
+     "metabolites": {
+      "akg": "up"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "GLUDym",
+      "AKGDm",
+      "SUCOAS1m"
+     ],
+     "metabolites": [
+      "akg"
+     ]
+    },
+    "ref": [
+     "Fig. 23-27",
+     "Fig. 23-28",
+     "p. 953-955"
+    ]
+   },
+   {
+    "text": {
+     "zh": "低血糖：胰岛素使肌肉和脂肪组织摄取葡萄糖增加；在肝里激活糖原合酶、使糖原磷酸化酶失活，把 G6P 引向糖原（p. 951，Table 23-3）；还降低糖异生酶 PEP 羧激酶和葡萄糖-6-磷酸酶的基因表达（Table 15-5，p. 609）。胰岛素过多，血糖就降下来。",
+     "en": "Hypoglycemia: insulin increases glucose uptake by muscle and adipose tissue; in the liver it activates glycogen synthase and inactivates glycogen phosphorylase, channeling G6P into glycogen (p. 951, Table 23-3), and it slows expression of the genes for the gluconeogenic enzymes PEP carboxykinase and glucose 6-phosphatase (Table 15-5, p. 609). With too much insulin, blood glucose falls."
+    },
+    "effects": {
+     "reactions": {
+      "GLCt1": "up",
+      "GLYS": "up",
+      "GLYP": "down",
+      "PEPCK": "down",
+      "G6PPer": "down"
+     },
+     "metabolites": {
+      "glc__D": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "GLCt1",
+      "GLYS",
+      "GLYP",
+      "PEPCK",
+      "G6PPer"
+     ],
+     "metabolites": [
+      "glc__D"
+     ]
+    },
+    "ref": [
+     "Table 23-3",
+     "Table 15-5",
+     "p. 609",
+     "p. 951-952"
+    ]
+   }
+  ],
+  "ref": [
+   "Fig. 18-7",
+   "Fig. 18-10",
+   "Fig. 23-27",
+   "Fig. 23-28",
+   "Table 15-5",
+   "Table 23-3",
+   "p. 609",
+   "p. 700-702",
+   "p. 951-955"
   ]
  }
 ]
