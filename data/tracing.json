@@ -265,7 +265,8 @@
    "facts": [
     {"en": "Aldolase and triose phosphate isomerase send glucose C1 and C6 to the same carbon (C3) of glyceraldehyde 3-phosphate.", "zh": "醛缩酶加磷酸丙糖异构酶使葡萄糖 C1 与 C6 落到甘油醛-3-磷酸的同一个碳（C3）。", "ref": "Fig. 14-7"},
     {"en": "Pyruvate carboxylase is switched off here, as the problem follows only the glycolysis → cycle route; switch it on and oxaloacetate gets C3 one step after pyruvate.", "zh": "本预设关闭了丙酮酸羧化酶，因为题目只沿糖酵解→循环这条路；打开后草酰乙酸在丙酮酸之后一步就标记在 C3。", "ref": "Fig. 14-18"},
-    {"en": "Succinate is symmetric, so the label that entered as one carbon is split between two positions.", "zh": "琥珀酸是对称分子，一个位置进入的标记被分到两个位置。", "ref": "Fig. 16-7"}
+    {"en": "Succinate is symmetric, so the label that entered as one carbon is split between two positions.", "zh": "琥珀酸是对称分子，一个位置进入的标记被分到两个位置。", "ref": "Fig. 16-7"},
+    {"en": "The answer key gives citrate C-4. This site numbers citrate from the acetyl arm (C1 carboxyl, C2 CH2), so the same CH2 from the acetyl methyl is called C2 here; all other answers use the same numbers as the key.", "zh": "书后答案写柠檬酸 C-4。本网站从乙酰臂开始给柠檬酸编号（C1 为羧基，C2 为 CH2），所以来自乙酰甲基的同一个 CH2 在这里叫 C2；其余各项与答案编号相同。", "ref": "p. 663"}
    ],
    "expect": [
     {"met": "fdp_c", "first": ["C1"]},
@@ -289,9 +290,11 @@
     "zh": "C1 标记的甘油醛-3-磷酸经醛缩酶逆反应直接给出 C4 标记的果糖-1,6-二磷酸；经磷酸丙糖异构酶转成磷酸二羟丙酮后，晚一步给出 C3 标记。"
    },
    "facts": [
-    {"en": "Both aldolase and triose phosphate isomerase are freely reversible, so the label shows up at C3 and C4.", "zh": "醛缩酶与磷酸丙糖异构酶都可逆，因此标记出现在 C3 和 C4。", "ref": "Fig. 14-7"}
+    {"en": "Both aldolase and triose phosphate isomerase are freely reversible, so the label shows up at C3 and C4.", "zh": "醛缩酶与磷酸丙糖异构酶都可逆，因此标记出现在 C3 和 C4。", "ref": "Fig. 14-7"},
+    {"en": "As in the answer key, the second label comes from C3 of dihydroxyacetone phosphate, made from the labeled glyceraldehyde 3-phosphate by triose phosphate isomerase.", "zh": "与书后答案一致：第二个标记来自磷酸二羟丙酮的 C3，它由标记的甘油醛-3-磷酸经磷酸丙糖异构酶生成。", "ref": "p. 583"}
    ],
    "expect": [
+    {"met": "dhap_c", "first": ["C3"], "via": "TPI"},
     {"met": "fdp_c", "first": ["C4"], "via": "FBA"},
     {"met": "fdp_c", "atoms": {"equal": ["C3", "C4"]}, "by": 2}
    ],
@@ -394,7 +397,8 @@
     "zh": "丙酰 CoA 羧化为 D-甲基丙二酸单酰 CoA，差向异构后由依赖 B12 的甲基丙二酸单酰 CoA 变位酶重排为琥珀酰 CoA，原甲基成为琥珀酰 CoA 的 C2；经对称的琥珀酸后，标记落在草酰乙酸 C2 和 C3。"
    },
    "facts": [
-    {"en": "The mutase moves the –CO–S-CoA group onto the methyl carbon.", "zh": "变位酶把 –CO–S-CoA 基团移到甲基碳上。", "ref": "Fig. 17-12"}
+    {"en": "The mutase moves the –CO–S-CoA group onto the methyl carbon.", "zh": "变位酶把 –CO–S-CoA 基团移到甲基碳上。", "ref": "Fig. 17-12"},
+    {"en": "The answer key calls the product [3-¹⁴C]succinyl-CoA, counting from the free carboxyl. This site counts the succinyl group from the thioester carbonyl (C1), so the same CH2, next to the thioester, is C2 here; oxaloacetate C2 and C3 agree.", "zh": "书后答案写作 [3-¹⁴C]琥珀酰 CoA，从游离羧基一端数起。本网站从硫酯羰基（C1）数琥珀酰基，所以紧邻硫酯的同一个 CH2 在这里是 C2；草酰乙酸的 C2、C3 与答案相同。", "ref": "p. 692"}
    ],
    "expect": [
     {"met": "succoa_m", "first": ["C2"], "via": "MMMm"},
@@ -414,7 +418,8 @@
    },
    "facts": [
     {"en": "No net conversion of fatty acids to glucose occurs in mammals.", "zh": "哺乳动物中不存在脂肪酸到葡萄糖的净转化。", "ref": "p. 574"},
-    {"en": "Plants and bacteria with the glyoxylate cycle can make net glucose from acetyl-CoA.", "zh": "具有乙醛酸循环的植物和细菌可以由乙酰 CoA 净合成葡萄糖。", "ref": "p. 656"}
+    {"en": "Plants and bacteria with the glyoxylate cycle can make net glucose from acetyl-CoA.", "zh": "具有乙醛酸循环的植物和细菌可以由乙酰 CoA 净合成葡萄糖。", "ref": "p. 656"},
+    {"en": "The labeled glucose below is where the atom maps let the carbon go, not an amount made. The two CO2 lost in a turn are not the acetyl carbons (Fig. 16-7): labeled carbons take the place of oxaloacetate carbons, so oxaloacetate and glucose become labeled while no carbon is gained.", "zh": "下面“葡萄糖被标记”说的是原子映射允许碳走到哪里，不是生成量。一轮循环释放的两个 CO2 不是乙酰基的碳（Fig. 16-7）：标记碳顶替了草酰乙酸原有的碳，所以草酰乙酸和葡萄糖带上标记，但碳总量没有增加。", "ref": "Fig. 16-7"}
    ],
    "expect": [
     {"met": "accoa_m", "via": "ACAA16m"},
@@ -467,19 +472,26 @@
    "title": {"en": "[2-¹⁴C, ¹⁵N]Glutamate and the urea cycle", "zh": "[2-¹⁴C, ¹⁵N]谷氨酸与尿素循环"},
    "source": {"en": "Ch. 18, Problem 16", "zh": "第 18 章习题 16"},
    "label": [{"met": "glu__L_c", "atoms": ["C2", "N"]}],
+   "off": ["ORNTArm"],
    "summary": {
-    "en": "The nitrogen reaches urea by two routes: as NH4+ released by glutamate dehydrogenase into carbamoyl phosphate, and through aspartate made by transamination. The carbon follows α-ketoglutarate into the cycle and arrives at C1/C4 of succinate.",
-    "zh": "氮经两条路进入尿素：经谷氨酸脱氢酶释放为 NH4+ 后进入氨甲酰磷酸；经转氨生成的天冬氨酸进入精氨琥珀酸。碳随 α-酮戊二酸进入循环，到达琥珀酸 C1/C4。"
+    "en": "The nitrogen reaches urea by two routes: as NH4+ released by glutamate dehydrogenase into carbamoyl phosphate, and through aspartate made by transamination. The carbon follows α-ketoglutarate into the cycle and arrives at C1/C4 of succinate. As in the answer key, ornithine stays unlabeled; citrulline carries ¹⁵N only in the carbamoyl nitrogen, arginine in the two terminal guanidino nitrogens, and aspartate in its amino group, with ¹⁴C in both carboxyls once oxaloacetate is made from labeled succinate.",
+    "zh": "氮经两条路进入尿素：经谷氨酸脱氢酶释放为 NH4+ 后进入氨甲酰磷酸；经转氨生成的天冬氨酸进入精氨琥珀酸。碳随 α-酮戊二酸进入循环，到达琥珀酸 C1/C4。与书后答案一致：鸟氨酸不带标记；瓜氨酸只在氨甲酰氮带 ¹⁵N，精氨酸在胍基两个末端氮带 ¹⁵N；天冬氨酸氨基带 ¹⁵N，由标记琥珀酸生成草酰乙酸后，两个羧基碳带 ¹⁴C。"
    },
    "facts": [
     {"en": "Each urea molecule gets one N from carbamoyl phosphate and one from aspartate.", "zh": "每分子尿素一个 N 来自氨甲酰磷酸，另一个来自天冬氨酸。", "ref": "Fig. 18-10"},
-    {"en": "In this network CO2 is not turned back into HCO3-, so ¹⁴C cannot reach urea through carbamoyl phosphate.", "zh": "本网络没有 CO2 → HCO3- 的反应，因此 ¹⁴C 不能经氨甲酰磷酸进入尿素。", "ref": "Fig. 18-11"}
+    {"en": "In this network CO2 is not turned back into HCO3-, so ¹⁴C cannot reach urea through carbamoyl phosphate.", "zh": "本网络没有 CO2 → HCO3- 的反应，因此 ¹⁴C 不能经氨甲酰磷酸进入尿素。", "ref": "Fig. 18-11"},
+    {"en": "Ornithine δ-aminotransferase is switched off here, because the answer key leaves ornithine unlabeled. Switch it on and glutamate's nitrogen and carbon also reach ornithine through glutamate γ-semialdehyde, and from there citrulline and arginine; that is an extension of the open network, not part of the textbook answer.", "zh": "本预设关闭了鸟氨酸 δ-转氨酶，因为书后答案里鸟氨酸不带标记。打开后，谷氨酸的氮和碳还会经谷氨酸-γ-半醛进入鸟氨酸，再进入瓜氨酸和精氨酸；这是开放网络的延伸，不是教材答案的一部分。", "ref": "p. 892"}
    ],
    "expect": [
     {"met": "urea_c", "atoms": {"include": ["N1", "N2"], "exclude": ["C"]}},
     {"met": "succ_m", "first": ["C1", "C4"]},
     {"met": "asp__L_c", "first": ["N"], "via": "ASPTA"},
-    {"met": "cbp_m", "first": ["N"]}
+    {"met": "cbp_m", "first": ["N"]},
+    {"met": "orn_m", "never": true},
+    {"met": "orn_c", "never": true},
+    {"met": "citr__L_m", "atoms": {"equal": ["Nω"]}},
+    {"met": "arg__L_c", "atoms": {"equal": ["Nω1", "Nω2"]}},
+    {"met": "asp__L_c", "atoms": {"include": ["N", "C1", "C4"]}}
    ],
    "ref": ["p. 728", "Fig. 18-10", "Fig. 18-11"]
   },
@@ -518,6 +530,7 @@
    "expect": [
     {"met": "pram_c", "first": ["N"], "via": "GLUPRT"},
     {"met": "imp_c", "first": ["N3"], "via": "PURSYN"},
+    {"met": "imp_c", "atoms": {"equal": ["N3", "N9"]}, "by": 2},
     {"met": "gmp_c", "first": ["N2"], "via": "GMPS2"},
     {"met": "ctp_c", "first": ["N4"], "via": "CTPS2"},
     {"met": "ump_c", "first": ["N3"]}
