@@ -843,23 +843,293 @@
  },
  {
   "id": "etc_inhibitors",
-  "status": "todo",
+  "status": "ready",
   "kind": "drug",
   "title": {
    "zh": "呼吸链抑制剂与解偶联",
    "en": "Respiratory chain inhibitors and uncoupling"
   },
   "summary": {
-   "zh": "待补充。",
-   "en": "To be written."
+   "zh": "氧化磷酸化中电子传递、质子泵送、ATP 合成与 ADP/ATP 转运严格偶联。不同抑制剂分别阻断呼吸链各复合体、ATP 合酶或转位酶；解偶联剂与产热蛋白则耗散质子梯度，使氧化继续而不产 ATP、能量以热散失。分步查看时每步会高亮对应复合体、合酶/转位酶或解偶联效应（全案总览按氰化物阻断复合体 IV 标注）。",
+   "en": "Electron transfer, proton pumping, ATP synthesis and ADP/ATP exchange are obligately coupled in oxidative phosphorylation. Inhibitors block individual respiratory complexes, ATP synthase or the translocase, whereas uncouplers and thermogenin dissipate the proton gradient so oxidation runs as heat without making ATP. Stepping through the case highlights each inhibitor's or uncoupler's targets on the map (the overview marks cyanide blocking Complex IV)."
   },
   "effects": {
-   "reactions": {},
-   "metabolites": {}
+   "reactions": {
+    "CYOOm": "block",
+    "NADH2_u10m": "down",
+    "SUCDQm": "down",
+    "CYOR_u10m": "down",
+    "ATPS3m": "down",
+    "LDH_L": "up"
+   },
+   "metabolites": {
+    "nadh": "up",
+    "atp": "down",
+    "lac__L": "up"
+   }
   },
-  "steps": [],
+  "steps": [
+   {
+    "text": {
+     "zh": "复合体 I 抑制剂（鱼藤酮、安密妥）：鱼藤酮（植物杀虫剂）、安密妥（巴比妥类）和杀粉蝶菌素 A 阻断电子从复合体 I 的铁硫中心向泛醌（Q）传递（Table 19-4，p. 738）。受阻位点上游的载体保持还原态、下游保持氧化态（Slides: Summary-I p.38），但来自琥珀酸（复合体 II）的电子仍可进入 Q。",
+     "en": "Complex I inhibitors (rotenone, amytal): rotenone (a plant insecticide), amytal (a barbiturate) and piericidin A block electron flow from the Fe-S centers of Complex I to ubiquinone (Q) (Table 19-4, p. 738). Carriers upstream of the block remain reduced and downstream carriers remain oxidized (Slides: Summary-I p.38), while electrons from succinate (Complex II) can still enter Q."
+    },
+    "effects": {
+     "reactions": {
+      "NADH2_u10m": "block",
+      "ATPS3m": "down"
+     },
+     "metabolites": {
+      "nadh": "up",
+      "atp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "NADH2_u10m",
+      "SUCDQm"
+     ],
+     "metabolites": [
+      "nadh",
+      "q10"
+     ]
+    },
+    "ref": [
+     "Table 19-4",
+     "Fig. 19-16",
+     "p. 738-739",
+     "Slides: Summary-I p.38"
+    ]
+   },
+   {
+    "text": {
+     "zh": "复合体 III 抑制剂（抗霉素 A）：抗霉素 A 结合在复合体 III 的 QN 位点，阻断电子从细胞色素 b（血红素 bH）传向 Q（Table 19-4 概括为细胞色素 b → c1；黏噻唑醇结合在 QP 位点，p. 741）。由于来自 NADH 和琥珀酸/FADH₂ 的电子都经 Q 汇入复合体 III，两条通路均被阻断。",
+     "en": "Complex III inhibitor (antimycin A): antimycin A binds the QN site of Complex III, blocking electron transfer from cytochrome b (heme bH) to Q (summarized in Table 19-4 as cytochrome b → c1; myxothiazol binds QP, p. 741). Because electrons from both NADH and succinate/FADH₂ converge at Q before Complex III, antimycin A halts electron flow from both pathways."
+    },
+    "effects": {
+     "reactions": {
+      "CYOR_u10m": "block",
+      "NADH2_u10m": "down",
+      "SUCDQm": "down",
+      "ATPS3m": "down"
+     },
+     "metabolites": {
+      "q10h2": "up",
+      "focytC": "down",
+      "atp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "CYOR_u10m"
+     ],
+     "metabolites": [
+      "q10h2",
+      "focytC"
+     ]
+    },
+    "ref": [
+     "Table 19-4",
+     "Fig. 19-16",
+     "p. 739",
+     "p. 741"
+    ]
+   },
+   {
+    "text": {
+     "zh": "复合体 IV 抑制剂（氰化物、一氧化碳）：氰化物（CN⁻）和 CO 抑制细胞色素氧化酶（复合体 IV），阻断电子传给 O₂，耗氧与 ATP 合成同时停止（Fig. 19-20a；全图高亮所示）。上游呼吸链与 ATP 合酶随之停滞，细胞转向无氧糖酵解再生 NAD⁺，乳酸脱氢酶反应增强（推断：由氧化磷酸化受阻后的无氧产能代偿推出）。",
+     "en": "Complex IV inhibitors (cyanide, carbon monoxide): cyanide (CN⁻) and CO inhibit cytochrome oxidase (Complex IV), halting electron transfer to O₂ so both O₂ consumption and ATP synthesis stop (Fig. 19-20a; shown in map highlights). Upstream complexes and ATP synthase stall, and cells shift toward anaerobic glycolysis to regenerate NAD⁺ with increased lactate dehydrogenase flux (inferred from anaerobic compensation when oxidative phosphorylation is blocked)."
+    },
+    "effects": {
+     "reactions": {
+      "CYOOm": "block",
+      "NADH2_u10m": "down",
+      "SUCDQm": "down",
+      "CYOR_u10m": "down",
+      "ATPS3m": "down",
+      "LDH_L": "up"
+     },
+     "metabolites": {
+      "focytC": "up",
+      "nadh": "up",
+      "atp": "down",
+      "lac__L": "up"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "CYOOm",
+      "NADH2_u10m",
+      "SUCDQm",
+      "CYOR_u10m",
+      "ATPS3m",
+      "LDH_L"
+     ],
+     "metabolites": [
+      "focytC",
+      "o2",
+      "nadh",
+      "atp",
+      "lac__L"
+     ]
+    },
+    "ref": [
+     "Table 19-4",
+     "Fig. 19-20",
+     "p. 739",
+     "p. 748-749"
+    ]
+   },
+   {
+    "text": {
+     "zh": "ATP 合酶抑制剂（寡霉素）：寡霉素（及杀鱼菌素 venturicidin；DCCD 也阻断质子流）结合在 ATP 合酶的 Fo 质子通道上（金黄霉素 aurovertin 抑制 F1）。因为电子传递与磷酸化严格偶联，质子无法回流，质子动力持续升高直至反抗质子泵送所需自由能，于是 ATP 合成与耗氧同时停止（Fig. 19-20b）。",
+     "en": "ATP synthase inhibitor (oligomycin): oligomycin (and venturicidin; DCCD also blocks proton flow) binds the Fo proton channel of ATP synthase (aurovertin inhibits F1). Because electron transfer and phosphorylation are obligately coupled, protons cannot reenter the matrix, the proton-motive force builds up until further pumping is energetically impossible, and both ATP synthesis and O₂ consumption stop (Fig. 19-20b)."
+    },
+    "effects": {
+     "reactions": {
+      "ATPS3m": "block",
+      "NADH2_u10m": "down",
+      "SUCDQm": "down",
+      "CYOR_u10m": "down",
+      "CYOOm": "down"
+     },
+     "metabolites": {
+      "adp": "up",
+      "atp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "ATPS3m",
+      "CYOOm"
+     ],
+     "metabolites": [
+      "atp",
+      "adp"
+     ]
+    },
+    "ref": [
+     "Table 19-4",
+     "Fig. 19-20",
+     "p. 739",
+     "p. 748"
+    ]
+   },
+   {
+    "text": {
+     "zh": "ATP/ADP 转位酶抑制剂（苍术苷）：苍术苷（来自一种蓟的毒性糖苷）专一抑制腺嘌呤核苷酸转位酶，阻断胞质 ADP 进入和基质 ATP 输出。胞质 ATP 无法从 ADP 再生，基质内也因缺少 ADP（受体控制）而使氧化磷酸化停摆，这解释了苍术苷的毒性（p. 757）。",
+     "en": "ATP/ADP translocase inhibitor (atractyloside): atractyloside (a toxic glycoside from a thistle species) specifically inhibits adenine nucleotide translocase, blocking cytosolic ADP import and matrix ATP export. Cytosolic ATP cannot be regenerated from ADP and matrix ADP depletion halts oxidative phosphorylation, explaining its toxicity (p. 757)."
+    },
+    "effects": {
+     "reactions": {
+      "ATPtm": "block",
+      "ATPS3m": "down",
+      "NADH2_u10m": "down",
+      "SUCDQm": "down",
+      "CYOR_u10m": "down",
+      "CYOOm": "down"
+     },
+     "metabolites": {
+      "atp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "ATPtm",
+      "ATPS3m"
+     ],
+     "metabolites": [
+      "atp",
+      "adp"
+     ]
+    },
+    "ref": [
+     "Table 19-4",
+     "p. 739",
+     "p. 757"
+    ]
+   },
+   {
+    "text": {
+     "zh": "化学解偶联剂（2,4-二硝基苯酚 DNP、FCCP）：DNP 和 FCCP 是疏水弱酸，能在质子化状态下自由穿过线粒体内膜、在基质释放质子并带负电返回，从而耗散质子梯度（缬氨霉素则是 K⁺ 离子载体，耗散跨膜电位；Table 19-4）。加入 DNP 即使在寡霉素存在时也能恢复快速耗氧，但 ATP 合成仍为零，氧化自由能全部以热散失（Fig. 19-20b、Fig. 19-21）。",
+     "en": "Chemical uncouplers (2,4-dinitrophenol [DNP], FCCP): DNP and FCCP are hydrophobic weak acids that carry protons across the inner mitochondrial membrane into the matrix and return as resonance-stabilized anions, dissipating the proton gradient (valinomycin is a K⁺ ionophore that collapses the electrical potential; Table 19-4). Adding DNP restores rapid O₂ consumption even when oligomycin is present, but ATP synthesis stays zero and oxidation energy is lost as heat (Fig. 19-20b, Fig. 19-21)."
+    },
+    "effects": {
+     "reactions": {
+      "NADH2_u10m": "up",
+      "SUCDQm": "up",
+      "CYOR_u10m": "up",
+      "CYOOm": "up",
+      "ATPS3m": "down"
+     },
+     "metabolites": {
+      "atp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "ATPS3m",
+      "NADH2_u10m",
+      "CYOOm"
+     ],
+     "metabolites": [
+      "o2",
+      "atp"
+     ]
+    },
+    "ref": [
+     "Table 19-4",
+     "Fig. 19-20",
+     "Fig. 19-21",
+     "p. 749"
+    ]
+   },
+   {
+    "text": {
+     "zh": "棕色脂肪的生理性解偶联：产热蛋白（UCP1 / thermogenin）：新生哺乳动物和冬眠动物的棕色脂肪组织富含线粒体（高细胞色素含量使其呈棕色），其内膜表达产热蛋白 UCP1（Table 19-4、Slides: Ch23 p.23）。UCP1 提供一条绕过 FoF1 的质子回流通道，使燃料氧化释放的能量不合成 ATP 而直接以热的形式散失，维持体温（Fig. 19-36）。",
+     "en": "Physiological uncoupling in brown adipose tissue (thermogenin / UCP1): brown adipose tissue of newborn and hibernating mammals is packed with mitochondria whose inner membrane contains uncoupling protein 1 (UCP1, thermogenin; Table 19-4, Slides: Ch23 p.23). UCP1 forms an alternative proton-conducting pore back to the matrix bypassing FoF1, dissipating the energy of fuel oxidation as heat for thermogenesis (Fig. 19-36)."
+    },
+    "effects": {
+     "reactions": {
+      "NADH2_u10m": "up",
+      "SUCDQm": "up",
+      "CYOR_u10m": "up",
+      "CYOOm": "up",
+      "ATPS3m": "down"
+     },
+     "metabolites": {
+      "atp": "down"
+     }
+    },
+    "focus": {
+     "reactions": [
+      "ATPS3m",
+      "NADH2_u10m",
+      "CYOOm"
+     ],
+     "metabolites": [
+      "o2",
+      "atp"
+     ]
+    },
+    "ref": [
+     "Table 19-4",
+     "Fig. 19-36",
+     "p. 763",
+     "Slides: Ch23 p.23"
+    ]
+   }
+  ],
   "ref": [
    "Fig. 19-16",
+   "Table 19-4",
+   "Fig. 19-20",
+   "Fig. 19-21",
+   "Fig. 19-36",
+   "p. 738-739",
+   "p. 748-749",
+   "p. 757",
+   "p. 763",
    "Slides: Summary-I p.38",
    "Slides: Ch23 p.23"
   ]
