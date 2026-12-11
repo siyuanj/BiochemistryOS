@@ -24,9 +24,9 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={{
           music: true,
-          modules: 15,
-          reactions: 189,
-          metabolites: 152,
+          modules: 22,
+          reactions: 216,
+          metabolites: 177,
           cases: 16,
           cellTypes: 7,
           names: ["Member 1", "Member 2", "Member 3", "Member 4"],
@@ -67,9 +67,9 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{
             at: 144,
             duration: 180,
-            modules: 15,
-            reactions: 189,
-            metabolites: 152,
+            modules: 22,
+            reactions: 216,
+            metabolites: 177,
           }}
         />
         <Composition

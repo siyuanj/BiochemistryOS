@@ -132,7 +132,9 @@ const CLIPS = [
       await ui.hold(12);
       await ui.moveTo('#win-atlas [data-tab="atlas:ledgers"]', 14);
       await ui.click(); ui.mark('tab');
-      await ui.hold(10);
+      await ui.hold(2);
+      // The list of routes is longer than the 720-pixel window: bring the route into view first.
+      await ui.scrollTo('#win-atlas .panel', '#win-atlas [data-ledger="glucose_oxidation"]', 8);
       await ui.moveTo('#win-atlas [data-ledger="glucose_oxidation"]', 14);
       await ui.click(); ui.mark('ledger');
       await ui.hold(30);

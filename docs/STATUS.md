@@ -1,5 +1,32 @@
 # STATUS
 
+## 2026-12-11 09:44 EST · 报告插图和宣传片换成新数字（Claude）
+
+### 1. 这次做了什么
+- 用户要求：“更新旧数字”；中途又说“不需要改PPT”。
+- 报告：`node tools/report_figures.mjs` 重截 `report/fig/` 的 4 张图（图 1 全图有了新模块，总览显示 216 / 177 / 216；图 3a/3b 肝细胞有了过氧化物酶体）。图 3a 说明加上“a peroxisome (with catalase)”。
+- PPT：按用户决定不改。我已经重新生成过一次，随即还原：`dist/slides/*.pptx` 从 `.cache/backup-20261211-numbers/` 拷回（SHA-256 与备份一致），`slides/fig/` 用 `git checkout` 恢复。两版 PPT 仍是 12-10 08:34 的版本（15 模块 / 189 反应）。
+- 宣传片：`node tools/promo_clips.mjs` 重录 7 段网页录屏，`node video/render.mjs` 重新渲染。
+  - 录到“能量账”一段时失败：路线变多以后，“葡萄糖彻底氧化”一项在 720 像素高的录屏窗口里排到了可见区以外，点击落在地图上。`tools/promo_clips.mjs` 改为先滚到这一项再点（我的判断：把原来 10 帧停顿拆成 2 帧停顿加 8 帧滚动，点击仍在第 29、56 帧，节拍不变）。
+  - `video/src/Root.tsx`：Studio 预览的默认数字改成 22 / 216 / 177（正式渲染从 `tools/facts.mjs` 读，不受它影响）。
+- 渲染前把旧的 PPT、两个成片和 7 段录屏备份到 `.cache/backup-20261211-numbers/`（Git 忽略）。
+
+### 2. 现在真实状态
+- 成片（09:42 EST 渲染，ffprobe 实测）：1920×1080，30 帧每秒，1764 帧，58.8 秒；有声版 28.8 MB，无声版 26.5 MB，两者画面流 MD5 相同（fb712d30…）。blackdetect 没有黑帧；响度 −23.7 LUFS，峰值 −10.4 dBFS（与 12-10 相同，配乐没变）。
+- 片中数字读自校验结果（`video/props.local.json`）：22 个模块、216 个反应、177 个代谢物、16 个病例、7 种细胞。抽帧看了全片（每 60 帧一张）和“One network”数字那一帧。
+- 7 段录屏帧数与场景要求一致：network 152、explain 188、grow 332、trace 152、count 116、cell 188、whatif 116。
+- `npx tsc --noEmit`（video/）退出码 0；`node --check tools/promo_clips.mjs` 通过；门禁（09:42 EST）末行 `OK`；`python3 tools/report.py --final` 末行 `OK`。
+
+### 3. 卡在哪
+- 无阻塞。
+
+### 4. 还没验证的
+- 成片没有人耳试听，也没有在教室电脑上播放。
+- 两版 PPT 里的数字和截图仍是旧的（用户决定不改）；如果在汇报时和宣传片同时出现，数字会不一致（PPT 15 / 189，片子 22 / 216）。
+
+### 5. 要用户定的
+- 无。
+
 ## 2026-12-11 05:31 EST · 补齐 8 条课件清单通路、手机版、友链页与公开仓库（Claude）
 
 ### 1. 这次做了什么

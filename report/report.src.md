@@ -234,7 +234,7 @@ The modules are:
   - In the cell of a tissue, a bold arrow with the enzyme underlined is a main job the textbook names, and a dashed red arrow with the enzyme struck through is something the tissue lacks. The other reactions stay faint, which is not a claim either way.
   - The Cell window lists the compartments; clicking one zooms the drawing to it.
 
-![Figure 3a. The hepatocyte in the Cell app: nucleus, endoplasmic reticulum, mitochondrion and glycogen granules, with the reactions written into the cytosol, the matrix and the membranes.](fig/fig3a-cell.png)
+![Figure 3a. The hepatocyte in the Cell app: nucleus, endoplasmic reticulum, a peroxisome (with catalase), mitochondrion and glycogen granules, with the reactions written into the cytosol, the matrix and the membranes.](fig/fig3a-cell.png)
 
 ![Figure 3b. The same cell zoomed to the mitochondrion. β oxidation, ketone body synthesis and the first urea-cycle steps are drawn bold as main jobs of the liver; thiophorase is struck through, because the liver lacks it (p. 687). Complexes I, III and IV and ATP synthase on the inner membrane are outlines traced from their PDB structures.](fig/fig3b-mito.png)
 
