@@ -925,11 +925,16 @@
    },
    "needs": {
     "reactions": [
-     "STARCH300S",
+     "GLPThi",
+     "STARCHSh",
+     "UFAGT",
      "SPP"
     ],
     "metabolites": [],
-    "regulated": []
+    "regulated": [
+     "GLPThi",
+     "UFAGT"
+    ]
    }
   },
   {
@@ -992,13 +997,17 @@
    "source": "T1-28",
    "chapter": "Ch21",
    "keyword": {
-    "zh": "脂肪酸延伸与去饱和；三酰甘油与磷脂合成",
-    "en": "Fatty acid elongation and desaturation; triacylglycerol and phospholipid synthesis"
+    "zh": "脂肪酸延伸与去饱和；三酰甘油与磷脂合成（画了三酰甘油、磷脂酸到 CDP-二酰甘油和磷脂酰胆碱；延伸与去饱和未画）",
+    "en": "Fatty acid elongation and desaturation; triacylglycerol and phospholipid synthesis (triacylglycerol, and phosphatidic acid to CDP-diacylglycerol and phosphatidylcholine, are drawn; elongation and desaturation are not)"
    },
    "needs": {
     "reactions": [
-     "AGPAT1",
-     "DGAT"
+     "GPAM160",
+     "AGPAT160",
+     "PPAP160",
+     "DGAT160",
+     "CDS160",
+     "CEPTC160"
     ],
     "metabolites": [],
     "regulated": []
@@ -1160,7 +1169,7 @@
    },
    "needs": {
     "reactions": [
-     "CK"
+     "CKc"
     ],
     "metabolites": [],
     "regulated": []
@@ -1452,7 +1461,7 @@
    },
    "needs": {
     "reactions": [
-     "3PG_pi_thr"
+     "DHAP_pi_thr"
     ],
     "metabolites": [],
     "regulated": []

@@ -182,5 +182,26 @@
    "Fig. 15-28"
   ],
   "regulation": []
+ },
+ "GLBRAN": {
+  "enzyme": {
+   "en": "Glycogen-branching enzyme",
+   "zh": "糖原分支酶",
+   "short": "Branching enzyme"
+  },
+  "ec": "2.4.1.18",
+  "pathway": "glycogen",
+  "stage": 9,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "Glycogen synthase cannot make (α1→6) bonds. The branching enzyme (amylo (1→4) to (1→6) transglycosylase) moves a terminal fragment of 6 or 7 residues from a branch of at least 11 residues to the C-6 hydroxyl of a residue further inside, creating a new branch point (p. 619, Fig. 15-33). Its deficiency is type IV (Andersen) glycogen storage disease (Box 15-4).",
+   "zh": "糖原合酶不能形成 (α1→6) 键。分支酶（淀粉 (1→4)→(1→6) 转糖基酶）把至少 11 个残基长的分支末端 6～7 个残基转到更靠内的一个残基的 C-6 羟基上，形成新的分支点（p. 619，Fig. 15-33）。它的缺陷是 IV 型（Andersen 病）糖原贮积病（Box 15-4）。"
+  },
+  "ref": [
+   "p. 619",
+   "Fig. 15-33",
+   "Box 15-4"
+  ]
  }
 }

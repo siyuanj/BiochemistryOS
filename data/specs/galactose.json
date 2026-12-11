@@ -1,0 +1,16 @@
+{
+ "module": "galactose",
+ "name": "Galactose entry into glycolysis",
+ "model": "recon1",
+ "dx": 2200,
+ "dy": 2500,
+ "paths": [
+  {"layout": "line", "start": [150, 520], "direction": "right", "reactions": ["GALKr", "UGLT"]},
+  {"layout": "line", "start_at": "udpgal_c", "direction": "down", "reactions": ["UDPG4E"]}
+ ],
+ "main": {
+  "GALKr": ["gal_c", "gal1p_c"],
+  "UGLT": ["gal1p_c", "g1p_c"],
+  "UDPG4E": ["udpgal_c", "udpg_c"]
+ }
+}

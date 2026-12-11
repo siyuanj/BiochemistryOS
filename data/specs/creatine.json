@@ -1,0 +1,13 @@
+{
+ "module": "creatine",
+ "name": "Phosphocreatine",
+ "model": "recon1",
+ "dx": 0,
+ "dy": 2500,
+ "paths": [
+  {"layout": "line", "start": [900, 300], "direction": "right", "reactions": ["CKc"]}
+ ],
+ "main": {
+  "CKc": ["creat_c", "pcreat_c"]
+ }
+}

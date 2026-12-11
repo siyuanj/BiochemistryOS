@@ -1,0 +1,46 @@
+{
+ "module": "ethanol",
+ "name": "Ethanol fermentation",
+ "model": "recon1",
+ "dx": 3300,
+ "dy": 2500,
+ "paths": [
+  {
+   "layout": "line",
+   "start": [
+    417,
+    260
+   ],
+   "direction": "right",
+   "reactions": [
+    "PYRDC",
+    "ALCD2x"
+   ]
+  }
+ ],
+ "main": {
+  "PYRDC": [
+   "pyr_c",
+   "acald_c"
+  ],
+  "ALCD2x": [
+   "acald_c",
+   "etoh_c"
+  ]
+ },
+ "reactions": {
+  "PYRDC": {
+   "name": "Pyruvate decarboxylase",
+   "reversible": false,
+   "metabolites": {
+    "pyr_c": -1,
+    "h_c": -1,
+    "acald_c": 1,
+    "co2_c": 1
+   }
+  }
+ },
+ "reversible": {
+  "ALCD2x": true
+ }
+}

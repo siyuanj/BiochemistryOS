@@ -1,0 +1,22 @@
+{
+ "CKc": {
+  "enzyme": {
+   "en": "Creatine kinase",
+   "zh": "肌酸激酶",
+   "short": "CK"
+  },
+  "ec": "2.7.3.2",
+  "pathway": "phosphagen",
+  "stage": 0,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "Phosphocreatine (about 30 mM in skeletal muscle) is a reservoir of phosphoryl groups: ADP + PCr ⇌ ATP + Cr, ΔG′° = −12.5 kJ/mol. When a sudden demand depletes ATP, the reaction refills it; at rest, ATP from metabolism recharges PCr by the reverse reaction (pp. 526-527). Creatine itself is made from arginine, glycine and methionine (Fig. 22-28).",
+   "zh": "磷酸肌酸（骨骼肌中约 30 mM）是磷酰基储备：ADP + PCr ⇌ ATP + Cr，ΔG′° = −12.5 kJ/mol。突然大量耗用 ATP 时由它补充 ATP；休息时代谢产生的 ATP 再通过逆反应把磷酸肌酸充满（p. 526-527）。肌酸本身由精氨酸、甘氨酸和甲硫氨酸合成（Fig. 22-28）。"
+  },
+  "ref": [
+   "p. 526-527",
+   "Fig. 22-28"
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "CATp": {
+  "enzyme": {
+   "en": "Catalase",
+   "zh": "过氧化氢酶"
+  },
+  "ec": "1.11.1.6",
+  "pathway": "beta_oxidation",
+  "stage": 5,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "In peroxisomes, the first oxidation of β oxidation passes electrons straight to O₂ and makes H₂O₂, a strong and potentially damaging oxidant; catalase immediately cleaves it to H₂O and O₂ (p. 682, Fig. 17-14). Glyoxysomes also contain high concentrations of catalase (p. 683). Peroxisomes of animal and plant cells both carry catalase (Fig. 21-8).",
+   "zh": "在过氧化物酶体中，β-氧化第一步的电子直接交给 O₂，生成强氧化性、可能造成损伤的 H₂O₂；过氧化氢酶立即把它分解为 H₂O 和 O₂（p. 682，Fig. 17-14）。乙醛酸循环体中同样含大量过氧化氢酶（p. 683）。动物细胞和植物细胞的过氧化物酶体中都有过氧化氢酶（Fig. 21-8）。"
+  },
+  "ref": [
+   "p. 682-683",
+   "Fig. 17-14",
+   "Fig. 21-8"
+  ]
+ }
+}

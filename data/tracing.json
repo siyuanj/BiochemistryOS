@@ -903,6 +903,302 @@
     "en": "Tripalmitin carbon numbering for the lumped HSL hydrolysis: C1–C3 are the glycerol backbone; C4–C19, C20–C35 and C36–C51 are the three palmitoyl chains, each ordered from carboxyl to methyl carbon (a numbering convention of this project; the textbook gives none). Ester hydrolysis retains these carbon skeletons (Fig. 17-3, pp. 669–670).",
     "zh": "用于 HSL 合并水解的三软脂酸甘油酯碳编号：C1–C3 为甘油骨架；C4–C19、C20–C35 和 C36–C51 为三条软脂酰链，每条从羧基碳排到甲基碳（编号是本项目的约定，教材没有给出）。酯键水解保留各碳骨架（Fig. 17-3，pp. 669–670）。"
    }
+  },
+  "acald": {
+   "C": 2,
+   "note": {
+    "en": "C1 is the carbonyl (pyruvate C2), C2 the methyl (pyruvate C3); pyruvate C1 leaves as CO₂ (p. 565).",
+    "zh": "C1 为羰基（来自丙酮酸 C2），C2 为甲基（来自丙酮酸 C3）；丙酮酸 C1 以 CO₂ 离开（p. 565）。"
+   }
+  },
+  "etoh": {
+   "C": 2,
+   "note": {
+    "en": "C1 carries the OH, C2 is the methyl.",
+    "zh": "C1 连羟基，C2 为甲基。"
+   }
+  },
+  "gal": {
+   "C": 6
+  },
+  "gal1p": {
+   "C": 6
+  },
+  "udpgal": {
+   "C": [
+    "Gal-C1",
+    "Gal-C2",
+    "Gal-C3",
+    "Gal-C4",
+    "Gal-C5",
+    "Gal-C6",
+    "C2",
+    "C4",
+    "C5",
+    "C6",
+    "C1'",
+    "C2'",
+    "C3'",
+    "C4'",
+    "C5'"
+   ],
+   "N": [
+    "N1",
+    "N3"
+   ],
+   "note": {
+    "en": "Gal-C1 to Gal-C6 are the galactose carbons; the rest belong to UDP.",
+    "zh": "Gal-C1～Gal-C6 为半乳糖的碳，其余属于 UDP。"
+   }
+  },
+  "creat": {
+   "C": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "N": [
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "note": {
+    "en": "C1 carboxyl, C2 CH₂, C3 the guanidino carbon, C4 the N-methyl; N1 the methylated N, N2 and N3 the other guanidino nitrogens (N3 takes the phosphoryl group in phosphocreatine).",
+    "zh": "C1 羧基，C2 亚甲基，C3 胍基碳，C4 N-甲基；N1 为连甲基的氮，N2、N3 为另外两个胍基氮（磷酸肌酸中磷酰基接在 N3 上）。"
+   }
+  },
+  "pcreat": {
+   "C": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "N": [
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "note": {
+    "en": "Numbered as creatine.",
+    "zh": "编号同肌酸。"
+   }
+  },
+  "glygnbr": {
+   "C": 6,
+   "note": {
+    "en": "The glucosyl residue in (α1→6) linkage at a branch point.",
+    "zh": "分支点上以 (α1→6) 键相连的葡萄糖残基。"
+   }
+  },
+  "starch1": {
+   "C": 6,
+   "note": {
+    "en": "One glucosyl residue of starch.",
+    "zh": "淀粉中的一个葡萄糖残基。"
+   }
+  },
+  "adpglc": {
+   "C": [
+    "Glc-C1",
+    "Glc-C2",
+    "Glc-C3",
+    "Glc-C4",
+    "Glc-C5",
+    "Glc-C6"
+   ],
+   "partial": true,
+   "note": {
+    "en": "Only the glucose carbons are traced; the ADP part comes from ATP, which has no atoms in this project.",
+    "zh": "只追踪葡萄糖部分的碳；ADP 部分来自 ATP，本项目不给 ATP 编号。"
+   }
+  },
+  "suc6p": {
+   "C": [
+    "Glc-C1",
+    "Glc-C2",
+    "Glc-C3",
+    "Glc-C4",
+    "Glc-C5",
+    "Glc-C6",
+    "Fru-C1",
+    "Fru-C2",
+    "Fru-C3",
+    "Fru-C4",
+    "Fru-C5",
+    "Fru-C6"
+   ],
+   "note": {
+    "en": "Glucosyl carbons from UDP-glucose, fructosyl carbons from fructose 6-phosphate; Fru-C6 carries the phosphate (Fig. 20-24).",
+    "zh": "葡萄糖基的碳来自 UDP-葡萄糖，果糖基的碳来自果糖-6-磷酸；Fru-C6 连磷酸（Fig. 20-24）。"
+   }
+  },
+  "sucr": {
+   "C": [
+    "Glc-C1",
+    "Glc-C2",
+    "Glc-C3",
+    "Glc-C4",
+    "Glc-C5",
+    "Glc-C6",
+    "Fru-C1",
+    "Fru-C2",
+    "Fru-C3",
+    "Fru-C4",
+    "Fru-C5",
+    "Fru-C6"
+   ],
+   "note": {
+    "en": "Glc-C1 is joined to Fru-C2 (Fig. 20-24).",
+    "zh": "Glc-C1 与 Fru-C2 相连（Fig. 20-24）。"
+   }
+  },
+  "alpa160": {
+   "C": 19,
+   "note": {
+    "en": "As for phosphatidic acid, with only the sn-1 chain (C4–C19).",
+    "zh": "编号同磷脂酸，只有 sn-1 链（C4–C19）。"
+   }
+  },
+  "pa160": {
+   "C": 35,
+   "note": {
+    "en": "Project numbering (the textbook gives none): C1–C3 are the glycerol backbone (C1 at sn-1, C3 at sn-3 carrying the phosphate or head group); then each palmitoyl chain from carboxyl to methyl carbon, the sn-1 chain first (C4–C19), then the sn-2 chain (C20–C35).",
+    "zh": "本项目的编号（教材没有给出）：C1–C3 为甘油骨架（C1 在 sn-1，C3 在 sn-3，连磷酸或头部）；之后是各软脂酰链，从羧基碳排到甲基碳，先 sn-1 链（C4–C19），再 sn-2 链（C20–C35）。"
+   }
+  },
+  "dag160": {
+   "C": 35,
+   "note": {
+    "en": "Numbered as phosphatidic acid; C3 carries the free OH.",
+    "zh": "编号同磷脂酸；C3 为游离羟基。"
+   }
+  },
+  "cdpdag160": {
+   "C": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "C31",
+    "C32",
+    "C33",
+    "C34",
+    "C35",
+    "Cyt-C2",
+    "Cyt-C4",
+    "Cyt-C5",
+    "Cyt-C6",
+    "C1'",
+    "C2'",
+    "C3'",
+    "C4'",
+    "C5'"
+   ],
+   "N": [
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "note": {
+    "en": "C1–C35 as in phosphatidic acid; the rest belong to CMP, from CTP.",
+    "zh": "C1–C35 同磷脂酸；其余属于来自 CTP 的 CMP 部分。"
+   }
+  },
+  "pc160": {
+   "C": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "C31",
+    "C32",
+    "C33",
+    "C34",
+    "C35",
+    "Chol-C1",
+    "Chol-C2",
+    "Chol-CH3a",
+    "Chol-CH3b",
+    "Chol-CH3c"
+   ],
+   "N": [
+    "Chol-N"
+   ],
+   "note": {
+    "en": "C1–C35 as in phosphatidic acid; then the choline carbons (C1 bonded to O, C2 to N, three N-methyls).",
+    "zh": "C1–C35 同磷脂酸；之后为胆碱的碳（C1 连 O，C2 连 N，三个 N-甲基）。"
+   }
+  },
+  "cdpchol": {
+   "C": [
+    "Chol-C1",
+    "Chol-C2",
+    "Chol-CH3a",
+    "Chol-CH3b",
+    "Chol-CH3c"
+   ],
+   "N": [
+    "Chol-N"
+   ],
+   "partial": true,
+   "note": {
+    "en": "Only the choline part is traced; the CMP part leaves the network as CMP.",
+    "zh": "只追踪胆碱部分；CMP 部分以 CMP 离开网络。"
+   }
   }
  },
  "maps": {
@@ -984,7 +1280,7 @@
   "GALUi": "g1p_c(abcdef) + utp_c(ghijklmno:pq) -> udpg_c(abcdefghijklmno:pq)",
   "GLYS": "udpg_c(abcdefghijklmno:pq) -> glycogen1_c(abcdef) + udp_c(ghijklmno:pq)",
   "GLYP": "glycogen1_c(abcdef) -> g1p_c(abcdef)",
-  "GLYDB": "glycogen1_c(abcdef) -> glc__D_c(abcdef)",
+  "GLYDB": "glygnbr_c(abcdef) -> glc__D_c(abcdef)",
   "CITtam": "cit_m(abcdef) + mal__L_c(ghij) -> cit_c(abcdef) + mal__L_m(ghij)",
   "ACITL": "cit_c(abcdef) -> accoa_c(ab) + oaa_c(fcde)",
   "ACCOAC": "accoa_c(ab) + hco3_c(c) -> malcoa_c(abc)",
@@ -1062,7 +1358,27 @@
   "RPIh": "r5p_h(abcde) -> ru5p__D_h(abcde)",
   "RPEh": "xu5p__D_h(abcde) -> ru5p__D_h(abcde)",
   "PRUK_1": "ru5p__D_h(abcde) -> rb15bp_h(abcde)",
-  "HSL": "tag_c(abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXY) -> glyc_c(abc) + hdca_c(defghijklmnopqrs) + hdca_c(tuvwxyzABCDEFGHI) + hdca_c(JKLMNOPQRSTUVWXY)"
+  "HSL": "tag_c(abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXY) -> glyc_c(abc) + hdca_c(defghijklmnopqrs) + hdca_c(tuvwxyzABCDEFGHI) + hdca_c(JKLMNOPQRSTUVWXY)",
+  "PYRDC": "pyr_c(abc) -> co2_c(a) + acald_c(bc)",
+  "ALCD2x": "acald_c(ab) -> etoh_c(ab)",
+  "GALKr": "gal_c(abcdef) -> gal1p_c(abcdef)",
+  "UGLT": "udpg_c(abcdefghijklmno:pq) + gal1p_c(ABCDEF) -> udpgal_c(ABCDEFghijklmno:pq) + g1p_c(abcdef)",
+  "UDPG4E": "udpgal_c(abcdefghijklmno:pq) -> udpg_c(abcdefghijklmno:pq)",
+  "CKc": "creat_c(abcd:efg) -> pcreat_c(abcd:efg)",
+  "GLBRAN": "glycogen1_c(abcdef) -> glygnbr_c(abcdef)",
+  "DHAP_pi_thr": "dhap_h(abc) -> dhap_c(abc)",
+  "PGIh": "f6p_h(abcdef) -> g6p_h(abcdef)",
+  "PGMTh": "g6p_h(abcdef) -> g1p_h(abcdef)",
+  "GLPThi": "g1p_h(abcdef) -> adpglc_h(abcdef)",
+  "STARCHSh": "adpglc_h(abcdef) -> starch1_h(abcdef)",
+  "UFAGT": "udpg_c(abcdefghijklmno:pq) + f6p_c(ABCDEF) -> suc6p_c(abcdefABCDEF) + udp_c(ghijklmno:pq)",
+  "SPP": "suc6p_c(abcdefghijkl) -> sucr_c(abcdefghijkl)",
+  "GPAM160": "glyc3p_c(abc) + pmtcoa_c(defghijklmnopqrs) -> alpa160_c(abcdefghijklmnopqrs)",
+  "AGPAT160": "alpa160_c(abcdefghijklmnopqrs) + pmtcoa_c(tuvwxyzABCDEFGHI) -> pa160_c(abcdefghijklmnopqrstuvwxyzABCDEFGHI)",
+  "PPAP160": "pa160_c(abcdefghijklmnopqrstuvwxyzABCDEFGHI) -> dag160_c(abcdefghijklmnopqrstuvwxyzABCDEFGHI)",
+  "DGAT160": "dag160_c(abcdefghijklmnopqrstuvwxyzABCDEFGHI) + pmtcoa_c(JKLMNOPQRSTUVWXY) -> tag_c(abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXY)",
+  "CDS160": "pa160_c(abcdefghijklmnopqrstuvwxyzABCDEFGHI) + ctp_c(JKLMNOPQR:STU) -> cdpdag160_c(abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQR:STU)",
+  "CEPTC160": "dag160_c(abcdefghijklmnopqrstuvwxyzABCDEFGHI) + cdpchol_c(QRSTU:V) -> pc160_c(abcdefghijklmnopqrstuvwxyzABCDEFGHIQRSTU:V)"
  },
  "skipped": {
   "en": "Not mapped: exchange reactions, electron transport and ATP synthesis (no C or N moves into a traced metabolite), nucleoside diphosphate kinase NDPK1m, the phenylalanine/tyrosine degradation steps (ring rearrangements not drawn atom by atom here), ribonucleotide reductase on ADP (RNDR1) and dihydrofolate reductase (carrier only).",

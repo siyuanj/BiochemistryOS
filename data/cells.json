@@ -69,7 +69,7 @@
         {
           "kind": "organelle",
           "type": "peroxisome",
-          "ellipse": [236, 344, 22, 20]
+          "ellipse": [395, 343, 104, 40]
         },
         {
           "kind": "organelle",
@@ -98,6 +98,14 @@
             "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
+        },
+        {
+          "reactions": ["PYRDC"],
+          "why": {
+            "zh": "丙酮酸脱羧酶见于酵母和一些植物，脊椎动物组织中没有，所以乙醇发酵的第一步不写进动物细胞。",
+            "en": "Pyruvate decarboxylase is present in yeast and some plants but absent in vertebrate tissues, so the first step of ethanol fermentation is left out of animal cells."
+          },
+          "ref": ["p. 565"]
         }
       ],
       "regions": [
@@ -130,6 +138,16 @@
           "label": {
             "zh": "内质网",
             "en": "Endoplasmic reticulum"
+          }
+        },
+        {
+          "comps": ["x"],
+          "rects": [
+            [310, 320, 484, 368]
+          ],
+          "label": {
+            "zh": "过氧化物酶体",
+            "en": "Peroxisome"
           }
         },
         {
@@ -199,7 +217,7 @@
         {
           "kind": "organelle",
           "type": "peroxisome",
-          "ellipse": [236, 346, 20, 18]
+          "ellipse": [395, 345, 104, 40]
         },
         {
           "kind": "organelle",
@@ -238,6 +256,14 @@
             "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
+        },
+        {
+          "reactions": ["PYRDC"],
+          "why": {
+            "zh": "丙酮酸脱羧酶见于酵母和一些植物，脊椎动物组织中没有，所以乙醇发酵的第一步不写进动物细胞。",
+            "en": "Pyruvate decarboxylase is present in yeast and some plants but absent in vertebrate tissues, so the first step of ethanol fermentation is left out of animal cells."
+          },
+          "ref": ["p. 565"]
         }
       ],
       "regions": [
@@ -271,6 +297,16 @@
           "label": {
             "zh": "内质网",
             "en": "Endoplasmic reticulum"
+          }
+        },
+        {
+          "comps": ["x"],
+          "rects": [
+            [310, 320, 484, 368]
+          ],
+          "label": {
+            "zh": "过氧化物酶体",
+            "en": "Peroxisome"
           }
         },
         {
@@ -350,6 +386,11 @@
         },
         {
           "kind": "organelle",
+          "type": "peroxisome",
+          "ellipse": [395, 400, 104, 46]
+        },
+        {
+          "kind": "organelle",
           "type": "er",
           "rrect": [52, 494, 494, 624, 30]
         },
@@ -405,6 +446,22 @@
             "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate with hexokinase."
           },
           "ref": ["Fig. 14-11", "p. 561"]
+        },
+        {
+          "reactions": ["PYRDC"],
+          "why": {
+            "zh": "丙酮酸脱羧酶见于酵母和一些植物，脊椎动物组织中没有，所以乙醇发酵的第一步不写进动物细胞。",
+            "en": "Pyruvate decarboxylase is present in yeast and some plants but absent in vertebrate tissues, so the first step of ethanol fermentation is left out of animal cells."
+          },
+          "ref": ["p. 565"]
+        },
+        {
+          "reactions": ["GALKr", "UGLT", "UDPG4E"],
+          "why": {
+            "zh": "教材讲的是半乳糖经血液到肝，在肝内磷酸化并转变为葡萄糖-1-磷酸；其他组织里不写这条路。",
+            "en": "The textbook describes galactose passing in the blood to the liver, where it is phosphorylated and converted to glucose 1-phosphate; the route is left out of other tissues."
+          },
+          "ref": ["p. 562", "Fig. 14-13"]
         }
       ],
       "regions": [
@@ -412,7 +469,7 @@
           "comps": ["c"],
           "rects": [
             [530, 100, 1500, 482],
-            [40, 330, 500, 470]
+            [40, 330, 290, 470]
           ]
         },
         {
@@ -437,6 +494,16 @@
           "label": {
             "zh": "肌浆网（内质网）",
             "en": "Sarcoplasmic reticulum (ER)"
+          }
+        },
+        {
+          "comps": ["x"],
+          "rects": [
+            [308, 374, 484, 428]
+          ],
+          "label": {
+            "zh": "过氧化物酶体",
+            "en": "Peroxisome"
           }
         },
         {
@@ -510,6 +577,11 @@
         },
         {
           "kind": "organelle",
+          "type": "peroxisome",
+          "ellipse": [810, 898, 140, 44]
+        },
+        {
+          "kind": "organelle",
           "type": "mito",
           "on": "cm",
           "cristae": [1, 0, 1, 0]
@@ -539,6 +611,22 @@
             "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate with hexokinase."
           },
           "ref": ["Fig. 14-11", "p. 561"]
+        },
+        {
+          "reactions": ["PYRDC"],
+          "why": {
+            "zh": "丙酮酸脱羧酶见于酵母和一些植物，脊椎动物组织中没有，所以乙醇发酵的第一步不写进动物细胞。",
+            "en": "Pyruvate decarboxylase is present in yeast and some plants but absent in vertebrate tissues, so the first step of ethanol fermentation is left out of animal cells."
+          },
+          "ref": ["p. 565"]
+        },
+        {
+          "reactions": ["GALKr", "UGLT", "UDPG4E"],
+          "why": {
+            "zh": "教材讲的是半乳糖经血液到肝，在肝内磷酸化并转变为葡萄糖-1-磷酸；其他组织里不写这条路。",
+            "en": "The textbook describes galactose passing in the blood to the liver, where it is phosphorylated and converted to glucose 1-phosphate; the route is left out of other tissues."
+          },
+          "ref": ["p. 562", "Fig. 14-13"]
         }
       ],
       "regions": [
@@ -546,7 +634,7 @@
           "comps": ["c"],
           "rects": [
             [690, 100, 1440, 488],
-            [668, 712, 952, 950]
+            [668, 712, 952, 846]
           ]
         },
         {
@@ -571,6 +659,16 @@
           "label": {
             "zh": "内质网",
             "en": "Endoplasmic reticulum"
+          }
+        },
+        {
+          "comps": ["x"],
+          "rects": [
+            [690, 872, 930, 924]
+          ],
+          "label": {
+            "zh": "过氧化物酶体",
+            "en": "Peroxisome"
           }
         },
         {
@@ -668,6 +766,11 @@
         },
         {
           "kind": "organelle",
+          "type": "peroxisome",
+          "ellipse": [395, 343, 104, 40]
+        },
+        {
+          "kind": "organelle",
           "type": "er",
           "rrect": [82, 390, 500, 574, 34]
         },
@@ -701,6 +804,22 @@
             "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate with hexokinase."
           },
           "ref": ["Fig. 14-11", "p. 561"]
+        },
+        {
+          "reactions": ["PYRDC"],
+          "why": {
+            "zh": "丙酮酸脱羧酶见于酵母和一些植物，脊椎动物组织中没有，所以乙醇发酵的第一步不写进动物细胞。",
+            "en": "Pyruvate decarboxylase is present in yeast and some plants but absent in vertebrate tissues, so the first step of ethanol fermentation is left out of animal cells."
+          },
+          "ref": ["p. 565"]
+        },
+        {
+          "reactions": ["GALKr", "UGLT", "UDPG4E"],
+          "why": {
+            "zh": "教材讲的是半乳糖经血液到肝，在肝内磷酸化并转变为葡萄糖-1-磷酸；其他组织里不写这条路。",
+            "en": "The textbook describes galactose passing in the blood to the liver, where it is phosphorylated and converted to glucose 1-phosphate; the route is left out of other tissues."
+          },
+          "ref": ["p. 562", "Fig. 14-13"]
         }
       ],
       "regions": [
@@ -733,6 +852,16 @@
           "label": {
             "zh": "内质网（尼氏体）",
             "en": "ER (Nissl bodies)"
+          }
+        },
+        {
+          "comps": ["x"],
+          "rects": [
+            [310, 320, 484, 368]
+          ],
+          "label": {
+            "zh": "过氧化物酶体",
+            "en": "Peroxisome"
           }
         },
         {
@@ -795,6 +924,30 @@
             "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate with hexokinase."
           },
           "ref": ["Fig. 14-11", "p. 561"]
+        },
+        {
+          "reactions": ["PYRDC"],
+          "why": {
+            "zh": "丙酮酸脱羧酶见于酵母和一些植物，脊椎动物组织中没有，所以乙醇发酵的第一步不写进动物细胞。",
+            "en": "Pyruvate decarboxylase is present in yeast and some plants but absent in vertebrate tissues, so the first step of ethanol fermentation is left out of animal cells."
+          },
+          "ref": ["p. 565"]
+        },
+        {
+          "reactions": ["GALKr", "UGLT", "UDPG4E"],
+          "why": {
+            "zh": "教材讲的是半乳糖经血液到肝，在肝内磷酸化并转变为葡萄糖-1-磷酸；其他组织里不写这条路。",
+            "en": "The textbook describes galactose passing in the blood to the liver, where it is phosphorylated and converted to glucose 1-phosphate; the route is left out of other tissues."
+          },
+          "ref": ["p. 562", "Fig. 14-13"]
+        },
+        {
+          "reactions": ["CATp"],
+          "why": {
+            "zh": "成熟红细胞在成熟过程中失去了细胞器（p. 163），图上画的过氧化物酶体过氧化氢酶不写进红细胞；红细胞仍用过氧化氢酶分解 H₂O₂（Box 14-4）。",
+            "en": "Erythrocytes lose their intracellular organelles as they mature (p. 163), so the peroxisomal catalase drawn on the map is left out; erythrocytes still break down H₂O₂ with catalase (Box 14-4)."
+          },
+          "ref": ["p. 163", "Box 14-4"]
         }
       ],
       "regions": [
@@ -922,16 +1075,24 @@
             "en": "The erythrocyte 2,3-BPG shunt (hemoglobin regulation) and adipocyte hormone-sensitive lipase are animal-specific processes and are left out of the plant cell."
           },
           "ref": ["Fig. 5-17", "Fig. 17-3"]
+        },
+        {
+          "reactions": ["GALKr", "UGLT", "UDPG4E"],
+          "why": {
+            "zh": "半乳糖小模块按教材讲的肝内途径画出（人体模型），植物细胞里不写。",
+            "en": "The galactose module follows the textbook’s route in the liver, drawn from the human model; it is left out of the plant cell."
+          },
+          "ref": ["p. 562", "Fig. 14-13"]
         }
       ],
       "only": {
         "pathways": ["glycolysis", "pdh_tca", "oxphos", "photosynthesis"],
-        "reactions": ["CO2t", "CO2tm", "PYRt2m", "ATPtm", "PIt2m"],
+        "reactions": ["CO2t", "CO2tm", "PYRt2m", "ATPtm", "PIt2m", "FBP", "PGMT", "GALUi", "CATp"],
         "why": {
-          "zh": "植物细胞里只写教材讲到的植物也有的通路：糖酵解、三羧酸循环、氧化磷酸化和光合作用。网络的其余通路按人体模型（RECON1）画出，这里不写。",
-          "en": "Only the pathways the textbook describes in plants as well are written in the plant cell: glycolysis, the citric acid cycle, oxidative phosphorylation and photosynthesis. The network's other pathways were drawn from the human model (RECON1) and are left out here."
+          "zh": "植物细胞里只写教材讲到的植物也有的通路：糖酵解、三羧酸循环、氧化磷酸化和光合作用。网络的其余通路按人体模型（RECON1）画出，这里不写。另外写上胞质里把运出的磷酸丙糖变成果糖-6-磷酸和 UDP-葡萄糖、供合成蔗糖的几步（果糖-1,6-二磷酸酶、磷酸葡萄糖变位酶、UDP-葡萄糖焦磷酸化酶，Fig. 20-24）；以及过氧化物酶体中的过氧化氢酶（Fig. 21-8）。",
+          "en": "Only the pathways the textbook describes in plants as well are written in the plant cell: glycolysis, the citric acid cycle, oxidative phosphorylation and photosynthesis. The network's other pathways were drawn from the human model (RECON1) and are left out here. The cytosolic steps that turn exported triose phosphate into fructose 6-phosphate and UDP-glucose for sucrose are written as well (fructose 1,6-bisphosphatase, phosphoglucomutase, UDP-glucose pyrophosphorylase; Fig. 20-24); so is catalase in the peroxisome (Fig. 21-8)."
         },
-        "ref": ["Fig. 1-7"]
+        "ref": ["Fig. 1-7", "Fig. 20-24", "Fig. 21-8"]
       },
       "regions": [
         {

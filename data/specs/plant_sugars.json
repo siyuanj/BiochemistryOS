@@ -1,0 +1,45 @@
+{
+ "module": "plant_sugars",
+ "name": "Starch and sucrose synthesis",
+ "model": "iRC1080",
+ "dx": 8800,
+ "dy": 0,
+ "paths": [
+  {"layout": "line", "start": [1250, 260], "direction": "left", "reactions": ["DHAP_pi_thr"]},
+  {"layout": "line", "start": [300, 700], "direction": "down", "reactions": ["PGIh", "PGMTh", "GLPThi", "STARCHSh"]},
+  {"layout": "line", "start": [1450, 1100], "direction": "down", "reactions": ["UFAGT", "SPP"]}
+ ],
+ "main": {
+  "DHAP_pi_thr": ["dhap_h", "dhap_c"],
+  "PGIh": ["f6p_h", "g6p_h"],
+  "PGMTh": ["g6p_h", "g1p_h"],
+  "GLPThi": ["g1p_h", "adpglc_h"],
+  "STARCHSh": ["adpglc_h", "starch1_h"],
+  "UFAGT": ["f6p_c", "suc6p_c"],
+  "SPP": ["suc6p_c", "sucr_c"]
+ },
+ "reactions": {
+  "PGIh": {"name": "Phosphohexose isomerase, chloroplast", "reversible": true,
+   "metabolites": {"f6p_h": -1, "g6p_h": 1}},
+  "PGMTh": {"name": "Phosphoglucomutase, chloroplast", "reversible": true,
+   "metabolites": {"g1p_h": -1, "g6p_h": 1}},
+  "GLPThi": {"name": "ADP-glucose pyrophosphorylase", "reversible": false,
+   "metabolites": {"g1p_h": -1, "atp_h": -1, "h_h": -1, "adpglc_h": 1, "ppi_h": 1}},
+  "STARCHSh": {"name": "Starch synthase", "reversible": false,
+   "metabolites": {"adpglc_h": -1, "starch1_h": 1, "adp_h": 1, "h_h": 1}},
+  "UFAGT": {"name": "Sucrose 6-phosphate synthase", "reversible": false,
+   "metabolites": {"udpg_c": -1, "f6p_c": -1, "suc6p_c": 1, "udp_c": 1, "h_c": 1}},
+  "SPP": {"name": "Sucrose 6-phosphate phosphatase", "reversible": false,
+   "metabolites": {"suc6p_c": -1, "h2o_c": -1, "sucr_c": 1, "pi_c": 1}}
+ },
+ "metabolites": {
+  "starch1_h": {"name": "Starch (one glucose residue)", "formula": "C6H10O5"},
+  "adpglc_h": {"name": "ADP-glucose", "formula": "C16H23N5O15P2"},
+  "f6p_h": {"name": "Fructose 6-phosphate", "formula": "C6H11O9P"},
+  "g6p_h": {"name": "Glucose 6-phosphate", "formula": "C6H11O9P"},
+  "suc6p_c": {"name": "Sucrose 6-phosphate", "formula": "C12H21O14P"},
+  "sucr_c": {"name": "Sucrose", "formula": "C12H22O11"},
+  "pi_c": {"name": "Phosphate", "formula": "HO4P"},
+  "pi_h": {"name": "Phosphate", "formula": "HO4P"}
+ }
+}

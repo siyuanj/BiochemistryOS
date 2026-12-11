@@ -1,0 +1,52 @@
+{
+ "module": "tag_synthesis",
+ "name": "Triacylglycerol and phospholipid synthesis",
+ "dx": 8400,
+ "dy": 3000,
+ "source": "Lehninger 6th ed., Figs. 21-17, 21-18, 21-24 and 21-28, drawn with palmitoyl (16:0) groups; written by hand because RECON1 uses unbalanced generic acyl groups for these reactions.",
+ "paths": [
+  {"layout": "line", "start": [250, 120], "direction": "right", "reactions": ["GPAM160", "AGPAT160", "PPAP160", "DGAT160"]},
+  {"layout": "line", "start_at": "pa160_c", "direction": "down", "reactions": ["CDS160"]},
+  {"layout": "line", "start_at": "dag160_c", "direction": "down", "reactions": ["CEPTC160"]}
+ ],
+ "main": {
+  "GPAM160": ["glyc3p_c", "alpa160_c"],
+  "AGPAT160": ["alpa160_c", "pa160_c"],
+  "PPAP160": ["pa160_c", "dag160_c"],
+  "DGAT160": ["dag160_c", "tag_c"],
+  "CDS160": ["pa160_c", "cdpdag160_c"],
+  "CEPTC160": ["dag160_c", "pc160_c"]
+ },
+ "reactions": {
+  "GPAM160": {"name": "Glycerol 3-phosphate acyltransferase", "reversible": false,
+   "metabolites": {"glyc3p_c": -1, "pmtcoa_c": -1, "alpa160_c": 1, "coa_c": 1}},
+  "AGPAT160": {"name": "Lysophosphatidate acyltransferase", "reversible": false,
+   "metabolites": {"alpa160_c": -1, "pmtcoa_c": -1, "pa160_c": 1, "coa_c": 1}},
+  "PPAP160": {"name": "Phosphatidic acid phosphatase", "reversible": false,
+   "metabolites": {"pa160_c": -1, "h2o_c": -1, "dag160_c": 1, "pi_c": 1}},
+  "DGAT160": {"name": "Diacylglycerol acyltransferase", "reversible": false,
+   "metabolites": {"dag160_c": -1, "pmtcoa_c": -1, "tag_c": 1, "coa_c": 1}},
+  "CDS160": {"name": "CDP-diacylglycerol synthase", "reversible": false,
+   "metabolites": {"pa160_c": -1, "ctp_c": -1, "h_c": -1, "cdpdag160_c": 1, "ppi_c": 1}},
+  "CEPTC160": {"name": "CDP-choline:diacylglycerol cholinephosphotransferase", "reversible": false,
+   "metabolites": {"dag160_c": -1, "cdpchol_c": -1, "pc160_c": 1, "cmp_c": 1, "h_c": 1}}
+ },
+ "metabolites": {
+  "alpa160_c": {"name": "1-Palmitoylglycerol 3-phosphate (lysophosphatidate)", "formula": "C19H37O7P"},
+  "pa160_c": {"name": "Dipalmitoylphosphatidate", "formula": "C35H67O8P"},
+  "dag160_c": {"name": "1,2-Dipalmitoylglycerol", "formula": "C35H68O5"},
+  "tag_c": {"name": "Triacylglycerol (tripalmitin)", "formula": "C51H98O6"},
+  "cdpdag160_c": {"name": "CDP-dipalmitoylglycerol", "formula": "C44H79N3O15P2"},
+  "pc160_c": {"name": "Dipalmitoylphosphatidylcholine", "formula": "C40H80NO8P"},
+  "cdpchol_c": {"name": "CDP-choline", "formula": "C14H25N4O11P2"},
+  "cmp_c": {"name": "CMP", "formula": "C9H12N3O8P"},
+  "glyc3p_c": {"name": "Glycerol 3-phosphate", "formula": "C3H7O6P"},
+  "pmtcoa_c": {"name": "Palmitoyl-CoA", "formula": "C37H62N7O17P3S"},
+  "coa_c": {"name": "Coenzyme A", "formula": "C21H32N7O16P3S"},
+  "h2o_c": {"name": "H2O", "formula": "H2O"},
+  "pi_c": {"name": "Phosphate", "formula": "HO4P"},
+  "ctp_c": {"name": "CTP", "formula": "C9H12N3O14P3"},
+  "ppi_c": {"name": "Diphosphate", "formula": "HO7P2"},
+  "h_c": {"name": "H+", "formula": "H"}
+ }
+}

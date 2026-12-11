@@ -1,0 +1,44 @@
+{
+ "ALCD2x": {
+  "enzyme": {
+   "en": "Alcohol dehydrogenase",
+   "zh": "醇脱氢酶",
+   "short": "ADH"
+  },
+  "ec": "1.1.1.1",
+  "pathway": "fermentation",
+  "stage": 1,
+  "key": false,
+  "regulation": [],
+  "flip": true,
+  "note": {
+   "en": "Reduces acetaldehyde to ethanol with NADH from glyceraldehyde 3-phosphate dehydrogenase, so NAD⁺ is regenerated and glycolysis can go on without O₂ (p. 565, Fig. 14-14). In humans the same enzyme works in the opposite direction, oxidizing ethanol (p. 565).",
+   "zh": "用甘油醛-3-磷酸脱氢酶产生的 NADH 把乙醛还原成乙醇，从而再生 NAD⁺，使糖酵解在无氧时继续（p. 565，Fig. 14-14）。在人体内同一个酶反方向工作，把乙醇氧化（p. 565）。"
+  },
+  "ref": [
+   "p. 565",
+   "Fig. 14-14"
+  ]
+ },
+ "PYRDC": {
+  "enzyme": {
+   "en": "Pyruvate decarboxylase",
+   "zh": "丙酮酸脱羧酶",
+   "short": "PDC"
+  },
+  "ec": "4.1.1.1",
+  "pathway": "fermentation",
+  "stage": 1,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "First step of ethanol fermentation: an irreversible, nonoxidative decarboxylation that needs Mg²⁺ and tightly bound thiamine pyrophosphate (TPP) carrying “active acetaldehyde” (p. 565, Fig. 14-15). Present in brewer’s and baker’s yeast and in some plants; absent in vertebrate tissues (p. 565).",
+   "zh": "乙醇发酵第一步：不可逆的非氧化脱羧，需要 Mg²⁺ 和紧密结合的辅酶硫胺素焦磷酸（TPP），TPP 携带“活性乙醛”（p. 565，Fig. 14-15）。见于酿酒酵母、面包酵母和一些植物，脊椎动物组织中没有（p. 565）。"
+  },
+  "ref": [
+   "p. 565",
+   "Fig. 14-15",
+   "Table 14-1"
+  ]
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "AGPAT160": {
+  "enzyme": {
+   "en": "Lysophosphatidate acyltransferase",
+   "zh": "溶血磷脂酸酰基转移酶",
+   "short": "AGPAT"
+  },
+  "ec": "2.3.1.51",
+  "pathway": "lipid_synthesis",
+  "stage": 10,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "The second acyl transferase adds a fatty acyl group at C-2, turning lysophosphatidic acid into phosphatidic acid (Fig. 21-17, p. 848; lysophosphatidic acid is phosphatidic acid missing one acyl group, Fig. 21-28).",
+   "zh": "第二个酰基转移酶在 C-2 上再接一个脂酰基，把溶血磷脂酸变成磷脂酸（Fig. 21-17，p. 848；溶血磷脂酸即少一个脂酰基的磷脂酸，Fig. 21-28）。"
+  },
+  "ref": [
+   "Fig. 21-17",
+   "Fig. 21-28",
+   "p. 848"
+  ]
+ },
+ "CDS160": {
+  "enzyme": {
+   "en": "CDP-diacylglycerol synthase",
+   "zh": "CDP-二酰甘油合酶",
+   "short": "CDP-DAG synthase"
+  },
+  "ec": "2.7.7.41",
+  "pathway": "lipid_synthesis",
+  "stage": 10,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "Strategy 1 for head-group attachment: phosphatidic acid condenses with CTP to give the activated CDP-diacylglycerol, releasing PPi; a head-group alcohol (serine, inositol or glycerol 3-phosphate) then displaces CMP (Figs. 21-24 and 21-25, p. 853).",
+   "zh": "连接极性头部的策略一：磷脂酸与 CTP 缩合，生成活化的 CDP-二酰甘油并释放 PPi；随后由头部醇（丝氨酸、肌醇或甘油-3-磷酸）置换出 CMP（Fig. 21-24、Fig. 21-25，p. 853）。"
+  },
+  "ref": [
+   "Fig. 21-24",
+   "Fig. 21-25",
+   "p. 853"
+  ]
+ },
+ "CEPTC160": {
+  "enzyme": {
+   "en": "CDP-choline:diacylglycerol cholinephosphotransferase",
+   "zh": "CDP-胆碱:二酰甘油胆碱磷酸转移酶",
+   "short": "Choline phosphotransferase"
+  },
+  "ec": "2.7.8.2",
+  "pathway": "lipid_synthesis",
+  "stage": 10,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "Strategy 2 (the Kennedy pathway): the head group is activated instead, and diacylglycerol displaces CMP from CDP-choline to form phosphatidylcholine (Fig. 21-24, p. 856). Except in the liver, this is the only route to phosphatidylcholine in mammalian tissues (p. 856).",
+   "zh": "策略二（Kennedy 途径）：被活化的是头部，二酰甘油从 CDP-胆碱上置换出 CMP，生成磷脂酰胆碱（Fig. 21-24，p. 856）。哺乳动物中除肝以外的组织，磷脂酰胆碱只能这样合成（p. 856）。"
+  },
+  "ref": [
+   "Fig. 21-24",
+   "Fig. 21-28",
+   "p. 856"
+  ]
+ },
+ "DGAT160": {
+  "enzyme": {
+   "en": "Diacylglycerol acyltransferase",
+   "zh": "二酰甘油酰基转移酶",
+   "short": "DGAT"
+  },
+  "ec": "2.3.1.20",
+  "pathway": "lipid_synthesis",
+  "stage": 10,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "Transesterification with a third fatty acyl-CoA makes the triacylglycerol (p. 849, Fig. 21-18). Insulin stimulates the conversion of dietary carbohydrate and protein into stored triacylglycerol (Fig. 21-19); hydrolysis by lipases and resynthesis form the triacylglycerol cycle (Fig. 21-20).",
+   "zh": "与第三个脂酰辅酶 A 进行转酯，生成三酰甘油（p. 849，Fig. 21-18）。胰岛素促进把食物中的糖和蛋白质转化为储存的三酰甘油（Fig. 21-19）；脂肪酶水解与再合成构成三酰甘油循环（Fig. 21-20）。"
+  },
+  "ref": [
+   "p. 849",
+   "Fig. 21-18",
+   "Fig. 21-19",
+   "Fig. 21-20"
+  ]
+ },
+ "GPAM160": {
+  "enzyme": {
+   "en": "Glycerol 3-phosphate acyltransferase",
+   "zh": "甘油-3-磷酸酰基转移酶",
+   "short": "GPAT"
+  },
+  "ec": "2.3.1.15",
+  "pathway": "lipid_synthesis",
+  "stage": 10,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "First acylation in phosphatidic acid synthesis: a fatty acyl group from acyl-CoA is attached to C-1 of L-glycerol 3-phosphate, which comes from glycolytic dihydroxyacetone phosphate or from glycerol (Fig. 21-17, p. 848). Palmitoyl groups are drawn here.",
+   "zh": "磷脂酸合成的第一次酰化：把脂酰辅酶 A 的脂酰基接到 L-甘油-3-磷酸的 C-1 上；甘油-3-磷酸来自糖酵解的磷酸二羟丙酮或甘油（Fig. 21-17，p. 848）。图上以软脂酰基为例。"
+  },
+  "ref": [
+   "Fig. 21-17",
+   "p. 848"
+  ]
+ },
+ "PPAP160": {
+  "enzyme": {
+   "en": "Phosphatidic acid phosphatase (lipin)",
+   "zh": "磷脂酸磷酸酶（lipin）",
+   "short": "Lipin"
+  },
+  "ec": "3.1.3.4",
+  "pathway": "lipid_synthesis",
+  "stage": 10,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "Phosphatidic acid is the branch point: hydrolysis of its phosphate gives 1,2-diacylglycerol, the substrate for triacylglycerols and, in the Kennedy pathway, for phosphatidylcholine and phosphatidylethanolamine (p. 849, Fig. 21-18, Fig. 21-28).",
+   "zh": "磷脂酸是分支点：水解掉磷酸得到 1,2-二酰甘油，后者既是三酰甘油的底物，也在 Kennedy 途径中用于合成磷脂酰胆碱和磷脂酰乙醇胺（p. 849，Fig. 21-18，Fig. 21-28）。"
+  },
+  "ref": [
+   "p. 849",
+   "Fig. 21-18",
+   "Fig. 21-28"
+  ]
+ }
+}

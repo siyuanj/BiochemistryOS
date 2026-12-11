@@ -7,14 +7,15 @@
  "paths": [
   {"layout": "cycle", "center": [1100, 1000], "radius": 450, "start_angle": 0, "clockwise": false, "reactions": ["GALUi", "GLYS", "GLYP"]},
   {"layout": "line", "end_at": "g1p_c", "direction": "up", "reactions": ["PGMT"]},
-  {"layout": "line", "start_at": "glycogen1_c", "direction": "left", "reactions": ["GLYDB"]}
+  {"layout": "line", "start_at": "glycogen1_c", "direction": "left", "reactions": ["GLBRAN", "GLYDB"]}
  ],
  "main": {
   "GALUi": ["g1p_c", "udpg_c"],
   "GLYS": ["udpg_c", "glycogen1_c"],
   "GLYP": ["glycogen1_c", "g1p_c"],
   "PGMT": ["g6p_c", "g1p_c"],
-  "GLYDB": ["glycogen1_c", "glc__D_c"]
+  "GLBRAN": ["glycogen1_c", "glygnbr_c"],
+  "GLYDB": ["glygnbr_c", "glc__D_c"]
  },
  "reactions": {
   "GLYS": {
@@ -27,13 +28,19 @@
    "reversible": false,
    "metabolites": {"glycogen1_c": -1, "pi_c": -1, "g1p_c": 1}
   },
+  "GLBRAN": {
+   "name": "Glycogen-branching enzyme",
+   "reversible": false,
+   "metabolites": {"glycogen1_c": -1, "glygnbr_c": 1}
+  },
   "GLYDB": {
    "name": "Debranching enzyme (α-1,6-glucosidase activity)",
    "reversible": false,
-   "metabolites": {"glycogen1_c": -1, "h2o_c": -1, "glc__D_c": 1}
+   "metabolites": {"glygnbr_c": -1, "h2o_c": -1, "glc__D_c": 1}
   }
  },
  "metabolites": {
-  "glycogen1_c": {"name": "Glycogen (one glucose residue)", "formula": "C6H10O5"}
+  "glycogen1_c": {"name": "Glycogen (one glucose residue)", "formula": "C6H10O5"},
+  "glygnbr_c": {"name": "Glycogen (residue at an α1→6 branch point)", "formula": "C6H10O5"}
  }
 }

@@ -1,0 +1,62 @@
+{
+ "GALKr": {
+  "enzyme": {
+   "en": "Galactokinase",
+   "zh": "半乳糖激酶"
+  },
+  "ec": "2.7.1.6",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "In the liver, galactose from lactose is phosphorylated at C-1 at the expense of ATP (p. 562, Fig. 14-13). Galactokinase-deficiency galactosemia: galactose builds up in blood and urine, and galactitol deposited in the lens causes cataracts in infancy (p. 562).",
+   "zh": "乳糖水解得到的半乳糖在肝内由 ATP 在 C-1 磷酸化（p. 562，Fig. 14-13）。半乳糖激酶缺乏型半乳糖血症：血和尿中半乳糖升高，半乳糖醇沉积在晶状体，婴儿期即出现白内障（p. 562）。"
+  },
+  "ref": [
+   "p. 562",
+   "Fig. 14-13"
+  ]
+ },
+ "UDPG4E": {
+  "enzyme": {
+   "en": "UDP-glucose 4-epimerase",
+   "zh": "UDP-葡萄糖 4-差向异构酶",
+   "short": "Epimerase"
+  },
+  "ec": "5.1.3.2",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "key": false,
+  "regulation": [],
+  "flip": true,
+  "note": {
+   "en": "Turns UDP-galactose back into UDP-glucose by oxidizing C-4 with bound NAD⁺ and reducing it again, which inverts C-4. The UDP-glucose goes round again, so the cycle as a whole converts galactose 1-phosphate to glucose 1-phosphate with no net use of UDP-sugars (p. 562, Fig. 14-13).",
+   "zh": "先用结合的 NAD⁺ 氧化 C-4，再还原，使 C-4 构型翻转，把 UDP-半乳糖变回 UDP-葡萄糖。UDP-葡萄糖再进入下一轮，因此整个循环的净结果是半乳糖-1-磷酸变成葡萄糖-1-磷酸，不净消耗 UDP-糖（p. 562，Fig. 14-13）。"
+  },
+  "ref": [
+   "p. 562",
+   "Fig. 14-13"
+  ]
+ },
+ "UGLT": {
+  "enzyme": {
+   "en": "UDP-glucose:galactose 1-phosphate uridylyltransferase",
+   "zh": "UDP-葡萄糖:半乳糖-1-磷酸尿苷酰转移酶",
+   "short": "Gal-1-P uridylyltransferase"
+  },
+  "ec": "2.7.7.12",
+  "pathway": "glycolysis",
+  "stage": 1,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "Galactose 1-phosphate displaces glucose 1-phosphate from UDP-glucose, forming UDP-galactose; UDP acts as a coenzyme-like carrier of the hexose (p. 562, Fig. 14-13). Transferase-deficiency galactosemia is the more serious form (pp. 562-563).",
+   "zh": "半乳糖-1-磷酸从 UDP-葡萄糖上置换出葡萄糖-1-磷酸，生成 UDP-半乳糖；UDP 在这里像辅酶一样携带己糖（p. 562，Fig. 14-13）。转移酶缺乏型半乳糖血症更严重（p. 562-563）。"
+  },
+  "ref": [
+   "p. 562-563",
+   "Fig. 14-13"
+  ]
+ }
+}

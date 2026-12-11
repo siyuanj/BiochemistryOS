@@ -1,0 +1,190 @@
+{
+ "DHAP_pi_thr": {
+  "enzyme": {
+   "en": "Pi–triose phosphate antiporter",
+   "zh": "Pi-磷酸丙糖反向转运体",
+   "short": "Pi–triose-P antiporter"
+  },
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "kind": "transport",
+  "flip": true,
+  "note": {
+   "en": "The inner chloroplast membrane is impermeable to most phosphorylated compounds but exchanges one triose phosphate for one Pi: dihydroxyacetone phosphate leaves for sucrose synthesis in the cytosol, and Pi enters for photophosphorylation. It can also carry 3-phosphoglycerate (p. 809, Fig. 20-15).",
+   "zh": "叶绿体内膜对大多数磷酸化合物不通透，但能把磷酸丙糖与 Pi 一对一交换：磷酸二羟丙酮出去，在胞质中合成蔗糖；Pi 进来，用于光合磷酸化。它也能转运 3-磷酸甘油酸（p. 809，Fig. 20-15）。"
+  },
+  "ref": [
+   "p. 809",
+   "Fig. 20-15"
+  ]
+ },
+ "GLPThi": {
+  "enzyme": {
+   "en": "ADP-glucose pyrophosphorylase",
+   "zh": "ADP-葡萄糖焦磷酸化酶",
+   "short": "AGPase"
+  },
+  "ec": "2.7.7.27",
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "3-Phosphoglycerate",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "3-Phosphoglycerate, which accumulates during active photosynthesis, activates the enzyme (p. 821, Fig. 20-27).",
+     "zh": "光合作用旺盛时积累的 3-磷酸甘油酸激活此酶（p. 821，Fig. 20-27）。"
+    }
+   },
+   {
+    "effector": "Pi",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "Pi, which accumulates when photosynthesis slows, inhibits it (p. 821, Fig. 20-27).",
+     "zh": "光合作用减慢时积累的 Pi 抑制此酶（p. 821，Fig. 20-27）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "Glucose 1-phosphate condenses with ATP to form ADP-glucose, the activated sugar for starch; inorganic pyrophosphatase in plastids makes the step essentially irreversible (p. 819, Fig. 15-31). This is the key regulatory enzyme of starch synthesis (p. 821).",
+   "zh": "葡萄糖-1-磷酸与 ATP 缩合生成 ADP-葡萄糖，即淀粉合成的活化糖；质体中的无机焦磷酸酶使这一步基本不可逆（p. 819，Fig. 15-31）。它是淀粉合成的关键调节酶（p. 821）。"
+  },
+  "ref": [
+   "p. 819",
+   "p. 821",
+   "Fig. 15-31",
+   "Fig. 20-27"
+  ]
+ },
+ "PGIh": {
+  "enzyme": {
+   "en": "Phosphohexose isomerase (chloroplast)",
+   "zh": "磷酸己糖异构酶（叶绿体）",
+   "short": "PGI"
+  },
+  "ec": "5.3.1.9",
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "Inside the chloroplast, fructose 6-phosphate from the Calvin cycle is isomerized to glucose 6-phosphate on the way to starch (p. 809).",
+   "zh": "在叶绿体内，Calvin 循环产生的果糖-6-磷酸被异构为葡萄糖-6-磷酸，走向淀粉（p. 809）。"
+  },
+  "ref": [
+   "p. 809"
+  ]
+ },
+ "PGMTh": {
+  "enzyme": {
+   "en": "Phosphoglucomutase (chloroplast)",
+   "zh": "磷酸葡萄糖变位酶（叶绿体）",
+   "short": "PGM"
+  },
+  "ec": "5.4.2.2",
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "flip": true,
+  "note": {
+   "en": "Produces glucose 1-phosphate, the starting material for starch synthesis (p. 809).",
+   "zh": "生成葡萄糖-1-磷酸，淀粉合成的起始物（p. 809）。"
+  },
+  "ref": [
+   "p. 809"
+  ]
+ },
+ "SPP": {
+  "enzyme": {
+   "en": "Sucrose 6-phosphate phosphatase",
+   "zh": "蔗糖-6-磷酸磷酸酶"
+  },
+  "ec": "3.1.3.24",
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "Removes the phosphate, making sucrose available for export to other tissues. The synthase step is only mildly exergonic (ΔG′° = −5.7 kJ/mol), but this hydrolysis (ΔG′° = −16.5 kJ/mol) makes the overall synthesis of sucrose essentially irreversible (p. 819, Fig. 20-24).",
+   "zh": "去掉磷酸基，蔗糖就可以运往其他组织。合酶那一步放能不多（ΔG′° = −5.7 kJ/mol），这一步水解（ΔG′° = −16.5 kJ/mol）使蔗糖的整体合成基本不可逆（p. 819，Fig. 20-24）。"
+  },
+  "ref": [
+   "p. 819",
+   "Fig. 20-24"
+  ]
+ },
+ "STARCHSh": {
+  "enzyme": {
+   "en": "Starch synthase",
+   "zh": "淀粉合酶"
+  },
+  "ec": "2.4.1.21",
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": false,
+  "regulation": [],
+  "note": {
+   "en": "Transfers glucose residues from ADP-glucose to the nonreducing ends of existing starch molecules. Starch is counted here as one glucose residue. A chloroplast branching enzyme, like the glycogen-branching enzyme, adds the (α1→6) branches of amylopectin (p. 819).",
+   "zh": "把 ADP-葡萄糖上的葡萄糖残基转到已有淀粉分子的非还原端。这里把淀粉按一个葡萄糖残基计量。叶绿体中有类似糖原分支酶的分支酶，形成支链淀粉的 (α1→6) 分支（p. 819）。"
+  },
+  "ref": [
+   "p. 819"
+  ]
+ },
+ "UFAGT": {
+  "enzyme": {
+   "en": "Sucrose 6-phosphate synthase",
+   "zh": "蔗糖-6-磷酸合酶",
+   "short": "SPS"
+  },
+  "ec": "2.4.1.14",
+  "pathway": "photosynthesis",
+  "stage": 7,
+  "key": true,
+  "regulation": [
+   {
+    "effector": "Glucose 6-phosphate",
+    "effect": "activate",
+    "mode": "allosteric",
+    "note": {
+     "en": "Glucose 6-phosphate activates SPS allosterically and also inhibits SPS kinase (pp. 820-821, Fig. 20-26).",
+     "zh": "葡萄糖-6-磷酸变构激活 SPS，同时抑制 SPS 激酶（p. 820-821，Fig. 20-26）。"
+    }
+   },
+   {
+    "effector": "Pi",
+    "effect": "inhibit",
+    "mode": "allosteric",
+    "note": {
+     "en": "Pi inhibits SPS directly and inhibits the SPS phosphatase that reactivates it (pp. 820-821, Fig. 20-26).",
+     "zh": "Pi 直接抑制 SPS，并抑制使它恢复活性的 SPS 磷酸酶（p. 820-821，Fig. 20-26）。"
+    }
+   },
+   {
+    "effector": "SPS kinase",
+    "effect": "inhibit",
+    "mode": "covalent",
+    "note": {
+     "en": "SPS kinase phosphorylates a Ser residue and makes the enzyme less active; SPS phosphatase reverses this (Fig. 20-26).",
+     "zh": "SPS 激酶使一个 Ser 残基磷酸化，降低酶活性；SPS 磷酸酶可逆转这一修饰（Fig. 20-26）。"
+    }
+   }
+  ],
+  "note": {
+   "en": "In the cytosol of leaf cells, UDP-glucose and fructose 6-phosphate (both made from exported triose phosphate) condense to sucrose 6-phosphate (p. 819, Fig. 20-24). Plants use UDP-glucose here and ADP-glucose for starch.",
+   "zh": "在叶肉细胞的胞质中，UDP-葡萄糖与果糖-6-磷酸（都由运出的磷酸丙糖合成）缩合成蔗糖-6-磷酸（p. 819，Fig. 20-24）。植物合成蔗糖用 UDP-葡萄糖，合成淀粉用 ADP-葡萄糖。"
+  },
+  "ref": [
+   "p. 819",
+   "p. 820-821",
+   "Fig. 20-24",
+   "Fig. 20-26"
+  ]
+ }
+}

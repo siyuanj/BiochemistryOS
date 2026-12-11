@@ -320,11 +320,56 @@
      }
     }
    },
-   "59": {
+   "58": {
+    "name": "Glycogen-branching enzyme",
+    "bigg_id": "GLBRAN",
+    "reversibility": false,
+    "label_x": 624.9999999999998,
+    "label_y": 1339.7114317029973,
+    "gene_reaction_rule": "",
+    "genes": [],
+    "metabolites": [
+     {
+      "bigg_id": "glycogen1_c",
+      "coefficient": -1.0
+     },
+     {
+      "bigg_id": "glygnbr_c",
+      "coefficient": 1.0
+     }
+    ],
+    "segments": {
+     "54": {
+      "from_node_id": "3",
+      "to_node_id": "52",
+      "b1": null,
+      "b2": null
+     },
+     "55": {
+      "from_node_id": "52",
+      "to_node_id": "51",
+      "b1": null,
+      "b2": null
+     },
+     "56": {
+      "from_node_id": "51",
+      "to_node_id": "53",
+      "b1": null,
+      "b2": null
+     },
+     "57": {
+      "from_node_id": "53",
+      "to_node_id": "49",
+      "b1": null,
+      "b2": null
+     }
+    }
+   },
+   "68": {
     "name": "Debranching enzyme (α-1,6-glucosidase activity)",
     "bigg_id": "GLYDB",
     "reversibility": false,
-    "label_x": 624.9999999999998,
+    "label_x": 204.99999999999977,
     "label_y": 1339.7114317029973,
     "gene_reaction_rule": "",
     "genes": [],
@@ -334,7 +379,7 @@
       "coefficient": 1.0
      },
      {
-      "bigg_id": "glycogen1_c",
+      "bigg_id": "glygnbr_c",
       "coefficient": -1.0
      },
      {
@@ -343,39 +388,39 @@
      }
     ],
     "segments": {
-     "53": {
-      "from_node_id": "3",
-      "to_node_id": "51",
+     "62": {
+      "from_node_id": "49",
+      "to_node_id": "60",
       "b1": null,
       "b2": null
      },
-     "54": {
-      "from_node_id": "51",
+     "63": {
+      "from_node_id": "60",
+      "to_node_id": "59",
+      "b1": null,
+      "b2": null
+     },
+     "64": {
+      "from_node_id": "59",
+      "to_node_id": "61",
+      "b1": null,
+      "b2": null
+     },
+     "65": {
+      "from_node_id": "61",
       "to_node_id": "50",
       "b1": null,
       "b2": null
      },
-     "55": {
-      "from_node_id": "50",
-      "to_node_id": "52",
-      "b1": null,
-      "b2": null
-     },
-     "56": {
-      "from_node_id": "52",
-      "to_node_id": "49",
-      "b1": null,
-      "b2": null
-     },
-     "58": {
-      "from_node_id": "57",
-      "to_node_id": "51",
+     "67": {
+      "from_node_id": "66",
+      "to_node_id": "60",
       "b1": {
-       "x": 728.506012019553,
+       "x": 308.506012019553,
        "y": 1455.951339732148
       },
       "b2": {
-       "x": 741.2499999999998,
+       "x": 321.2499999999998,
        "y": 1389.7114317029973
       }
      }
@@ -547,43 +592,68 @@
     "node_type": "metabolite",
     "x": 454.9999999999998,
     "y": 1389.7114317029973,
-    "bigg_id": "glc__D_c",
-    "name": "D-Glucose",
-    "label_x": 410.9999999999998,
+    "bigg_id": "glygnbr_c",
+    "name": "Glycogen (residue at an α1→6 branch point)",
+    "label_x": 405.4999999999998,
     "label_y": 1337.7114317029973,
     "node_is_primary": true
    },
    "50": {
+    "node_type": "metabolite",
+    "x": 34.99999999999977,
+    "y": 1389.7114317029973,
+    "bigg_id": "glc__D_c",
+    "name": "D-Glucose",
+    "label_x": -9.000000000000227,
+    "label_y": 1337.7114317029973,
+    "node_is_primary": true
+   },
+   "51": {
     "node_type": "midmarker",
     "x": 664.9999999999998,
     "y": 1389.7114317029973
    },
-   "51": {
+   "52": {
     "node_type": "multimarker",
     "x": 684.9999999999998,
     "y": 1389.7114317029973
    },
-   "52": {
+   "53": {
     "node_type": "multimarker",
     "x": 644.9999999999998,
     "y": 1389.7114317029973
    },
-   "57": {
+   "59": {
+    "node_type": "midmarker",
+    "x": 244.99999999999977,
+    "y": 1389.7114317029973
+   },
+   "60": {
+    "node_type": "multimarker",
+    "x": 264.9999999999998,
+    "y": 1389.7114317029973
+   },
+   "61": {
+    "node_type": "multimarker",
+    "x": 224.99999999999977,
+    "y": 1389.7114317029973
+   },
+   "66": {
     "node_type": "metabolite",
-    "x": 791.006012019553,
+    "x": 371.006012019553,
     "y": 1455.951339732148,
     "bigg_id": "h2o_c",
     "name": "H2O",
-    "label_x": 814.3888977889386,
+    "label_x": 394.38889778893855,
     "label_y": 1495.7464955861403,
     "node_is_primary": false
    }
   },
   "text_labels": {},
   "canvas": {
-   "x": 154.99999999999977,
+   "x": -265.0000000000002,
    "y": 193.02455257969564,
-   "width": 1695.0000000000002,
+   "width": 2115.0,
    "height": 1613.9508948406087
   }
  }

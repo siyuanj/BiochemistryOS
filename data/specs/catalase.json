@@ -1,0 +1,13 @@
+{
+ "module": "catalase",
+ "name": "Catalase in peroxisomes",
+ "model": "recon1",
+ "dx": 8400,
+ "dy": 4300,
+ "paths": [
+  {"layout": "line", "start": [300, 300], "direction": "right", "reactions": ["CATp"]}
+ ],
+ "main": {
+  "CATp": ["h2o2_x", "o2_x"]
+ }
+}

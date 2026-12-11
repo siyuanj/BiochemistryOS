@@ -132,7 +132,7 @@
           "title": {"zh": "剧烈运动：糖原 → 乳酸", "en": "Bursts: glycogen → lactate"},
           "pathways": ["glycogen", "glycolysis", "fermentation"],
           "reactions": ["L_LACt2r", "EX_lac__L_e"],
-          "except": ["KHK", "FBA2", "TRIOK", "DPGM", "DPGase"],
+          "except": ["KHK", "FBA2", "TRIOK", "DPGM", "DPGase", "PYRDC", "ALCD2x", "GALKr", "UGLT", "UDPG4E"],
           "why": {
             "zh": "剧烈运动时供氧跟不上，肌糖原经糖酵解变成乳酸来供 ATP；乳酸进入血液，在肝里重新变成葡萄糖（Cori 循环）。",
             "en": "In bursts of heavy activity oxygen supply cannot keep up, so muscle glycogen is fermented to lactate for ATP; the lactate is carried to the liver and made into glucose again (Cori cycle)."
@@ -141,9 +141,19 @@
         },
         {
           "state": "on",
+          "title": {"zh": "剧烈运动：磷酸肌酸快速补 ATP", "en": "Bursts: phosphocreatine restores ATP"},
+          "reactions": ["CKc"],
+          "why": {
+            "zh": "骨骼肌含 10–30 mM 磷酸肌酸。剧烈运动时，肌酸激酶把磷酸肌酸的磷酰基交给 ADP，迅速补回 ATP；运动之后反应反向，ATP 和磷酸肌酸的储备重新补满。",
+            "en": "Skeletal muscle holds 10–30 mM phosphocreatine. In bursts of heavy activity creatine kinase passes its phosphoryl group to ADP and quickly restores ATP; afterwards the reaction runs the other way and the ATP and phosphocreatine pools are refilled."
+          },
+          "ref": ["Fig. 23-17", "p. 945-946"]
+        },
+        {
+          "state": "on",
           "title": {"zh": "静息：氧化脂肪酸", "en": "At rest: oxidizes fatty acids"},
           "pathways": ["beta_oxidation", "pdh_tca", "oxphos"],
-          "except": ["HSL", "GLYK"],
+          "except": ["HSL", "GLYK", "CATp"],
           "why": {
             "zh": "静息肌肉的主要燃料是脂肪组织来的游离脂肪酸和肝来的酮体，经三羧酸循环和氧化磷酸化彻底氧化。",
             "en": "In resting muscle the main fuels are free fatty acids from adipose tissue and ketone bodies from the liver, oxidized through the citric acid cycle and oxidative phosphorylation."
@@ -279,7 +289,7 @@
           "title": {"zh": "葡萄糖彻底氧化", "en": "Oxidizes glucose completely"},
           "pathways": ["glycolysis", "pdh_tca", "oxphos"],
           "reactions": ["GLCt1", "PYRt2m"],
-          "except": ["KHK", "FBA2", "TRIOK", "DPGM", "DPGase"],
+          "except": ["KHK", "FBA2", "TRIOK", "DPGM", "DPGase", "GALKr", "UGLT", "UDPG4E"],
           "why": {
             "zh": "成年脑的神经元通常只用葡萄糖作燃料，经糖酵解、三羧酸循环和呼吸链彻底氧化。",
             "en": "Neurons of the adult brain normally use only glucose as fuel, oxidized through glycolysis, the citric acid cycle and the respiratory chain."
@@ -290,7 +300,7 @@
           "state": "off",
           "title": {"zh": "不用脂肪酸", "en": "Does not use fatty acids"},
           "pathways": ["beta_oxidation"],
-          "except": ["HSL", "GLYK"],
+          "except": ["HSL", "GLYK", "CATp"],
           "why": {
             "zh": "神经元不能直接用血中的游离脂肪酸：脂肪酸过不了血脑屏障（星形胶质细胞能氧化脂肪酸）。",
             "en": "Neurons cannot use free fatty acids from the blood: fatty acids do not cross the blood-brain barrier (astrocytes can oxidize fatty acids)."
@@ -354,7 +364,7 @@
           "title": {"zh": "葡萄糖 → 乳酸", "en": "Glucose → lactate"},
           "pathways": ["glycolysis", "fermentation"],
           "reactions": ["GLCt1", "L_LACt2r", "EX_lac__L_e"],
-          "except": ["KHK", "FBA2", "TRIOK", "DPGM", "DPGase"],
+          "except": ["KHK", "FBA2", "TRIOK", "DPGM", "DPGase", "PYRDC", "ALCD2x", "GALKr", "UGLT", "UDPG4E"],
           "why": {
             "zh": "即使有氧，红细胞也把葡萄糖变成乳酸，因为没有线粒体来氧化丙酮酸。",
             "en": "Even with oxygen present, erythrocytes turn glucose into lactate, because they have no mitochondria to oxidize pyruvate."
