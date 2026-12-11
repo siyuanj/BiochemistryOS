@@ -196,18 +196,23 @@ The map is drawn the same way: there is no central control panel, and each ⊕ o
 
 The modules are:
 
-- the central map: glycolysis, fermentation, the pentose phosphate pathway, PDH and the citric acid cycle, the malate–aspartate shuttle;
+- the central map: glycolysis, lactate fermentation, the pentose phosphate pathway, PDH and the citric acid cycle, the malate–aspartate shuttle;
 - the urea cycle;
 - oxidative phosphorylation;
-- fatty acid oxidation and ketone bodies;
-- lipid synthesis;
-- glycogen;
+- fatty acid oxidation, with peroxisomal catalase;
+- ketone bodies;
+- lipid synthesis: fatty acids and cholesterol;
+- triacylglycerol and phospholipid synthesis (phosphatidic acid, diacylglycerol, CDP-diacylglycerol, phosphatidylcholine);
+- glycogen, with the branching and debranching enzymes;
 - gluconeogenesis;
+- fructose and galactose entering glycolysis;
+- ethanol fermentation (yeast);
+- the 2,3-BPG shunt of erythrocytes;
+- phosphocreatine and creatine kinase;
 - amino acid catabolism;
-- amino acid synthesis;
-- nucleotide synthesis.
-
-TODO add photosynthesis, the glyoxylate cycle and fructose metabolism here once those modules are merged.
+- amino acid synthesis, with nitrogen fixation;
+- nucleotide synthesis;
+- plant pathways: the light reactions and the Calvin cycle, photorespiration, the glyoxylate cycle, and starch and sucrose synthesis with the triose phosphate/Pi translocator.
 
 ### 4.2 How to read the map
 
@@ -311,7 +316,8 @@ A metabolite that takes part in reactions of several pathways is where those pat
 - **Respiratory chain:** drawn at the level of complexes, with ATP synthase written for a fixed number of protons.
 - **Organisms:** nitrogen fixation and glutamate synthase come from bacteria and plants. Some regulation (glutamine synthetase, aspartate transcarbamoylase, ribonucleotide reductase) is described in the textbook for *E. coli* or other bacteria, and the reaction notes say so.
 - **Model versus textbook:** dihydroorotate dehydrogenase passes its electrons to ubiquinone, as in the RECON1 model of the human enzyme; the textbook names NAD⁺. The reaction note explains the difference.
-- **Not yet drawn:** salvage pathways, nucleotide degradation, and the synthesis of the essential amino acids.
+- **One species for a family:** triacylglycerol and phospholipid synthesis is drawn with palmitoyl chains only, because the model's generic R groups cannot be balanced. Glycogen and starch are counted one glucose residue at a time.
+- **Not yet drawn:** salvage pathways, nucleotide degradation, the synthesis of the essential amino acids, fatty acid elongation and desaturation, and plasma lipoproteins.
 - **Cases:** results are curated, not simulated. Where a statement is an inference rather than a direct quotation, the case says so.
 
 ## 5. How AI tools helped

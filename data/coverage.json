@@ -462,7 +462,12 @@
     "en": "Integration of metabolism: functions of liver and adipose tissue"
    },
    "needs": {
-    "reactions": [],
+    "reactions": [
+     "G6PPer",
+     "HMGCOASim",
+     "HSL",
+     "DGAT160"
+    ],
     "metabolites": [],
     "regulated": []
    }
