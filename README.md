@@ -1,19 +1,116 @@
-# BiochemistryOS：生物化学(2)(英文) 大作业的代谢反应网络
+<div align="center">
+
+# BiochemistryOS
+
+**Metabolism as one network you can explore.**<br>
+Grow it step by step, follow labeled atoms, and test it with diseases and drugs.<br>
+代谢网络：长出来 · 看全貌 · 去检验
+
+[![Open the live site](https://img.shields.io/badge/Open_the_live_site-0071E3?style=for-the-badge&logo=googlechrome&logoColor=white)](https://siyuanj.github.io/biochem-metabolic-network/)
+
+[![pages](https://github.com/siyuanj/biochem-metabolic-network/actions/workflows/pages.yml/badge.svg)](https://github.com/siyuanj/biochem-metabolic-network/actions/workflows/pages.yml)
+[![check](https://github.com/siyuanj/biochem-metabolic-network/actions/workflows/check.yml/badge.svg)](https://github.com/siyuanj/biochem-metabolic-network/actions/workflows/check.yml)
+![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+![Works offline](https://img.shields.io/badge/works-offline-blue)
+![Pull requests welcome](https://img.shields.io/badge/PRs-welcome-ff69b4)
+
+[Live site](https://siyuanj.github.io/biochem-metabolic-network/) · [Single-file version](https://siyuanj.github.io/biochem-metabolic-network/metabolic-network.html) · [Classmates' works](https://siyuanj.github.io/biochem-metabolic-network/links.html) · [Contributing](CONTRIBUTING.md) · [中文说明](#中文说明)
+
+<img src="docs/media/grow.gif" width="880" alt="The network growing step by step in the Grow app">
+
+</div>
+
+## About
+
+BiochemistryOS is the comprehensive homework of a Biochemistry II course: one metabolic network covering carbohydrates, lipids, amino acids and nucleotides (Lehninger, *Principles of Biochemistry*, 6th ed., Part II), built as a web app that looks and works like a desktop. The map is the desktop; each way of reading the network is an app in the Dock.
+
+<div align="center">
+
+| 22 | 216 | 177 | 13 | 17 | 16 | 7 | 12 |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| modules | reactions | metabolites | growth steps | tracing experiments | diseases & drugs | cell types | PDB membrane proteins |
+
+</div>
+
+## Features
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>One network</b><br>Every pathway on one map. Click a metabolite and only what it connects to stays bright.<br><img src="docs/media/network.jpg" alt="Acetyl-CoA selected on the map"></td>
+<td width="50%" valign="top"><b>Every reaction, explained</b><br>Enzyme, EC number, regulation with sources, the equation drawn in structures with the changing atoms marked, and word roots.<br><img src="report/fig/fig2-details.png" alt="Details window of phosphofructokinase-1"></td>
+</tr>
+<tr>
+<td valign="top"><b>Watch it grow</b><br>The network starts empty and grows in 13 steps. Each step adds a pathway because of a need, then shows the conflict it brings and how regulation resolves it.<br><img src="docs/media/grow.jpg" alt="Grow app at step 12"></td>
+<td valign="top"><b>Trace every atom</b><br>Put ¹⁴C or ¹⁵N on any atom and step forward, or backward to ask where it came from. 17 presets reproduce textbook problems and classic experiments.<br><img src="docs/media/trace.jpg" alt="Tracing [1-14C]glucose"></td>
+</tr>
+<tr>
+<td valign="top"><b>It does the math</b><br>Net equations and ATP yields are summed from the network itself and checked against the textbook, such as 30–32 ATP per glucose.<br><img src="docs/media/count.jpg" alt="Energy ledger of glucose oxidation"></td>
+<td valign="top"><b>Inside the cell</b><br>Reactions written where they happen in 7 cell types, with transporters and respiratory complexes traced from PDB structures, to scale.<br><img src="report/fig/fig3a-cell.png" alt="The hepatocyte in the Cell app"></td>
+</tr>
+<tr>
+<td valign="top"><b>Ask what if</b><br>Pick a disease or a drug and see which reactions speed up, slow down or stop, step by step with textbook pages.<br><img src="docs/media/whatif.jpg" alt="Uncontrolled diabetes in the Stress-test app"></td>
+<td valign="top" align="center"><b>Try it on your phone</b><br>Pinch to zoom, long-press for the menu; windows become a bottom sheet.<br><br><a href="https://siyuanj.github.io/biochem-metabolic-network/"><img src="docs/media/qr.png" width="240" alt="QR code for https://siyuanj.github.io/biochem-metabolic-network/"></a><br><sub>https://siyuanj.github.io/biochem-metabolic-network/</sub></td>
+</tr>
+</table>
+
+## Checked by machine, sourced from the textbook
+
+- 207 of the 216 reactions are element-balanced by script; the other nine involve light, carrier proteins (ferredoxin, thioredoxin, plastocyanin) or exchange with the outside, which have no formula.
+- Every structure matches its molecular formula exactly; structures come from ChEBI, and the one written by hand says why.
+- Every reaction cites a Lehninger page or figure; EC numbers are checked against ExPASy.
+- Every tracing preset and energy ledger is checked against the textbook's answer.
+- One command runs all of it, and GitHub Actions runs it on every push and pull request:
+
+```bash
+python3 tools/build.py --check --require-complete all   # the last line must be OK
+```
+
+## Run it locally
+
+Python 3.9+ only, nothing to install.
+
+```bash
+python3 tools/build.py && python3 tools/serve.py   # then open http://127.0.0.1:8765
+python3 tools/build.py --single                    # one HTML file: dist/metabolic-network.html
+```
+
+## Contributing
+
+Pull requests are welcome, especially corrections against the textbook and links to classmates' works (`data/peers.json`). See [CONTRIBUTING.md](CONTRIBUTING.md) (in Chinese).
+
+## Team
+
+| GitHub | Part |
+|---|---|
+| siyuanj | Direction, architecture, most of the network, integration |
+| gjt | Brainstorming, prototypes (blood-glucose model), course pathway tables, slides |
+| quanshengjie604-beep | Plant pathways (photosynthesis, glyoxylate cycle, photorespiration); checked word roots and tracing |
+| ChristAmour8 | Disease and drug cases, fructose module; checked EC numbers and regulation |
+
+AI coding agents (mainly Claude Code) drafted much of the data, code and text. Scripts check the chemistry, every statement carries a textbook page or figure, and group members checked the EC numbers, regulation entries and tracing results. The newest content has been cross-checked against the textbook by a second, independent AI run, not yet by a person (report, Section 5.5). Each member's AI log is in [`docs/ai-log/`](docs/ai-log/).
+
+## Credits
+
+[Escher](https://escher.github.io) (map layout, MIT) · [BiGG Models](http://bigg.ucsd.edu) (RECON1, iRC1080, e_coli_core: stoichiometry and formulas) · [ChEBI](https://www.ebi.ac.uk/chebi/) (structures) · [RCSB PDB](https://www.rcsb.org) (membrane protein outlines) · [ExPASy ENZYME](https://enzyme.expasy.org) (EC names) · [SmilesDrawer](https://github.com/reymond-group/smilesDrawer) (MIT) · [Remotion](https://www.remotion.dev) (the opening film). Biochemical content follows Lehninger, *Principles of Biochemistry*, 6th ed., and the course slides, cited by page and figure.
+
+---
+
+## 中文说明
 
 课程：生物化学(2)(英文)，李珍；网络学堂课程 ID `2026-2027-1152227000`。
 作业：Comprehensive homework，截止 2026-12-14 23:59（北京时间）。个人的学生作业 ID 用 `learn inspect` 现场查询，不写入仓库。
 
-## 目标
+### 目标
 
 构建涵盖糖、脂、氨基酸、核苷酸的代谢反应网络：包含主要代谢物与关键酶、氧化与合成的协调调控、通路间联系；另交成员、贡献、创新方法、网络说明和 AI 使用说明。原文见 `资料/网络学堂/Comprehensive homework.docx`。
 
-## 资料位置
+### 资料位置
 
 - 作业原文：`资料/网络学堂/`（附件与页面说明）。
 - 课程课件、教材（Lehninger 6th）与阅读文献：`/Volumes/Work/课程/网络学堂/生物化学(2)(英文)/file/`（由 `learn download` 下载，约 300 MB，不纳入本目录）。
 - 参考图 Fig. 15-1：教材第 588 页，即 KEGG map01100 总览图。
 
-## 当前做法
+### 当前做法
 
 代谢网络为本手，覆盖 Part II（Ch13–Ch23）；其上做“生长”（按需求分 13 步长出网络）和“扰动”（用病例检验网络）。详见 `docs/12-06 整体规划 网络+生长+扰动.md`。进展见 `docs/STATUS.md`。
 
@@ -52,11 +149,11 @@
 - 右键菜单：地图上的代谢物和反应、窗口里的反应或代谢物标签、桌面空白处、Dock 图标和窗口标题栏各有自己的菜单（例如“从这里开始示踪”“看它在生长第 n 步出现”“复制反应式”）；窗口里的普通文字仍是浏览器自己的菜单，方便复制。
 - 通知：复制、重排窗口等操作在右上角弹出通知，几秒后收起；点时钟打开通知中心，里面保留最近 30 条。
 
-## 在线版
+### 在线版
 
 <https://siyuanj.github.io/biochem-metabolic-network/>（单文件版：[metabolic-network.html](https://siyuanj.github.io/biochem-metabolic-network/metabolic-network.html)）。每次推送到 `main`，`.github/workflows/pages.yml` 先跑与提交前相同的完整性校验，通过后自动发布。仓库已公开（2026-12-11），欢迎 Pull Request；网站只发布网页文件。发布时 `tools/stamp_assets.py` 给页面引用的 css/js 加上内容哈希（`?v=`），免得浏览器把新页面和缓存里的旧脚本混用。
 
-## 怎样运行
+### 怎样运行
 
 只需要 Python 3.9 以上，不用安装任何包。
 
@@ -76,7 +173,7 @@ python3 tools/build.py --single
 
 结果在 `dist/metabolic-network.html`。
 
-## 仓库结构
+### 仓库结构
 
 | 路径 | 内容 |
 |---|---|
@@ -122,7 +219,7 @@ python3 tools/build.py --single
 | `slides/`、`slides/build_deck.mjs` | 课堂汇报 PPT，同一份文字和截图生成两版：课件风格版 `dist/slides/BiochemistryOS.pptx`（白底，Times New Roman 加粗，蓝标题、红重点、绿次重点；封面、文字页、图页三种页型，画幅改为 16:9）和 Apple 浅色发布会版 `dist/slides/BiochemistryOS-keynote.pptx`（`--look course\|keynote` 只生成一版）；页上的数字生成时读自 `build.py --check`，姓名读自 `report/members.local.json`。截图：`node tools/report_figures.mjs --set slides`（写到 `slides/fig/`）；生成：`cd slides && npm install && node build_deck.mjs`（需要 Node 22+） |
 | `video/`、`tools/promo_clips.mjs` | 汇报开场的宣传片（约 59 秒，Apple 发布会风格，浅色）：片名、七个功能、结尾署名；功能画面是网页本身的操作录像（开机、点代谢物、看反应详情、逐步生长、示踪、能量账、细胞、病例）。`tools/promo_clips.mjs` 用无头 Chrome 按帧推进页面时间来录像，网页自己的动画因此流畅且每次一致；`video/make_bgm.mjs` 合成低音量配乐；`video/render.mjs` 生成 `dist/video/BiochemistryOS-promo.mp4`（有配乐）和 `-silent.mp4`（无声）。数字与姓名同样读自 `tools/facts.mjs`。步骤见 `video/README.md`（需要 Node 22+、Chrome、ffmpeg） |
 
-## 怎样加内容
+### 怎样加内容
 
 见 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [docs/12-06 同学任务清单.md](docs/12-06%20同学任务清单.md)。提交前运行：
 
@@ -132,7 +229,7 @@ python3 tools/build.py --check --require-complete all
 
 最后一行是 `OK` 才能合并；GitHub Actions 会对每次推送和 Pull Request 跑同一条命令。
 
-## 数据来源
+### 数据来源
 
 - 主图的排布来自 Escher 的 `RECON1.Glycolysis TCA PPP` 地图（MIT 许可）；化学计量、名称和分子式来自 RECON1 模型。
 - 其余模块用 `tools/new_map.py` 按 RECON1（或 BiGG 的其他模型）生成。

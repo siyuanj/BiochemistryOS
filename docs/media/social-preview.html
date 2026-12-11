@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Source of docs/media/social-preview.png (GitHub's social preview card, 1280 x 640).
+     Remake with:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+       --window-size=1280,640 --screenshot=docs/media/social-preview.png docs/media/social-preview.html
+     The counts are typed in: update them from `python3 tools/build.py --check` when the network grows. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(900px 500px at 10% 0%, #e8efff 0%, transparent 70%),
+                radial-gradient(700px 500px at 100% 100%, #f6e9ff 0%, transparent 70%), #fbfbfd;
+    color: #1d1d1f; position: relative;
+  }
+  .copy { position: absolute; left: 64px; top: 96px; width: 580px; }
+  h1 {
+    margin: 0; font-size: 74px; letter-spacing: -2px; line-height: 1.05; white-space: nowrap;
+    background: linear-gradient(90deg, #2f6bff, #8a3ffc 55%, #e5307a);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .tag { margin: 22px 0 0; font-size: 29px; line-height: 1.25; font-weight: 600; letter-spacing: -0.4px; }
+  .sub { margin: 14px 0 0; font-size: 21px; line-height: 1.4; color: #6e6e73; }
+  .nums { display: flex; gap: 30px; margin-top: 40px; }
+  .nums b { display: block; font-size: 40px; letter-spacing: -1px; }
+  .nums span { font-size: 17px; color: #6e6e73; }
+  .shot {
+    position: absolute; left: 676px; top: 76px; width: 700px; border-radius: 14px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 24px 60px rgba(40,40,80,.18);
+  }
+  .url { position: absolute; left: 64px; bottom: 44px; font-size: 18px; color: #86868b; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <h1>BiochemistryOS</h1>
+    <p class="tag">Metabolism as one network you can explore.</p>
+    <p class="sub">Grow it step by step, follow labeled atoms, and test it with diseases and drugs.</p>
+    <div class="nums">
+      <div><b>22</b><span>modules</span></div>
+      <div><b>216</b><span>reactions</span></div>
+      <div><b>177</b><span>metabolites</span></div>
+    </div>
+  </div>
+  <img class="shot" src="../../report/fig/fig1-atlas.png" alt="">
+  <div class="url">siyuanj.github.io/biochem-metabolic-network</div>
+</body>
+</html>
