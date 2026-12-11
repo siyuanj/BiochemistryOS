@@ -1,5 +1,26 @@
 # STATUS
 
+## 2026-12-11 10:38 EST · 社交预览图换成清楚的画面（Claude）
+
+### 1. 这次做了什么
+- 用户要求：社交预览图“有点丑，右侧的网络太密了”。
+- 右侧截图从报告图 1（整张大图，216 个反应挤在 700 像素里）换成生长第 3 步（糖酵解、戊糖磷酸途径、三羧酸循环加讲解窗口）。我试拍了第 1、3、4 步、关窗后的全图和示踪第 12 步，判断第 3 步最清楚：红色的循环醒目，代谢物名字在卡片尺寸下读得出。
+- `tools/report_figures.mjs` 加 `--set social`（1200×800，写到 `docs/media/social-shot.png`）和 `--out DIR`（试拍时不覆盖正式文件）。`social-preview.html` 改用这张图，放大到 760 像素宽，右侧窗口出血到卡片边缘（试过整张缩进卡片内，字太小）。`docs/media/README.md` 补了重拍步骤。
+
+### 2. 现在真实状态
+- `docs/media/social-preview.png`：1280×640，233 KB（GitHub 要求 1 MB 以内），已目检。`social-shot.png`：2400×1600，518 KB。
+- `node --check tools/report_figures.mjs` 通过；`--set social` 实跑成功。
+
+### 3. 卡在哪
+- 社交预览图仍需在 GitHub 网页上手动上传（Settings → General → Social preview）。
+
+### 4. 还没验证的
+- 没有在微信、Slack 等实际分享卡片里看过显示效果（它们会再裁切或缩小）。
+- `report_figures.mjs` 的 report 和 slides 两组这次没有重跑；改动只涉及输出目录和视口的选择，以及日志里的相对路径。
+
+### 5. 要用户定的
+- 无。
+
 ## 2026-12-11 10:02 EST · GitHub 首页、改名 BiochemistryOS、旧网址跳转、首页动图（Claude）
 
 ### 1. 这次做了什么

@@ -3,6 +3,8 @@
      Remake with:
      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
        --window-size=1280,640 --screenshot=docs/media/social-preview.png docs/media/social-preview.html
+     The picture is docs/media/social-shot.png (growth step 3), taken by
+       node tools/report_figures.mjs --set social
      The counts are typed in: update them from `python3 tools/build.py --check` when the network grows. -->
 <html lang="en">
 <head>
@@ -27,7 +29,7 @@
   .nums b { display: block; font-size: 40px; letter-spacing: -1px; }
   .nums span { font-size: 17px; color: #6e6e73; }
   .shot {
-    position: absolute; left: 676px; top: 76px; width: 700px; border-radius: 14px;
+    position: absolute; left: 668px; top: 70px; width: 760px; border-radius: 14px;
     box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 24px 60px rgba(40,40,80,.18);
   }
   .url { position: absolute; left: 64px; bottom: 44px; font-size: 18px; color: #86868b; }
@@ -44,7 +46,7 @@
       <div><b>177</b><span>metabolites</span></div>
     </div>
   </div>
-  <img class="shot" src="../../report/fig/fig1-atlas.png" alt="">
+  <img class="shot" src="social-shot.png" alt="">
   <div class="url">siyuanj.github.io/BiochemistryOS</div>
 </body>
 </html>

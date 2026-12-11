@@ -2,10 +2,12 @@
 // Screenshots for the report's figures: serves web/, opens each view in headless Chrome at
 // 1440 x 900 (device scale 2, light theme, English) and writes report/fig/*.png.
 // With --set slides it takes the presentation's pictures instead: 1280 x 900, into slides/fig/.
+// With --set social it takes the picture for the repository's social preview card: 1200 x 800,
+// into docs/media/. --out DIR writes somewhere else (to try a view without overwriting).
 //
 // Usage:
 //   python3 tools/build.py            # web/data.js must be current
-//   node tools/report_figures.mjs [--set report|slides] [--only fig1,fig3b] [--chrome PATH]
+//   node tools/report_figures.mjs [--set report|slides|social] [--only fig1,fig3b] [--out DIR] [--chrome PATH]
 //
 // Retake the figures after the network changes (new modules change Figure 1 and the cells).
 // Needs Node 22+ (built-in WebSocket) and Google Chrome.
@@ -13,7 +15,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, existsSync, writeFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve, extname, normalize, sep } from 'node:path';
+import { join, resolve, extname, normalize, sep, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '..', '..');
@@ -21,9 +23,9 @@ const WEB = join(ROOT, 'web');
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : dflt; };
 const SET = opt('set', 'report');
-if (!['report', 'slides'].includes(SET)) { console.error(`unknown --set ${SET}`); process.exit(1); }
-const OUT = SET === 'slides' ? join(ROOT, 'slides', 'fig') : join(ROOT, 'report', 'fig');
-const VIEW = SET === 'slides' ? { width: 1280, height: 900 } : { width: 1440, height: 900 };
+if (!['report', 'slides', 'social'].includes(SET)) { console.error(`unknown --set ${SET}`); process.exit(1); }
+const OUT = resolve(opt('out', { slides: join(ROOT, 'slides', 'fig'), social: join(ROOT, 'docs', 'media'), report: join(ROOT, 'report', 'fig') }[SET]));
+const VIEW = { slides: { width: 1280, height: 900 }, social: { width: 1200, height: 800 }, report: { width: 1440, height: 900 } }[SET];
 const ONLY = opt('only', '').split(',').filter(Boolean);
 const CHROME = opt('chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -64,7 +66,13 @@ const SLIDE_FIGURES = [
   { name: 's7-cell', hash: 'mode=cell&cell=hepatocyte&lang=en', js: NO_TOAST },
   { name: 's8-case', hash: 'mode=case&case=diabetes&lang=en', js: NO_TOAST },
 ];
-const FIGURES = (SET === 'slides' ? SLIDE_FIGURES : REPORT_FIGURES)
+// The picture in the repository's social preview card (docs/media/social-preview.html): growth
+// step 3, where glycolysis, the pentose phosphate pathway and the citric acid cycle are large
+// enough to read at card size (the whole atlas is too dense there).
+const SOCIAL_FIGURES = [
+  { name: 'social-shot', hash: 'mode=build&stage=3&lang=en', js: NO_TOAST },
+];
+const FIGURES = ({ slides: SLIDE_FIGURES, social: SOCIAL_FIGURES, report: REPORT_FIGURES }[SET])
   .filter((f) => !ONLY.length || ONLY.some((w) => f.name.startsWith(w)));
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png' };
@@ -129,7 +137,7 @@ try {
     const shot = await cdp('Page.captureScreenshot', { format: 'png' });
     const file = join(OUT, fig.name + '.png');
     writeFileSync(file, Buffer.from(shot.result.data, 'base64'));
-    console.log(`wrote ${file.slice(ROOT.length + 1)}`);
+    console.log(`wrote ${relative(ROOT, file)}`);
   }
   ws.close();
 } finally {

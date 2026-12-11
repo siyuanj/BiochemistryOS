@@ -7,7 +7,8 @@ These files are shown by the top-level `README.md` and by GitHub's repository ca
 | `grow.gif` | Hero animation, 880 px wide, 10 fps | `video/public/clips/grow.mp4` |
 | `network.gif`, `explain.gif`, `trace.gif`, `count.gif`, `cell.gif`, `whatif.gif` | Gallery animations, 760 px wide, 12 fps | the clip of the same name in `video/public/clips/` |
 | `qr.png` | QR code for `https://siyuanj.github.io/BiochemistryOS/`, 740 px | npm `qrcode@1.5.4` |
-| `social-preview.html` → `social-preview.png` | GitHub social preview card, 1280 × 640 | headless Chrome |
+| `social-preview.html` → `social-preview.png` | GitHub social preview card, 1280 × 640 | headless Chrome, with `social-shot.png` |
+| `social-shot.png` | The picture in the card: growth step 3 at 1200 × 800 | `node tools/report_figures.mjs --set social` |
 
 ## Remaking the GIFs
 
@@ -39,7 +40,10 @@ Decode the result once with a phone or a QR reader before committing it.
 
 ## Remaking the social preview
 
+Retake the picture first if the site has changed (`python3 tools/build.py` must have run), then render the card:
+
 ```bash
+node tools/report_figures.mjs --set social
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
   --window-size=1280,640 --screenshot=docs/media/social-preview.png docs/media/social-preview.html
 ```
