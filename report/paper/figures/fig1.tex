@@ -1,15 +1,19 @@
 % Figure 1: the architecture. One network written as data and checked by scripts (a), shown by a page
 % that works like a desktop (b), where five apps read it in five ways (c).
-% One app: a small picture of its map, its name, the question it answers, what it holds, where it is shown.
-\newcommand{\approw}[5]{%
-  \begin{card}[top=3pt, bottom=3pt, left=3pt]
-  \begin{minipage}[c]{1.5cm}\shot[1.5cm]{#1}\end{minipage}\hspace{5pt}%
-  \begin{minipage}[c]{\dimexpr\linewidth-1.5cm-5pt\relax}\raggedright
-    {\fighead #2}\hfill\figtag{#5}\par\vspace{1pt}
-    \textit{#3}\par\vspace{1pt}
-    {\figsmall\color{mute}#4}
+% One app: its icon, its name, the question it answers, what it holds, where it is shown.
+\newcommand{\approw}[6]{%
+  \begin{card}[top=4.5pt, bottom=4.5pt, left=5pt]
+  \begin{minipage}[c]{0.95cm}\centering\tikz\node[circle, fill=#1, text=white, inner sep=0pt, minimum size=0.82cm,
+    font=\fontsize{11.5}{12}\selectfont] {#2};\end{minipage}\hspace{4pt}%
+  \begin{minipage}[c]{\dimexpr\linewidth-0.95cm-4pt\relax}\raggedright
+    {\fighead #3}\hfill\figtag{#6}\par\vspace{1pt}
+    \textit{#4}\par\vspace{1pt}
+    {\figsmall\color{mute}#5}
   \end{minipage}
-  \end{card}\par\nointerlineskip\vspace{3pt}}
+  \end{card}\par\nointerlineskip\vspace{3.5pt}}
+% An app in the drawn Dock: icon, name, color, position.
+\newcommand{\dockapp}[4]{\node[inner sep=0pt, text=#3, font=\fontsize{7.5}{8}\selectfont] at (#4,0.53) {#1};
+  \node[inner sep=0pt, text=#3, font=\sffamily\fontsize{4.2}{5}\selectfont] at (#4,0.27) {#2};}
 \begin{figure}[!t]
 \centering
 \begin{panel}{pblue}{a}{\lead{BiochemistryOS (Kernel)}: one network, written once as data and checked on every change}
@@ -58,20 +62,70 @@
 \begin{col}{9.05cm}
 \begin{panel}[equal height group=fig1]{pmint}{b}{\lead{BiochemistryOS (Desktop)}: the map is the desktop}
 \centering
-\shot[8.62cm]{fig/f1b-desktop.png}\par\vspace{4pt}
-\raggedright A menu bar on top, a Dock of apps at the bottom, and windows floating over the map. Here the \textit{Grow} app is at step 3: the map shows the network so far, the window tells the step.\par\vspace{4pt}
-\begin{chips}\chip{\faSearch\enspace search everything} \chip{\faLanguage\enspace English and Chinese} \chip{\faMoon\enspace light and dark} \chip{\faMobile*\enspace phone layout} \chip{\faPlug\enspace works offline}\end{chips}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\figsmall]
+  % The screen, with its menu bar.
+  \fill[white, rounded corners=5pt] (0,0) rectangle (8.6,5.35);
+  \begin{scope}
+    \clip[rounded corners=5pt] (0,0) rectangle (8.6,5.35);
+    \fill[pgrey!60] (0,5.0) rectangle (8.6,5.35);
+  \end{scope}
+  \node[anchor=west, inner sep=0pt] at (0.2,5.175) {\textbf{\faSeedling\enspace Grow}\hspace{8pt}Display\hspace{8pt}Go\hspace{8pt}Window\hspace{8pt}Help};
+  \node[anchor=east, inner sep=0pt, text=mute] at (8.4,5.175) {\faSearch\hspace{8pt}EN\,/\,中文\hspace{8pt}\faMoon};
+  % The map behind everything, at the growth step the window tells.
+  \node[inner sep=0pt] at (2.72,2.72) {\includegraphics[width=5.0cm]{fig/f1-grow.png}};
+  \node[rounded corners=5.5pt, fill=pgrey!60, inner xsep=6pt, inner ysep=2.6pt, anchor=north, text=mute] at (2.72,4.82)
+    {\faAngleLeft\hspace{5pt}0\hspace{5pt}1\hspace{5pt}2\hspace{5pt}\tikz[baseline=(n.base)]\node[circle, fill=ink, text=white, inner sep=1pt, font=\figsmall\bfseries] (n) {\deskstep};\hspace{5pt}4\hspace{5pt}5\hspace{5pt}$\cdots$\hspace{5pt}\desksteps\hspace{5pt}\faAngleRight};
+  % A window floating over the map.
+  \fill[black!13, rounded corners=4pt] (5.47,0.87) rectangle (8.43,4.7);
+  \draw[black!28, line width=0.4pt, fill=white, rounded corners=4pt] (5.4,0.94) rectangle (8.36,4.77);
+  \foreach \c/\x in {inh!75/5.58, growA!65/5.74, act!65/5.9} \fill[\c] (\x,4.58) circle (0.047);
+  \node[anchor=west, inner sep=0pt] at (6.06,4.58) {\textbf{Grow}\hspace{4pt}\muted{step \deskstep\ of \desksteps}};
+  \draw[black!14, line width=0.4pt] (5.4,4.39) -- (8.36,4.39);
+  \node[anchor=north west, inner sep=0pt] at (5.55,4.27) {\parbox[t]{2.66cm}{\raggedright
+    {\sffamily\bfseries\fontsize{6.8}{8.1}\selectfont\desktitle\par}\vspace{3.5pt}
+    {\sffamily\bfseries\fontsize{4.8}{5.6}\selectfont\color{mute}NEED\par}\vspace{1pt}
+    {\sffamily\fontsize{5.6}{6.9}\selectfont\deskneed\par}\vspace{4pt}
+    {\sffamily\bfseries\fontsize{4.8}{5.6}\selectfont\color{mute}WHAT IS ADDED\par}\vspace{2.5pt}
+    % Grey bars stand for the rest of the text; the small font only sets how far apart they are.
+    {\fontsize{2.4}{4.6}\selectfont\color{black!13}\rule{2.6cm}{2.4pt}\par\rule{2.1cm}{2.4pt}\par\rule{2.4cm}{2.4pt}\par\rule{1.3cm}{2.4pt}\par}}};
+  % The Dock.
+  \fill[pgrey!80, rounded corners=7pt] (0.62,0.13) rectangle (6.38,0.78);
+  \dockapp{\faFolder}{Files}{mute}{1.0}
+  \dockapp{\faSeedling}{Grow}{act}{1.58}
+  \dockapp{\faMap}{Atlas}{barA}{2.16}
+  \dockapp{\faHeartbeat}{Stress-test}{inh}{2.8}
+  \dockapp{\faAtom}{Trace}{label}{3.44}
+  \dockapp{\faMicroscope}{Cell}{growA}{4.02}
+  \draw[black!25, line width=0.4pt] (4.4,0.24) -- (4.4,0.67);
+  \dockapp{\faBook}{Library}{mute}{4.8}
+  \dockapp{\faStickyNote}{Notes}{mute}{5.38}
+  \dockapp{\faUsers}{Peers}{mute}{5.96}
+  % Numbered marks, explained under the drawing.
+  \node[numark] at (6.18,5.175) {1};
+  \node[numark] at (0.5,3.6) {2};
+  \node[numark] at (5.4,4.77) {3};
+  \node[numark] at (0.62,0.78) {4};
+\end{tikzpicture}\par\vspace{5pt}
+\raggedright
+\begin{minipage}[t]{0.49\linewidth}\raggedright\figsmall
+\markno{1}\enspace\textbf{Menu bar}: search, two languages, light and dark\par\vspace{2.5pt}
+\markno{2}\enspace\textbf{The map is the desktop}: zoom, drag, click any reaction or metabolite
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\raggedright\figsmall
+\markno{3}\enspace\textbf{Windows} float over the map; each holds what one app says about it\par\vspace{2.5pt}
+\markno{4}\enspace\textbf{Dock}: the five apps of panel c, and the library, notes and classmates' work
+\end{minipage}
 \end{panel}
 \end{col}\hfill
 \begin{col}{7.35cm}
 \begin{panel}[equal height group=fig1]{pyellow}{c}{\lead{Five apps}: five questions about one network}
-\approw{fig/f1-grow.png}{\faSeedling\enspace Grow}{Why is each pathway there?}{\stat{stages} steps: a need, a new pathway, a conflict, its resolution}{Fig.~3}
-\approw{fig/f1-atlas.png}{\faMap\enspace Atlas}{What is there, and what controls it?}{the whole map, signals, paths, energy ledgers}{Figs.~2, 4, 5}
-\approw{fig/f1-case.png}{\faHeartbeat\enspace Stress-test}{What happens when something breaks?}{\stat{cases_ready} diseases and drugs, step by step}{Fig.~6}
-\approw{fig/f1-trace.png}{\faAtom\enspace Trace}{Where does this atom go?}{\textsuperscript{14}C or \textsuperscript{15}N on any atom, forward or back}{Fig.~6}
-\approw{fig/f1-cell.png}{\faMicroscope\enspace Cell}{Where in the cell does it happen?}{\stat{cells} cell types, compartments, membrane proteins}{Fig.~7}
+\approw{act}{\faSeedling}{Grow}{Why is each pathway there?}{\stat{stages} steps: a need, a new pathway, a conflict, its resolution}{Fig.~3}
+\approw{barA}{\faMap}{Atlas}{What is there, and what controls it?}{the whole map, signals, paths, energy ledgers}{Figs.~2, 4, 5}
+\approw{inh}{\faHeartbeat}{Stress-test}{What happens when something breaks?}{\stat{cases_ready} diseases and drugs, step by step}{Fig.~6}
+\approw{label}{\faAtom}{Trace}{Where does this atom go?}{\textsuperscript{14}C or \textsuperscript{15}N on any atom, forward or back}{Fig.~6}
+\approw{growA}{\faMicroscope}{Cell}{Where in the cell does it happen?}{\stat{cells} cell types, compartments, membrane proteins}{Fig.~7}
 \end{panel}
 \end{col}
-\caption{\textbf{The architecture of BiochemistryOS.} \textbf{a}, The network is stored once, as data. Facts come from the textbook, equations and structures from public databases, and a script checks every change before the page is rebuilt. \textbf{b}, The page works like a desktop computer. \textbf{c}, Each app reads the same data to answer one question; the tags point to the figure that shows it.}
+\caption{\textbf{The architecture of BiochemistryOS.} \textbf{a}, The network is stored once, as data. Facts come from the textbook, equations and structures from public databases, and a script checks every change before the page is rebuilt. \textbf{b}, The page, drawn as a diagram: it works like a desktop computer, with the map as the desktop (here at growth step \deskstep). \textbf{c}, Each app reads the same data to answer one question; the tags point to the figure that shows it.}
 \label{fig:architecture}
 \end{figure}

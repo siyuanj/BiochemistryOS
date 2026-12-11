@@ -2,25 +2,51 @@
 \begin{figure}[!t]
 \centering
 \begin{panel}{pblue}{a}{\lead{The whole network}: \stat{reactions} reactions and \stat{metabolites} metabolites on one map}
-\begin{minipage}[c]{10.75cm}\shot[10.75cm]{fig/f2a-atlas.png}\end{minipage}\hfill
-\begin{minipage}[c]{5.15cm}
+\begin{minipage}[c]{9.85cm}\begin{card}[left=5pt, right=5pt, top=6pt, bottom=6pt]\centering\input{gen/mapfig}\end{card}\end{minipage}\hfill
+\begin{minipage}[c]{5.75cm}
   {\fighead Pathways}\hspace{0.6em}\muted{\figsmall reactions in each}\par\vspace{6pt}
-  \input{gen/legend}
+  \input{gen/legend}\par\vspace{9pt}
+  \begin{chips}
+  \chip{\tikz[baseline=-0.6ex]\draw[pw-glycolysis, line width=1.3pt] (0,0) -- (0.42,0);\hspace{2.5pt}a reaction}
+  \chip{\tikz[baseline=-0.6ex]\fill[ink!80] (0,0) circle (1.3pt);\hspace{2.5pt}a metabolite}
+  \chip{\tikz[baseline=-0.6ex]\draw[mute, line width=0.6pt, dash pattern=on 1pt off 1.2pt] (0,0) -- (0.42,0);\hspace{2.5pt}the same metabolite, drawn twice}
+  \chip{\tikz[baseline=-0.6ex]\fill[sideA] (0,-0.09) rectangle (0.42,0.09);\hspace{2.5pt}inside an organelle}
+  \end{chips}
 \end{minipage}
 \end{panel}
 \panelgap
 \begin{col}{8.2cm}
-\begin{panel}[equal height group=fig2]{pmint}{b}{\lead{Reading one step}: the symbols of the map}
-\centering\shot[7.76cm]{fig/f2b-pfk.png}\par\vspace{6pt}
-\begin{chips}
-\chip{\tikz[baseline=-0.6ex]\draw[ink, line width=0.7pt, fill=white] (0,0) circle (2.6pt);\hspace{2.5pt}metabolite}
-\chip{\tikz[baseline=-0.6ex]\draw[mute, line width=0.5pt, fill=white] (0,0) circle (1.6pt);\hspace{2.5pt}cofactor}
-\chip{\tikz[baseline=-0.6ex]\draw[pw-glycolysis, line width=1.2pt, -{Triangle[length=3.5pt, width=4pt]}] (0,0) -- (0.42,0);\hspace{2.5pt}reaction, in the color of its pathway}
-\chip{\textcolor{barA}{\scalebox{0.8}{\faStar}}\hspace{2.5pt}key enzyme}
-\chip{\textcolor{act}{$\oplus$}\hspace{2pt}activator}
-\chip{\textcolor{inh}{$\ominus$}\hspace{2pt}inhibitor}
-\chip{\tikz[baseline=-0.6ex]\draw[mute, line width=0.6pt, dash pattern=on 1pt off 1.2pt] (0,0) -- (0.42,0);\hspace{2.5pt}same metabolite in another module}
-\end{chips}
+\begin{panel}[equal height group=fig2]{pmint}{b}{\lead{Reading one step}: how a reaction is drawn}
+\begin{card}[top=7pt, bottom=7pt]\centering
+\begin{tikzpicture}[x=1cm, y=1.3cm, font=\figsmall]
+  % The reaction: two metabolites, an arrow in the color of its pathway.
+  \node[stop, minimum size=6.5pt] (s) at (1.55,0) {};
+  \node[stop, minimum size=6.5pt] (p) at (6.05,0) {};
+  \draw[pw-glycolysis, line width=2.1pt, -{Triangle[length=5.4pt, width=6.6pt]}] (s) -- (p);
+  \node[anchor=north, inner sep=1pt, font=\figbody\bfseries] at (1.55,-0.16) {\enzsub};
+  \node[anchor=north, inner sep=1pt, font=\figbody\bfseries] at (6.05,-0.16) {\enzprod};
+  % Its cofactors, on a thin arc.
+  \draw[mute, line width=0.7pt, -{Triangle[length=2.8pt, width=3.2pt]}] (2.75,-0.66) .. controls (3.15,-0.02) and (4.45,-0.02) .. (4.85,-0.66);
+  \node[anchor=east, inner sep=1.5pt, text=mute] at (2.75,-0.7) {ATP};
+  \node[anchor=west, inner sep=1.5pt, text=mute] at (4.85,-0.7) {ADP};
+  % Its enzyme, starred when it is a key enzyme, and what switches it on and off.
+  \node[anchor=south, inner sep=1.5pt, font=\figbody\bfseries, text=pw-glycolysis!85!black] (e) at (3.8,0.1) {\scalebox{0.8}{\faStar}\enspace\enzshort};
+  \node[anchor=south, inner sep=1.5pt, text=act] (on) at (2.4,0.7) {\tikz[baseline=-0.6ex]\node[actmark] {+};\enspace\enzactnames};
+  \node[anchor=south, inner sep=1.5pt, text=inh] (off) at (5.3,0.7) {\tikz[baseline=-0.6ex]\node[inhmark] {$-$};\enspace\enzinhnames};
+  % What each symbol is.
+  \node[hint, anchor=east] (h1) at (1.02,0.42) {a metabolite};
+  \draw[leader] (h1.south east) -- (1.44,0.1);
+  \node[hint, anchor=south] at (2.4,1.02) {activators};
+  \node[hint, anchor=south] at (5.3,1.02) {inhibitors};
+  \node[hint, anchor=west] (h2) at (5.02,0.34) {a key enzyme};
+  \draw[leader] (h2.west) -- (4.62,0.3);
+  \node[hint] at (3.8,-0.56) {cofactors};
+  \node[hint, anchor=north] (h3) at (3.8,-1.08) {the arrow has the color of its pathway; one head means one direction};
+  \draw[leader] (5.52,-1.1) -- (5.52,-0.07);
+\end{tikzpicture}
+\end{card}
+\vspace{5pt}
+\raggedright{\figsmall Every reaction of the map is drawn this way. Clicking one opens what panel c shows.\par}
 \end{panel}
 \end{col}\hfill
 \begin{col}{8.2cm}
@@ -36,6 +62,6 @@
 \end{card}
 \end{panel}
 \end{col}
-\caption{\textbf{The network and how to read it (requirement 1).} \textbf{a}, The whole map; each pathway has one color, and the bars count its reactions. \textbf{b}, A close-up of the step that commits glucose to glycolysis, with the symbols used everywhere on the map. \textbf{c}, What the data hold for that step, here phosphofructokinase-1: name, EC number, the equation drawn in structures, every activator and inhibitor, and the textbook figures and pages they come from.}
+\caption{\textbf{The network and how to read it (requirement 1).} \textbf{a}, The whole map, cut out of the page as lines (reactions) and dots (metabolites), with the name of each pathway group set on it; each pathway has one color, and the bars count its reactions. \textbf{b}, How one reaction is drawn, here the step that commits glucose to glycolysis; the names and signals come from the data. \textbf{c}, What the data hold for that step, phosphofructokinase-1: name, EC number, the equation drawn in structures, every activator and inhibitor, and the textbook figures and pages they come from.}
 \label{fig:network}
 \end{figure}

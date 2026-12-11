@@ -1,14 +1,17 @@
 % Figure 3: the network grows in thirteen steps; one step told in full.
-\newcommand{\snap}[3]{\begin{minipage}[t]{2.95cm}\centering{\figsmall\textbf{Step #1}\hspace{3pt}#2\par}\vspace{2.5pt}\shot[2.95cm]{#3}\end{minipage}}
-% One question of a step: a heading in a color, the answer under it.
-\newcommand{\story}[4]{\begin{minipage}[t]{#1}\raggedright{\fontsize{6}{7}\selectfont\bfseries\color{#3}\MakeUppercase{#2}\par}\vspace{2pt}#4\end{minipage}}
-\newcommand{\storyrule}{\hfill{\color{black!22}\vrule width 0.4pt}\hfill}
+\newcommand{\snap}[3]{\begin{minipage}[t]{2.62cm}\vspace{0pt}\centering\includegraphics[width=2.62cm]{#3}\par\vspace{1.5pt}{\figsmall\textbf{Step #1}\hspace{3pt}#2\par}\end{minipage}}
+\newcommand{\snapnext}{\hfill\begin{minipage}[t]{0.3cm}\vspace{1.25cm}\centering{\color{tealarrow}\faChevronRight}\end{minipage}\hfill}
+% One question of a step: an icon and a heading in a color, the answer under it.
+\newcommand{\story}[5]{\begin{minipage}[t]{#1}\vspace{0pt}\raggedright{\fontsize{6.2}{7.2}\selectfont\bfseries\color{#3}#4\hspace{3pt}\MakeUppercase{#2}\par}\vspace{2.5pt}#5\end{minipage}}
+\newcommand{\storynext}{\hfill\begin{minipage}[t]{0.3cm}\vspace{0.75cm}\centering{\color{tealarrow}\faChevronRight}\end{minipage}\hfill}
 \begin{figure}[!t]
 \centering
 \begin{col}{9.7cm}
 \begin{panel}[equal height group=fig3]{pblue}{a}{\lead{The network grows}: six of the \stat{stages} steps}
-\snap{1}{glycolysis}{fig/f3-stage01.png}\hfill\snap{3}{citric acid cycle}{fig/f3-stage03.png}\hfill\snap{5}{fat oxidation}{fig/f3-stage05.png}\par\vspace{6pt}
-\snap{6}{amino acids, urea}{fig/f3-stage06.png}\hfill\snap{8}{gluconeogenesis}{fig/f3-stage08.png}\hfill\snap{11}{nucleotides}{fig/f3-stage11.png}
+\begin{card}[left=4pt, right=4pt, top=9pt, bottom=10pt]
+\snap{1}{glycolysis}{fig/f3-stage01.png}\snapnext\snap{3}{citric acid cycle}{fig/f3-stage03.png}\snapnext\snap{5}{fat oxidation}{fig/f3-stage05.png}\par\vspace{12pt}
+\snap{6}{amino acids, urea}{fig/f3-stage06.png}\snapnext\snap{8}{gluconeogenesis}{fig/f3-stage08.png}\snapnext\snap{11}{nucleotides}{fig/f3-stage11.png}
+\end{card}
 \end{panel}
 \end{col}\hfill
 \begin{col}{6.7cm}
@@ -18,19 +21,16 @@
 \end{col}
 \panelgap
 \begin{panel}{pyellow}{c}{\lead{One step, five questions}: \stepcardtitle}
-\begin{minipage}[c]{3.5cm}\shot[3.5cm]{fig/f3b-step8.png}\end{minipage}\hfill
-\begin{minipage}[c]{12.35cm}
-\begin{card}[top=6pt, bottom=6pt]
-\story{1.75cm}{Need}{mute}{\stepcardneed}\storyrule
-\story{3.25cm}{What is added}{mute}{\stepcardadds}\storyrule
-\story{1.8cm}{Where it connects}{mute}{\stepcardconnects}\storyrule
-\story{1.6cm}{Conflict}{inh}{\stepcardconflict}\storyrule
-\story{3.05cm}{How regulation resolves it}{act}{\stepcardresolution}
+\begin{card}[top=7pt, bottom=7pt, left=7pt, right=7pt]
+\story{2.2cm}{Need}{mute}{\faBullseye}{\stepcardneed}\storynext
+\story{4.25cm}{What is added}{barA}{\faPlusCircle}{\stepcardadds}\storynext
+\story{2.2cm}{Connects to}{tealdark}{\faLink}{\stepcardconnects}\storynext
+\story{1.95cm}{Conflict}{inh}{\faBolt}{\stepcardconflict}\storynext
+\story{3.45cm}{Regulation resolves it}{act}{\faSlidersH}{\stepcardresolution}
 \end{card}
 \vspace{4pt}
 \begin{chips}\textbf{Key enzymes of the step}\enspace\stepcardkeys\end{chips}
-\end{minipage}
 \end{panel}
-\caption{\textbf{Growing the network from needs.} \textbf{a}, The map after six of the thirteen steps, drawn in one frame so that the snapshots can be compared; lines are reactions in the color of their pathway and dots are metabolites. \textbf{b}, The reactions each step adds (colored) to those already there (grey). \textbf{c}, Step 8 in full: what it adds to the map (left) and its text in the data (right). The five questions carry the three requirements of the assignment: what is added, where it connects, and how regulation resolves the conflict it creates.}
+\caption{\textbf{Growing the network from needs.} \textbf{a}, The map after six of the thirteen steps, cut out of the page in one frame so that the pictures can be compared; lines are reactions in the color of their pathway and dots are metabolites. \textbf{b}, The reactions each step adds (colored) to those already there (grey). \textbf{c}, Step 8 as the data tell it. The five questions carry the three requirements of the assignment: what is added, where it connects, and how regulation resolves the conflict it creates.}
 \label{fig:grow}
 \end{figure}

@@ -2,12 +2,15 @@
 % tools/report_pdf.py builds it: the numbers (\stat), the names (\member) and everything in gen/ come
 % from the project data, and the pictures in fig/ from tools/report_figures.mjs --set paper.
 \documentclass[lang=en, 11pt]{elegantpaper}
+\usepackage{needspace}
 \input{style}
 \input{gen/data}
-\input{gen/enzyme}\input{gen/stepcard}\input{gen/trace}\input{gen/ledger}\input{gen/case}\input{gen/paths}\input{gen/steps}
+\input{gen/enzyme}\input{gen/stepcard}\input{gen/trace}\input{gen/ledger}\input{gen/case}\input{gen/paths}\input{gen/steps}\input{gen/switch}\input{gen/cells}
 
-\title{BiochemistryOS: a metabolic network that grows,\\ can be tested, and lets you follow atoms}
-\author{\member{siyuanj}{name} \and \member{gjt}{name} \and \member{quanshengjie604-beep}{name} \and \member{ChristAmour8}{name}}
+\title{BiochemistryOS: An Integrated and Validated Network of\\ Carbohydrate, Lipid, Amino Acid and Nucleotide Metabolism}
+% One author: the English name with the student number under it.
+\newcommand{\authorblock}[1]{\begin{tabular}[t]{@{}c@{}}\member{#1}{name_en}\\[-1pt]{\small\member{#1}{id}}\end{tabular}}
+\author{\authorblock{siyuanj} \and \authorblock{gjt} \and \authorblock{quanshengjie604-beep} \and \authorblock{ChristAmour8}}
 \institute{Biochemistry (2) (English) \textperiodcentered{} Comprehensive homework}
 \date{December 2026}
 
@@ -28,17 +31,6 @@ We built one metabolic network of \stat{reactions} reactions and \stat{metabolit
 {\footnotesize\textbf{The five items the assignment asks for:} names and student IDs, and each member's contribution, are in Section~\ref{sec:team}; the approach is in Section~\ref{sec:approach}; the network is explained in Section~\ref{sec:network}, with requirement 1 (metabolites and key enzymes) in \ref{sec:map}, requirement 2 (coordinated regulation) in \ref{sec:regulation} and requirement 3 (interconnections) in \ref{sec:junctions}; the use of AI is in Section~\ref{sec:ai}.\par}
 \end{minipage}
 \end{tcolorbox}
-
-\section{Team and contributions}\label{sec:team}
-
-% One member: name, student number and GitHub name on the left, the contribution on the right.
-\newcommand{\memberrow}[3]{\noindent\begin{minipage}[t]{3.2cm}\raggedright\small\textbf{\member{#1}{name}}\\ \member{#1}{id}\\ {\footnotesize GitHub: #2}\end{minipage}\hfill
-  \begin{minipage}[t]{\dimexpr\linewidth-3.5cm\relax}\small #3\end{minipage}\par\vspace{5pt}{\color{black!25}\hrule height 0.4pt}\vspace{6pt}}
-\vspace{2pt}{\hrule height 0.8pt}\vspace{6pt}
-\memberrow{siyuanj}{siyuanj}{\textbf{Direction, architecture, most of the network, integration.} Chose the direction: the network as the backbone of the course, with ``grow'' and ``stress-test'' on top. Built, with AI coding agents, the data format, the checking scripts and the web page; every module except the four listed below; eleven of the \stat{cases_ready} cases; tracing, structures, word roots, energy ledgers, tissues, the cell view and the desktop interface. Wrote the task descriptions, merged the contributions, and made this report, the slides and the opening film.}
-\memberrow{gjt}{gjt}{\textbf{Ideas, prototypes, slides.} Took part in the first brainstorming and wrote the group's vision document. Wrote two prototypes, one of which (a blood-glucose model of the steps shared by glycolysis and gluconeogenesis) is published as a page of its own and linked from the fed--fasting case. Compiled two tables of the pathways taught in the course slides, which showed what the network still lacked. Gave the slides their final form.}
-\memberrow{quanshengjie604-beep}{quanshengjie604-beep}{\textbf{Plant pathways and checking.} Built photophosphorylation and the Calvin cycle (growth step 7), the glyoxylate cycle (in step 8) and photorespiration. Checked the 74 word-root notes that had no textbook source (45 were rewritten or given a source) and the expected results of the tracing experiments against the textbook. Gives the talk in class.}
-\memberrow{ChristAmour8}{ChristAmour8}{\textbf{Cases and checking.} Wrote five stress-test cases (chemotherapy targets, statins, respiratory-chain inhibitors and uncoupling, inborn errors, high fructose) and the liver fructose module. Checked the EC numbers of the 39 enzymes of the main map and the urea cycle, and the 88 regulation entries then in the network, against the textbook. Wrote the speaker script.}
 
 \section{Approach: one network, read five ways}\label{sec:approach}
 
@@ -110,11 +102,11 @@ The page also answers the question directly. Its path finder returns the shortes
 
 A network earns trust when it reproduces results that were not put into it by hand. We test ours in three ways (Figure~\ref{fig:tests}).
 
-\textbf{Atoms.} We numbered the carbon and nitrogen atoms of \stat{tracing_metabolites} metabolites and wrote an atom map for \stat{tracing_maps} reactions. A label can be put on any atom and followed forward, or backward to ask where an atom came from. \stat{tracing_presets} presets reproduce textbook problems and classic experiments, and a script compares their \stat{tracing_expectations} stated conclusions with the computed result on every change. In the example, the label on C-1 of glucose reaches C-2 of acetyl-CoA and, after one turn of the cycle, C-2 and C-3 of oxaloacetate (Figure~\ref{fig:tests}a, b).
+\textbf{Atoms.} We numbered the carbon and nitrogen atoms of \stat{tracing_metabolites} metabolites and wrote an atom map for \stat{tracing_maps} reactions. A label can be put on any atom and followed forward, or backward to ask where an atom came from. \stat{tracing_presets} presets reproduce textbook problems and classic experiments, and a script compares their \stat{tracing_expectations} stated conclusions with the computed result on every change. In the example, the label on C-1 of glucose reaches C-2 of acetyl-CoA and, after one turn of the cycle, C-2 and C-3 of oxaloacetate (Figure~\ref{fig:tests}a).
 
-\textbf{Energy.} For a route such as the complete oxidation of glucose we list only its reactions and what may enter or leave. A script then finds the coefficient of each reaction so that all intermediates cancel, adds the equations, and converts the reduced cofactors to ATP with the textbook's ratios. All \stat{ledgers} ledgers reproduce the textbook, including 30 to 32 ATP per glucose (Figure~\ref{fig:tests}c).
+\textbf{Energy.} For a route such as the complete oxidation of glucose we list only its reactions and what may enter or leave. A script then finds the coefficient of each reaction so that all intermediates cancel, adds the equations, and converts the reduced cofactors to ATP with the textbook's ratios. All \stat{ledgers} ledgers reproduce the textbook, including 30 to 32 ATP per glucose (Figure~\ref{fig:tests}b).
 
-\textbf{Disease.} Each of the \stat{cases_ready} cases marks reactions as faster, slower or blocked and tells, step by step with textbook pages, which metabolites pile up or run low. In uncontrolled diabetes (Figure~\ref{fig:tests}d) the liver makes glucose and oxidizes fat at the same time, oxaloacetate runs low, and acetyl-CoA is turned into ketone bodies. The effects are curated from the textbook, not simulated, and a statement that is an inference is labeled as one.
+\textbf{Disease.} Each of the \stat{cases_ready} cases marks reactions as faster, slower or blocked and tells, step by step with textbook pages, which metabolites pile up or run low. In uncontrolled diabetes (Figure~\ref{fig:tests}c) the liver makes glucose and oxidizes fat at the same time, oxaloacetate runs low, and acetyl-CoA is turned into ketone bodies. The effects are curated from the textbook, not simulated, and a statement that is an inference is labeled as one.
 
 \input{figures/fig6}
 
@@ -140,7 +132,19 @@ Some multistep conversions are drawn as one arrow and labeled as merged, for exa
 
 \paragraph{Mistakes and what is still open.} The AI made mistakes, and the checks caught them (Figure~\ref{fig:ai}c): a wrong figure number, a ledger that did not balance, a structure parser that added a hydrogen, a tissue statement with no passage behind it. In coordinating the group it also assumed which classmate had made a prototype, and a classmate's reply corrected this before work was lost. One thing remains open: the content added in the last two days was drafted by an AI from the textbook and cross-checked by a second, independent AI run, but not yet by a person.
 
-\paragraph{This report.} The AI drafted the text from our longer project report and wrote the scripts that typeset the figures from the project data, so that every number here is the one the web page shows. The author chose the structure, the template, the style of the figures and what each figure should show, and read the result.
+\paragraph{This report.} The AI drafted the text from our longer project report and wrote the scripts that build the figures. No panel is a screenshot: the pictures are drawings cut out of the page, and every name, number and note on them is typeset from the project data, so that it is the one the web page shows. The first author chose the structure, the template, the style of the figures and what each figure should show, and sent each draft back with corrections.
+
+\Needspace{6cm}
+\section{Team and contributions}\label{sec:team}
+
+% One member: name, student number and GitHub name on the left, the contribution on the right.
+\newcommand{\memberrow}[3]{\noindent\begin{minipage}[t]{3.2cm}\raggedright\small\textbf{\member{#1}{name_en}}\\ \member{#1}{name}\\ \member{#1}{id}\\ {\footnotesize GitHub: #2}\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-3.5cm\relax}\small #3\end{minipage}\par\vspace{5pt}{\color{black!25}\hrule height 0.4pt}\vspace{6pt}}
+\vspace{2pt}{\hrule height 0.8pt}\vspace{6pt}
+\memberrow{siyuanj}{siyuanj}{\textbf{Direction, architecture, most of the network, integration.} Chose the direction: the network as the backbone of the course, with ``grow'' and ``stress-test'' on top. Built, with AI coding agents, the data format, the checking scripts and the web page; every module except the four listed below; eleven of the \stat{cases_ready} cases; tracing, structures, word roots, energy ledgers, tissues, the cell view and the desktop interface. Wrote the task descriptions, merged the contributions, and made this report, the slides and the opening film.}
+\memberrow{gjt}{gjt}{\textbf{Ideas, prototypes, slides.} Took part in the first brainstorming and wrote the group's vision document. Wrote two prototypes, one of which (a blood-glucose model of the steps shared by glycolysis and gluconeogenesis) is published as a page of its own and linked from the fed--fasting case. Compiled two tables of the pathways taught in the course slides, which showed what the network still lacked. Gave the slides their final form.}
+\memberrow{quanshengjie604-beep}{quanshengjie604-beep}{\textbf{Plant pathways and checking.} Built photophosphorylation and the Calvin cycle (growth step 7), the glyoxylate cycle (in step 8) and photorespiration. Checked the 74 word-root notes that had no textbook source (45 were rewritten or given a source) and the expected results of the tracing experiments against the textbook. Gives the talk in class.}
+\memberrow{ChristAmour8}{ChristAmour8}{\textbf{Cases and checking.} Wrote five stress-test cases (chemotherapy targets, statins, respiratory-chain inhibitors and uncoupling, inborn errors, high fructose) and the liver fructose module. Checked the EC numbers of the 39 enzymes of the main map and the urea cycle, and the 88 regulation entries then in the network, against the textbook. Wrote the speaker script.}
 
 \appendix
 \section{Reproducing the network}
@@ -149,5 +153,5 @@ With Python 3.9 or later and nothing else installed, \texttt{python3 tools/build
 
 \section{Data sources}
 
-Lehninger, \textit{Principles of Biochemistry}, 6th edition, and the course slides: enzymes, regulation, numbers and all statements. Escher map ``RECON1.Glycolysis TCA PPP'' (MIT License): layout of the central map. RECON1 and other models of the BiGG database: equations, names and formulas. ChEBI: structures, in the charged form near pH~7. RCSB Protein Data Bank: the structures behind the protein outlines. ExPASy ENZYME: EC numbers. SmilesDrawer 2.1.7 (MIT License): drawing structures in the page. The style of the figures follows the LabOS paper (Cong and colleagues, 2025).
+Lehninger, \textit{Principles of Biochemistry}, 6th edition, and the course slides: enzymes, regulation, numbers and all statements. Escher map ``RECON1.Glycolysis TCA PPP'' (MIT License): layout of the central map. RECON1 and other models of the BiGG database: equations, names and formulas. ChEBI: structures, in the charged form near pH~7. RCSB Protein Data Bank: the structures behind the protein outlines. ExPASy ENZYME: EC numbers. SmilesDrawer 2.1.7 (MIT License): drawing structures in the page. The style of the figures follows the LabOS paper (Cong and colleagues, 2025, arXiv:2510.14861).
 \end{document}

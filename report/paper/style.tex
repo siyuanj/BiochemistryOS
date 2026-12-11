@@ -133,3 +133,63 @@
   \begin{minipage}[t]{0.47\linewidth}\raggedright{\figsmall\bfseries\color{sideAdark}\MakeUppercase{#1}\par}\vspace{1pt}{\bfseries #2\par}\vspace{2pt}\begin{chips}#3\end{chips}\end{minipage}\hfill
   \begin{minipage}[t]{0.47\linewidth}\raggedright{\figsmall\bfseries\color{sideBdark}\MakeUppercase{#4}\par}\vspace{1pt}{\bfseries #5\par}\vspace{2pt}\begin{chips}#6\end{chips}\end{minipage}
   \end{card}\par\nointerlineskip\vspace{3.5pt}}
+
+% ---------- drawings cut out of the page, with labels typeset on them ----------
+\tikzset{
+  % the name of a pathway group on the map (Figure 2a)
+  maplabel/.style={font=\sffamily\bfseries\fontsize{5.8}{6.6}\selectfont, inner sep=1.1pt, fill=white, fill opacity=0.8,
+    text opacity=1, rounded corners=1pt, align=center},
+  % carbons as dots (Figure 6a)
+  tracepos/.style={anchor=south, inner sep=1pt, font=\sffamily\bfseries\fontsize{5.6}{6}\selectfont, text=label},
+  tracename/.style={anchor=north, inner sep=1pt, font=\figsmall\bfseries, text=ink},
+  tracestep/.style={inner sep=0pt, text=tealdark, font=\fontsize{7}{7}\selectfont},
+  % a route as a line of stops (Figure 5b, c)
+  bandlabel/.style={anchor=south west, inner sep=1pt, font=\sffamily\itshape\fontsize{5.4}{6}\selectfont, text=mute},
+  route/.style={line width=1.5pt, -{Triangle[length=3.4pt, width=4pt]}},
+  routekey/.style={inner sep=0pt, font=\fontsize{4.6}{5}\selectfont},
+  stop/.style={circle, draw=ink, line width=0.7pt, fill=white, inner sep=0pt, minimum size=4.6pt},
+  stopend/.style={circle, draw=ink, line width=0.7pt, fill=ink, inner sep=0pt, minimum size=5.6pt},
+  stoplabel/.style={anchor=north, inner sep=1pt, font=\figsmall, text=ink},
+  % a label beside a drawing, with the line that ties it to its place (Figure 7a)
+  callout/.style={rounded corners=3.5pt, fill=white, inner xsep=4.5pt, inner ysep=3.5pt, align=flush left,
+    font=\figbody, text=ink},
+  leader/.style={line width=0.5pt, ink!65},
+  artlabel/.style={inner sep=1pt, font=\sffamily\itshape\fontsize{6}{7}\selectfont, text=mute},
+  % a note next to a symbol (Figure 2b)
+  hint/.style={inner sep=1.5pt, font=\sffamily\itshape\fontsize{6}{7}\selectfont, text=mute},
+  % a numbered mark on a drawing and in its key (Figure 1b)
+  numark/.style={circle, fill=ink, text=white, inner sep=0pt, minimum size=8.5pt,
+    font=\sffamily\bfseries\fontsize{5.6}{5.6}\selectfont},
+}
+\newcommand{\markno}[1]{\tikz[baseline=(m.base)]\node[numark] (m) {#1};}
+
+% A note of the tracing experiment with its source (Figure 6a).
+\newcommand{\tracefact}[2]{\noindent\begin{minipage}[t]{0.33cm}\figsmall\textcolor{tealdark}{\scalebox{0.85}{\faInfoCircle}}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-0.33cm\relax}\figsmall\raggedright #1 \muted{(#2)}\end{minipage}\par\vspace{2.5pt}}
+
+% One step of a case (Figure 6c): its number, a heading with the textbook source, what changes on the map.
+\newcommand{\casestep}[4]{\noindent
+  \begin{minipage}[c]{0.5cm}\centering\tikz[baseline=-0.6ex]\node[circle, fill=tealdark, text=white, inner sep=0pt, minimum size=11.5pt,
+    font=\sffamily\bfseries\fontsize{6.5}{6.5}\selectfont] {#1};\end{minipage}\hspace{3pt}%
+  \begin{minipage}[c]{4.15cm}\raggedright{\bfseries #2}\par\vspace{0.5pt}{\fontsize{5.6}{6.6}\selectfont\color{mute}#4\par}\end{minipage}\hfill
+  \begin{minipage}[c]{\dimexpr\linewidth-5.05cm\relax}\raggedright\setlength{\baselineskip}{11.5pt}#3\end{minipage}\par}
+\newcommand{\casenext}{\nointerlineskip\vspace{1pt}\noindent\hspace*{0.25cm}\makebox[0pt][c]{\color{tealarrow}\rule{1.8pt}{5pt}}\par\nointerlineskip\vspace{1pt}}
+\newcommand{\caseso}{\hspace{0.5pt}{\color{tealdark}\scalebox{0.8}{\faArrowRight}}\hspace{0.5pt}}
+
+% The steps from a hormone to what the liver does (Figure 4c).
+\newcommand{\swhead}[2]{{\fighead #1}\par\vspace{0.5pt}{\figsmall\color{mute}#2\par}}
+\newcommand{\swdown}{\par\vspace{2pt}{\color{tealarrow}\faArrowDown}\par\vspace{2pt}}
+\newcommand{\swrow}[1]{{\setlength{\baselineskip}{11.5pt}#1\par}}
+\newcommand{\swstate}[3]{\chipbox[colback=pgrey]{\textbf{#1}\hspace{3pt}#2\hspace{3pt}\scalebox{0.8}{\csname #3\endcsname}}\par}
+\newcommand{\swnote}[1]{\vspace{1.5pt}{\figsmall\itshape\color{mute}#1\par}}
+\newcommand{\swrule}{\vspace{4pt}{\color{black!18}\hrule height 0.5pt}\vspace{5pt}}
+\newcommand{\swresult}[1]{\chipbox[colback=tealdark, left=5pt, right=5pt, top=2.5pt, bottom=2.5pt]{\color{white}\bfseries #1}\par}
+\newcommand{\swalso}[1]{\vspace{5pt}{\figsmall\color{mute}acts also on\par}\vspace{1.5pt}{\figsmall\setlength{\baselineskip}{10.8pt}#1\par}}
+
+% Another cell (Figure 7b): its drawing, name and role, then what it does and what it lacks.
+\newcommand{\cellmark}[2]{\noindent\hangindent=0.3cm\makebox[0.3cm][l]{\csname #1\endcsname}#2\par\vspace{0.8pt}}
+\newcommand{\cellpart}[2]{\noindent\makebox[0.3cm][l]{\textcolor{mute}{\scalebox{0.45}{\faCircle}}}#1\hfill\muted{#2}\par\vspace{0.8pt}}
+\newcommand{\cellcol}[4]{\begin{minipage}[t]{5.2cm}\vspace{0pt}\begin{card}[equal height group=cellcols, left=6pt, right=6pt, top=5pt, bottom=5pt]
+  \parbox[c][3.05cm][c]{\linewidth}{\centering\includegraphics[width=4.5cm, height=3.0cm, keepaspectratio]{#1}}\par\vspace{4pt}
+  {\fighead #2}\par\vspace{0.5pt}{\figsmall\itshape\color{mute}#3\par}\vspace{3.5pt}{\figsmall\raggedright #4}
+  \end{card}\end{minipage}}

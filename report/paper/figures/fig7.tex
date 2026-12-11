@@ -1,27 +1,13 @@
 % Figure 7: the same reactions written into drawn cells.
 \begin{figure}[!t]
 \centering
-\begin{col}{8.2cm}
-\begin{panel}[equal height group=fig7a]{pyellow}{a}{\lead{Hepatocyte}: every reaction in its compartment}
-\centering\shot[7.76cm]{fig/f7a-hepatocyte.png}
+\begin{panel}{pyellow}{a}{\lead{\cellmaintitle}: \cellmaincount\ reactions, each in the compartment that holds its metabolites}
+\centering\cellmain
 \end{panel}
-\end{col}\hfill
-\begin{col}{8.2cm}
-\begin{panel}[equal height group=fig7a]{ppink}{b}{\lead{Its mitochondrion}: matrix pathways, membrane proteins}
-\centering\shot[7.76cm]{fig/f7b-mito.png}
-\end{panel}
-\end{col}
 \panelgap
-\begin{col}{8.2cm}
-\begin{panel}[equal height group=fig7b]{pgrey}{c}{\lead{Erythrocyte}: what a cell lacks is drawn outside it}
-\centering\shot[7.76cm]{fig/f7c-erythrocyte.png}
+\begin{panel}{pblue}{b}{\lead{Other cells}: the same reactions, with what each cell does (\ok) and lacks (\bad)}
+\cellothers
 \end{panel}
-\end{col}\hfill
-\begin{col}{8.2cm}
-\begin{panel}[equal height group=fig7b]{pgreen}{d}{\lead{Leaf mesophyll cell}: chloroplast, vacuole and peroxisome}
-\centering\shot[7.76cm]{fig/f7d-plant.png}
-\end{panel}
-\end{col}
-\caption{\textbf{The same reactions, inside cells.} \textbf{a}, The \textit{Cell} app writes each reaction of the network, as an equation with its enzyme, into the compartment that holds its metabolites. \textbf{b}, Zoomed to the mitochondrion: the pathways of the matrix are listed under their names, and the respiratory complexes on the inner membrane are outlines traced from structures in the Protein Data Bank. \textbf{c}, A mature erythrocyte has no mitochondria and no endoplasmic reticulum, so their reactions are drawn outside the cell and struck through. \textbf{d}, The plant cell adds the chloroplast and its light reactions. The text inside the cells is meant to be read in the page, by zooming.}
+\caption{\textbf{The same reactions, inside cells.} \textbf{a}, The \textit{Cell} app writes each reaction of the network into the compartment that holds its metabolites. The drawing is the page's hepatocyte without the text; the labels count, from the same data, the reactions in each compartment, by pathway where there are many. The outlines on the membranes are traced from structures in the Protein Data Bank. \textbf{b}, Three more of the \stat{cells} cells. For muscle and erythrocyte the lines are what the textbook says the tissue does and lacks; for the plant cell they count the reactions in each compartment. In the page every reaction can be read by zooming in.}
 \label{fig:cells}
 \end{figure}

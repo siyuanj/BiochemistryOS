@@ -16,14 +16,11 @@
 \end{panel}
 \end{col}\hfill
 \begin{col}{9.2cm}
-\begin{panel}[equal height group=fig4]{pmint}{c}{\lead{On the map}: the same enzymes under the two hormones}
-\centering
-{\figbody\textbf{Glucagon}\hspace{0.5em}\muted{fasting}\par}\vspace{2pt}
-\shot[8.0cm]{fig/f4b-glucagon.png}\par\vspace{5pt}
-{\figbody\textbf{Insulin}\hspace{0.5em}\muted{fed}\par}\vspace{2pt}
-\shot[8.0cm]{fig/f4c-insulin.png}
+\begin{panel}[equal height group=fig4]{pmint}{c}{\lead{Two hormones, one switch}: what follows from the signs}
+\begin{minipage}[t]{0.488\linewidth}\vspace{0pt}\begin{card}[equal height group=fig4sw, halign=center, top=6pt, bottom=6pt]\switchGlucagon\end{card}\end{minipage}\hfill
+\begin{minipage}[t]{0.488\linewidth}\vspace{0pt}\begin{card}[equal height group=fig4sw, halign=center, top=6pt, bottom=6pt]\switchInsulin\end{card}\end{minipage}
 \end{panel}
 \end{col}
-\caption{\textbf{Coordinated regulation of oxidation and biosynthesis (requirement 2).} \textbf{a}, Every signal that acts on two or more enzymes, against the enzymes it acts on. Enzymes are sorted by the side of metabolism they serve, so a signal that turns one side on and the other off shows as green on one side and red on the other. \textbf{b}, Three pairs of enzymes that work against each other, with every activator (green) and inhibitor (red) the data hold for them. \textbf{c}, The same data on the map, for the two hormones that switch the liver between fed and fasting.}
+\caption{\textbf{Coordinated regulation of oxidation and biosynthesis (requirement 2).} \textbf{a}, Every signal that acts on two or more enzymes, against the enzymes it acts on. Enzymes are sorted by the side of metabolism they serve, so a signal that turns one side on and the other off shows as green on one side and red on the other. \textbf{b}, Three pairs of enzymes that work against each other, with every activator (green) and inhibitor (red) the data hold for them. \textbf{c}, The two hormones that switch the liver between fasting and fed. A script reads their signs on PFK-2, FBPase-2 and the two glycogen enzymes from the data and works out the rest; the build stops if the result is not the textbook's.}
 \label{fig:regulation}
 \end{figure}

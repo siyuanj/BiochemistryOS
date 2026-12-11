@@ -132,13 +132,46 @@ window.__fig = {
     const r = document.querySelector(sel).getBoundingClientRect();
     return { x: r.left - pad, y: r.top - pad, width: r.width + 2 * pad, height: Math.min(r.height, maxH) + 2 * pad };
   },
+  // The part of one element's rectangle that lies inside another's, with a margin kept inside it.
+  inside(sel, frame, pad = 0) {
+    const a = document.querySelector(sel).getBoundingClientRect(), f = document.querySelector(frame).getBoundingClientRect();
+    const x1 = Math.max(a.left - pad, f.left), y1 = Math.max(a.top - pad, f.top);
+    return { x: x1, y: y1, width: Math.min(a.right + pad, f.right) - x1, height: Math.min(a.bottom + pad, f.bottom) - y1 };
+  },
   // For a map printed very small: no text, no cofactors, no links between modules; the main lines of
   // each reaction at a fixed width on screen whatever the zoom, and the metabolites as dark dots of
   // radius r (in map units), so the picture reads as a graph.
-  poster(px, r) {
+  // links: the dotted lines between two copies of one metabolite, 'none' or an opacity.
+  poster(px, r, links = 'none') {
+    this.css('.xlink{' + (links === 'none' ? 'display:none' : 'opacity:' + links) + '!important}');
     this.css('#viewport text,.rxn .seg.cof,.rxn .hit,.node.secondary,.node .halo,.link{display:none!important}'
       + '.rxn .seg{vector-effect:non-scaling-stroke;stroke-width:' + px + 'px!important}'
       + '.node circle{fill:#3f4a59!important;stroke:none!important;r:' + r + 'px!important}');
+  },
+  // Nothing behind the drawing, so that the report can set it on a card of its own (with clear: true
+  // the screenshot keeps the transparency).
+  clear() { this.css(':root{--bg:transparent!important;--wall:none!important}html,body,#stage{background:transparent!important}'); },
+  // The box of each titled pathway group (a pathway inside one module), as fractions of the clip. The
+  // report typesets the names itself, at a size that can be read: at this zoom the page hides most.
+  titles(clip) {
+    const v = this.N.view;
+    const at = (x, y) => [(x * v.k + v.x - clip.x) / clip.width, (y * v.k + v.y - clip.y) / clip.height];
+    return this.N.model.titles.map((t) => {
+      const b = this.N.boxOf(t.rxs);
+      const [x1, y1] = at(b.x1, b.y1), [x2, y2] = at(b.x2, b.y2);
+      return { id: t.id, module: t.rxs[0].module, n: t.rxs.length, x1, y1, x2, y2 };
+    });
+  },
+  // A cell as a drawing only: its outline, organelles and the outlines of its membrane proteins.
+  // The reactions written into it, the names and the page's card are left out; the report puts its
+  // own labels on it, from the same data.
+  async cellArt() {
+    await this.minimize();
+    this.bare(); this.clear();
+    this.css('.cregion,.cabsent,.cart-label,.cb-name,.cbadge:not(.cprot){display:none!important}'
+      + '.cell-card{fill:none!important;stroke:none!important}');
+    document.querySelector('#view-menu [data-sys="fit"]').click();
+    await this.wait(900);
   },
   // One window alone: everything else hidden, the window without its shadow, on white. With a
   // width and height the window takes that size, so its text reflows to the panel's shape.
@@ -167,49 +200,38 @@ const PATH_STEPS = `__fig.N.state.path.res.steps.map((st) => ({ rx: st.rx.id, fr
 const stagePanel = (n) => ({
   // Growth step n with the framing of the whole network, so the snapshots line up. Names are left
   // out: at the size of a snapshot they could not be read.
-  name: `f3-stage${String(n).padStart(2, '0')}`, hash: `mode=build&stage=${n}&lang=en`,
-  js: `(async () => { await __fig.map('all'); __fig.poster(7, 64); })()`, clip: '__fig.clip(46)',
+  name: `f3-stage${String(n).padStart(2, '0')}`, hash: `mode=build&stage=${n}&lang=en`, clear: true,
+  js: `(async () => { await __fig.map('all'); __fig.clear(); __fig.poster(7, 64); })()`, clip: '__fig.clip(46)',
 });
-const CELL = `(async () => { await __fig.minimize(); __fig.bare(); document.querySelector('#view-menu [data-sys="fit"]').click(); await __fig.wait(900); })()`;
+// whole: the full frame of the cell view, so that the cell's coordinates in the data can be used to
+  // place labels on the picture; otherwise the picture is cut to what is drawn.
+const cellPanel = (name, cell, whole) => ({ name, hash: `mode=cell&cell=${cell}&lang=en`, clear: true, js: `__fig.cellArt()`,
+  clip: whole ? `__fig.rect('.cell-card', 0)` : `__fig.inside('.cell-art', '.cell-card', 4)` });
+// The pictures of the report are drawings cut out of the page, on a transparent background: the
+// report sets them on its own cards and typesets every name, number and note next to them from the
+// project data (tools/report_pdf.py). No panel is a screenshot of the page as a whole.
 const PAPER_FIGURES = [
-  // Figure 1b: the desktop as a visitor first sees a growth step.
-  { name: 'f1b-desktop', hash: 'mode=build&stage=3&lang=en', view: { width: 1120, height: 700 }, js: NO_TOAST },
-  // ... and one small picture of each app's map, all in one viewport so they line up.
-  { name: 'f1-grow', hash: 'mode=build&stage=3&lang=en', view: SMALL, js: `(async () => { await __fig.map(['HEX1','PFK','PYK','PDHm','CSm','AKGDm','MDHm','G6PDH2r'].map((r) => r + '@central')); __fig.poster(3.5, 13); })()` },
-  { name: 'f1-atlas', hash: 'mode=atlas&lang=en', view: SMALL, js: `(async () => { await __fig.map('all'); __fig.poster(3.2, 60); })()`, clip: '__fig.drawn(6)' },
-  { name: 'f1-case', hash: 'mode=case&case=diabetes&lang=en', view: THUMB, js: `__fig.map(['PCm','PEPCK','FBP','G6PPer','PFK26','GLYS'])` },
-  { name: 'f1-trace', hash: 'mode=trace&preset=glc1&tstep=20&lang=en', view: THUMB, js: `__fig.map(['CSm','ACONTm','ICDHxm','AKGDm','SUCOAS1m','SUCD1m','FUMm','MDHm'].map((r) => r + '@central'))` },
-  { name: 'f1-cell', hash: 'mode=cell&cell=hepatocyte&lang=en', view: THUMB, js: CELL },
-  // Figure 2: the whole network; the start of glycolysis with its control points; PFK-1's Details window.
-  { name: 'f2a-atlas', hash: 'mode=atlas&lang=en', js: `__fig.map('all')`, clip: '__fig.drawn()' },
-  { name: 'f2b-pfk', hash: 'mode=atlas&lang=en', view: WIDE, js: `__fig.map(['PGI@central','PFK@central'])`, clip: '__fig.clip(150)' },
+  // Figure 1b: the map behind the drawn desktop (growth step 3, the central pathways).
+  { name: 'f1-grow', hash: 'mode=build&stage=3&lang=en', view: SMALL, clear: true,
+    js: `(async () => { await __fig.map(['HEX1','PFK','PYK','PDHm','CSm','AKGDm','MDHm','G6PDH2r'].map((r) => r + '@central')); __fig.clear(); __fig.poster(3.5, 13); })()` },
+  // Figure 2a: the whole network as lines and dots; the places of the pathway titles go to a file.
+  { name: 'f2a-atlas', hash: 'mode=atlas&lang=en', clear: true,
+    js: `(async () => { await __fig.map('all'); __fig.saved = __fig.titles(__fig.clip(40)); __fig.clear(); __fig.poster(2.6, 26, 0.5); })()`,
+    clip: '__fig.clip(40)', dump: '__fig.saved' },
   {
-    // Only the equation drawn in structures, cut out of PFK-1's Details window.
+    // Figure 2c: only the equation drawn in structures, cut out of PFK-1's Details window.
     name: 'f2c-structures', hash: 'mode=atlas&lang=en&sel=r.PFK', view: TALL,
     js: `(async () => { await __fig.wait(600); await __fig.window('inspect', 660, 700); __fig.css('#win-inspect .seq{border:0!important;box-shadow:none!important;background:#fff!important}'); document.querySelector('#win-inspect .seq').scrollIntoView({ block: 'center' }); await __fig.wait(500); })()`,
     clip: `__fig.rect('#win-inspect .seq', 0)`,
   },
-  // Figure 3: growth steps (the card of step 8 is typeset from the data by tools/report_pdf.py).
+  // Figure 3a: growth steps.
   ...[1, 3, 5, 6, 8, 11].map(stagePanel),
-  // ... and step 8 itself (gluconeogenesis), above the card that tells it.
-  { name: 'f3b-step8', hash: 'mode=build&stage=8&lang=en', view: { width: 900, height: 640 },
-    js: `__fig.map(['PCm','PEPCK','FBP','G6PPer','PFK26','FBP26'].map((r) => r + '@gluconeogenesis'))`, clip: '__fig.clip(90)' },
-  // Figure 4: every enzyme glucagon or insulin acts on.
-  { name: 'f4b-glucagon', hash: 'mode=atlas&signal=glucagon&lang=en', view: { width: 1000, height: 760 }, js: `__fig.map(SIGNAL_ZOOM)`.replace('SIGNAL_ZOOM', SIGNAL_ZOOM), clip: '__fig.clip(110)' },
-  { name: 'f4c-insulin', hash: 'mode=atlas&signal=insulin&lang=en', view: { width: 1000, height: 760 }, js: `__fig.map(SIGNAL_ZOOM)`.replace('SIGNAL_ZOOM', SIGNAL_ZOOM), clip: '__fig.clip(110)' },
-  // Figure 5: two routes found by the path finder, zoomed to the route.
-  { name: 'f5b-ala-glc', hash: 'mode=atlas&path=ala__L>glc__D&animalOnly=1&lang=en', view: WIDE, js: `__fig.map(__fig.N.state.path.res.steps.map((st) => st.rx))`, clip: '__fig.clip(90)', dump: PATH_STEPS },
-  { name: 'f5c-glc-palm', hash: 'mode=atlas&path=glc__D>hdca&animalOnly=1&lang=en', view: WIDE, js: `__fig.map(__fig.N.state.path.res.steps.map((st) => st.rx))`, clip: '__fig.clip(90)', dump: PATH_STEPS },
-  // Figure 6: tracing and a case (the label's route and the energy ledger are typeset from the data).
-  ...[20].map((n) => ({ name: `f6a-trace`, hash: `mode=trace&preset=glc1&tstep=${n}&lang=en`, view: { width: 1300, height: 1000 },
-    js: `__fig.map(['PDHm','CSm','ACONTm','ICDHxm','AKGDm','SUCOAS1m','SUCD1m','FUMm','MDHm'].map((r) => r + '@central'))`, clip: '__fig.clip(120)' })),
-  { name: 'f6d-case', hash: 'mode=case&case=diabetes&lang=en', view: WIDE,
-    js: `__fig.map(['GLCt1','GLYS','PFK26','PFK@central','PCm','PEPCK','FBP','G6PPer','ACCOAC','C160CPT1','FACOAL160','FAOXC140','CSm@central','HMGCOASim','HMGLm','BDHm','BHBt'])`, clip: '__fig.clip(90)' },
-  // Figure 7: cells.
-  { name: 'f7a-hepatocyte', hash: 'mode=cell&cell=hepatocyte&lang=en', js: CELL, clip: `__fig.rect('#layer-cell', 10)` },
-  { name: 'f7b-mito', hash: 'mode=cell&cell=hepatocyte&lang=en', js: `(async () => { await __fig.minimize(); document.querySelector('[data-cell-region="1"]').click(); await __fig.wait(900); __fig.bare(); })()` },
-  { name: 'f7c-erythrocyte', hash: 'mode=cell&cell=erythrocyte&lang=en', js: CELL, clip: `__fig.rect('#layer-cell', 10)` },
-  { name: 'f7d-plant', hash: 'mode=cell&cell=plant&lang=en', js: CELL, clip: `__fig.rect('#layer-cell', 10)` },
+  // Figure 5b, c: two routes of the path finder. Only the result is saved; the report draws the route.
+  { name: 'f5b-ala-glc', hash: 'mode=atlas&path=ala__L>glc__D&animalOnly=1&lang=en', view: WIDE, js: 'true', dump: PATH_STEPS, dataOnly: true },
+  { name: 'f5c-glc-palm', hash: 'mode=atlas&path=glc__D>hdca&animalOnly=1&lang=en', view: WIDE, js: 'true', dump: PATH_STEPS, dataOnly: true },
+  // Figure 7: cells, as drawings.
+  cellPanel('f7-hepatocyte', 'hepatocyte', true), cellPanel('f7-myocyte', 'myocyte'),
+  cellPanel('f7-erythrocyte', 'erythrocyte'), cellPanel('f7-plant', 'plant'),
 ];
 const FIGURES = ({ slides: SLIDE_FIGURES, social: SOCIAL_FIGURES, report: REPORT_FIGURES, paper: PAPER_FIGURES }[SET])
   .filter((f) => !ONLY.length || ONLY.some((w) => f.name.startsWith(w)));
@@ -279,10 +301,15 @@ try {
     await sleep(1200);
     // A panel may be cropped: fig.clip is an expression giving { x, y, width, height } in CSS pixels.
     const clip = fig.clip ? { ...(await evaluate(fig.clip)), scale: 1 } : undefined;
-    const shot = await cdp('Page.captureScreenshot', { format: 'png', ...(clip ? { clip } : {}) });
-    const file = join(OUT, fig.name + '.png');
-    writeFileSync(file, Buffer.from(shot.result.data, 'base64'));
-    console.log(`wrote ${relative(ROOT, file)}`);
+    if (!fig.dataOnly) {
+      // clear: the page's background is left out, so the PNG is transparent where nothing is drawn.
+      if (fig.clear) await cdp('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
+      const shot = await cdp('Page.captureScreenshot', { format: 'png', ...(clip ? { clip } : {}) });
+      if (fig.clear) await cdp('Emulation.setDefaultBackgroundColorOverride', {});
+      const file = join(OUT, fig.name + '.png');
+      writeFileSync(file, Buffer.from(shot.result.data, 'base64'));
+      console.log(`wrote ${relative(ROOT, file)}`);
+    }
     // A panel may also save what the page computed for it (fig.dump, an expression), next to the
     // picture, so the report can typeset the same result instead of only showing it.
     if (fig.dump) {

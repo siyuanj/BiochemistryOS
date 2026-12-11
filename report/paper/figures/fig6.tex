@@ -1,45 +1,40 @@
 % Figure 6: three tests of the network. A labeled atom, an energy ledger, a disease.
 \begin{figure}[!t]
 \centering
-\begin{col}{7.6cm}
-\begin{panel}[height=\dimexpr 7.2cm+5pt\relax]{pblue}{a}{\lead{Trace}: [1-\textsuperscript{14}C]glucose reaches the citric acid cycle}
-\centering\shot[7.15cm]{fig/f6a-trace.png}
+\begin{col}{8.0cm}
+\begin{panel}[equal height group=fig6]{pblue}{a}{\lead{Trace}: \tracetitle}
+\begin{card}[top=9pt, bottom=6pt]\centering\tracefigure\end{card}
+\vspace{4pt}
+{\figsmall\ok\enspace all \tracechecks\ positions the textbook gives (\tracesource) are reproduced by the atom maps\par}
+\vspace{5pt}
+\tracefacts
 \end{panel}
 \end{col}\hfill
-\begin{col}{8.8cm}
-\begin{panel}[height=2.3cm]{pyellow}{b}{\lead{Where the label is}: \tracesource}
-\begin{chips}\tracechain\end{chips}
-\vspace{3pt}{\figsmall\ok\enspace all \tracechecks\ positions the textbook gives are reproduced by the atom maps\par}
-\end{panel}
-\panelgap
-\begin{panel}[height=4.9cm]{pmint}{c}{\lead{Energy ledger}: glucose burned completely}
+\begin{col}{8.4cm}
+\begin{panel}[equal height group=fig6]{pmint}{b}{\lead{Energy ledger}: glucose burned completely}
 \begin{card}
 \ledgerleft\par
-{\color{tealdark}\scalebox{0.85}{\faArrowRight}}\enspace\ledgerright\par\vspace{4pt}
-\setlength{\tabcolsep}{0pt}%
+{\color{tealdark}\scalebox{0.85}{\faArrowRight}}\enspace\ledgerright\par\vspace{5pt}
+\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.25}%
 \begin{tabular*}{\linewidth}{@{}>{\figbody}l@{\extracolsep{\fill}}>{\figbody}r>{\figbody}l>{\figbody}r@{}}
 \muted{\figsmall per glucose} & & & \muted{\figsmall ATP} \\[-1pt]
 \ledgerrows
-\end{tabular*}\par\vspace{1pt}
-{\color{black!20}\hrule height 0.5pt}\vspace{3pt}
+\end{tabular*}\par\vspace{2pt}
+{\color{black!20}\hrule height 0.5pt}\vspace{4pt}
 \textbf{Total}\hfill{\sffamily\fontsize{11}{11}\selectfont\bfseries\color{barA}\ledgertotal\ ATP}\par
 \end{card}
-\vspace{3pt}{\figsmall\ok\enspace equals the textbook's count (\ledgerref)\par}
+\vspace{4pt}{\figsmall\ok\enspace equals the textbook's count (\ledgerref)\par}
+\vspace{3pt}{\figsmall\raggedright\color{mute}A script lists the reactions of the route, finds how often each must run so that every intermediate cancels, and adds them up; nothing in the equation is typed in by hand.\par}
 \end{panel}
 \end{col}
 \panelgap
-\begin{panel}{ppink}{d}{\lead{Stress-test}: \casetitle}
-\begin{minipage}[c]{4.45cm}\shot[4.45cm]{fig/f6d-case.png}\end{minipage}\hfill
-\begin{minipage}[c]{11.35cm}
-\begin{card}
-\begin{chips}\textbf{Runs faster}\enspace\caseup\end{chips}\vspace{3pt}
-\begin{chips}\textbf{Runs slower}\enspace\casedown\end{chips}\vspace{3pt}
-\begin{chips}\textbf{Piles up}\enspace\casemetup\end{chips}\vspace{3pt}
-\begin{chips}\textbf{Runs low}\enspace\casemetdown\end{chips}
-\vspace{3pt}{\figsmall\color{mute}Told in \casesteps\ steps in the page. Textbook: \caseref.\par}
+\begin{panel}{ppink}{c}{\lead{Stress-test}: \casetitle}
+\begin{card}[top=6pt, bottom=6pt, left=6pt, right=6pt]
+\casetimeline
 \end{card}
-\end{minipage}
+\vspace{4pt}
+{\figsmall\upchip{runs faster, or piles up}\hspace{4pt}\downchip{runs slower, or runs low}\hspace{6pt}\muted{enzymes \caseso\ metabolites; the page tells each step in a paragraph and lights it on the map}\par}
 \end{panel}
-\caption{\textbf{Testing the network: atoms, energy and disease.} \textbf{a}, The \textit{Trace} app after twenty steps: the label put on C-1 of glucose is written in red next to every metabolite it has reached. \textbf{b}, The positions the textbook problem asks for, as the atom maps give them. \textbf{c}, The net equation and the ATP count of the complete oxidation of glucose, summed by a script from the reactions of the network. \textbf{d}, Uncontrolled diabetes: the reactions and metabolites the case marks, on the map (left) and as a list (right).}
+\caption{\textbf{Testing the network: atoms, energy and disease.} \textbf{a}, A label put on C-1 of glucose, followed through the atom maps. Each metabolite is a row of its carbons, C-1 at the left; a filled dot carries the label, and a pale dot shares it with another position. The notes are those of the page. \textbf{b}, The net equation and the ATP count of the complete oxidation of glucose, summed by a script from the reactions of the network. \textbf{c}, Uncontrolled diabetes as the case tells it, step by step: the enzymes the step marks and what that does to metabolites.}
 \label{fig:tests}
 \end{figure}
