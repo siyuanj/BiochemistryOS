@@ -235,6 +235,12 @@
         ['拖动地图', '平移'], ['滚轮 · 双指', '缩放'], ['双击 · ⇧ 双击', '放大 · 缩小'], ['右键', '快捷菜单'],
         ['拖标题栏', '移动窗口；双击标题栏最大化'], ['拖窗口右下角', '改变大小'], ['拖“文件”里的条目', '拖到地图或 Dock 图标上打开'],
       ],
+      touchH: '触屏（手机与平板）',
+      touch: [
+        ['单指拖动', '平移地图'], ['双指捏合', '缩放'], ['双击 · 双指轻点', '放大 · 缩小'], ['地图右侧 + − ⤢', '放大 · 缩小 · 适应窗口'],
+        ['长按', '快捷菜单（地图上的代谢物和反应、Dock 图标、文件）'], ['拖窗口顶部的横条', '窗口在“只露标题 · 半屏 · 全屏”三档之间切换；点一下标题栏收起或展开'],
+      ],
+      tapHint: '点代谢物或酶查看详情，与它相连的部分保持高亮；单指拖动，双指缩放，双击放大，长按打开菜单。',
       nc: '通知中心', ncEmpty: '没有通知。', ncClear: '全部清除', justNow: '刚刚', minAgo: '{n} 分钟前',
       n_copied: '已复制', n_link: '已复制链接', n_linkBody: '打开这个链接会回到当前画面。', n_copyFail: '无法写入剪贴板，请手动复制',
       n_welcome: '欢迎使用 BiochemistryOS', n_welcomeBody: '按 ? 看快捷键，⌘K 搜索，右键看更多操作。点这条通知打开帮助。',
@@ -417,6 +423,12 @@
         ['Drag the map', 'Pan'], ['Scroll · pinch', 'Zoom'], ['Double-click · ⇧ double-click', 'Zoom in · out'], ['Right-click', 'Shortcut menu'],
         ['Drag a title bar', 'Move the window; double-click it to maximize'], ['Drag a window’s corner', 'Resize'], ['Drag an item in Files', 'Drop it on the map or on a Dock icon to open it'],
       ],
+      touchH: 'Touch (phones and tablets)',
+      touch: [
+        ['Drag with one finger', 'Pan the map'], ['Pinch', 'Zoom'], ['Double tap · two-finger tap', 'Zoom in · out'], ['+ − ⤢ at the map’s right', 'Zoom in · out · fit'],
+        ['Long press', 'Shortcut menu (metabolites and reactions on the map, Dock icons, files)'], ['Drag the bar at the top of a window', 'Switch the window between title only, half and full screen; tap the title bar to fold or unfold it'],
+      ],
+      tapHint: 'Tap a metabolite or enzyme for details; what it connects to stays highlighted. Drag with one finger, pinch to zoom, double-tap to zoom in, long-press for a menu.',
       nc: 'Notification Center', ncEmpty: 'No notifications.', ncClear: 'Clear all', justNow: 'just now', minAgo: '{n} min ago',
       n_copied: 'Copied', n_link: 'Link copied', n_linkBody: 'Opening it brings back the current view.', n_copyFail: 'Could not write to the clipboard; copy by hand',
       n_welcome: 'Welcome to BiochemistryOS', n_welcomeBody: 'Press ? for shortcuts, ⌘K to search, right-click for more. Click here to open Help.',
@@ -530,6 +542,8 @@
     if (vars) for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
     return s;
   };
+  // A finger is the main pointer (a phone or a tablet): hints talk about taps, not clicks.
+  const COARSE = window.matchMedia('(pointer: coarse)');
   const T = (obj) => (obj ? (obj[state.lang] || obj.en || obj.zh || '') : '');
   const other = (obj) => (obj ? (state.lang === 'zh' ? obj.en : obj.zh) || '' : '');
   const ROOTS = D.roots || null;
@@ -1500,9 +1514,12 @@
     const tight = free.right - free.left < 560;
     // The cell view has no stepper and no labels sticking out: it may fill more of the screen and come closer.
     const cellMode = state.mode === 'cell';
+    // A phone's map is small: margins only for the stepper (when shown), the legend and the zoom buttons.
+    const phoneTop = $('#stepper').hidden ? 16 : 84;
     const inset = cellMode
       ? { left: free.left + 16, right: rect.width - free.right + 16, top: 20, bottom: 52 + dockReserve() }
-      : { left: free.left + (tight ? 40 : 70), right: rect.width - free.right + (tight ? 90 : 140), top: 96, bottom: 96 + dockReserve() };
+      : narrow() ? { left: 12, right: 64, top: phoneTop, bottom: 52 }
+        : { left: free.left + (tight ? 40 : 70), right: rect.width - free.right + (tight ? 90 : 140), top: 96, bottom: 96 + dockReserve() };
     const bw = Math.max(box.x2 - box.x1, 200);
     const bh = Math.max(box.y2 - box.y1, 200);
     const availW = Math.max(rect.width - inset.left - inset.right, 80);
@@ -1555,13 +1572,34 @@
     moveView({ k, x: (free.left + free.right) / 2 - pt.x * k, y: (rect.height - dockReserve()) / 2 - pt.y * k }, true);
   }
 
+  // On a phone, after the sheet under the map changed height: pan, without zooming, so that the copy of
+  // the selected item nearest to where it was tapped (or to the middle) is in the map that is left.
+  let tapAt = null;
+  function keepInView(sel) {
+    const points = sel.type === 'rxn'
+      ? (model.rxById.get(sel.id) || []).filter((rx) => rx.vis && rx.mid).map((rx) => rx.mid)
+      : (model.nodesByMet.get(sel.id) || []).filter((n) => !n.el.classList.contains('hidden'));
+    if (!points.length) return;
+    const rect = svgBox();
+    // Room for the label beside it, and at the bottom for the legend.
+    const m = 48;
+    const bottom = rect.height - 96;
+    const cx = rect.width / 2;
+    const cy = Math.max(m, bottom / 2);
+    const ref = tapAt && performance.now() - tapAt.t < 3000 ? tapAt : { x: cx, y: cy };
+    const best = points.map((pt) => ({ x: pt.x * view.k + view.x, y: pt.y * view.k + view.y }))
+      .sort((a, b) => Math.hypot(a.x - ref.x, a.y - ref.y) - Math.hypot(b.x - ref.x, b.y - ref.y))[0];
+    if (best.x > m && best.x < rect.width - m && best.y > m && best.y < bottom) return;
+    moveView({ k: view.k, x: view.x + (cx - best.x), y: view.y + (cy - best.y) }, !calm());
+  }
+
   // Zoom around a screen point (defaults to the middle of the map).
   function zoomBy(factor, mx, my) {
     const rect = svgBox();
     const free = freeArea();
     const cx = mx == null ? (free.left + free.right) / 2 : mx;
     const cy = my == null ? (rect.height - dockReserve()) / 2 : my;
-    const k = Math.min(4, Math.max(0.04, view.k * factor));
+    const k = clampK(view.k * factor);
     moveView({ k, x: cx - (cx - view.x) * (k / view.k), y: cy - (cy - view.y) * (k / view.k) }, true);
   }
 
@@ -1573,52 +1611,162 @@
     return x1 === Infinity ? null : { x1, y1, x2, y2 };
   }
 
-  let drag = null;
+  // Pointers on the map. A mouse, a pen or one finger pans, and a press without movement selects. Two
+  // fingers pinch: the map point under their midpoint stays under it while the distance sets the zoom.
+  // Touch follows the phone's habits rather than the desktop's: a double tap zooms in, a two-finger tap
+  // zooms out, and a long press opens the shortcut menu (bound for the whole page further down).
+  const pts = new Map();          // pointerId -> { x, y } on screen
+  let drag = null;                // one pointer: where it started, the view then, whether it moved
+  let pinch = null;               // two pointers: their distance and midpoint at the start, the view then
+  let twoTap = null;              // two fingers down without moving yet: { t, mx, my }
+  let lastTap = null;             // the last one-finger tap, for a double tap
+  let touchZoomAt = -1e9;         // a double tap zoomed: the dblclick a browser may send after it is ignored
+  let longPressAt = -1e9;         // set by the long press below; a press that became a menu selects nothing
+  const MAX_K = 4;
+  // Low enough for a phone, where the whole network fits at about 1.5%: zooming out from the fitted
+  // view must not jump in.
+  const MIN_K = 0.005;
+  const clampK = (k) => Math.min(MAX_K, Math.max(MIN_K, k));
+  function twoPoints() {
+    const [a, b] = [...pts.values()];
+    const rect = svgBox();
+    return { mx: (a.x + b.x) / 2 - rect.left, my: (a.y + b.y) / 2 - rect.top, d: Math.max(Math.hypot(a.x - b.x, a.y - b.y), 1) };
+  }
+  function startPinch() {
+    const m = twoPoints();
+    pinch = { d: m.d, mx: m.mx, my: m.my, k: view.k, x: view.x, y: view.y };
+    drag = null;
+  }
   svg.addEventListener('pointerdown', (ev) => {
     // Control-click on a Mac is a right-click: it opens the context menu, not a selection.
     if (ev.button !== 0 || (MAC && ev.ctrlKey)) return;
-    drag = { x: ev.clientX, y: ev.clientY, vx: view.x, vy: view.y, moved: false, target: ev.target };
-    svg.setPointerCapture(ev.pointerId);
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    try { svg.setPointerCapture(ev.pointerId); } catch (e) { /* the pointer may already be gone */ }
+    if (pts.size === 1) {
+      drag = { x: ev.clientX, y: ev.clientY, vx: view.x, vy: view.y, moved: false, target: ev.target, touch: ev.pointerType === 'touch', t0: performance.now() };
+      twoTap = null;
+    } else if (pts.size === 2) {
+      const still = drag && !drag.moved;
+      startPinch();
+      twoTap = still ? { t: performance.now(), mx: pinch.mx, my: pinch.my } : null;
+    } else {
+      startPinch();
+      twoTap = null;
+    }
   });
   svg.addEventListener('pointermove', (ev) => {
+    const p = pts.get(ev.pointerId);
+    if (!p) return;
+    p.x = ev.clientX;
+    p.y = ev.clientY;
+    if (pinch && pts.size >= 2) {
+      const m = twoPoints();
+      if (twoTap && (Math.abs(m.d - pinch.d) > 12 || Math.hypot(m.mx - pinch.mx, m.my - pinch.my) > 12)) twoTap = null;
+      const k = clampK(pinch.k * (m.d / pinch.d));
+      view.x = m.mx - (pinch.mx - pinch.x) * (k / pinch.k);
+      view.y = m.my - (pinch.my - pinch.y) * (k / pinch.k);
+      view.k = k;
+      if (anim) { cancelAnimationFrame(anim); anim = null; }
+      svg.classList.add('dragging');
+      requestView();
+      return;
+    }
     if (!drag) return;
     const dx = ev.clientX - drag.x;
     const dy = ev.clientY - drag.y;
-    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    if (!drag.moved && Math.hypot(dx, dy) < (drag.touch ? 8 : 5)) return;
     drag.moved = true;
+    if (drag.tap2 && Math.hypot(dx, dy) > 12) drag.tap2 = null;
     svg.classList.add('dragging');
     if (anim) { cancelAnimationFrame(anim); anim = null; }
     view.x = drag.vx + dx; view.y = drag.vy + dy;
     requestView();
   });
-  svg.addEventListener('pointerup', (ev) => {
+  function pointerEnd(ev, cancelled) {
+    if (!pts.has(ev.pointerId)) return;
+    pts.delete(ev.pointerId);
+    if (pinch) {
+      if (pts.size >= 2) { startPinch(); return; }
+      pinch = null;
+      if (pts.size === 1) {
+        // One finger stays down: it pans on from where it is, without a jump. If both fingers were a
+        // tap, the second one lifting finishes it.
+        const [q] = [...pts.values()];
+        drag = { x: q.x, y: q.y, vx: view.x, vy: view.y, moved: true, target: null, touch: true, t0: performance.now(), tap2: twoTap };
+        twoTap = null;
+        return;
+      }
+      svg.classList.remove('dragging');
+      twoTap = null;
+      return;
+    }
     if (!drag) return;
-    const wasDrag = drag.moved;
-    const target = drag.target;
+    const d = drag;
     drag = null;
     svg.classList.remove('dragging');
-    if (wasDrag) return;
+    if (cancelled) return;
+    if (d.tap2) {
+      if (performance.now() - d.tap2.t < 400) zoomBy(1 / 1.8, d.tap2.mx, d.tap2.my);
+      return;
+    }
+    if (d.moved || longPressAt >= d.t0) return;
+    if (d.touch) {
+      const now = performance.now();
+      if (lastTap && now - lastTap.t < 330 && Math.hypot(ev.clientX - lastTap.x, ev.clientY - lastTap.y) < 32) {
+        lastTap = null;
+        touchZoomAt = now;
+        const rect = svgBox();
+        zoomBy(1.8, ev.clientX - rect.left, ev.clientY - rect.top);
+        return;
+      }
+      lastTap = { t: now, x: ev.clientX, y: ev.clientY };
+    }
+    const target = d.target;
     const pin = target.closest ? target.closest('[data-nb-pin]') : null;
     if (pin) { nbOpen(pin.getAttribute('data-nb-pin')); return; }
     const hit = target.closest ? target.closest('[data-rxn], [data-met]') : null;
+    if (hit) { const rect = svgBox(); tapAt = { x: ev.clientX - rect.left, y: ev.clientY - rect.top, t: performance.now() }; }
     if (!hit) select(null);
     else if (hit.hasAttribute('data-rxn')) select({ type: 'rxn', id: hit.getAttribute('data-rxn') });
     else select({ type: 'met', id: hit.getAttribute('data-met') });
-  });
-  svg.addEventListener('pointercancel', () => { drag = null; svg.classList.remove('dragging'); });
+  }
+  svg.addEventListener('pointerup', (ev) => pointerEnd(ev, false));
+  svg.addEventListener('pointercancel', (ev) => pointerEnd(ev, true));
   svg.addEventListener('dblclick', (ev) => {
     ev.preventDefault();
+    if (performance.now() - touchZoomAt < 700) return;
     const rect = svgBox();
     zoomBy(ev.shiftKey ? 1 / 1.8 : 1.8, ev.clientX - rect.left, ev.clientY - rect.top);
   });
+  // Safari turns a trackpad pinch into gesture events instead of ctrl+wheel, and would zoom the whole
+  // page: here it zooms the map. iOS sends them as well, along with the touches the pinch above follows.
+  let gesture = null;
+  svg.addEventListener('gesturestart', (ev) => {
+    ev.preventDefault();
+    if (pts.size >= 2) return;
+    const rect = svgBox();
+    gesture = { k: view.k, x: view.x, y: view.y, mx: ev.clientX - rect.left, my: ev.clientY - rect.top };
+  });
+  svg.addEventListener('gesturechange', (ev) => {
+    ev.preventDefault();
+    if (!gesture || pts.size >= 2) return;
+    const k = clampK(gesture.k * ev.scale);
+    view.x = gesture.mx - (gesture.mx - gesture.x) * (k / gesture.k);
+    view.y = gesture.my - (gesture.my - gesture.y) * (k / gesture.k);
+    view.k = k;
+    if (anim) { cancelAnimationFrame(anim); anim = null; }
+    requestView();
+  });
+  svg.addEventListener('gestureend', (ev) => { ev.preventDefault(); gesture = null; });
   svg.addEventListener('wheel', (ev) => {
     ev.preventDefault();
+    if (gesture) return;
     if (anim) { cancelAnimationFrame(anim); anim = null; }
     const rect = svgBox();
     const mx = ev.clientX - rect.left;
     const my = ev.clientY - rect.top;
     const factor = Math.exp(-ev.deltaY * (ev.ctrlKey ? 0.01 : 0.0016));
-    const k = Math.min(4, Math.max(0.04, view.k * factor));
+    const k = clampK(view.k * factor);
     view.x = mx - (mx - view.x) * (k / view.k);
     view.y = my - (my - view.y) * (k / view.k);
     view.k = k;
@@ -2090,6 +2238,7 @@
     $('#search').placeholder = t('spotHint');
     $('#spot-foot').textContent = t('spotFoot');
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-label]').forEach((el) => { const s = t(el.getAttribute('data-i18n-label')); el.setAttribute('aria-label', s); el.title = s; });
     document.querySelectorAll('.wc').forEach((b) => {
       const label = t('win_' + b.getAttribute('data-win'));
       b.title = label;
@@ -4505,7 +4654,7 @@
     else if (state.signal && regSignalById.has(state.signal)) html += regSignalCard(state.signal);
     if (tab === 'overview') {
       html += `<div class="eyebrow">${esc(t('atlas'))}</div><h2>${esc(t('overview'))}</h2>`;
-      html += `<p class="sub">${esc(t('clickHint'))}</p>`;
+      html += `<p class="sub">${esc(t(COARSE.matches ? 'tapHint' : 'clickHint'))}</p>`;
       html += `<div class="stats"><div><b>${st.reactions}</b><span>${esc(t('reactions'))}</span></div>`
         + `<div><b>${st.metabolites}</b><span>${esc(t('metabolites'))}</span></div>`
         + `<div><b>${st.reactions_complete}/${st.reactions}</b><span>${esc(t('annotated'))}</span></div></div>`;
@@ -4593,7 +4742,7 @@
     else if (!sameSel(sel, state.sel)) pushNav();
     state.sel = sel;
     // A new selection opens the inspector in front of the other windows.
-    if (sel) { wins.inspect.min = false; raise('inspect'); }
+    if (sel) { wins.inspect.min = false; raise('inspect'); sheetUp(); }
     update();
     panelOf('inspect').scrollTop = 0;
     if (sel && fromPanel) reveal(sel);
@@ -5121,7 +5270,9 @@
       it.kind === 'note' && { label: t('nb_delete'), run: () => nbDelete(it.id) },
     ];
   }
+  let nativeCtxAt = -1e9;
   document.addEventListener('contextmenu', (ev) => {
+    if (ev.isTrusted) nativeCtxAt = performance.now();
     const el = ev.target;
     if (!el.closest) return;
     let x = ev.clientX;
@@ -5148,6 +5299,42 @@
     showCtx(x, y, list);
     if (ev.button !== 2 && !ev.clientX && !ev.clientY) focusFirst('ctx');
   });
+  // Touch: a long press opens the same shortcut menu, as on a phone. iOS Safari sends no contextmenu
+  // event for it; Android does, and then this one stands aside. The tap that ends the press clicks nothing.
+  const LONG_PRESS_MS = 550;
+  const LONG_PRESS_ON = '#canvas, [data-sel-rxn], [data-sel-met], .dock-app, [data-fi], .win-bar';
+  let press = null;
+  const endPress = () => { if (press) { clearTimeout(press.timer); press = null; } };
+  document.addEventListener('pointerdown', (ev) => {
+    if (ev.pointerType !== 'touch') return;
+    if (press) { endPress(); return; }
+    const on = ev.target.closest && ev.target.closest(LONG_PRESS_ON);
+    if (!on || ev.target.closest('#legend, #stepper, #intro, #map-ctl, .win-bar button')) return;
+    const t0 = performance.now();
+    const target = ev.target;
+    const x = ev.clientX;
+    const y = ev.clientY;
+    press = {
+      id: ev.pointerId, x, y,
+      timer: setTimeout(() => {
+        press = null;
+        if (nativeCtxAt >= t0) return;
+        longPressAt = performance.now();
+        target.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: x, clientY: y, button: 2 }));
+        if (navigator.vibrate) navigator.vibrate(8);
+      }, LONG_PRESS_MS),
+    };
+  }, true);
+  document.addEventListener('pointermove', (ev) => {
+    if (press && ev.pointerId === press.id && Math.hypot(ev.clientX - press.x, ev.clientY - press.y) > 8) endPress();
+  }, true);
+  document.addEventListener('pointerup', (ev) => { if (press && ev.pointerId === press.id) endPress(); }, true);
+  document.addEventListener('pointercancel', endPress, true);
+  document.addEventListener('click', (ev) => {
+    if (performance.now() - longPressAt < 800) { ev.preventDefault(); ev.stopPropagation(); }
+  }, true);
+  // A pinch anywhere outside the map would zoom the whole page and break the layout (iOS Safari).
+  document.addEventListener('gesturestart', (ev) => { ev.preventDefault(); });
 
   // ------------------------------------------------------------------ Files
   // The data as folders, one per data file; each item opens in the app it belongs to. Modules are
@@ -5472,7 +5659,8 @@
       const table = (rows, keys) => '<table class="keys">' + rows.map(([k, d]) => (
         `<tr><td>${keys ? modKeys(k).split(' · ').map((x) => `<kbd>${esc(x)}</kbd>`).join(' ') : esc(k)}</td><td>${esc(d)}</td></tr>`)).join('') + '</table>';
       html += `<h2>${esc(t('keysH'))}</h2><p class="sub">${esc(t('keysSub'))}</p>` + table(t('keys'), true)
-        + `<h3>${esc(t('mouseH'))}</h3>` + table(t('mouse'), false);
+        + `<h3>${esc(t('mouseH'))}</h3>` + table(t('mouse'), false)
+        + `<h3>${esc(t('touchH'))}</h3>` + table(t('touch'), false);
     }
     return html;
   }
@@ -5514,6 +5702,34 @@
   // window; the others keep running in the Dock. The library and the inspector float beside it.
   const narrowMq = window.matchMedia('(max-width: 900px)');
   const narrow = () => narrowMq.matches;
+  // On a phone the window in front is a sheet under the map with three heights, as in a phone's maps
+  // app: its title bar only ('peek'), about half of the space ('half'), or nearly all of it ('full').
+  // Drag the title bar to change it, or tap the bar to switch between peek and half.
+  let sheet = 'half';
+  let sheetDrag = null;
+  function sheetHeights(deskH) {
+    const h = deskH != null ? deskH : $('#desk').getBoundingClientRect().height;
+    const half = Math.round(h * 0.48);
+    return { peek: 40, half, full: Math.max(half, Math.round(h - 76)) };
+  }
+  function applySheet(px, deskH) {
+    const box = $('#windows');
+    if (!narrow()) { box.style.removeProperty('--sheet-h'); delete box.dataset.sheet; return; }
+    const h = px != null ? px : sheetHeights(deskH)[sheet];
+    box.style.setProperty('--sheet-h', Math.round(h) + 'px');
+    box.dataset.sheet = px != null ? 'drag' : sheet;
+  }
+  let sheetRevealTimer = 0;
+  function setSheet(name) {
+    sheet = name;
+    applySheet();
+    // The map is now taller or shorter: once the sheet has settled, keep what is selected in view, as a
+    // maps app keeps its pin above the sheet.
+    clearTimeout(sheetRevealTimer);
+    sheetRevealTimer = setTimeout(() => { if (state.sel && narrow()) keepInView(state.sel); }, calm() ? 30 : 420);
+  }
+  // Something to look at has just come to the front: a sheet showing only its title bar opens to half.
+  function sheetUp() { if (narrow() && sheet === 'peek') setSheet('half'); }
   const calm = () => prefs.calm || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Height at the bottom of the desktop kept free for the floating Dock (0 on a phone, where the Dock
   // is a bar of its own under the desktop). Set in style.css as --dock-res.
@@ -5564,6 +5780,7 @@
     w.open = true;
     w.min = false;
     raise(id);
+    sheetUp();
   }
   // Where a window goes until the user moves it: scene apps down the right side, the inspector on
   // the left (so the map stays in the middle), the library in the middle.
@@ -5634,6 +5851,7 @@
     const box = { width: rect.width, height: rect.height - dockReserve() };
     const small = narrow();
     const front = topWin();
+    applySheet(null, rect.height);
     APPS.forEach((id) => {
       const w = wins[id];
       const el = w.el;
@@ -5858,6 +6076,10 @@
     if (!el) return;
     const id = el.dataset.app;
     if (topWin() !== id) { raise(id); layoutWins(); renderDock(); }
+    if (narrow() && ev.button === 0 && ev.target.closest('.win-bar') && !ev.target.closest('button')) {
+      sheetDrag = { pid: ev.pointerId, y0: ev.clientY, h0: el.getBoundingClientRect().height, moved: false, trail: [[performance.now(), ev.clientY]] };
+      return;
+    }
     if (ev.button !== 0 || narrow() || wins[id].max || !wins[id].g) return;
     if (!ev.target.closest('.win-bar') || ev.target.closest('button')) return;
     const w = wins[id];
@@ -5868,6 +6090,16 @@
     };
   });
   window.addEventListener('pointermove', (ev) => {
+    if (sheetDrag && ev.pointerId === sheetDrag.pid) {
+      const dy = ev.clientY - sheetDrag.y0;
+      if (!sheetDrag.moved && Math.abs(dy) < 6) return;
+      if (!sheetDrag.moved) { sheetDrag.moved = true; $('#windows').classList.add('sheet-drag'); }
+      const hs = sheetHeights();
+      applySheet(Math.min(hs.full, Math.max(hs.peek, sheetDrag.h0 - dy)));
+      sheetDrag.trail.push([performance.now(), ev.clientY]);
+      if (sheetDrag.trail.length > 5) sheetDrag.trail.shift();
+      return;
+    }
     if (!winDrag || ev.pointerId !== winDrag.pid) return;
     const dx = ev.clientX - winDrag.x0;
     const dy = ev.clientY - winDrag.y0;
@@ -5880,6 +6112,24 @@
     layoutWins(true);
   });
   const endWinDrag = (ev) => {
+    if (sheetDrag && ev.pointerId === sheetDrag.pid) {
+      const d = sheetDrag;
+      sheetDrag = null;
+      $('#windows').classList.remove('sheet-drag');
+      if (!d.moved) { if (ev.type === 'pointerup') setSheet(sheet === 'peek' ? 'half' : 'peek'); return; }
+      // The nearest height, unless the bar was flicked: then the next height in that direction.
+      const hs = sheetHeights();
+      const h = parseFloat($('#windows').style.getPropertyValue('--sheet-h')) || hs[sheet];
+      const [t1, y1] = d.trail[0];
+      const [t2, y2] = d.trail[d.trail.length - 1];
+      const v = t2 > t1 ? (y2 - y1) / (t2 - t1) : 0;
+      const order = ['peek', 'half', 'full'];
+      let pick = order.reduce((a, b) => (Math.abs(hs[b] - h) < Math.abs(hs[a] - h) ? b : a));
+      if (v < -0.45) pick = order.find((k) => hs[k] > h + 1) || 'full';
+      else if (v > 0.45) pick = order.slice().reverse().find((k) => hs[k] < h - 1) || 'peek';
+      setSheet(pick);
+      return;
+    }
     if (winDrag && ev.pointerId === winDrag.pid) {
       const moved = winDrag.moved;
       winDrag = null;

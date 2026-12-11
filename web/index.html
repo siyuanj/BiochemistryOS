@@ -40,6 +40,12 @@
     <div id="intro" hidden></div>
     <div id="legend"></div>
     <div id="stepper" hidden></div>
+    <!-- Zoom buttons for touch screens, where there is no wheel and no keyboard (hidden on a desktop). -->
+    <div id="map-ctl" role="group">
+      <button type="button" data-sys="zoom-in" data-i18n-label="zoomIn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+      <button type="button" data-sys="zoom-out" data-i18n-label="zoomOut"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
+      <button type="button" data-sys="fit" data-i18n-label="fit"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/></svg></button>
+    </div>
   </section>
   <!-- One window per app; app.js builds them. -->
   <div id="windows"></div>
