@@ -249,3 +249,31 @@ python3 tools/ledger.py 路线id
 
 页面必须离线可用，不能从别的网站加载脚本、样式、图片或字体；普通链接可以保留。校验会逐个文件检查，并报出行号。本机预览：`python3 tools/serve.py`，然后打开 `http://127.0.0.1:8765/extras/<id>/index.html`。发布时整个文件夹原样复制到网站的 `extras/<id>/`。
 
+
+## 12. 加一条友链
+
+欢迎其他同学（同届或往届）把自己的代谢网络作品加进来。列表在 [data/peers.json](data/peers.json) 的 `works` 里，显示在网站的“友链”窗口和独立的友链页面 <https://siyuanj.github.io/biochem-metabolic-network/links.html>。不需要在本机装任何东西：在 GitHub 上打开 `data/peers.json`，点铅笔图标编辑（GitHub 会自动 fork），加一条，然后发 Pull Request。
+
+```json
+{
+  "id": "your-handle",
+  "year": 2026,
+  "repo": "your-handle/your-repo",
+  "repo_url": "https://github.com/your-handle/your-repo",
+  "web_url": "https://your-handle.github.io/your-repo/",
+  "tags": ["Single-file", "Quiz"],
+  "summary": {"zh": "一句话介绍你的作品。", "en": "One sentence about your work."}
+}
+```
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `id` | 是 | 唯一编号，小写，通常用 GitHub 用户名 |
+| `year` | 是 | 课程年份，整数 |
+| `repo`、`repo_url` | 是 | `用户名/仓库名` 和以 `https://` 开头的仓库地址 |
+| `web_url` | 是 | 在线网页地址（`https://`）；没有就写 `""` |
+| `tags` | 否 | 几个英文短标签 |
+| `summary` | 是 | 中英文各一句，只写作品本身，不写成员姓名 |
+| `notice` | 否 | 原作者的使用声明，中英文各一句 |
+
+规矩：只收本课程的公开作品，只放链接和一句话，不转载别人的课件截图或内容。Pull Request 会自动跑 `python3 tools/build.py --check --require-complete all`，格式不对时它会指出是哪一条、哪个字段。

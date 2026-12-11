@@ -1333,6 +1333,12 @@ body.win-dragging iframe { pointer-events: none; }
 .peer-tags .tag { font-size: 11px; margin: 0; }
 .peer-notice { font-size: 11.5px !important; color: var(--ink-soft) !important; background: var(--bg); padding: 5px 8px; border-radius: 6px; }
 .peer-links { display: flex; gap: 7px; margin-top: auto; padding-top: 4px; flex-wrap: wrap; }
+.peer-cta {
+  display: flex; flex-direction: column; gap: 6px; margin: 4px 0 14px; padding: 12px 14px; border-radius: 10px;
+  background: color-mix(in srgb, var(--sys) 9%, transparent); border: 1px solid color-mix(in srgb, var(--sys) 28%, var(--line));
+}
+.peer-cta b { font-size: 13px; color: var(--ink); }
+.peer-cta p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink); }
 .peer-btn {
   display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 500;
   text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--bg);

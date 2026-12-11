@@ -197,6 +197,7 @@
       peersEyebrow: 'Since 2018 · 清华生化(2)大作业', peersTitle: '历届与同届同学作品友链',
       peersAll: '全部', peersLive: '在线网页', peersRepo: '开源仓库', peersVisit: '访问网页 ↗', peersGitHub: 'GitHub 仓库 ↗',
       peersSince: '作业演进脉络（Since 2018）', peersNone: '该分类下暂无条目。', about_peers: '收录同学作品',
+      peersPrTitle: '欢迎 Pull Request', peersPrBody: '你的作品也可以加进来：在 GitHub 上编辑 data/peers.json，照已有条目加一条，发一个 Pull Request；检查通过、合并后随网站上线。', peersPage: '友链页面 ↗', peersPr: '提交 PR ↗', peersSource: '本项目源码 ↗',
       win_min: '最小化', win_max: '最大化 / 还原', win_close: '关闭',
       tidy: '重排窗口', reboot: '重新开机', zoomTitle: '缩放 {n}%，点击适应窗口',
       st_modules: '{n} 个模块运行中', st_rx: '{n} 个反应', st_met: '{n} 个代谢物',
@@ -378,6 +379,7 @@
       peersEyebrow: 'Since 2018 · Tsinghua Biochemistry II', peersTitle: 'Classmate & Alumni Works',
       peersAll: 'All', peersLive: 'Live sites', peersRepo: 'Repositories', peersVisit: 'Visit site ↗', peersGitHub: 'GitHub ↗',
       peersSince: 'Homework evolution (Since 2018)', peersNone: 'No entries in this filter.', about_peers: 'Peer works linked',
+      peersPrTitle: 'Pull requests welcome', peersPrBody: 'Add your own work: edit data/peers.json on GitHub, add an entry like the others and open a pull request; once the check passes and it is merged, it goes live with the site.', peersPage: 'Links page ↗', peersPr: 'Open a PR ↗', peersSource: 'Source of this project ↗',
       win_min: 'Minimize', win_max: 'Maximize / restore', win_close: 'Close',
       tidy: 'Tidy windows', reboot: 'Restart', zoomTitle: 'Zoom {n}%; click to fit',
       st_modules: '{n} modules running', st_rx: '{n} reactions', st_met: '{n} metabolites',
@@ -3086,6 +3088,8 @@
   }
 
   // ------------------------------------------------------------------ peers (classmate & alumni works)
+  const SITE_URL = 'https://siyuanj.github.io/biochem-metabolic-network/';
+  const REPO_URL = 'https://github.com/siyuanj/biochem-metabolic-network';
   function panelPeers() {
     const P = D.peers;
     if (!P) return '';
@@ -3119,6 +3123,12 @@
         + '</div></article>'
       )).join('') + '</div>';
     }
+    // Pull requests are how a new work gets in; the standalone links page shows the same list outside the desktop.
+    // Absolute URLs, so the links also work from the offline single-file page.
+    html += `<div class="peer-cta"><b>${esc(t('peersPrTitle'))}</b><p>${esc(t('peersPrBody'))}</p><div class="peer-links">`
+      + `<a class="peer-btn primary" href="${SITE_URL}links.html#pr" target="_blank" rel="noopener">${esc(t('peersPage'))}</a>`
+      + `<a class="peer-btn" href="${REPO_URL}/edit/main/data/peers.json" target="_blank" rel="noopener">${esc(t('peersPr'))}</a>`
+      + `<a class="peer-btn" href="${REPO_URL}" target="_blank" rel="noopener">${esc(t('peersSource'))}</a></div></div>`;
     if (P.disclaimer) html += `<footer>${esc(T(P.disclaimer))}</footer>`;
     return html;
   }
@@ -6823,11 +6833,11 @@
       zh: ['Calvin 循环每净合成 1 分子甘油醛-3-磷酸（G3P）消耗多少 CO₂、ATP 和 NADPH？', '需固定 3 分子 CO₂，消耗 9 ATP 和 6 NADPH，同时把其余 5/6 的丙糖磷酸再生为 3 分子核酮糖-1,5-二磷酸（RuBP）（Fig. 20-14，p. 808）。'],
       en: ['What is the stoichiometry of the Calvin cycle per net glyceraldehyde 3-phosphate?', '3 CO₂ + 9 ATP + 6 NADPH → 1 G3P (with 5/6 of the triose phosphate recycled to regenerate 3 RuBP) (Fig. 20-14, p. 808).'] },
     { id: 'starter-08', color: 'blue', link: { type: 'rxn', id: 'ICL' },
-      zh: ['为什么动物不能由脂肪酸净合成葡萄糖，而发芽种子可以？', '动物 PDH 不可逆且三羧酸循环每进入 2 碳（乙酰-CoA）就脱去 2 个 CO₂；植物与细菌有乙醛酸循环（异柠檬酸裂合酶 ICL + 苹果酸合酶 MALS），绕过两次脱羧，把 2 乙酰-CoA 净转为琥珀酸（p. 657，Fig. 16-22）。'],
-      en: ['Why can germinating seeds—but not animals—make net glucose from fatty acids?', 'PDH is irreversible and the citric acid cycle loses 2 CO₂ per 2-carbon acetyl-CoA. Plants and bacteria possess the glyoxylate cycle (isocitrate lyase + malate synthase), bypassing both decarboxylations to convert 2 acetyl-CoA into net succinate (p. 657, Fig. 16-22).'] },
+      zh: ['为什么动物不能由脂肪酸净合成葡萄糖，而发芽种子可以？', '动物 PDH 不可逆且三羧酸循环每进入 2 碳（乙酰-CoA）就脱去 2 个 CO₂；植物、某些无脊椎动物和部分微生物有乙醛酸循环（异柠檬酸裂合酶 ICL + 苹果酸合酶 MALS），绕过两次脱羧，把 2 乙酰-CoA 净转为琥珀酸（p. 657，Fig. 16-22）。'],
+      en: ['Why can germinating seeds—but not animals—make net glucose from fatty acids?', 'PDH is irreversible and the citric acid cycle loses 2 CO₂ per 2-carbon acetyl-CoA. Plants, certain invertebrates and some microorganisms have the glyoxylate cycle (isocitrate lyase + malate synthase), bypassing both decarboxylations to convert 2 acetyl-CoA into net succinate (p. 657, Fig. 16-22).'] },
     { id: 'starter-09', color: 'purple', link: { type: 'met', id: 'glc__D' },
-      zh: ['[1-¹⁴C]葡萄糖经糖酵解与三羧酸循环，标记先出现在丙酮酸哪个碳？第一轮循环会放出 ¹⁴CO₂ 吗？', '葡萄糖 C-1（与 C-6）成为丙酮酸 C-3（甲基），再成乙酰辅酶 A 的 C-2（甲基）。第一轮三羧酸循环放出的两个 CO₂ 来自草酰乙酸，因此第一轮不放出 ¹⁴CO₂（Ch. 16 #18）。'],
-      en: ['In [1-¹⁴C]glucose catabolism, which pyruvate carbon is labeled and is ¹⁴CO₂ released in turn 1 of the TCA cycle?', 'Glucose C-1 becomes pyruvate C-3 (methyl) → acetyl-CoA C-2. The two CO₂ released in the first turn come from oxaloacetate, so no ¹⁴CO₂ is released in turn 1 (Ch. 16 Problem 18).'] },
+      zh: ['[1-¹⁴C]葡萄糖经糖酵解与三羧酸循环，标记先出现在丙酮酸哪个碳？第一轮循环会放出 ¹⁴CO₂ 吗？', '葡萄糖 C-1（与 C-6）成为丙酮酸 C-3（甲基），再成乙酰辅酶 A 的 C-2（甲基）。第一轮三羧酸循环放出的两个 CO₂ 来自草酰乙酸，因此第一轮不放出 ¹⁴CO₂（Ch. 16 #18，Fig. 16-7）。'],
+      en: ['In [1-¹⁴C]glucose catabolism, which pyruvate carbon is labeled and is ¹⁴CO₂ released in turn 1 of the TCA cycle?', 'Glucose C-1 becomes pyruvate C-3 (methyl) → acetyl-CoA C-2. The two CO₂ released in the first turn come from oxaloacetate, so no ¹⁴CO₂ is released in turn 1 (Ch. 16 Problem 18, Fig. 16-7).'] },
     { id: 'starter-10', color: 'green', link: { type: 'rxn', id: 'G6PPer' },
       zh: ['为什么只有肝（和肾）能维持血糖，而骨骼肌不能把肌糖原释放为血糖？', '骨骼肌缺乏内质网膜上的葡萄糖-6-磷酸酶（G6Pase），肌糖原分解生成的 G6P 只能留在肌细胞内供自身糖酵解（p. 615，p. 626）。'],
       en: ['Why can the liver (and kidney) release glucose to blood while skeletal muscle cannot?', 'Skeletal muscle lacks glucose 6-phosphatase (G6Pase), so G6P from muscle glycogen breakdown stays inside the myocyte for its own glycolysis (pp. 615, 626).'] },
@@ -6838,14 +6848,14 @@
       zh: ['脂肪细胞缺乏甘油激酶有什么代谢后果？', '脂解释放的甘油不能在脂肪细胞内直接重新磷酸化，只能运往肝经甘油激酶利用；脂肪细胞合成 TAG 所需的甘油-3-磷酸改由丙酮酸经 PEPCK 走甘油新生（glyceroneogenesis）生成（p. 944，Fig. 21-22）。'],
       en: ['What is the metabolic consequence of adipocytes lacking glycerol kinase?', 'Glycerol from lipolysis leaves for the liver instead of being reused locally; adipocytes instead synthesize glycerol 3-phosphate for TAG re-esterification from pyruvate via PEPCK (glyceroneogenesis) (p. 944, Fig. 21-22).'] },
     { id: 'starter-13', color: 'blue', link: { type: 'rxn', id: 'G6PDH2r' },
-      zh: ['为什么红细胞对 G6PD 缺陷（蚕豆病）格外敏感？', '成熟红细胞没有线粒体，磷酸戊糖途径的 G6PD 是其唯一 NADPH 来源；缺 NADPH 导致还原型谷胱甘肽（GSH）无法再生，氧化应激下膜脂过氧化并发生溶血（Box 14-4，p. 575）。'],
-      en: ['Why are erythrocytes uniquely vulnerable to G6PD deficiency (favism)?', 'Erythrocytes lack mitochondria and rely solely on G6PD/PPP for NADPH; without NADPH to keep glutathione reduced, oxidative stress damages membranes and triggers hemolysis (Box 14-4, p. 575).'] },
+      zh: ['为什么红细胞对 G6PD 缺陷（蚕豆病）格外敏感？', '成熟红细胞没有线粒体（p. 563），NADPH 主要靠磷酸戊糖途径的 G6PD 提供；缺 NADPH 导致还原型谷胱甘肽（GSH）无法再生，氧化应激下膜脂过氧化并发生溶血（Box 14-4，pp. 575–576）。'],
+      en: ['Why are erythrocytes uniquely vulnerable to G6PD deficiency (favism)?', 'Erythrocytes lack mitochondria (p. 563) and depend heavily on NADPH from G6PD and the pentose phosphate pathway; without NADPH to keep glutathione reduced, oxidative stress damages membranes and triggers hemolysis (Box 14-4, pp. 575–576).'] },
     { id: 'starter-14', color: 'pink', link: { type: 'rxn', id: 'TMDS' },
       zh: ['抗癌药 5-氟尿嘧啶（5-FU）与甲氨蝶呤（MTX）分别阻断哪一步？', '5-FU 在体内转为 FdUMP，自杀性抑制胸苷酸合酶（TMDS）；甲氨蝶呤竞争性抑制二氢叶酸还原酶（DHFR），耗竭 N⁵,N¹⁰-亚甲基四氢叶酸，两者均阻断 dTMP 合成与 DNA 复制（pp. 923–925，Fig. 22-52）。'],
       en: ['Which enzymes do the anticancer drugs 5-fluorouracil and methotrexate block?', '5-FU (as FdUMP) is a suicide inhibitor of thymidylate synthase; methotrexate competitively inhibits dihydrofolate reductase (DHFR), depleting N⁵,N¹⁰-methylene-THF—both blocking dTMP and DNA synthesis (pp. 923–925, Fig. 22-52).'] },
     { id: 'starter-15', color: 'yellow', link: { type: 'rxn', id: 'XAOx' },
-      zh: ['别嘌醇（Allopurinol）如何治疗痛风？', '别嘌醇是次黄嘌呤类似物，经黄嘌呤氧化酶催化转化为氧嘌醇（oxypurinol），后者紧密结合还原态酶并阻断黄嘌呤氧化为尿酸，使排泄物停留在更易溶的次黄嘌呤和黄嘌呤（p. 923，Fig. 22-50）。'],
-      en: ['How does allopurinol treat gout?', 'Xanthine oxidase converts allopurinol into oxypurinol, which binds tightly to the reduced enzyme and blocks uric acid formation; purines are excreted instead as more soluble hypoxanthine and xanthine (p. 923, Fig. 22-50).'] },
+      zh: ['别嘌醇（Allopurinol）如何治疗痛风？', '别嘌醇是次黄嘌呤类似物，经黄嘌呤氧化酶催化转化为氧嘌醇（oxypurinol），后者紧密结合还原态酶并阻断黄嘌呤氧化为尿酸，使排泄物停留在更易溶的次黄嘌呤和黄嘌呤（痛风 p. 922；p. 923，Fig. 22-50）。'],
+      en: ['How does allopurinol treat gout?', 'Xanthine oxidase converts allopurinol into oxypurinol, which binds tightly to the reduced enzyme and blocks uric acid formation; purines are excreted instead as more soluble hypoxanthine and xanthine (gout: p. 922; p. 923, Fig. 22-50).'] },
     { id: 'starter-16', color: 'purple', link: null,
       zh: ['Box 16-2 酶名辨析：Synthase 与 Synthetase、Phosphorylase 与 Phosphatase 有何区别？', 'Synthase（合酶）缩合不耗 NTP，Synthetase（合成酶）耗 ATP/NTP；Phosphorylase（磷酸化酶）用 Pi 磷酸解断键，Phosphatase（磷酸酶）用 H₂O 水解脱去磷酸基（Box 16-2）。'],
       en: ['Box 16-2 enzyme naming: synthase vs. synthetase, and phosphorylase vs. phosphatase?', 'A synthase catalyzes condensation without an NTP, whereas a synthetase uses ATP/NTP. A phosphorylase cleaves a bond with Pi (phosphorolysis), whereas a phosphatase removes phosphate by hydrolysis with H₂O (Box 16-2).'] },

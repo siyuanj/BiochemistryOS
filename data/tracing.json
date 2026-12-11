@@ -900,8 +900,8 @@
   "tag": {
    "C": 51,
    "note": {
-    "en": "Tripalmitin carbon numbering for the lumped HSL hydrolysis: C1–C3 are the glycerol backbone; C4–C19, C20–C35 and C36–C51 are the three palmitoyl chains, each ordered from carboxyl to methyl carbon. Ester hydrolysis retains these carbon skeletons (Fig. 17-3, pp. 669–670).",
-    "zh": "用于 HSL 合并水解的三软脂酸甘油酯碳编号：C1–C3 为甘油骨架；C4–C19、C20–C35 和 C36–C51 为三条软脂酰链，每条从羧基碳排到甲基碳。酯键水解保留各碳骨架（Fig. 17-3，pp. 669–670）。"
+    "en": "Tripalmitin carbon numbering for the lumped HSL hydrolysis: C1–C3 are the glycerol backbone; C4–C19, C20–C35 and C36–C51 are the three palmitoyl chains, each ordered from carboxyl to methyl carbon (a numbering convention of this project; the textbook gives none). Ester hydrolysis retains these carbon skeletons (Fig. 17-3, pp. 669–670).",
+    "zh": "用于 HSL 合并水解的三软脂酸甘油酯碳编号：C1–C3 为甘油骨架；C4–C19、C20–C35 和 C36–C51 为三条软脂酰链，每条从羧基碳排到甲基碳（编号是本项目的约定，教材没有给出）。酯键水解保留各碳骨架（Fig. 17-3，pp. 669–670）。"
    }
   }
  },
@@ -1608,8 +1608,8 @@
      "ref": "p. 574"
     },
     {
-     "en": "Plants and bacteria with the glyoxylate cycle can make net glucose from acetyl-CoA.",
-     "zh": "具有乙醛酸循环的植物和细菌可以由乙酰 CoA 净合成葡萄糖。",
+     "en": "Plants and microorganisms with the glyoxylate cycle can make net glucose from acetyl-CoA.",
+     "zh": "具有乙醛酸循环的植物和微生物可以由乙酰 CoA 净合成葡萄糖。",
      "ref": "p. 656"
     },
     {
@@ -2183,17 +2183,17 @@
     {
      "zh": "Rubisco 将 CO₂ 固定到 3-磷酸甘油酸的 C-1（羧基碳），是光反应后最先出现标记的稳定产物。",
      "en": "Rubisco fixes CO₂ into C-1 (the carboxyl) of 3-phosphoglycerate, the first stable labeled product.",
-     "ref": "Fig. 20-7"
+     "ref": "p. 802"
     },
     {
-     "zh": "经 PGK、NADPH-GAPDH 和 TPI 后，G3P 的 C-1 与 DHAP 的 C-3 带标记，醛缩酶将两者缩合到 F1,6BP 的 C-3 与 C-4。",
-     "en": "After PGK, GAPDH and TPI, G3P C-1 and DHAP C-3 carry label, which aldolase places at C-3 and C-4 of fructose 1,6-bisphosphate.",
-     "ref": "Fig. 20-10"
+     "zh": "经 PGK、NADPH-GAPDH 和 TPI 后，G3P 的 C-1 与 DHAP 的 C-3 带标记，醛缩酶将两者缩合到 F1,6BP 的 C-3 与 C-4（第 14 章第 9 题答案：G3P 的 C-1 相当于果糖的 C-4）。",
+     "en": "After PGK, GAPDH and TPI, G3P C-1 and DHAP C-3 carry label, which aldolase places at C-3 and C-4 of fructose 1,6-bisphosphate (answer to Problem 14-9: C-1 of glyceraldehyde 3-phosphate is equivalent to C-4 of fructose).",
+     "ref": "p. 1213"
     },
     {
-     "zh": "经转酮酶和再生阶段，标记最终进入 RuBP（Ch. 20 第 3 题中的化合物 Y），继续循环。",
-     "en": "Through transketolase and regeneration, label reaches RuBP (compound Y in Ch. 20 Problem 3).",
-     "ref": "p. 829"
+     "zh": "经转酮酶和再生阶段，标记最终进入 RuBP（Ch. 20 第 3 题中的化合物 Y，p. 829），继续循环。",
+     "en": "Through transketolase and regeneration, label reaches RuBP (compound Y in Ch. 20 Problem 3, p. 829).",
+     "ref": "p. 1222"
     }
    ],
    "expect": [
@@ -2229,9 +2229,10 @@
    "ref": [
     "Fig. 20-4",
     "Fig. 20-7",
-    "Fig. 20-10",
     "p. 801-802",
-    "p. 829"
+    "p. 829",
+    "p. 1213",
+    "p. 1222"
    ],
    "focus": 6
   },
@@ -2263,8 +2264,8 @@
     "HMGCOASi"
    ],
    "summary": {
-    "zh": "与动物只能把乙酰辅酶 A 的两个碳在三羧酸循环中以 CO₂ 放出不同，植物和细菌用异柠檬酸裂合酶（ICL）和苹果酸合酶（MALS）绕过两次脱羧，把两分子乙酰辅酶 A 净转化为琥珀酸，进而经草酰乙酸与 PEP 进入糖异生。关闭脂肪酸与胆固醇合成支路以专注乙醛酸循环流向。",
-    "en": "Unlike animals—which lose two carbons as CO₂ in the citric acid cycle—plants and bacteria use isocitrate lyase and malate synthase to bypass both decarboxylations, converting two acetyl-CoA into net succinate and onwards via oxaloacetate to glucose. Fatty acid and cholesterol synthesis branches are switched off to isolate the glyoxylate cycle."
+    "zh": "与动物只能把乙酰辅酶 A 的两个碳在三羧酸循环中以 CO₂ 放出不同，植物、某些无脊椎动物和部分微生物（包括大肠杆菌和酵母）用异柠檬酸裂合酶（ICL）和苹果酸合酶（MALS）绕过两次脱羧，把两分子乙酰辅酶 A 净转化为琥珀酸，进而经草酰乙酸与 PEP 进入糖异生。关闭脂肪酸与胆固醇合成支路以专注乙醛酸循环流向。",
+    "en": "Unlike animals—which lose two carbons as CO₂ in the citric acid cycle—plants, certain invertebrates and some microorganisms (including E. coli and yeast) use isocitrate lyase and malate synthase to bypass both decarboxylations, converting two acetyl-CoA into net succinate and onwards via oxaloacetate to glucose. Fatty acid and cholesterol synthesis branches are switched off to isolate the glyoxylate cycle."
    },
    "facts": [
     {

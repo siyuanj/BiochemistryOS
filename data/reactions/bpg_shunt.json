@@ -11,13 +11,13 @@
   "key": false,
   "regulation": [],
   "note": {
-   "en": "In erythrocytes, diverts 1,3-bisphosphoglycerate into 2,3-bisphosphoglycerate (2,3-BPG), which binds deoxyhemoglobin (T state) and lowers its O₂ affinity to facilitate O₂ release in tissues (p. 171-172, Fig. 5-17). Bypasses ATP generation at PGK.",
-   "zh": "在红细胞中将 1,3-二磷酸甘油酸分流为 2,3-二磷酸甘油酸（2,3-BPG）；2,3-BPG 稳定脱氧血红蛋白（T 态）、降低其氧亲和力以促进组织释氧（p. 171-172，Fig. 5-17）。此支路绕过 PGK 的 ATP 生成。"
+   "en": "In erythrocytes, diverts 1,3-bisphosphoglycerate into 2,3-bisphosphoglycerate (2,3-BPG), which binds deoxyhemoglobin (T state) and lowers its O₂ affinity to facilitate O₂ release in tissues (pp. 171-172, Figs. 5-17 and 5-18). Lehninger 6th describes this function of 2,3-BPG but not the enzymes of the shunt; the reaction comes from the RECON1 model. Carbon routed this way skips the ATP made at PGK (our inference from the pathway).",
+   "zh": "在红细胞中将 1,3-二磷酸甘油酸分流为 2,3-二磷酸甘油酸（2,3-BPG）；2,3-BPG 结合脱氧血红蛋白（T 态）、降低其氧亲和力以促进组织释氧（pp. 171-172，Fig. 5-17、5-18）。Lehninger 第 6 版讲了 2,3-BPG 的这一功能，但没有讲这条支路的酶；反应取自 RECON1 模型。走这条支路的碳跳过了 PGK 生成 ATP 的一步（由通路推断）。"
   },
   "ref": [
    "Fig. 5-17",
-   "p. 171-172",
-   "p. 554"
+   "Fig. 5-18",
+   "p. 171-172"
   ]
  },
  "DPGase": {
@@ -32,13 +32,12 @@
   "key": false,
   "regulation": [],
   "note": {
-   "en": "Hydrolyzes 2,3-bisphosphoglycerate to 3-phosphoglycerate and Pi, returning the carbon skeleton to glycolysis. Catalyzed by the phosphatase activity of the bifunctional erythrocyte bisphosphoglycerate mutase (EC 5.4.2.4; former EC 3.1.3.13).",
-   "zh": "将 2,3-二磷酸甘油酸水解为 3-磷酸甘油酸和 Pi，使碳骨架回到糖酵解。由红细胞双功能二磷酸甘油酸变位酶（EC 5.4.2.4，旧编号 3.1.3.13）的磷酸酶活性催化。"
+   "en": "Hydrolyzes 2,3-bisphosphoglycerate to 3-phosphoglycerate and Pi, returning the carbon skeleton to glycolysis. Attributed to the phosphatase activity of the bifunctional erythrocyte bisphosphoglycerate mutase (EC 5.4.2.4); the former EC 3.1.3.13 (bisphosphoglycerate phosphatase) has been deleted. Like the mutase step, this enzyme is not described in Lehninger 6th, which covers only the function of 2,3-BPG (pp. 171-172).",
+   "zh": "将 2,3-二磷酸甘油酸水解为 3-磷酸甘油酸和 Pi，使碳骨架回到糖酵解。归为红细胞双功能二磷酸甘油酸变位酶（EC 5.4.2.4）的磷酸酶活性；原 EC 3.1.3.13（二磷酸甘油酸磷酸酶）已删除。与变位酶一步一样，Lehninger 第 6 版没有讲这个酶，只讲了 2,3-BPG 的功能（pp. 171-172）。"
   },
   "ref": [
    "Fig. 5-17",
-   "p. 171-172",
-   "p. 554"
+   "p. 171-172"
   ]
  }
 }

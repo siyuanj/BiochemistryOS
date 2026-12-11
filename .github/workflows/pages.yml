@@ -1,8 +1,8 @@
 name: pages
 
 # Publish the web app to GitHub Pages on every push to main.
-# The repository stays private; only the built site (web/, the single-file
-# page and the standalone pages under extras/) is published.
+# Only the built site (web/, the links page, the single-file page and the
+# standalone pages under extras/) is published; the repository itself is public.
 
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp web/index.html web/app.js web/style.css web/data.js _site/
+          cp web/index.html web/app.js web/style.css web/data.js web/links.html web/links.js _site/
           cp -R web/vendor _site/vendor
           cp dist/metabolic-network.html _site/
           # Standalone pages, copied into dist/ by build.py after they passed validation.

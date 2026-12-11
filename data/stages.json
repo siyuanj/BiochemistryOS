@@ -351,8 +351,8 @@
    "en": "The brain and red blood cells depend on glucose; during fasting it must be made."
   },
   "adds": {
-   "zh": "从丙酮酸、乳酸、甘油和生糖氨基酸合成葡萄糖，用四个旁路酶绕过糖酵解的三个不可逆步骤；植物与细菌另有乙醛酸循环，把两分子乙酰辅酶 A 净转化为琥珀酸供糖异生。",
-   "en": "Glucose is made from pyruvate, lactate, glycerol and glucogenic amino acids via four bypass enzymes around the three irreversible steps of glycolysis; plants and bacteria also run the glyoxylate cycle to convert two acetyl-CoA into net succinate for gluconeogenesis."
+   "zh": "从丙酮酸、乳酸、甘油和生糖氨基酸合成葡萄糖，用四个旁路酶绕过糖酵解的三个不可逆步骤；植物、某些无脊椎动物和部分微生物另有乙醛酸循环，把两分子乙酰辅酶 A 净转化为琥珀酸供糖异生（p. 657）。",
+   "en": "Glucose is made from pyruvate, lactate, glycerol and glucogenic amino acids via four bypass enzymes around the three irreversible steps of glycolysis; plants, certain invertebrates and some microorganisms also run the glyoxylate cycle to convert two acetyl-CoA into net succinate for gluconeogenesis (p. 657)."
   },
   "connects": {
    "zh": "与糖酵解共用七个可逆步骤；经草酰乙酸与三羧酸循环相连。",
@@ -363,8 +363,8 @@
    "en": "If glycolysis and gluconeogenesis ran together they would only waste ATP (a futile cycle)."
   },
   "resolution": {
-   "zh": "果糖-2,6-二磷酸激活 PFK-1、抑制 FBPase-1，使两条通路互逆调控；胰高血糖素降低它的水平。脊椎动物缺乏异柠檬酸裂合酶与苹果酸合酶，不能由乙酰辅酶 A 净合成葡萄糖，而植物与细菌可借乙醛酸循环做到。",
-   "en": "Fructose 2,6-bisphosphate activates PFK-1 and inhibits FBPase-1, so the two pathways are regulated reciprocally; glucagon lowers its level. Vertebrates lack isocitrate lyase and malate synthase and cannot make net glucose from acetyl-CoA, whereas plants and bacteria do so via the glyoxylate cycle."
+   "zh": "果糖-2,6-二磷酸激活 PFK-1、抑制 FBPase-1，使两条通路互逆调控；胰高血糖素降低它的水平。脊椎动物缺乏异柠檬酸裂合酶与苹果酸合酶，不能由乙酰辅酶 A 净合成葡萄糖，而植物和部分微生物可借乙醛酸循环做到。",
+   "en": "Fructose 2,6-bisphosphate activates PFK-1 and inhibits FBPase-1, so the two pathways are regulated reciprocally; glucagon lowers its level. Vertebrates lack isocitrate lyase and malate synthase and cannot make net glucose from acetyl-CoA, whereas plants and some microorganisms do so via the glyoxylate cycle."
   },
   "hubs": [
    "pyr",

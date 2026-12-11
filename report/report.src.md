@@ -35,27 +35,33 @@ In short, we built one network of {{stat.reactions}} reactions and {{stat.metabo
 
 **{{member.siyuanj.name}} (siyuanj): direction, architecture, most of the network, integration.**
 - Chose the overall direction: the metabolic network as the backbone of the whole course, with "grow" and "stress-test" built on top.
-- Decided to build the framework first and then fill in details. Set up the private GitHub repository and gave teammates self-contained tasks that the validation scripts check automatically.
-- Working with an AI coding agent (Section 5), built:
+- Decided to build the framework first and then fill in details. Set up the GitHub repository (made public once the work was finished) and gave teammates self-contained tasks that the validation scripts check automatically.
+- Working with AI coding agents (Section 5), built:
   - the data format, the validation scripts and the web page;
-  - all {{stat.modules}} current modules;
-  - five of the cases;
-  - isotope tracing, structural formulas, word roots, energy ledgers, tissue profiles and the desktop-style interface.
+  - every module except the four built by teammates (below);
+  - eleven of the sixteen cases;
+  - isotope tracing, structural formulas, word roots, energy ledgers, tissue profiles, the cell view and the desktop-style interface.
 - Wrote the task descriptions, coordinated the group, merged contributions and wrote this report.
+- For the class presentation: made the slides (two looks from the same text and pictures) and the opening film.
 
-**{{member.gjt.name}} (gjt): ideas and prototypes.**
-- Wrote the group's brainstorming document.
-- Built a hepatocyte flux-map prototype.
-- Built a blood-glucose model of the seven steps shared by glycolysis and gluconeogenesis. It is published unchanged as a standalone page, linked from the Library and from the fed–fasting case.
-- Compiled two tables of the pathways and reactions taught in the course slides. Merged into our coverage checklist, they show which pathways the network still lacks.
+**{{member.gjt.name}} (gjt): ideas, prototypes and the slides' final form.**
+- Took part in the first brainstorming and wrote the group's vision document.
+- Wrote part of the code, as prototypes: a hepatocyte flux-map demo, and a blood-glucose model of the seven steps shared by glycolysis and gluconeogenesis. The model is published unchanged as a standalone page, linked from the Library and from the fed–fasting case.
+- Compiled two tables of the pathways and reactions taught in the course slides. Merged into our coverage checklist, they show which pathways the network still lacked and guided the last modules.
+- For the class presentation: polished the slides (names, a slide on who does what in the presentation, and a shorter running order).
 
-**{{member.quanshengjie604-beep.name}} (quanshengjie604-beep): plants and checking.** TODO replace with the member's own summary ("我负责的部分" in `docs/ai-log/quanshengjie604-beep.md`) after the pull request is merged.
-- Assigned: photophosphorylation and the Calvin cycle, the glyoxylate cycle, photorespiration (optional).
-- Assigned: checking the word-root etymologies that have no textbook source, and checking the expected results of the tracing experiments against the textbook problems.
+**{{member.quanshengjie604-beep.name}} (quanshengjie604-beep): plants and checking.**
+- Built photophosphorylation and the Calvin cycle (light reactions, carbon fixation and light regulation) as growth step 7.
+- Built the complete glyoxylate cycle in step 8, with the split at isocitrate explained.
+- Built photorespiration across the chloroplast, peroxisome and mitochondrion.
+- Checked the word-root etymologies that had no textbook source (74 entries; 45 rewritten or given a source) and the expected results of the tracing presets against the textbook figures and problems, recording evidence, numbering differences and items to fix.
+- For the class presentation: gives the talk.
 
-**{{member.ChristAmour8.name}} (ChristAmour8): cases and checking.** TODO replace with the member's own summary ("我负责的部分" in `docs/ai-log/ChristAmour8.md`) after the pull request is merged.
-- Assigned: five cases (chemotherapy targets, statins, respiratory-chain inhibitors and uncoupling, inborn errors of metabolism, high fructose), and the small fructose module they need.
-- Assigned: checking the EC numbers and the regulation entries against the textbook.
+**{{member.ChristAmour8.name}} (ChristAmour8): cases and checking.**
+- Wrote and validated five stress-test cases: chemotherapy targets, statins, respiratory-chain inhibitors and uncoupling, single-enzyme inborn errors, and high fructose bypassing PFK-1.
+- Built the small liver fructose module (fructose uptake, fructokinase, aldolase B, triose kinase) with its structures and annotations.
+- Checked the EC numbers of all 39 enzymes of the main map and the urea cycle, and all 88 regulation entries then in the network (11 modules), against the textbook.
+- For the class presentation: wrote the speaker script.
 
 ## 3. Our approach
 
@@ -310,7 +316,10 @@ A metabolite that takes part in reactions of several pathways is where those pat
 
 ## 5. How AI tools helped
 
-TODO add the other members' tools and experience from their AI logs after their pull requests are merged.
+Each member worked with an AI tool of their own choice and kept a log in the same format in `docs/ai-log/`:
+- **siyuanj:** Claude Code, described in 5.1–5.4; OpenAI Codex and Google Antigravity for one independent code review and a few late features.
+- **quanshengjie604-beep:** OpenAI Codex with Python, to build the plant modules from the textbook figures, and to check the etymology notes (with an English etymology dictionary and IUPAC naming sources) and the tracing presets.
+- **ChristAmour8:** Google Antigravity (Gemini, with Claude as a second reviewer), to write the five cases and the fructose module and to check EC numbers and regulation. Every claim was pulled from the textbook with our search script; a statement that is an inference rather than a textbook fact is labeled as one, and an inhibitor the task mentioned but the textbook does not (azide) was left out.
 
 ### 5.1 Tools
 
@@ -350,7 +359,7 @@ Anything the AI wrote from memory was treated as unverified until it was checked
 
 - **Chemistry:** element balance, structure against formula, one-to-one atom maps, energy ledgers. These scripts run on every change. The newer validators (energy ledgers, tissue marks, case steps) were each tested with five or six deliberately wrong inputs to make sure they reject them.
 - **Textbook facts:** every regulation entry, number and case statement carries a page or figure. Figures and tables must exist in an index of the book, and quotations were found with the full-text search script.
-- **EC numbers:** those of the first 50 reactions were written from memory and are being checked by a group member; every later one was checked against ExPASy when it was added.
+- **EC numbers:** those of the first 50 reactions were written from memory; a group member then checked the 39 enzymes of the main map and the urea cycle against ExPASy and the reaction equations and found no error. Every later one was checked against ExPASy when it was added.
 - **The page:** opened in a browser at desktop and phone widths after every change. When structures were added, every reaction and metabolite was opened once.
 
 ### 5.4 Mistakes the AI made, and how they were caught
@@ -364,13 +373,12 @@ Anything the AI wrote from memory was treated as unverified until it was checked
 - The structure parser added a hydrogen to aromatic nitrogens. ChEBI's SMILES for 20 nucleotides and folates also lack a ring N–H. Both showed up as mismatches between the formula computed from the structure and the model's formula. The fix adds the missing hydrogen only next to a C=O, and only where the formula then matches exactly.
 - In coordinating the group, the AI assumed which classmate had made a prototype. A classmate's reply showed this was wrong, and the tasks were reassigned before any work was lost.
 
-### 5.5 What is still checked by people
+### 5.5 What group members checked, and what is still open
 
-- The EC numbers and regulation entries of the main map.
-- The etymology notes that have no textbook source.
-- The expected results of the tracing presets against the textbook answers.
+- **Checked by group members with their own AI tools (Section 2):** the EC numbers of the main map and the urea cycle, all 88 regulation entries then in the network, the etymology notes that had no textbook source, and the expected results of the tracing presets against the textbook figures and problems. Every difference they found was fixed before merging.
+- **Still open:** content added in the last two days (the newest reactions, tracing presets, energy ledgers and flashcards) was drafted by an AI from the textbook and cross-checked by a second, independent AI run against the textbook text, not yet by a person.
 
-These are assigned to group members (Section 2). The simplifications in Section 4.10 are our own decisions and are open to the teacher's correction.
+The simplifications in Section 4.10 are our own decisions and are open to the teacher's correction.
 
 ## Appendix A. Reproducing the network
 
