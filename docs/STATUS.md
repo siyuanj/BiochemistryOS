@@ -1,5 +1,22 @@
 # STATUS
 
+## 2026-12-11 10:52 EST · 社交预览图已上传 GitHub（Claude）
+
+### 1. 这次做了什么
+- 用户要求：“帮我上传到GitHub”。用户在 Claude in Chrome 的标签页里自己登录 GitHub 后，我在仓库 Settings → General → Social preview 上传了 `docs/media/social-preview.png`（`2b04a0a` 的版本）。仓库文件没有改动。
+
+### 2. 现在真实状态
+- 10:52 EST 用 curl 取仓库首页：`og:image` 指向 `repository-images.githubusercontent.com/1485654006/…`，下载下来是 1280×640 的 PNG，目检就是新版卡片（生长第 3 步）。
+
+### 3. 卡在哪
+- 无。10:38 一节里“社交预览图仍需手动上传”已解决。
+
+### 4. 还没验证的
+- 微信、Slack 等对仓库链接的卡片有缓存，可能要过一段时间才显示新图；没有实际分享测试。
+
+### 5. 要用户定的
+- 无。
+
 ## 2026-12-11 10:38 EST · 社交预览图换成清楚的画面（Claude）
 
 ### 1. 这次做了什么
