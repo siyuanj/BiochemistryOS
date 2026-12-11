@@ -6,15 +6,15 @@
 Grow it step by step, follow labeled atoms, and test it with diseases and drugs.<br>
 代谢网络：长出来 · 看全貌 · 去检验
 
-[![Open the live site](https://img.shields.io/badge/Open_the_live_site-0071E3?style=for-the-badge&logo=googlechrome&logoColor=white)](https://siyuanj.github.io/biochem-metabolic-network/)
+[![Open the live site](https://img.shields.io/badge/Open_the_live_site-0071E3?style=for-the-badge&logo=googlechrome&logoColor=white)](https://siyuanj.github.io/BiochemistryOS/)
 
-[![pages](https://github.com/siyuanj/biochem-metabolic-network/actions/workflows/pages.yml/badge.svg)](https://github.com/siyuanj/biochem-metabolic-network/actions/workflows/pages.yml)
-[![check](https://github.com/siyuanj/biochem-metabolic-network/actions/workflows/check.yml/badge.svg)](https://github.com/siyuanj/biochem-metabolic-network/actions/workflows/check.yml)
+[![pages](https://github.com/siyuanj/BiochemistryOS/actions/workflows/pages.yml/badge.svg)](https://github.com/siyuanj/BiochemistryOS/actions/workflows/pages.yml)
+[![check](https://github.com/siyuanj/BiochemistryOS/actions/workflows/check.yml/badge.svg)](https://github.com/siyuanj/BiochemistryOS/actions/workflows/check.yml)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![Works offline](https://img.shields.io/badge/works-offline-blue)
 ![Pull requests welcome](https://img.shields.io/badge/PRs-welcome-ff69b4)
 
-[Live site](https://siyuanj.github.io/biochem-metabolic-network/) · [Single-file version](https://siyuanj.github.io/biochem-metabolic-network/metabolic-network.html) · [Classmates' works](https://siyuanj.github.io/biochem-metabolic-network/links.html) · [Contributing](CONTRIBUTING.md) · [中文说明](#中文说明)
+[Live site](https://siyuanj.github.io/BiochemistryOS/) · [Single-file version](https://siyuanj.github.io/BiochemistryOS/metabolic-network.html) · [Classmates' works](https://siyuanj.github.io/BiochemistryOS/links.html) · [Contributing](CONTRIBUTING.md) · [中文说明](#中文说明)
 
 <img src="docs/media/grow.gif" width="880" alt="The network growing step by step in the Grow app">
 
@@ -36,20 +36,20 @@ BiochemistryOS is the comprehensive homework of a Biochemistry II course: one me
 
 <table>
 <tr>
-<td width="50%" valign="top"><b>One network</b><br>Every pathway on one map. Click a metabolite and only what it connects to stays bright.<br><img src="docs/media/network.jpg" alt="Acetyl-CoA selected on the map"></td>
-<td width="50%" valign="top"><b>Every reaction, explained</b><br>Enzyme, EC number, regulation with sources, the equation drawn in structures with the changing atoms marked, and word roots.<br><img src="report/fig/fig2-details.png" alt="Details window of phosphofructokinase-1"></td>
+<td width="50%" valign="top"><b>One network</b><br>Every pathway on one map. Click a metabolite and only what it connects to stays bright.<br><img src="docs/media/network.gif" alt="Clicking pyruvate and acetyl-CoA on the map"></td>
+<td width="50%" valign="top"><b>Every reaction, explained</b><br>Enzyme, EC number, regulation with sources, the equation drawn in structures with the changing atoms marked, and word roots.<br><img src="docs/media/explain.gif" alt="Details window of phosphofructokinase-1"></td>
 </tr>
 <tr>
-<td valign="top"><b>Watch it grow</b><br>The network starts empty and grows in 13 steps. Each step adds a pathway because of a need, then shows the conflict it brings and how regulation resolves it.<br><img src="docs/media/grow.jpg" alt="Grow app at step 12"></td>
-<td valign="top"><b>Trace every atom</b><br>Put ¹⁴C or ¹⁵N on any atom and step forward, or backward to ask where it came from. 17 presets reproduce textbook problems and classic experiments.<br><img src="docs/media/trace.jpg" alt="Tracing [1-14C]glucose"></td>
+<td valign="top"><b>Watch it grow</b><br>The network starts empty and grows in 13 steps. Each step adds a pathway because of a need, then shows the conflict it brings and how regulation resolves it.<br><img src="docs/media/grow.gif" alt="The Grow app adding pathways step by step"></td>
+<td valign="top"><b>Trace every atom</b><br>Put ¹⁴C or ¹⁵N on any atom and step forward, or backward to ask where it came from. 17 presets reproduce textbook problems and classic experiments.<br><img src="docs/media/trace.gif" alt="Tracing [1-14C]glucose step by step"></td>
 </tr>
 <tr>
-<td valign="top"><b>It does the math</b><br>Net equations and ATP yields are summed from the network itself and checked against the textbook, such as 30–32 ATP per glucose.<br><img src="docs/media/count.jpg" alt="Energy ledger of glucose oxidation"></td>
-<td valign="top"><b>Inside the cell</b><br>Reactions written where they happen in 7 cell types, with transporters and respiratory complexes traced from PDB structures, to scale.<br><img src="report/fig/fig3a-cell.png" alt="The hepatocyte in the Cell app"></td>
+<td valign="top"><b>It does the math</b><br>Net equations and ATP yields are summed from the network itself and checked against the textbook, such as 30–32 ATP per glucose.<br><img src="docs/media/count.gif" alt="Opening the energy ledger of glucose oxidation"></td>
+<td valign="top"><b>Inside the cell</b><br>Reactions written where they happen in 7 cell types, with transporters and respiratory complexes traced from PDB structures, to scale.<br><img src="docs/media/cell.gif" alt="Switching cell types, then zooming into the hepatocyte mitochondrion"></td>
 </tr>
 <tr>
-<td valign="top"><b>Ask what if</b><br>Pick a disease or a drug and see which reactions speed up, slow down or stop, step by step with textbook pages.<br><img src="docs/media/whatif.jpg" alt="Uncontrolled diabetes in the Stress-test app"></td>
-<td valign="top" align="center"><b>Try it on your phone</b><br>Pinch to zoom, long-press for the menu; windows become a bottom sheet.<br><br><a href="https://siyuanj.github.io/biochem-metabolic-network/"><img src="docs/media/qr.png" width="240" alt="QR code for https://siyuanj.github.io/biochem-metabolic-network/"></a><br><sub>https://siyuanj.github.io/biochem-metabolic-network/</sub></td>
+<td valign="top"><b>Ask what if</b><br>Pick a disease or a drug and see which reactions speed up, slow down or stop, step by step with textbook pages.<br><img src="docs/media/whatif.gif" alt="Walking through uncontrolled diabetes in the Stress-test app"></td>
+<td valign="top" align="center"><b>Try it on your phone</b><br>Pinch to zoom, long-press for the menu; windows become a bottom sheet.<br><br><a href="https://siyuanj.github.io/BiochemistryOS/"><img src="docs/media/qr.png" width="240" alt="QR code for https://siyuanj.github.io/BiochemistryOS/"></a><br><sub>https://siyuanj.github.io/BiochemistryOS/</sub></td>
 </tr>
 </table>
 
@@ -151,7 +151,7 @@ AI coding agents (mainly Claude Code) drafted much of the data, code and text. S
 
 ### 在线版
 
-<https://siyuanj.github.io/biochem-metabolic-network/>（单文件版：[metabolic-network.html](https://siyuanj.github.io/biochem-metabolic-network/metabolic-network.html)）。每次推送到 `main`，`.github/workflows/pages.yml` 先跑与提交前相同的完整性校验，通过后自动发布。仓库已公开（2026-12-11），欢迎 Pull Request；网站只发布网页文件。发布时 `tools/stamp_assets.py` 给页面引用的 css/js 加上内容哈希（`?v=`），免得浏览器把新页面和缓存里的旧脚本混用。
+<https://siyuanj.github.io/BiochemistryOS/>（单文件版：[metabolic-network.html](https://siyuanj.github.io/BiochemistryOS/metabolic-network.html)）。每次推送到 `main`，`.github/workflows/pages.yml` 先跑与提交前相同的完整性校验，通过后自动发布。仓库已公开（2026-12-11），欢迎 Pull Request；仓库 2026-12-11 由 `biochem-metabolic-network` 改名为 `BiochemistryOS`，旧网址 `siyuanj.github.io/biochem-metabolic-network/` 由同名的跳转仓库自动转到新网址（路径和 `#` 后的状态都保留），PPT 上的旧二维码仍可用；网站只发布网页文件。发布时 `tools/stamp_assets.py` 给页面引用的 css/js 加上内容哈希（`?v=`），免得浏览器把新页面和缓存里的旧脚本混用。
 
 ### 怎样运行
 

@@ -9,8 +9,8 @@ Open items are marked with the word in capitals that tools/report.py --final loo
 
 **Biochemistry (2) (English), Comprehensive homework** · Lehninger *Principles of Biochemistry*, 6th edition
 
-- Interactive network: <https://siyuanj.github.io/biochem-metabolic-network/>
-- Offline single file (opens by double-click, no installation): `metabolic-network.html`, submitted with this report and also at <https://siyuanj.github.io/biochem-metabolic-network/metabolic-network.html>
+- Interactive network: <https://siyuanj.github.io/BiochemistryOS/>
+- Offline single file (opens by double-click, no installation): `metabolic-network.html`, submitted with this report and also at <https://siyuanj.github.io/BiochemistryOS/metabolic-network.html>
 
 In short, we built one network of {{stat.reactions}} reactions and {{stat.metabolites}} metabolites. It covers carbohydrates, lipids, amino acids and nucleotides, with the textbook's Fig. 15-1 as the starting reference, as the assignment suggests. Every reaction carries its enzyme, EC number (where one exists), pathway, growth step and a textbook reference, and the key enzymes also carry their regulation. Scripts check the chemistry and the references. You can read the network in five ways:
 

@@ -90,7 +90,7 @@ export const Outro: React.FC<{
             opacity: interpolate(frame, [70, 84], [0, 1], CLAMP),
           }}
         >
-          siyuanj.github.io/biochem-metabolic-network
+          siyuanj.github.io/BiochemistryOS
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

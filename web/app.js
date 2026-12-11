@@ -3237,8 +3237,8 @@
   }
 
   // ------------------------------------------------------------------ peers (classmate & alumni works)
-  const SITE_URL = 'https://siyuanj.github.io/biochem-metabolic-network/';
-  const REPO_URL = 'https://github.com/siyuanj/biochem-metabolic-network';
+  const SITE_URL = 'https://siyuanj.github.io/BiochemistryOS/';
+  const REPO_URL = 'https://github.com/siyuanj/BiochemistryOS';
   function panelPeers() {
     const P = D.peers;
     if (!P) return '';

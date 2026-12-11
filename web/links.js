@@ -2,7 +2,7 @@
 // data.js by tools/build.py, plus how to add a work by pull request. Shares the app's language setting.
 (function () {
   'use strict';
-  const REPO = 'https://github.com/siyuanj/biochem-metabolic-network';
+  const REPO = 'https://github.com/siyuanj/BiochemistryOS';
   const EDIT = REPO + '/edit/main/data/peers.json';
   const GUIDE = REPO + '/blob/main/CONTRIBUTING.md#12-加一条友链';
 

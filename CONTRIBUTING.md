@@ -9,7 +9,7 @@
 只需要 Python 3.9 以上，不用装任何包。
 
 ```bash
-git clone https://github.com/siyuanj/biochem-metabolic-network.git
+git clone https://github.com/siyuanj/BiochemistryOS.git
 ```
 
 ```bash
@@ -252,7 +252,7 @@ python3 tools/ledger.py 路线id
 
 ## 12. 加一条友链
 
-欢迎其他同学（同届或往届）把自己的代谢网络作品加进来。列表在 [data/peers.json](data/peers.json) 的 `works` 里，显示在网站的“友链”窗口和独立的友链页面 <https://siyuanj.github.io/biochem-metabolic-network/links.html>。不需要在本机装任何东西：在 GitHub 上打开 `data/peers.json`，点铅笔图标编辑（GitHub 会自动 fork），加一条，然后发 Pull Request。
+欢迎其他同学（同届或往届）把自己的代谢网络作品加进来。列表在 [data/peers.json](data/peers.json) 的 `works` 里，显示在网站的“友链”窗口和独立的友链页面 <https://siyuanj.github.io/BiochemistryOS/links.html>。不需要在本机装任何东西：在 GitHub 上打开 `data/peers.json`，点铅笔图标编辑（GitHub 会自动 fork），加一条，然后发 Pull Request。
 
 ```json
 {
