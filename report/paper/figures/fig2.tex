@@ -1,7 +1,7 @@
 % Figure 2: the network itself, how one step is drawn, and what is stored about one enzyme.
 \begin{figure}[!t]
 \centering
-\begin{panel}{pblue}{a}{\lead{The whole network}: \stat{reactions} reactions and \stat{metabolites} metabolites on one map}
+\begin{panel}{pblue}{a}{\lead{The complete network}: \stat{reactions} reactions and \stat{metabolites} metabolites on one map}
 \begin{minipage}[c]{9.85cm}\begin{card}[left=5pt, right=5pt, top=6pt, bottom=6pt]\centering\input{gen/mapfig}\end{card}\end{minipage}\hfill
 \begin{minipage}[c]{5.75cm}
   {\fighead Pathways}\hspace{0.6em}\muted{\figsmall reactions in each}\par\vspace{6pt}
@@ -16,7 +16,7 @@
 \end{panel}
 \panelgap
 \begin{col}{8.2cm}
-\begin{panel}[equal height group=fig2]{pmint}{b}{\lead{Reading one step}: how a reaction is drawn}
+\begin{panel}[equal height group=fig2]{pmint}{b}{\lead{Notation}: how a reaction is drawn}
 \begin{card}[top=7pt, bottom=7pt]\centering
 \begin{tikzpicture}[x=1cm, y=1.3cm, font=\figsmall]
   % The reaction: two metabolites, an arrow in the color of its pathway.
@@ -46,22 +46,22 @@
 \end{tikzpicture}
 \end{card}
 \vspace{5pt}
-\raggedright{\figsmall Every reaction of the map is drawn this way. Clicking one opens what panel c shows.\par}
+\raggedright{\figsmall All reactions follow this notation. Selecting a reaction opens the record shown in c.\par}
 \end{panel}
 \end{col}\hfill
 \begin{col}{8.2cm}
-\begin{panel}[equal height group=fig2]{pyellow}{c}{\lead{One enzyme, explained}: what is stored for each reaction}
+\begin{panel}[equal height group=fig2]{pyellow}{c}{\lead{Enzyme record}: the information stored for each reaction}
 \begin{card}
 {\fighead\textcolor{barA}{\scalebox{0.85}{\faStar}}\enspace\enzname\ (\enzshort)}\hfill\figtag{EC \enzec}\par\vspace{2pt}
 \enznote\par\vspace{5pt}
 {\centering\includegraphics[width=6.3cm]{fig/f2c-structures.png}\par}\vspace{1pt}
-{\figsmall\color{mute}Drawn from the stored structures; yellow dots mark the atoms that change.\par}\vspace{4pt}
-\begin{chips}\textbf{Switched on by}\enspace\enzact\end{chips}
-\begin{chips}\textbf{Switched off by}\enspace\enzinh\end{chips}
+{\figsmall\color{mute}Rendered from the stored structures; atoms that change are highlighted in yellow.\par}\vspace{4pt}
+\begin{chips}\textbf{Activated by}\enspace\enzact\end{chips}
+\begin{chips}\textbf{Inhibited by}\enspace\enzinh\end{chips}
 \vspace{2pt}{\figsmall\color{mute}Kind of regulation: \enzmode. Textbook: \enzref.\par}
 \end{card}
 \end{panel}
 \end{col}
-\caption{\textbf{The network and how to read it (requirement 1).} \textbf{a}, The whole map, cut out of the page as lines (reactions) and dots (metabolites), with the name of each pathway group set on it; each pathway has one color, and the bars count its reactions. \textbf{b}, How one reaction is drawn, here the step that commits glucose to glycolysis; the names and signals come from the data. \textbf{c}, What the data hold for that step, phosphofructokinase-1: name, EC number, the equation drawn in structures, every activator and inhibitor, and the textbook figures and pages they come from.}
+\caption{\textbf{The network and its notation.} \textbf{a}, The complete network. Lines are reactions, colored by pathway, and dots are metabolites; shaded regions are organelles. Bars give the number of reactions in each pathway. \textbf{b}, Notation, illustrated with the committed step of glycolysis. \textbf{c}, The record stored for this step, catalyzed by phosphofructokinase-1: name, EC number, the reaction drawn as chemical structures, activators, inhibitors and textbook sources.}
 \label{fig:network}
 \end{figure}

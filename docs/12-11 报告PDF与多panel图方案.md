@@ -152,3 +152,11 @@
 - **各 panel 的新画法**见 `docs/STATUS.md` 同一时间那一节的对照表。
 - **图 6** 的 panel 由四个并成三个：a 示踪，b 能量账，c 糖尿病时间线。
 - **作者栏和结构**：英文名下写学号；Team and contributions 移到 AI 一节之后；标题改为学术化的写法。
+
+## 第三版的变更（2026-12-11 13:29 EST，用户要求按期刊文章的风格写）
+
+- **结构**：Abstract、Introduction、Results、Discussion、Methods、Use of AI tools、Data and code availability、Author contributions、References。
+- **写法**：正式书面语；不写替读者预设质疑再辩解的句子；范围和现状只作事实陈述。
+- **图**：panel 不变，只改图注、panel 标题和个别图内措辞。
+- 细节见 `docs/STATUS.md` 同一时间那一节。
+

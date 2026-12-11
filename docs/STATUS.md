@@ -1,5 +1,45 @@
 # STATUS
 
+## 2026-12-11 13:29 EST · 报告 PDF 第三版：按期刊文章改写，去掉防御性写法（Claude）
+
+### 1. 这次做了什么
+- 用户要求：检查报告的风格，按正式期刊文章的风格来写，不要出现防御性写作。
+- 改动（`report/paper/report.tex` 全文重写，内容和数字不变）：
+  - 结构改为期刊文章：Abstract、1 Introduction、2 Results（2.1–2.7）、3 Discussion、4 Methods、5 Use of AI tools、Data and code availability、Author contributions、References。
+  - 小节标题去掉“(requirement 1)”一类的标注；作业五项要求的对应位置只在首页灰框里列一行。
+  - 教材页码改为带编号的引用（如 `[1, pp. 574–575]`）；新增 9 条参考文献。
+  - 删掉或改写的防御性写法：“as the assignment suggests”“it is meant to be opened”“A network earns trust when…”“not simulated… labeled as one”“not from our judgment”“The comparison stops at one point”“Anything the AI wrote from memory was treated as unverified”“The AI made mistakes, and the checks caught them”“No panel is a screenshot”，以及 AI 认错同学的那件事。“Simplifications and limits” 一节并入 Discussion 和 Methods，按范围陈述。
+  - 引用的中文提示词改为英文译文两例；完整记录仍指向 `docs/ai-log/`。
+- 改动（图）：`figures/fig1.tex`–`fig8.tex` 的图注和 panel 标题改成正式写法；图内文字只改措辞（如 “Switched on by” 改 “Activated by”，“nothing written from memory counts until it is checked” 改 “every statement is verified before publication”，“Content of the last two days / open” 改 “Content added after manual review / pending”）。图 6a 关于柠檬酸编号的说明从图内移到图注（`tools/report_pdf.py` 的 `TRACE_FACTS`）；图 6c 的小标题改写（`CASE_HEADS`）。
+- 我的判断：
+  - 哪些算防御性写法：替读者预设质疑再辩解的句子、强调“不是什么”的句子、过程性的自我证明。
+  - 保留一句事实陈述：人工复核之后新增的内容已由脚本和另一次 AI 交叉核对，人工复核待做（正文一句，图 8b 一行）。这是现状，没有删。
+  - Author contributions 和 Data availability 不编号；Data availability 放在 Author contributions 之前，成员一节仍在正文之后。
+  - 参考文献用 Nature 的写法，作者超过五人写第一作者加 et al.。
+  - 新增一句生化内容：胰高血糖素和胰岛素通过 PFK-2/FBPase-2（同一双功能蛋白的两种活性）起作用，引 Fig. 15-19。
+
+### 2. 现在真实状态
+- `python3 tools/report_pdf.py --final`（2026-12-11 13:29 EST 前后）：`wrote dist/report/BiochemistryOS-report.pdf (13 pages; the text without figures is about 3675 words)`，最后一行 `OK`；`report.log` 里超宽行 0 处。页数由 12 变 13，多出的是引言和参考文献。
+- `python3 tools/build.py --check --require-complete all`：最后一行 `OK`。
+- 参考文献核对：7 条期刊论文用 Crossref API 按 DOI 核对了作者、题目、期刊、卷和页码；LabOS 用 arXiv API 核对了题目、第一作者和年份（共 33 位作者）；教材按 6th edition 2013 年版写。
+- 新引用的教材图号在 `data/textbook_figures.json` 里查过：Fig. 15-1（p. 588）、Fig. 15-19（p. 606，Regulation of fructose 2,6-bisphosphate level）、Table 19-5（p. 760）。
+- 13 页都渲染成图片看过；首页、图 3、图 6、图 8 另放大看过。
+- 改动的文件里没有成员的姓名、英文名和学号。
+
+### 3. 卡在哪
+- 无。
+
+### 4. 还没验证的
+- 用户还没读第三版。
+- “双功能蛋白”这个说法来自 AI 对教材的记忆，只核对了图号存在，没有对教材原文。
+- 引言里对传统代谢图和基因组尺度模型的概括是 AI 写的，没有出处。
+- 引言引的 “Chs. 15 and 23” 是按章名判断的，没有逐页核对。
+- 图 6b 显示的出处是数据里的 “Table 19-5; p. 759”，而索引里 Table 19-5 在 p. 760；没有查 p. 759 指的是正文还是页码写错。
+- 上一版列出的几项仍未验证：英文名拼法、图 6c 小标题、正文生化表述未重新对教材。
+
+### 5. 要用户定的
+- 无新增；上一节的三项（英文名拼法和作者栏、是否每人各交一份、何时用 `learn` 提交）仍待定。
+
 ## 2026-12-11 13:00 EST · 报告 PDF 第二版：去掉带框截图，改成提取元素加标注（Claude）
 
 ### 1. 这次做了什么

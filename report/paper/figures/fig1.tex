@@ -16,16 +16,16 @@
   \node[inner sep=0pt, text=#3, font=\sffamily\fontsize{4.2}{5}\selectfont] at (#4,0.27) {#2};}
 \begin{figure}[!t]
 \centering
-\begin{panel}{pblue}{a}{\lead{BiochemistryOS (Kernel)}: one network, written once as data and checked on every change}
+\begin{panel}{pblue}{a}{\lead{BiochemistryOS (Kernel)}: one network, stored as data and validated on every change}
 \centering
 \begin{tikzpicture}[x=1cm, y=1cm]
   % What goes in.
   \node[mini=2.72cm, minimum height=1.06cm, anchor=west, fill=pyellow] (s1) at (0,1.18)
-    {{\figbody\bfseries\faBookOpen\enspace Textbook and slides}\\ Lehninger, 6th edition: every fact carries its page};
+    {{\figbody\bfseries\faBookOpen\enspace Textbook and slides}\\ Lehninger, 6th edition: each statement cites its page};
   \node[mini=2.72cm, minimum height=1.06cm, anchor=west] (s2) at (0,0)
     {{\figbody\bfseries\faDatabase\enspace Public databases}\\ BiGG, Escher, ChEBI, PDB: equations, maps, structures};
   \node[mini=2.72cm, minimum height=1.06cm, anchor=west, fill=plav] (s3) at (0,-1.18)
-    {{\figbody\bfseries\faUserFriends\enspace People and AI}\\ people decide, AI drafts, people review (Figure 8)};
+    {{\figbody\bfseries\faUserFriends\enspace People and AI}\\ authors decide, AI drafts, authors review (Figure 8)};
   % The network itself.
   \node[mini=5.3cm, minimum height=3.42cm, anchor=west] (net) at (3.62,0) {%
     {\fighead\faProjectDiagram\enspace The network}\hspace{0.6em}\muted{plain data files}\\[5pt]
@@ -112,20 +112,20 @@
 \markno{2}\enspace\textbf{The map is the desktop}: zoom, drag, click any reaction or metabolite
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\raggedright\figsmall
-\markno{3}\enspace\textbf{Windows} float over the map; each holds what one app says about it\par\vspace{2.5pt}
-\markno{4}\enspace\textbf{Dock}: the five apps of panel c, and the library, notes and classmates' work
+\markno{3}\enspace\textbf{Windows} are displayed over the map, one per application\par\vspace{2.5pt}
+\markno{4}\enspace\textbf{Dock}: the five applications of panel c, with the library, notes and related student projects
 \end{minipage}
 \end{panel}
 \end{col}\hfill
 \begin{col}{7.35cm}
-\begin{panel}[equal height group=fig1]{pyellow}{c}{\lead{Five apps}: five questions about one network}
+\begin{panel}[equal height group=fig1]{pyellow}{c}{\lead{Five applications}: five perspectives on one network}
 \approw{act}{\faSeedling}{Grow}{Why is each pathway there?}{\stat{stages} steps: a need, a new pathway, a conflict, its resolution}{Fig.~3}
-\approw{barA}{\faMap}{Atlas}{What is there, and what controls it?}{the whole map, signals, paths, energy ledgers}{Figs.~2, 4, 5}
-\approw{inh}{\faHeartbeat}{Stress-test}{What happens when something breaks?}{\stat{cases_ready} diseases and drugs, step by step}{Fig.~6}
-\approw{label}{\faAtom}{Trace}{Where does this atom go?}{\textsuperscript{14}C or \textsuperscript{15}N on any atom, forward or back}{Fig.~6}
+\approw{barA}{\faMap}{Atlas}{What is there, and what controls it?}{the complete map, signals, routes, energy balances}{Figs.~2, 4, 5}
+\approw{inh}{\faHeartbeat}{Stress-test}{What happens when a step fails?}{\stat{cases_ready} diseases and drugs, step by step}{Fig.~6}
+\approw{label}{\faAtom}{Trace}{Where does this atom go?}{\textsuperscript{14}C or \textsuperscript{15}N on any atom, forward or backward}{Fig.~6}
 \approw{growA}{\faMicroscope}{Cell}{Where in the cell does it happen?}{\stat{cells} cell types, compartments, membrane proteins}{Fig.~7}
 \end{panel}
 \end{col}
-\caption{\textbf{The architecture of BiochemistryOS.} \textbf{a}, The network is stored once, as data. Facts come from the textbook, equations and structures from public databases, and a script checks every change before the page is rebuilt. \textbf{b}, The page, drawn as a diagram: it works like a desktop computer, with the map as the desktop (here at growth step \deskstep). \textbf{c}, Each app reads the same data to answer one question; the tags point to the figure that shows it.}
+\caption{\textbf{Architecture of BiochemistryOS.} \textbf{a}, Data layer. The network is defined once in plain-text data files. Statements are taken from the textbook, and equations, maps and structures from public databases; a validation script is run on every change before the website, the offline file and this report are built. \textbf{b}, Schematic of the interface. The metabolic map forms the desktop (shown at growth step \deskstep), over which the windows of the applications are displayed. \textbf{c}, The five applications and the question each addresses; tags indicate the corresponding figures.}
 \label{fig:architecture}
 \end{figure}

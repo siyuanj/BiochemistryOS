@@ -1,7 +1,7 @@
 % Figure 4: coordinated regulation. Who controls what, and the two hormones on the map.
 \begin{figure}[!t]
 \centering
-\begin{panel}{pblue}{a}{\lead{Who controls what}: \stat{matrix_signals} signals on \stat{matrix_enzymes} enzymes}
+\begin{panel}{pblue}{a}{\lead{Regulatory matrix}: \stat{matrix_signals} signals acting on \stat{matrix_enzymes} enzymes}
 \begin{card}[left=3pt, right=3pt, top=6pt, bottom=4pt]\centering\input{gen/regmatrix}\end{card}
 \vspace{4pt}
 \tikz[baseline=-0.6ex]\node[actmark] {+};\hspace{3pt}activates\hspace{1em}%
@@ -11,16 +11,16 @@
 \end{panel}
 \panelgap
 \begin{col}{7.2cm}
-\begin{panel}[equal height group=fig4]{pyellow}{b}{\lead{Opposite enzymes}: opposite signals}
+\begin{panel}[equal height group=fig4]{pyellow}{b}{\lead{Opposing enzymes}: reciprocal signals}
 \input{gen/pairs}
 \end{panel}
 \end{col}\hfill
 \begin{col}{9.2cm}
-\begin{panel}[equal height group=fig4]{pmint}{c}{\lead{Two hormones, one switch}: what follows from the signs}
+\begin{panel}[equal height group=fig4]{pmint}{c}{\lead{Hormonal switch}: glucagon and insulin in the liver}
 \begin{minipage}[t]{0.488\linewidth}\vspace{0pt}\begin{card}[equal height group=fig4sw, halign=center, top=6pt, bottom=6pt]\switchGlucagon\end{card}\end{minipage}\hfill
 \begin{minipage}[t]{0.488\linewidth}\vspace{0pt}\begin{card}[equal height group=fig4sw, halign=center, top=6pt, bottom=6pt]\switchInsulin\end{card}\end{minipage}
 \end{panel}
 \end{col}
-\caption{\textbf{Coordinated regulation of oxidation and biosynthesis (requirement 2).} \textbf{a}, Every signal that acts on two or more enzymes, against the enzymes it acts on. Enzymes are sorted by the side of metabolism they serve, so a signal that turns one side on and the other off shows as green on one side and red on the other. \textbf{b}, Three pairs of enzymes that work against each other, with every activator (green) and inhibitor (red) the data hold for them. \textbf{c}, The two hormones that switch the liver between fasting and fed. A script reads their signs on PFK-2, FBPase-2 and the two glycogen enzymes from the data and works out the rest; the build stops if the result is not the textbook's.}
+\caption{\textbf{Coordinated regulation of catabolism and biosynthesis.} \textbf{a}, Signals that act on two or more enzymes (rows) and their target enzymes (columns), ordered by metabolic role. Green, activation; red, inhibition. A signal with opposite effects on catabolic and biosynthetic enzymes appears green on one side and red on the other. \textbf{b}, Three pairs of opposing enzymes with their activators (green) and inhibitors (red). \textbf{c}, Hormonal control of hepatic glucose metabolism in the fasting and fed states. Glucagon and insulin act through PFK-2/FBPase-2 and the two glycogen enzymes; the signs are those of the regulatory interactions in the network.}
 \label{fig:regulation}
 \end{figure}

@@ -149,14 +149,15 @@ ROUTE_BAND = {'m': ('mitochondrion', 'sideA'), 'r': ('endoplasmic reticulum', 'p
               'e': ('blood', 'pgrey')}
 # Figure 6a: carbons as dots.
 TRACE_WIDTH, TRACE_PITCH, TRACE_GAP, TRACE_ROW = 7.0, 0.28, 0.55, 1.3
-# The notes of the experiment shown under the drawing, by position in the preset's list. The one left
-# out explains a switch of the page that the drawing does not show.
-TRACE_FACTS = (0, 2, 3)
+# The notes of the experiment shown under the drawing, by position in the preset's list. Left out
+# are the note on a switch of the page that the drawing does not show, and the note on how citrate
+# is numbered, which the caption of the figure gives.
+TRACE_FACTS = (0, 2)
 # Figure 6d: one line for each step of the case. The page tells each step in a paragraph; these are
 # those paragraphs shortened to a heading, in the same order.
-CASE_HEADS = {'diabetes': ['Glucose stays in the blood', 'The liver makes glucose, as in fasting',
-                           'Malonyl-CoA falls: fat is burned', 'Acetyl-CoA cannot enter the cycle',
-                           'Ketone bodies pile up: acidosis', 'Treatment']}
+CASE_HEADS = {'diabetes': ['Glucose remains in the blood', 'Gluconeogenesis, as in fasting',
+                           'Malonyl-CoA falls: β oxidation', 'Acetyl-CoA cannot enter the cycle',
+                           'Ketone bodies accumulate: acidosis', 'Treatment']}
 # Figure 7: the cell that gets labels, and the cells shown next to it.
 CELL_MAIN, CELL_OTHERS = 'hepatocyte', ['myocyte', 'erythrocyte', 'plant']
 CELL_WIDTH, CELL_LEFT, CELL_RIGHT = 8.25, 2.75, 4.3  # cm: the drawing, and the labels left and right of it
