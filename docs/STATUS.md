@@ -21,6 +21,7 @@
 
 ### 2. 现在真实状态
 - 12:20 EST 实测：`python3 tools/report_pdf.py --final` 写出 `dist/report/BiochemistryOS-report.pdf`，12 页，最后一行 `OK`；`python3 tools/build.py --check --require-complete all` 最后一行 `OK`。
+- 12:25 EST 提交并推送 `48f2c82`；GitHub 上 check 和 pages 两个运行都成功，线上首页返回 200，线上 `app.js` 已是新版本。PDF 大小 10.7 MB。
 - PDF 含姓名学号，只在 `dist/report/`，不进 Git；源文件里只有 `\member{...}` 占位，已用 grep 确认没有姓名和学号。
 - 12 页都渲染成图片看过（80–130 dpi）：图跟着正文放在页首；没有 `??` 引用；日志里没有缺字；超宽只有一处 0.6 pt。
 - 正文约 2600 词（脚本统计含表格和标记是 2993）。
