@@ -1,0 +1,86 @@
+[
+ {
+  "rx": "HEX1",
+  "from": "glc__D_c",
+  "to": "g6p_c",
+  "rev": false
+ },
+ {
+  "rx": "PGI",
+  "from": "g6p_c",
+  "to": "f6p_c",
+  "rev": false
+ },
+ {
+  "rx": "TALA",
+  "from": "f6p_c",
+  "to": "g3p_c",
+  "rev": true
+ },
+ {
+  "rx": "GAPD",
+  "from": "g3p_c",
+  "to": "13dpg_c",
+  "rev": false
+ },
+ {
+  "rx": "PGK",
+  "from": "13dpg_c",
+  "to": "3pg_c",
+  "rev": true
+ },
+ {
+  "rx": "PGM",
+  "from": "3pg_c",
+  "to": "2pg_c",
+  "rev": true
+ },
+ {
+  "rx": "ENO",
+  "from": "2pg_c",
+  "to": "pep_c",
+  "rev": false
+ },
+ {
+  "rx": "PYK",
+  "from": "pep_c",
+  "to": "pyr_c",
+  "rev": false
+ },
+ {
+  "rx": "PYRt2m",
+  "from": "pyr_c",
+  "to": "pyr_m",
+  "rev": false
+ },
+ {
+  "rx": "PDHm",
+  "from": "pyr_m",
+  "to": "accoa_m",
+  "rev": false
+ },
+ {
+  "rx": "CSm",
+  "from": "accoa_m",
+  "to": "cit_m",
+  "rev": false
+ },
+ {
+  "rx": "CITtam",
+  "from": "cit_m",
+  "to": "cit_c",
+  "rev": true
+ },
+ {
+  "rx": "ACITL",
+  "from": "cit_c",
+  "to": "accoa_c",
+  "rev": false
+ },
+ {
+  "rx": "KAS8",
+  "from": "accoa_c",
+  "to": "hdca_c",
+  "rev": false
+ }
+]

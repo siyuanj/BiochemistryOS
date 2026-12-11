@@ -1,0 +1,45 @@
+% Figure 8: how people, the AI and the scripts worked together.
+\newcommand{\caught}[2]{\bad\enspace #1\par\vspace{0.5pt}\hspace{1.1em}\ok\enspace\muted{#2}\par\vspace{4pt}}
+\begin{figure}[!t]
+\centering
+\begin{col}{8.75cm}
+\begin{panel}[height=\dimexpr 7.7cm+5pt\relax]{pblue}{a}{\lead{The loop}: who does what}
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \node[mini=3.3cm, minimum height=2.3cm, fill=pyellow] (p1) at (-2.2,1.85) {{\fighead\faUser\enspace A person decides}\\[3pt] the direction and the features; how the work is divided; whether a message to teammates is sent};
+  \node[mini=3.3cm, minimum height=2.3cm] (p2) at (2.2,1.85) {{\fighead\faRobot\enspace The AI drafts}\\[3pt] the data format, the scripts and the page; reaction notes, step texts, cases and atom maps, each claim with a textbook page};
+  \node[mini=3.3cm, minimum height=2.3cm, fill=pmint] (p3) at (2.2,-1.85) {{\fighead\faCogs\enspace Scripts check}\\[3pt] element balance, structures, atom maps, energy ledgers, tracing results and cited figures; a failed check stops publication};
+  \node[mini=3.3cm, minimum height=2.3cm, fill=ppink] (p4) at (-2.2,-1.85) {{\fighead\faUserCheck\enspace People review}\\[3pt] EC numbers, regulation entries, word roots and tracing results against the textbook; the page itself in a browser};
+  \draw[flow] ($(p1.east)+(0.06,0)$) -- ($(p2.west)+(-0.06,0)$);
+  \draw[flow] ($(p2.south)+(0,-0.06)$) -- ($(p3.north)+(0,0.06)$);
+  \draw[flow] ($(p3.west)+(-0.06,0)$) -- ($(p4.east)+(0.06,0)$);
+  \draw[flow] ($(p4.north)+(0,0.06)$) -- ($(p1.south)+(0,-0.06)$);
+  \node[font=\figbody\bfseries\itshape, text=tealdark, align=center] at (0,0) {nothing written\\from memory counts\\until it is checked};
+\end{tikzpicture}
+\end{panel}
+\end{col}\hfill
+\begin{col}{7.65cm}
+\begin{panel}[height=3.3cm]{pmint}{b}{\lead{Who checked what}}
+\begin{card}[top=3pt, bottom=3pt]
+\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabular*}{\linewidth}{@{}>{\figbody}l@{\extracolsep{\fill}}>{\figbody}c>{\figbody}c@{}}
+ & \muted{\figsmall script} & \muted{\figsmall person} \\[-1pt]
+Element balance, structures, atom maps & \ok & \\
+Energy ledgers, tracing conclusions & \ok & \ok \\
+EC numbers (39 enzymes), regulation (88 entries) & \ok & \ok \\
+Word-root notes without a textbook source (74) & & \ok \\
+Content of the last two days & \ok & \muted{\figsmall open} \\
+\end{tabular*}
+\end{card}
+\end{panel}
+\panelgap
+\begin{panel}[height=4.4cm]{ppink}{c}{\lead{Caught before it was published}}
+\caught{Folate regeneration cited as Fig.~22-52; it is Fig.~22-47}{reading the caption of every cited figure}
+\caught{The palmitate ledger did not balance: carnitine could not leave}{the solver could not cancel the intermediates}
+\caught{The structure parser added a hydrogen to ring nitrogens}{the formula from the structure differed from the model's}
+\caught{A tissue entry had no textbook passage behind it}{no page could be cited, so it was removed}
+\end{panel}
+\end{col}
+\caption{\textbf{How people, the AI and the scripts worked together.} \textbf{a}, The loop every piece of content went through. \textbf{b}, Which kinds of content were checked by a script on every change and which by a group member against the textbook; the newest content has so far been cross-checked only by a second, independent AI run. \textbf{c}, Four of the AI's mistakes (red) and what caught each of them (green).}
+\label{fig:ai}
+\end{figure}

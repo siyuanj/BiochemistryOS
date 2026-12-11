@@ -1,0 +1,41 @@
+% Figure 2: the network itself, how one step is drawn, and what is stored about one enzyme.
+\begin{figure}[!t]
+\centering
+\begin{panel}{pblue}{a}{\lead{The whole network}: \stat{reactions} reactions and \stat{metabolites} metabolites on one map}
+\begin{minipage}[c]{10.75cm}\shot[10.75cm]{fig/f2a-atlas.png}\end{minipage}\hfill
+\begin{minipage}[c]{5.15cm}
+  {\fighead Pathways}\hspace{0.6em}\muted{\figsmall reactions in each}\par\vspace{6pt}
+  \input{gen/legend}
+\end{minipage}
+\end{panel}
+\panelgap
+\begin{col}{8.2cm}
+\begin{panel}[equal height group=fig2]{pmint}{b}{\lead{Reading one step}: the symbols of the map}
+\centering\shot[7.76cm]{fig/f2b-pfk.png}\par\vspace{6pt}
+\begin{chips}
+\chip{\tikz[baseline=-0.6ex]\draw[ink, line width=0.7pt, fill=white] (0,0) circle (2.6pt);\hspace{2.5pt}metabolite}
+\chip{\tikz[baseline=-0.6ex]\draw[mute, line width=0.5pt, fill=white] (0,0) circle (1.6pt);\hspace{2.5pt}cofactor}
+\chip{\tikz[baseline=-0.6ex]\draw[pw-glycolysis, line width=1.2pt, -{Triangle[length=3.5pt, width=4pt]}] (0,0) -- (0.42,0);\hspace{2.5pt}reaction, in the color of its pathway}
+\chip{\textcolor{barA}{\scalebox{0.8}{\faStar}}\hspace{2.5pt}key enzyme}
+\chip{\textcolor{act}{$\oplus$}\hspace{2pt}activator}
+\chip{\textcolor{inh}{$\ominus$}\hspace{2pt}inhibitor}
+\chip{\tikz[baseline=-0.6ex]\draw[mute, line width=0.6pt, dash pattern=on 1pt off 1.2pt] (0,0) -- (0.42,0);\hspace{2.5pt}same metabolite in another module}
+\end{chips}
+\end{panel}
+\end{col}\hfill
+\begin{col}{8.2cm}
+\begin{panel}[equal height group=fig2]{pyellow}{c}{\lead{One enzyme, explained}: what is stored for each reaction}
+\begin{card}
+{\fighead\textcolor{barA}{\scalebox{0.85}{\faStar}}\enspace\enzname\ (\enzshort)}\hfill\figtag{EC \enzec}\par\vspace{2pt}
+\enznote\par\vspace{5pt}
+{\centering\includegraphics[width=6.3cm]{fig/f2c-structures.png}\par}\vspace{1pt}
+{\figsmall\color{mute}Drawn from the stored structures; yellow dots mark the atoms that change.\par}\vspace{4pt}
+\begin{chips}\textbf{Switched on by}\enspace\enzact\end{chips}
+\begin{chips}\textbf{Switched off by}\enspace\enzinh\end{chips}
+\vspace{2pt}{\figsmall\color{mute}Kind of regulation: \enzmode. Textbook: \enzref.\par}
+\end{card}
+\end{panel}
+\end{col}
+\caption{\textbf{The network and how to read it (requirement 1).} \textbf{a}, The whole map; each pathway has one color, and the bars count its reactions. \textbf{b}, A close-up of the step that commits glucose to glycolysis, with the symbols used everywhere on the map. \textbf{c}, What the data hold for that step, here phosphofructokinase-1: name, EC number, the equation drawn in structures, every activator and inhibitor, and the textbook figures and pages they come from.}
+\label{fig:network}
+\end{figure}

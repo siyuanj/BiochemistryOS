@@ -1,0 +1,29 @@
+% Figure 4: coordinated regulation. Who controls what, and the two hormones on the map.
+\begin{figure}[!t]
+\centering
+\begin{panel}{pblue}{a}{\lead{Who controls what}: \stat{matrix_signals} signals on \stat{matrix_enzymes} enzymes}
+\begin{card}[left=3pt, right=3pt, top=6pt, bottom=4pt]\centering\input{gen/regmatrix}\end{card}
+\vspace{4pt}
+\tikz[baseline=-0.6ex]\node[actmark] {+};\hspace{3pt}activates\hspace{1em}%
+\tikz[baseline=-0.6ex]\node[inhmark] {$-$};\hspace{3pt}inhibits\hspace{1em}%
+\tikz[baseline=-0.6ex]\fill[pw-glycolysis] (0,0) circle (1.6pt);\hspace{3pt}color of the enzyme's pathway, as in Figure 2\hspace{1em}%
+\muted{A signal has a row when it acts on at least two enzymes; malonyl-CoA is added.}
+\end{panel}
+\panelgap
+\begin{col}{7.2cm}
+\begin{panel}[equal height group=fig4]{pyellow}{b}{\lead{Opposite enzymes}: opposite signals}
+\input{gen/pairs}
+\end{panel}
+\end{col}\hfill
+\begin{col}{9.2cm}
+\begin{panel}[equal height group=fig4]{pmint}{c}{\lead{On the map}: the same enzymes under the two hormones}
+\centering
+{\figbody\textbf{Glucagon}\hspace{0.5em}\muted{fasting}\par}\vspace{2pt}
+\shot[8.0cm]{fig/f4b-glucagon.png}\par\vspace{5pt}
+{\figbody\textbf{Insulin}\hspace{0.5em}\muted{fed}\par}\vspace{2pt}
+\shot[8.0cm]{fig/f4c-insulin.png}
+\end{panel}
+\end{col}
+\caption{\textbf{Coordinated regulation of oxidation and biosynthesis (requirement 2).} \textbf{a}, Every signal that acts on two or more enzymes, against the enzymes it acts on. Enzymes are sorted by the side of metabolism they serve, so a signal that turns one side on and the other off shows as green on one side and red on the other. \textbf{b}, Three pairs of enzymes that work against each other, with every activator (green) and inhibitor (red) the data hold for them. \textbf{c}, The same data on the map, for the two hormones that switch the liver between fed and fasting.}
+\label{fig:regulation}
+\end{figure}

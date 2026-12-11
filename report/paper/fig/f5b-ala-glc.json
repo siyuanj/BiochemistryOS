@@ -1,0 +1,74 @@
+[
+ {
+  "rx": "ALATA_L",
+  "from": "ala__L_c",
+  "to": "pyr_c",
+  "rev": false
+ },
+ {
+  "rx": "PYRt2m",
+  "from": "pyr_c",
+  "to": "pyr_m",
+  "rev": false
+ },
+ {
+  "rx": "PCm",
+  "from": "pyr_m",
+  "to": "oaa_m",
+  "rev": false
+ },
+ {
+  "rx": "MDHm",
+  "from": "oaa_m",
+  "to": "mal__L_m",
+  "rev": true
+ },
+ {
+  "rx": "AKGMALtm",
+  "from": "mal__L_m",
+  "to": "mal__L_c",
+  "rev": true
+ },
+ {
+  "rx": "MDH",
+  "from": "mal__L_c",
+  "to": "oaa_c",
+  "rev": false
+ },
+ {
+  "rx": "PEPCK",
+  "from": "oaa_c",
+  "to": "pep_c",
+  "rev": false
+ },
+ {
+  "rx": "GNGREV",
+  "from": "pep_c",
+  "to": "fdp_c",
+  "rev": false
+ },
+ {
+  "rx": "FBP",
+  "from": "fdp_c",
+  "to": "f6p_c",
+  "rev": false
+ },
+ {
+  "rx": "PGI",
+  "from": "f6p_c",
+  "to": "g6p_c",
+  "rev": true
+ },
+ {
+  "rx": "G6Pter",
+  "from": "g6p_c",
+  "to": "g6p_r",
+  "rev": false
+ },
+ {
+  "rx": "G6PPer",
+  "from": "g6p_r",
+  "to": "glc__D_r",
+  "rev": false
+ }
+]

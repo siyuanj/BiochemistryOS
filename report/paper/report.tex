@@ -1,0 +1,153 @@
+% The report of the comprehensive homework, typeset with the ElegantPaper class.
+% tools/report_pdf.py builds it: the numbers (\stat), the names (\member) and everything in gen/ come
+% from the project data, and the pictures in fig/ from tools/report_figures.mjs --set paper.
+\documentclass[lang=en, 11pt]{elegantpaper}
+\input{style}
+\input{gen/data}
+\input{gen/enzyme}\input{gen/stepcard}\input{gen/trace}\input{gen/ledger}\input{gen/case}\input{gen/paths}\input{gen/steps}
+
+\title{BiochemistryOS: a metabolic network that grows,\\ can be tested, and lets you follow atoms}
+\author{\member{siyuanj}{name} \and \member{gjt}{name} \and \member{quanshengjie604-beep}{name} \and \member{ChristAmour8}{name}}
+\institute{Biochemistry (2) (English) \textperiodcentered{} Comprehensive homework}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We built one metabolic network of \stat{reactions} reactions and \stat{metabolites} metabolites that covers carbohydrates, lipids, amino acids and nucleotides (Lehninger, \textit{Principles of Biochemistry}, 6th edition, Part II), starting from the textbook's Fig.~15-1 as the assignment suggests. The network is written once, as data, and scripts check its chemistry and its sources on every change. A web page that works like a computer desktop then reads it in five ways: it grows in \stat{stages} steps, each driven by a need; it can be seen whole; it can be stress-tested with diseases and drugs; a labeled atom can be followed through it; and every reaction can be seen in the cell compartment where it runs. This report explains the network in eight figures. The network itself is the web page, and it is meant to be opened.
+\keywords{metabolic network, coordinated regulation, isotope tracing, energy balance, AI-assisted work}
+\end{abstract}
+
+\begin{tcolorbox}[enhanced, frame hidden, boxrule=0pt, arc=6pt, colback=pgrey, left=9pt, right=9pt, top=7pt, bottom=7pt, fontupper=\small]
+\begin{minipage}[c]{2.3cm}\includegraphics[width=2.2cm]{fig/qr.png}\end{minipage}\hfill
+\begin{minipage}[c]{0.83\linewidth}
+\textbf{Open the network}\quad\url{https://siyuanj.github.io/BiochemistryOS/}\par\vspace{2pt}
+\textbf{One offline file}\quad\url{https://siyuanj.github.io/BiochemistryOS/metabolic-network.html}\par\vspace{2pt}
+\textbf{Data and code}\quad\url{https://github.com/siyuanj/BiochemistryOS}\par\vspace{5pt}
+{\footnotesize\textbf{The five items the assignment asks for:} names and student IDs, and each member's contribution, are in Section~\ref{sec:team}; the approach is in Section~\ref{sec:approach}; the network is explained in Section~\ref{sec:network}, with requirement 1 (metabolites and key enzymes) in \ref{sec:map}, requirement 2 (coordinated regulation) in \ref{sec:regulation} and requirement 3 (interconnections) in \ref{sec:junctions}; the use of AI is in Section~\ref{sec:ai}.\par}
+\end{minipage}
+\end{tcolorbox}
+
+\section{Team and contributions}\label{sec:team}
+
+% One member: name, student number and GitHub name on the left, the contribution on the right.
+\newcommand{\memberrow}[3]{\noindent\begin{minipage}[t]{3.2cm}\raggedright\small\textbf{\member{#1}{name}}\\ \member{#1}{id}\\ {\footnotesize GitHub: #2}\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-3.5cm\relax}\small #3\end{minipage}\par\vspace{5pt}{\color{black!25}\hrule height 0.4pt}\vspace{6pt}}
+\vspace{2pt}{\hrule height 0.8pt}\vspace{6pt}
+\memberrow{siyuanj}{siyuanj}{\textbf{Direction, architecture, most of the network, integration.} Chose the direction: the network as the backbone of the course, with ``grow'' and ``stress-test'' on top. Built, with AI coding agents, the data format, the checking scripts and the web page; every module except the four listed below; eleven of the \stat{cases_ready} cases; tracing, structures, word roots, energy ledgers, tissues, the cell view and the desktop interface. Wrote the task descriptions, merged the contributions, and made this report, the slides and the opening film.}
+\memberrow{gjt}{gjt}{\textbf{Ideas, prototypes, slides.} Took part in the first brainstorming and wrote the group's vision document. Wrote two prototypes, one of which (a blood-glucose model of the steps shared by glycolysis and gluconeogenesis) is published as a page of its own and linked from the fed--fasting case. Compiled two tables of the pathways taught in the course slides, which showed what the network still lacked. Gave the slides their final form.}
+\memberrow{quanshengjie604-beep}{quanshengjie604-beep}{\textbf{Plant pathways and checking.} Built photophosphorylation and the Calvin cycle (growth step 7), the glyoxylate cycle (in step 8) and photorespiration. Checked the 74 word-root notes that had no textbook source (45 were rewritten or given a source) and the expected results of the tracing experiments against the textbook. Gives the talk in class.}
+\memberrow{ChristAmour8}{ChristAmour8}{\textbf{Cases and checking.} Wrote five stress-test cases (chemotherapy targets, statins, respiratory-chain inhibitors and uncoupling, inborn errors, high fructose) and the liver fructose module. Checked the EC numbers of the 39 enzymes of the main map and the urea cycle, and the 88 regulation entries then in the network, against the textbook. Wrote the speaker script.}
+
+\section{Approach: one network, read five ways}\label{sec:approach}
+
+Most metabolic maps are drawn once and then looked at. Ours is written as data and then read in several ways, and each way answers a question a student actually asks (Figure~\ref{fig:architecture}).
+
+\input{figures/fig1}
+
+\paragraph{Written once.} The network lives in plain data files: maps in the open Escher format, one note per reaction (enzyme, EC number, pathway, regulation, textbook page), the growth steps, the cases, the atom maps used for tracing, and the marks for tissues and cells. Equations and formulas come from the RECON1 human model, structures from ChEBI, and every statement about enzymes and regulation from the textbook and the course slides. A fact is stored in one place and shows up wherever it matters.
+
+\paragraph{Checked on every change.} One script validates all of it before the page is rebuilt (Figure~\ref{fig:architecture}a). It balances the elements of each reaction (\stat{balanced} of \stat{reactions}; the other \stat{unbalanced} involve light, carrier proteins or exchange with the outside, which have no formula). It compares each of the \stat{structures} structures with its molecular formula, requires every atom map to be one-to-one, recomputes the \stat{ledgers} energy ledgers and the \stat{tracing_expectations} tracing conclusions and compares them with the textbook, and looks up every cited figure and table in an index of the book. The website is published only if all checks pass.
+
+\paragraph{Read five ways, on a desktop.} The page looks and works like a desktop computer: the map is the desktop, and each way of reading the network is an app in the Dock (Figure~\ref{fig:architecture}b, c). \textit{Grow} builds the network step by step, \textit{Atlas} shows it whole, \textit{Stress-test} perturbs it, \textit{Trace} follows labeled atoms, and \textit{Cell} writes the reactions into a drawn cell. A Details window explains any metabolite or enzyme that is clicked.
+
+\paragraph{Why an operating system.} The form is also an argument: a cell does many of the jobs an operating system does. Regulation is scheduling, since glycolysis and gluconeogenesis must not both run at full speed (pp.~574--575). ATP and NAD(P)H are shared resources that every pathway draws on (pp.~517, 533). Compartments and transporters are isolation and permissions: the inner mitochondrial membrane lets neither NADH nor acetyl-CoA through (pp.~758, 840). Tissues are the same system configured differently (p.~939). The comparison stops at one point. A cell has no kernel: control of flux is shared among enzymes (p.~596), each answering to the concentrations around it. The map is drawn the same way, with no central control panel and every $\oplus$ or $\ominus$ on the enzyme it acts on.
+
+\section{The network explained}\label{sec:network}
+
+\subsection{What is on the map, and how to read it (requirement 1)}\label{sec:map}
+
+The network has \stat{reactions} reactions and \stat{metabolites} metabolites in \stat{pathways} pathways (Figure~\ref{fig:network}a). Carbohydrates take the center: glycolysis, fermentation, the pentose phosphate pathway, gluconeogenesis and glycogen. Around them are pyruvate dehydrogenase and the citric acid cycle, oxidative phosphorylation, fatty acid oxidation and ketone bodies, the synthesis of fatty acids, cholesterol, triacylglycerols and phospholipids, amino acid catabolism with the urea cycle, amino acid and nucleotide synthesis, and the plant pathways (light reactions, Calvin cycle, photorespiration, glyoxylate cycle).
+
+Every reaction is an arrow in the color of its pathway, and every metabolite a circle (Figure~\ref{fig:network}b). A star marks a key enzyme, and $\oplus$ and $\ominus$ mark what activates or inhibits it. Shaded areas are compartments, and a metabolite found in two compartments is drawn once in each. Each reaction carries its enzyme, EC number and a textbook page or figure. The \stat{key_enzymes} key enzymes, together with the other regulated steps, carry \stat{regulation_entries} regulation entries, each with its kind (allosteric, covalent, hormonal, transcriptional) and its source. Clicking an enzyme shows all of this, with the equation drawn in structures and the changing atoms marked (Figure~\ref{fig:network}c). Table~\ref{tab:steps} lists the key enzymes by growth step.
+
+\input{figures/fig2}
+
+\subsection{Thirteen steps: the network grows from needs}\label{sec:grow}
+
+The network does not appear all at once. It starts from the currencies ATP and NAD(P)H and grows in \stat{stages} steps (Figure~\ref{fig:grow}a, b; Table~\ref{tab:steps}). Steps 1 to 6 break fuels down, steps 7 to 11 build, and step 12 adds no reaction: it reads the finished map again, organ by organ and hormone by hormone.
+
+Each step answers five questions: what the cell needs, which pathway is added, where it connects to what is already there, what conflict the new pathway creates, and how regulation resolves it. Step 8 shows the pattern (Figure~\ref{fig:grow}c). The brain needs glucose during fasting, so gluconeogenesis is added. It shares seven reversible steps with glycolysis, so the two could run at once and only waste ATP. Fructose 2,6-bisphosphate prevents this by activating PFK-1 and inhibiting FBPase-1, and glucagon lowers its level. Told this way, the three things the assignment asks for (enzymes, coordinated regulation, interconnections) become one story per step instead of three lists.
+
+\input{figures/fig3}
+
+\begin{table}[!b]
+\caption{The thirteen growth steps. ``Ch.'' is the textbook chapter; the last column lists the enzymes marked as key enzymes in the step.}\label{tab:steps}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{3.7cm}cc>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{Need} & \textbf{What is added} & \textbf{Ch.} & \textbf{New} & \textbf{Key enzymes} \\
+\midrule
+\steprows
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Coordinated regulation of oxidation and biosynthesis (requirement 2)}\label{sec:regulation}
+
+Figure~\ref{fig:regulation}a is computed from the regulation entries. It sets every signal that acts on at least two enzymes against the enzymes it acts on, with the enzymes sorted by the side of metabolism they serve. Four patterns can be read off it.
+
+\textbf{Opposite enzymes get opposite signals.} Fructose 2,6-bisphosphate and AMP activate PFK-1 and inhibit FBPase-1. Insulin and glucagon move glycogen synthase and glycogen phosphorylase in opposite directions (Figure~\ref{fig:regulation}b, c). A pathway and its reverse therefore do not run at full speed together.
+\textbf{The energy charge sets the pace of oxidation.} ATP and NADH inhibit glycolysis, pyruvate dehydrogenase and the citric acid cycle, and ADP and AMP activate them; AMP also inhibits FBPase-1, so gluconeogenesis waits while energy is low.
+\textbf{Intermediates redirect carbon.} Citrate inhibits PFK-1 and activates acetyl-CoA carboxylase; acetyl-CoA inhibits pyruvate dehydrogenase and activates pyruvate carboxylase; malonyl-CoA, the product of acetyl-CoA carboxylase, keeps fatty acids out of the mitochondrion by inhibiting carnitine acyltransferase I, so fat that is being made is not burned at the same time.
+\textbf{Hormones switch whole programs.} Insulin and glucagon act in opposite directions on every hormone-controlled step, and AMPK, the energy sensor, turns off fatty acid and cholesterol synthesis.
+
+Biosynthesis is also held back by its own end products: GMP and dATP feed back on the first steps of nucleotide synthesis.
+
+\input{figures/fig4}
+
+\subsection{Where pathways meet (requirement 3)}\label{sec:junctions}
+
+A metabolite that takes part in reactions of several pathways is where those pathways meet. Figure~\ref{fig:junctions}a lists the \stat{hubs} metabolites shared by three or more pathways. Pyruvate and glucose 6-phosphate are the carbohydrate junctions: pyruvate can become lactate, acetyl-CoA, oxaloacetate or alanine, and glucose 6-phosphate is shared by glycolysis, the pentose phosphate pathway, gluconeogenesis and glycogen. Acetyl-CoA joins fat to carbohydrate, but in one direction only, because animals cannot make net glucose from it (step 8). Nitrogen enters through the citric acid cycle: $\alpha$-ketoglutarate, oxaloacetate, fumarate and succinyl-CoA tie amino acid catabolism and the urea cycle to it, and glutamate, glutamine and aspartate carry nitrogen on into amino acid and nucleotide synthesis.
+
+The page also answers the question directly. Its path finder returns the shortest route between any two metabolites along the carbon skeleton, skipping cofactors. Alanine reaches glucose in \pathalasteps\ steps through pyruvate, mitochondrial oxaloacetate and the malate shuttle (Figure~\ref{fig:junctions}b). Glucose reaches palmitate in \pathpalmsteps\ steps through pyruvate, mitochondrial citrate and cytosolic acetyl-CoA (Figure~\ref{fig:junctions}c), which is the textbook's route from sugar to fat.
+
+\input{figures/fig5}
+
+\subsection{Testing the network: atoms, energy and disease}\label{sec:tests}
+
+A network earns trust when it reproduces results that were not put into it by hand. We test ours in three ways (Figure~\ref{fig:tests}).
+
+\textbf{Atoms.} We numbered the carbon and nitrogen atoms of \stat{tracing_metabolites} metabolites and wrote an atom map for \stat{tracing_maps} reactions. A label can be put on any atom and followed forward, or backward to ask where an atom came from. \stat{tracing_presets} presets reproduce textbook problems and classic experiments, and a script compares their \stat{tracing_expectations} stated conclusions with the computed result on every change. In the example, the label on C-1 of glucose reaches C-2 of acetyl-CoA and, after one turn of the cycle, C-2 and C-3 of oxaloacetate (Figure~\ref{fig:tests}a, b).
+
+\textbf{Energy.} For a route such as the complete oxidation of glucose we list only its reactions and what may enter or leave. A script then finds the coefficient of each reaction so that all intermediates cancel, adds the equations, and converts the reduced cofactors to ATP with the textbook's ratios. All \stat{ledgers} ledgers reproduce the textbook, including 30 to 32 ATP per glucose (Figure~\ref{fig:tests}c).
+
+\textbf{Disease.} Each of the \stat{cases_ready} cases marks reactions as faster, slower or blocked and tells, step by step with textbook pages, which metabolites pile up or run low. In uncontrolled diabetes (Figure~\ref{fig:tests}d) the liver makes glucose and oxidizes fat at the same time, oxaloacetate runs low, and acetyl-CoA is turned into ketone bodies. The effects are curated from the textbook, not simulated, and a statement that is an inference is labeled as one.
+
+\input{figures/fig6}
+
+\subsection{Cells and tissues}\label{sec:cells}
+
+A map shows how reactions connect but not where they happen. The \textit{Cell} app writes the same reactions into a drawn cell, the way the textbook draws the liver's pathways inside a hepatocyte (Figure~\ref{fig:cells}). A reaction goes into the compartment that holds its metabolites, and the compartments come from the annotation of the metabolic model, not from our judgment. Transporters and respiratory complexes sit on the membrane they cross; \stat{proteins} of them are drawn as outlines traced from structures in the Protein Data Bank, to one scale. There are \stat{cells} cells. In the cell of a tissue, the tissue's main jobs are drawn bold and what it lacks is struck through, each with the textbook's reason: muscle has no glucose 6-phosphatase and so gives no glucose to the blood (p.~615), and a mature erythrocyte has no mitochondria (p.~163).
+
+\input{figures/fig7}
+
+\subsection{Simplifications and limits}
+
+Some multistep conversions are drawn as one arrow and labeled as merged, for example the reversible steps of glycolysis running backward in gluconeogenesis and the ten steps from PRPP to IMP. The respiratory chain is drawn at the level of complexes. Some regulation is described in the textbook for bacteria, and the reaction notes say so. Triacylglycerols and phospholipids are drawn with palmitoyl chains only. Not yet drawn are salvage pathways, nucleotide degradation, the synthesis of the essential amino acids, fatty acid elongation and desaturation, and plasma lipoproteins. The cases are curated, not simulated.
+
+\section{How AI tools helped}\label{sec:ai}
+
+\paragraph{Tools.} Each member worked with an AI tool of their own choice and kept a log of prompts, of what the AI did and of what was checked (\texttt{docs/ai-log/} in the repository). Most of the network was built with Claude Code, an AI coding agent, connected to the course website (read only), to the textbook text through our own search script, to a browser for testing the page, and to GitHub. The plant modules were built with OpenAI Codex, and the five cases and the fructose module with Google Antigravity. A second tool was used for one independent code review.
+
+\input{figures/fig8}
+
+\paragraph{Who decided what.} People decided the direction, the features and the division of work (Figure~\ref{fig:ai}a). The prompts were short and about goals, for example ``我觉得代谢网络是本手 就是串起来整个课程的内容'' (the metabolic network is the fundamental move that ties the whole course together), ``把同位素示踪功能加上'' (add isotope tracing), and ``我希望这个像一个生化操作系统一样'' (I want this to feel like a biochemistry operating system). The AI proposed options, surveyed public data sources and chose the Escher format and the RECON1 model, wrote the data format, the checking scripts and the page, and drafted the reaction notes, step texts, cases and atom maps, searching the textbook for each claim and recording the page.
+
+\paragraph{How its output was checked.} Anything the AI wrote from memory was treated as unverified until it was checked. Chemistry is checked by script on every change, and the newer checks were themselves tested with deliberately wrong inputs. Every regulation entry, number and case statement carries a page or figure that must exist in the book. EC numbers were compared with the ExPASy database. Group members then checked the EC numbers of 39 enzymes, 88 regulation entries, 74 word-root notes and the tracing results against the textbook, and every difference they found was fixed (Figure~\ref{fig:ai}b).
+
+\paragraph{Mistakes and what is still open.} The AI made mistakes, and the checks caught them (Figure~\ref{fig:ai}c): a wrong figure number, a ledger that did not balance, a structure parser that added a hydrogen, a tissue statement with no passage behind it. In coordinating the group it also assumed which classmate had made a prototype, and a classmate's reply corrected this before work was lost. One thing remains open: the content added in the last two days was drafted by an AI from the textbook and cross-checked by a second, independent AI run, but not yet by a person.
+
+\paragraph{This report.} The AI drafted the text from our longer project report and wrote the scripts that typeset the figures from the project data, so that every number here is the one the web page shows. The author chose the structure, the template, the style of the figures and what each figure should show, and read the result.
+
+\appendix
+\section{Reproducing the network}
+
+With Python 3.9 or later and nothing else installed, \texttt{python3 tools/build.py -{}-check -{}-require-complete all} validates everything (its last line must be \texttt{OK}) and \texttt{python3 tools/build.py -{}-single} writes the offline file. This report is built by \texttt{python3 tools/report\_pdf.py}, which needs the \texttt{tectonic} typesetter.
+
+\section{Data sources}
+
+Lehninger, \textit{Principles of Biochemistry}, 6th edition, and the course slides: enzymes, regulation, numbers and all statements. Escher map ``RECON1.Glycolysis TCA PPP'' (MIT License): layout of the central map. RECON1 and other models of the BiGG database: equations, names and formulas. ChEBI: structures, in the charged form near pH~7. RCSB Protein Data Bank: the structures behind the protein outlines. ExPASy ENZYME: EC numbers. SmilesDrawer 2.1.7 (MIT License): drawing structures in the page. The style of the figures follows the LabOS paper (Cong and colleagues, 2025).
+\end{document}

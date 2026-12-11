@@ -7760,7 +7760,7 @@
       $('#boot').hidden ? 600 : 1700);
   }
   window.__network = {
-    state, model, view, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger,
+    state, model, view, fitTo, boxOf, visibleBox, setStage, setMode, setCase, select, setTrace, startPreset, setTraceStep, propagate, setRoot, setLedger,
     setTissue, setSignal, runPathFinder, clearPath, setCell, setTraceDir, goBack, wins, openApp, openTab, taskClick, winAction, tidyWins, openSpot, prefs, setPref, notify,
     openItem, openPage, setFolder, notes, nb, nbNew, nbOpen, nbImportStarter,
   };

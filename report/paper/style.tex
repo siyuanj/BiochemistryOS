@@ -1,0 +1,135 @@
+% Fonts, colors and the building blocks of the figures: pastel rounded panels with a bold letter and a
+% title line, white cards, chips, rounded pictures and thick soft arrows.
+\usepackage{xeCJK}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic,
+  BoldItalicFont=*-bolditalic, Scale=0.92]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes.arrows, shapes.symbols, fit, backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage{fontawesome5}
+\usepackage{tabularx}
+\usepackage{placeins}
+\geometry{a4paper, left=2.2cm, right=2.2cm, top=2.2cm, bottom=2.3cm}
+\linespread{1.16}
+\setlength{\parskip}{0.35em}
+\captionsetup{font={small, sf}, labelfont={bf}, skip=6pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.04}
+\renewcommand{\floatpagefraction}{0.8}
+
+% ---------- colors ----------
+\definecolor{pblue}{HTML}{DCE8F3}
+\definecolor{pmint}{HTML}{D2ECE1}
+\definecolor{pyellow}{HTML}{F8E9BC}
+\definecolor{ppink}{HTML}{F5D9D2}
+\definecolor{pgreen}{HTML}{DAEBCD}
+\definecolor{plav}{HTML}{E2DBF3}
+\definecolor{pgrey}{HTML}{E7E9ED}
+\definecolor{tealarrow}{HTML}{6FBDAE}
+\definecolor{tealdark}{HTML}{1F7A6C}
+\definecolor{ink}{HTML}{111922}
+\definecolor{mute}{HTML}{414B59}
+\definecolor{act}{HTML}{14794A}
+\definecolor{inh}{HTML}{C02A23}
+\definecolor{slow}{HTML}{1F5FA8}
+\definecolor{label}{HTML}{D6336C}
+\definecolor{barA}{HTML}{0B5C8A}
+\definecolor{barB}{HTML}{2E9AD6}
+\definecolor{barC}{HTML}{9CCDE6}
+\definecolor{sideA}{HTML}{F9E3D3}
+\definecolor{sideAdark}{HTML}{B4532A}
+\definecolor{sideS}{HTML}{E4E6EA}
+\definecolor{sideSdark}{HTML}{5F6875}
+\definecolor{sideB}{HTML}{D8E7F6}
+\definecolor{sideBdark}{HTML}{2B5F9E}
+\definecolor{growA}{HTML}{CC5A1E}
+\definecolor{growB}{HTML}{1F66B3}
+\definecolor{growS}{HTML}{5F6875}
+
+% ---------- type sizes inside figures ----------
+\newcommand{\figbody}{\sffamily\fontsize{7.2}{8.9}\selectfont\color{ink}}
+\newcommand{\figsmall}{\sffamily\fontsize{6.3}{7.7}\selectfont}
+\newcommand{\fighead}{\sffamily\fontsize{8}{9.6}\selectfont\bfseries}
+\newcommand{\lead}[1]{\textbf{\textit{#1}}}
+\newcommand{\muted}[1]{{\color{mute}#1}}
+
+% ---------- panels and cards ----------
+% \begin{panel}[options]{color}{letter}{title} ... \end{panel}
+\newtcolorbox{panel}[4][]{enhanced, frame hidden, boxrule=0pt, arc=8pt, colback=#2,
+  left=6pt, right=6pt, top=5pt, bottom=6pt, boxsep=0pt, before skip=0pt, after skip=0pt,
+  fontupper=\figbody, halign=flush left, valign=top,
+  before upper={{\sffamily\fontsize{10.5}{11}\selectfont\bfseries\color{ink}#3}\hspace{0.5em}%
+    {\sffamily\fontsize{8}{9.6}\selectfont\color{ink}#4}\par\nointerlineskip\vspace{5pt}},
+  #1}
+\newtcolorbox{card}[1][]{enhanced, frame hidden, boxrule=0pt, arc=4pt, colback=white,
+  left=5pt, right=5pt, top=4pt, bottom=4pt, boxsep=0pt, before skip=0pt, after skip=0pt,
+  fontupper=\figbody, halign=flush left, #1}
+\newcommand{\panelgap}{\par\nointerlineskip\vspace{5pt}}
+
+% A picture with rounded corners and a hairline around it: \shot[width]{file}
+\newsavebox{\shotbox}
+\newcommand{\shot}[2][\linewidth]{%
+  \sbox{\shotbox}{\includegraphics[width=#1]{#2}}%
+  \begin{tikzpicture}[baseline=(current bounding box.south)]
+    \path[clip, rounded corners=4pt] (0,0) rectangle (\wd\shotbox,\ht\shotbox);
+    \node[inner sep=0pt, anchor=south west] at (0,0) {\usebox{\shotbox}};
+    \draw[rounded corners=4pt, black!40, line width=0.8pt] (0,0) rectangle (\wd\shotbox,\ht\shotbox);
+  \end{tikzpicture}}
+
+% ---------- chips ----------
+\newtcbox{\chipbox}[1][]{on line, enhanced, frame hidden, boxrule=0pt, arc=2.4pt, colback=white,
+  left=2.6pt, right=2.6pt, top=1.3pt, bottom=1.3pt, boxsep=0pt, #1}
+\newcommand{\chip}[1]{\chipbox{#1}}
+\newcommand{\actchip}[1]{\chipbox[colback=act!18]{\textcolor{act}{\textbf{+}}\hspace{1.5pt}#1}}
+\newcommand{\inhchip}[1]{\chipbox[colback=inh!16]{\textcolor{inh}{\textbf{--}}\hspace{1.5pt}#1}}
+\newcommand{\upchip}[1]{\chipbox[colback=act!18]{\textcolor{act}{\scalebox{0.8}{\faArrowUp}}\hspace{1.5pt}#1}}
+\newcommand{\downchip}[1]{\chipbox[colback=slow!17]{\textcolor{slow}{\scalebox{0.8}{\faArrowDown}}\hspace{1.5pt}#1}}
+\newcommand{\blockchip}[1]{\chipbox[colback=inh!11]{\textcolor{inh}{\scalebox{0.8}{\faBan}}\hspace{1.5pt}#1}}
+\newcommand{\keychip}[1]{\chipbox[colback=white]{\textcolor{barA}{\scalebox{0.75}{\faStar}}\hspace{1.5pt}#1}}
+\newcommand{\figtag}[1]{\chipbox[colback=pgrey]{\figsmall\color{mute}#1}}
+% The lines of a paragraph of chips need room between them.
+\newenvironment{chips}{\par\begingroup\raggedright\setlength{\baselineskip}{11.5pt}\noindent\ignorespaces}{\par\endgroup}
+
+% Where the label of a tracing experiment is, step by step.
+\newcommand{\tracenode}[2]{\chipbox[colback=white]{\textbf{#1}\hspace{2.5pt}\textcolor{label}{\textbf{#2}}}}
+\newcommand{\tracearrow}{\hspace{1.5pt}\textcolor{tealdark}{\scalebox{0.8}{\faCaretRight}}\hspace{1.5pt}\allowbreak}
+% One field of the card of a growth step.
+\newcommand{\stepfield}[3]{{\fontsize{6}{7}\selectfont\bfseries\color{#2}\MakeUppercase{#1}}\par\vspace{0.5pt}#3\par\vspace{3.5pt}}
+% A number with what it counts, for the tiles of Figure 1.
+\newcommand{\bignum}[2]{{\sffamily\fontsize{11.5}{12}\selectfont\bfseries\color{barA}#1}\newline{\figsmall\color{ink}#2}}
+\newcommand{\ok}{\textcolor{act}{\scalebox{0.85}{\faCheck}}}
+\newcommand{\bad}{\textcolor{inh}{\scalebox{0.85}{\faTimes}}}
+% A pathway in the color key: dot, name, number of reactions.
+\newcommand{\pwchip}[3]{\mbox{\tikz[baseline=-0.55ex]\fill[#1] (0,0) circle (2.3pt);\hspace{2.5pt}#2\hspace{2.5pt}\muted{#3}}}
+
+\tikzset{
+  mini/.style={rounded corners=3.5pt, fill=white, inner xsep=5pt, inner ysep=4pt, align=flush left, text width=#1,
+    font=\figsmall, text=ink},
+  flow/.style={-{Triangle[length=6.5pt, width=10.5pt]}, line width=4.2pt, tealarrow},
+  thinflow/.style={-{Triangle[length=4pt, width=6pt]}, line width=2pt, tealarrow},
+  actmark/.style={circle, fill=act, text=white, inner sep=0pt, minimum size=5.4pt,
+    font=\sffamily\bfseries\fontsize{5}{5}\selectfont},
+  inhmark/.style={circle, fill=inh, text=white, inner sep=0pt, minimum size=5.4pt,
+    font=\sffamily\bfseries\fontsize{5}{5}\selectfont},
+}
+
+% A column of panels: a top-aligned box whose reference point is its top edge.
+\newenvironment{col}[1]{\begin{minipage}[t]{#1}\vspace{0pt}}{\end{minipage}}
+% A metabolite on a route of the path finder (with its compartment when it is not the cytosol) and the
+% step to the next one, in the color of the step's pathway.
+\newcommand{\pathnode}[2]{\chipbox[colback=white]{#1\if\relax\detokenize{#2}\relax\else\hspace{2pt}{\fontsize{5}{6}\selectfont\color{mute}#2}\fi}}
+\newcommand{\patharrow}[1]{\hspace{1pt}\textcolor{#1}{\scalebox{0.85}{\faCaretRight}}\hspace{1pt}\allowbreak}
+% A numeral in front of its unit, for the two-column list of Figure 1.
+\newcommand{\num}[1]{{\sffamily\fontsize{10}{11}\selectfont\bfseries\color{barA}#1}}
+
+% Two enzymes that work against each other, each with what switches it on and off (Figure 4b).
+\newcommand{\pairrow}[6]{%
+  \begin{card}[top=4pt, bottom=4pt]
+  \begin{minipage}[t]{0.47\linewidth}\raggedright{\figsmall\bfseries\color{sideAdark}\MakeUppercase{#1}\par}\vspace{1pt}{\bfseries #2\par}\vspace{2pt}\begin{chips}#3\end{chips}\end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}\raggedright{\figsmall\bfseries\color{sideBdark}\MakeUppercase{#4}\par}\vspace{1pt}{\bfseries #5\par}\vspace{2pt}\begin{chips}#6\end{chips}\end{minipage}
+  \end{card}\par\nointerlineskip\vspace{3.5pt}}

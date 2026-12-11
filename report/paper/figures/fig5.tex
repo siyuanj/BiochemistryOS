@@ -1,0 +1,22 @@
+% Figure 5: where pathways meet. Shared metabolites, and two routes across pathways.
+\begin{figure}[!t]
+\centering
+\begin{col}{8.85cm}
+\begin{panel}[height=\dimexpr 12.9cm+5pt\relax]{pblue}{a}{\lead{Junctions}: \stat{hubs} metabolites shared by three or more pathways}
+\begin{card}[left=4pt, right=2pt, top=5pt, bottom=4pt]\centering\input{gen/hubs}\end{card}
+\end{panel}
+\end{col}\hfill
+\begin{col}{7.55cm}
+\begin{panel}[height=6.4cm]{pyellow}{b}{\lead{Alanine to glucose}: \pathalasteps\ steps}
+{\centering\shot[3.85cm]{fig/f5b-ala-glc.png}\par}\vspace{5pt}
+\begin{chips}\pathala\end{chips}
+\end{panel}
+\panelgap
+\begin{panel}[height=6.5cm]{pmint}{c}{\lead{Glucose to palmitate}: \pathpalmsteps\ steps}
+{\centering\shot[5.0cm]{fig/f5c-glc-palm.png}\par}\vspace{5pt}
+\begin{chips}\pathpalm\end{chips}
+\end{panel}
+\end{col}
+\caption{\textbf{Where pathways meet (requirement 3).} \textbf{a}, Each row is a metabolite and each dot a pathway it takes part in; cofactors and transport steps are not counted. The bars on top give the size of each pathway, the bars at the right the number of pathways a metabolite joins. \textbf{b}, \textbf{c}, Two routes found by the page's path finder, which follows the carbon skeleton through the atom maps. The picture shows the route on the map; the chain below lists its metabolites, with an arrow in the color of each step's pathway and the compartment where it is not the cytosol.}
+\label{fig:junctions}
+\end{figure}

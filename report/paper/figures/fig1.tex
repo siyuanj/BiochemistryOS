@@ -1,0 +1,77 @@
+% Figure 1: the architecture. One network written as data and checked by scripts (a), shown by a page
+% that works like a desktop (b), where five apps read it in five ways (c).
+% One app: a small picture of its map, its name, the question it answers, what it holds, where it is shown.
+\newcommand{\approw}[5]{%
+  \begin{card}[top=3pt, bottom=3pt, left=3pt]
+  \begin{minipage}[c]{1.5cm}\shot[1.5cm]{#1}\end{minipage}\hspace{5pt}%
+  \begin{minipage}[c]{\dimexpr\linewidth-1.5cm-5pt\relax}\raggedright
+    {\fighead #2}\hfill\figtag{#5}\par\vspace{1pt}
+    \textit{#3}\par\vspace{1pt}
+    {\figsmall\color{mute}#4}
+  \end{minipage}
+  \end{card}\par\nointerlineskip\vspace{3pt}}
+\begin{figure}[!t]
+\centering
+\begin{panel}{pblue}{a}{\lead{BiochemistryOS (Kernel)}: one network, written once as data and checked on every change}
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % What goes in.
+  \node[mini=2.72cm, minimum height=1.06cm, anchor=west, fill=pyellow] (s1) at (0,1.18)
+    {{\figbody\bfseries\faBookOpen\enspace Textbook and slides}\\ Lehninger, 6th edition: every fact carries its page};
+  \node[mini=2.72cm, minimum height=1.06cm, anchor=west] (s2) at (0,0)
+    {{\figbody\bfseries\faDatabase\enspace Public databases}\\ BiGG, Escher, ChEBI, PDB: equations, maps, structures};
+  \node[mini=2.72cm, minimum height=1.06cm, anchor=west, fill=plav] (s3) at (0,-1.18)
+    {{\figbody\bfseries\faUserFriends\enspace People and AI}\\ people decide, AI drafts, people review (Figure 8)};
+  % The network itself.
+  \node[mini=5.3cm, minimum height=3.42cm, anchor=west] (net) at (3.62,0) {%
+    {\fighead\faProjectDiagram\enspace The network}\hspace{0.6em}\muted{plain data files}\\[5pt]
+    \setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.42}%
+    \begin{tabular}{@{}r@{\hspace{4pt}}>{\figsmall}l@{\hspace{10pt}}r@{\hspace{4pt}}>{\figsmall}l@{}}
+      \num{\stat{reactions}} & reactions & \num{\stat{stages}} & growth steps \\
+      \num{\stat{metabolites}} & metabolites & \num{\stat{cases_ready}} & diseases and drugs \\
+      \num{\stat{key_enzymes}} & key enzymes & \num{\stat{tracing_presets}} & tracing experiments \\
+      \num{\stat{regulation_entries}} & regulation entries & \num{\stat{ledgers}} & energy ledgers \\
+      \num{\stat{pathways}} & pathways & \num{\stat{cells}} & cell types
+    \end{tabular}};
+  % What every change has to pass.
+  \node[mini=2.95cm, minimum height=3.42cm, anchor=west, fill=pmint] (chk) at (10.57,0) {%
+    {\fighead\faCheckCircle\enspace Checks}\hspace{0.6em}\muted{one script}\\[5pt]
+    \ok\enspace elements balance (\stat{balanced} of \stat{reactions})\\[2.2pt]
+    \ok\enspace structure = formula (\stat{structures})\\[2.2pt]
+    \ok\enspace atom maps one-to-one (\stat{tracing_maps})\\[2.2pt]
+    \ok\enspace ledgers = textbook (\stat{ledgers})\\[2.2pt]
+    \ok\enspace tracing conclusions (\stat{tracing_expectations})\\[2.2pt]
+    \ok\enspace every cited figure exists};
+  % What comes out.
+  \node[mini=1.3cm, minimum height=1.06cm, anchor=west, align=center] (o1) at (14.42,1.18) {{\fontsize{9}{10}\selectfont\color{barA}\faGlobe}\\[1pt]{\bfseries Website}};
+  \node[mini=1.3cm, minimum height=1.06cm, anchor=west, align=center] (o2) at (14.42,0) {{\fontsize{9}{10}\selectfont\color{barA}\faFileCode}\\[1pt]{\bfseries Offline file}};
+  \node[mini=1.3cm, minimum height=1.06cm, anchor=west, align=center] (o3) at (14.42,-1.18) {{\fontsize{9}{10}\selectfont\color{barA}\faFilePdf}\\[1pt]{\bfseries This report}};
+  % Flow.
+  \draw[flow] ($(s2.east)+(0.07,0)$) -- ($(net.west)+(-0.05,0)$);
+  \draw[flow] ($(net.east)+(0.06,0.5)$) to[bend left=40] ($(chk.west)+(-0.06,0.5)$);
+  \draw[flow] ($(chk.west)+(-0.06,-0.5)$) to[bend left=40] ($(net.east)+(0.06,-0.5)$);
+  \node[font=\figsmall\bfseries\itshape, text=tealdark, align=center] at ($(net.east)!0.5!(chk.west)$) {every\\[-1pt]push};
+  \draw[flow] ($(chk.east)+(0.07,0)$) -- ($(o2.west)+(-0.05,0)$);
+\end{tikzpicture}
+\end{panel}
+\panelgap
+\begin{col}{9.05cm}
+\begin{panel}[equal height group=fig1]{pmint}{b}{\lead{BiochemistryOS (Desktop)}: the map is the desktop}
+\centering
+\shot[8.62cm]{fig/f1b-desktop.png}\par\vspace{4pt}
+\raggedright A menu bar on top, a Dock of apps at the bottom, and windows floating over the map. Here the \textit{Grow} app is at step 3: the map shows the network so far, the window tells the step.\par\vspace{4pt}
+\begin{chips}\chip{\faSearch\enspace search everything} \chip{\faLanguage\enspace English and Chinese} \chip{\faMoon\enspace light and dark} \chip{\faMobile*\enspace phone layout} \chip{\faPlug\enspace works offline}\end{chips}
+\end{panel}
+\end{col}\hfill
+\begin{col}{7.35cm}
+\begin{panel}[equal height group=fig1]{pyellow}{c}{\lead{Five apps}: five questions about one network}
+\approw{fig/f1-grow.png}{\faSeedling\enspace Grow}{Why is each pathway there?}{\stat{stages} steps: a need, a new pathway, a conflict, its resolution}{Fig.~3}
+\approw{fig/f1-atlas.png}{\faMap\enspace Atlas}{What is there, and what controls it?}{the whole map, signals, paths, energy ledgers}{Figs.~2, 4, 5}
+\approw{fig/f1-case.png}{\faHeartbeat\enspace Stress-test}{What happens when something breaks?}{\stat{cases_ready} diseases and drugs, step by step}{Fig.~6}
+\approw{fig/f1-trace.png}{\faAtom\enspace Trace}{Where does this atom go?}{\textsuperscript{14}C or \textsuperscript{15}N on any atom, forward or back}{Fig.~6}
+\approw{fig/f1-cell.png}{\faMicroscope\enspace Cell}{Where in the cell does it happen?}{\stat{cells} cell types, compartments, membrane proteins}{Fig.~7}
+\end{panel}
+\end{col}
+\caption{\textbf{The architecture of BiochemistryOS.} \textbf{a}, The network is stored once, as data. Facts come from the textbook, equations and structures from public databases, and a script checks every change before the page is rebuilt. \textbf{b}, The page works like a desktop computer. \textbf{c}, Each app reads the same data to answer one question; the tags point to the figure that shows it.}
+\label{fig:architecture}
+\end{figure}
