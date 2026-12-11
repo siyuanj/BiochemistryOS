@@ -1,5 +1,52 @@
 # STATUS
 
+## 2026-12-11 10:02 EST · GitHub 首页、改名 BiochemistryOS、旧网址跳转、首页动图（Claude）
+
+### 1. 这次做了什么
+- 用户要求：“github整理成比较正式 比较帅的模式”“最后 放一个二维码”“仓库名也要改一下”“多来点动图”。用户决定：新名字用 BiochemistryOS，旧网址“保留并自动跳转”。
+- `f5510f6`（首页）：
+  - `README.md` 改成英文为主的首页：标题、在线版按钮、徽章、主动图、数字表、8 格功能图、出处与机器校验说明、本地运行、贡献、分工、AI 使用声明。原中文说明整体保留在“中文说明”下，标题降一级。旧版备份在 `.cache/backup-20261211-numbers/README.before-polish.md`。
+  - 措辞按校验结果写实（我的判断）：216 条里 207 条由脚本配平，另 9 条涉及光、载体蛋白或与外界交换，没有分子式；最新内容只经过第二遍 AI 对照教材，尚未人工复核（报告 5.5）。
+  - 加 `.github/PULL_REQUEST_TEMPLATE.md` 和两个 issue 模板。
+  - 仓库描述、主页、11 个 topics 已设置；Wiki 和 Projects 关闭（都没有内容）。
+- `aadcaca`（改名和动图）：
+  - `gh repo rename BiochemistryOS`。网站（`web/app.js` 的 SITE_URL/REPO_URL、`web/links.js`）、报告链接、宣传片片尾、`CONTRIBUTING.md`、issue 模板改成新地址；仓库主页改成新网址。
+  - `docs/media/qr.png` 按新网址重做；社交预览图重渲染。
+  - 首页画廊从 5 张静态图换成 7 张动图（我的判断：760 像素宽、12 帧每秒、128 色，单张都低于 GitHub 的 10 MB 上限）。删掉 5 张 jpg。
+  - `docs/media/README.md` 记下每个媒体文件的制作命令。
+- 旧网址跳转（用户决定保留跳转；归档是我的判断）：
+  - 新建公开仓库 `siyuanj/biochem-metabolic-network`，只放 `index.html`、`404.html`（JS 跳转，保留路径、查询和 `#` 后的状态；没有 JS 时 meta refresh 到首页）和说明 README。
+  - 开启 Pages 后归档为只读，免得用旧远端的人误推到这里。
+  - 源文件留在本仓库 `docs/redirect/`。
+- 宣传片片尾改了网址，重新渲染（`dist/`，Git 忽略）。
+- 没改：两版 PPT 和 `slides/build_deck.mjs` 的 SITE 常量仍是旧网址（用户决定不改 PPT），旧二维码由跳转仓库接住；历史文档里的旧名保留。
+
+### 2. 现在真实状态
+- 门禁（09:55 EST）末行 `OK`。`aadcaca` 的 pages（48807876833）和 check（48807876886）运行都成功。
+- 新网址（09:58 EST，curl）：`https://siyuanj.github.io/BiochemistryOS/` 和 `links.html` 返回 200，页面引用 `app.js?v=105c02ef08`，其中 SITE_URL 是新网址。小写 `/biochemistryos/` 返回 404。
+- 旧网址（Chrome 实测）：
+  - 根目录 → 新首页；
+  - `links.html?x=1#lang=en` → 新站同一路径，查询和 `#` 都保留；
+  - `#mode=build&stage=5&lang=en` → 新站第 5 步、英文界面；
+  - 归档后 `metabolic-network.html` → 新站单文件版。
+  - 归档后 `gh repo view` 显示 isArchived=true；根目录返回 200，深层路径返回 HTTP 404 加跳转页（GitHub 的 404.html 机制），浏览器照样跳转。
+- 二维码用浏览器的 BarcodeDetector 解码，结果正好是 `https://siyuanj.github.io/BiochemistryOS/`。
+- 宣传片：有声、无声两版都是 1764 帧，画面 MD5 都是 f1f8555785d73d79abdf3891d51a1bda；看过最后一帧，网址是 `siyuanj.github.io/BiochemistryOS`。
+- 动图大小：grow 4.14 MB、whatif 1.78 MB、explain 1.11 MB、count 1.03 MB、cell 863 KB、trace 849 KB、network 671 KB，合计约 10.4 MB。GitHub 页面上 7 张动图、徽章和二维码都加载成功（Chrome 检查 naturalWidth 均大于 0）。
+
+### 3. 卡在哪
+- 社交预览图只能在网页上手动上传（API 不支持）：Settings → General → Social preview，选 `docs/media/social-preview.png`。
+- 组员本地克隆要改远端：建了同名跳转仓库以后，GitHub 不再替旧 git 地址转发，而跳转仓库已归档，推不进去。下一步：通知组员运行 `git remote set-url origin https://github.com/siyuanj/BiochemistryOS.git`。
+
+### 4. 还没验证的
+- 新二维码没有用手机相机扫过；PPT 上的旧二维码只验证了网址跳转，没有实际扫码。
+- 跳转页没在 Safari、Firefox 和手机浏览器上试。
+- 网址区分大小写：小写 `biochemistryos` 打不开，也无法补救（仓库名不分大小写，不能再建一个）。所有链接和二维码都用正确大小写。
+- 深层旧路径的 HTTP 状态是 404，链接检查工具或搜索引擎可能把它当作死链。
+
+### 5. 要用户定的
+- 要不要加开源许可证（LICENSE）、用哪种。不加的话，别人只能看，不能合法复用代码和数据。这是组内的决定，我没有加。
+
 ## 2026-12-11 09:44 EST · 报告插图和宣传片换成新数字（Claude）
 
 ### 1. 这次做了什么

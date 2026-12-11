@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Redirect page for the old address siyuanj.github.io/biochem-metabolic-network/.
+     The repository was renamed to BiochemistryOS on 2026-12-11. GitHub Pages does not
+     follow renames, so a small repository with the old name serves this file as both
+     index.html and 404.html. It keeps the path, query and hash, so old QR codes, deep
+     links (links.html, metabolic-network.html) and shared states (#...) still work.
+     Source: docs/redirect/ in siyuanj/BiochemistryOS. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiochemistryOS has moved</title>
+<link rel="canonical" href="https://siyuanj.github.io/BiochemistryOS/">
+<script>
+  (function () {
+    var base = 'https://siyuanj.github.io/BiochemistryOS/';
+    var rest = location.pathname.replace(/^\/biochem-metabolic-network\/?/i, '');
+    if (rest === 'index.html') rest = '';
+    location.replace(base + rest + location.search + location.hash);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://siyuanj.github.io/BiochemistryOS/"></noscript>
+<style>
+  body { font: 16px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; margin: 0; padding: 48px 16px; text-align: center; color: #1d1d1f; background: #fbfbfd; }
+  a { color: #0066cc; }
+</style>
+</head>
+<body>
+<p>BiochemistryOS has moved to <a href="https://siyuanj.github.io/BiochemistryOS/">siyuanj.github.io/BiochemistryOS</a>.</p>
+<p>网站已搬到 <a href="https://siyuanj.github.io/BiochemistryOS/">siyuanj.github.io/BiochemistryOS</a>。</p>
+</body>
+</html>
