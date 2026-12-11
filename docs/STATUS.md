@@ -25,6 +25,7 @@
 - 新引用的教材图号在 `data/textbook_figures.json` 里查过：Fig. 15-1（p. 588）、Fig. 15-19（p. 606，Regulation of fructose 2,6-bisphosphate level）、Table 19-5（p. 760）。
 - 13 页都渲染成图片看过；首页、图 3、图 6、图 8 另放大看过。
 - 改动的文件里没有成员的姓名、英文名和学号。
+- 提交 `2cd9278` 已推送到 `origin/main`；GitHub 上该提交的 `check` 和 `pages` 两个运行都是 success，线上首页返回 200。PDF 只在本地 `dist/report/`。
 
 ### 3. 卡在哪
 - 无。
