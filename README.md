@@ -107,6 +107,7 @@ AI coding agents (mainly Claude Code) drafted much of the data, code and text. S
 ### 资料位置
 
 - 作业原文：`资料/网络学堂/`（附件与页面说明）。
+- 提交回执：`docs/提交回执/{日期}/`（上传的 PDF 副本、提交前后的 `learn inspect` 查询、提交清单）；含学号，已在 `.gitignore` 中排除，只留在本地。
 - 课程课件、教材（Lehninger 6th）与阅读文献：`/Volumes/Work/课程/网络学堂/生物化学(2)(英文)/file/`（由 `learn download` 下载，约 300 MB，不纳入本目录）。
 - 参考图 Fig. 15-1：教材第 588 页，即 KEGG map01100 总览图。
 

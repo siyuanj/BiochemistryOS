@@ -26,3 +26,6 @@ __pycache__/
 
 # npm packages for the presentation generator (slides/package.json)
 slides/node_modules/
+
+# Submission receipts from the course site: they carry a student number and a copy of the report PDF
+docs/提交回执/
