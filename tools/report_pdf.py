@@ -26,6 +26,7 @@ directory and the PDF stay under dist/, which is not in Git either.
     python3 tools/report_pdf.py              # build the data, then write dist/report/BiochemistryOS-report.pdf
     python3 tools/report_pdf.py --no-build   # reuse the current web/data.js
     python3 tools/report_pdf.py --final      # also fail on TODO marks or missing member details
+    python3 tools/report_pdf.py --layout     # also list, page by page, where headings and floats fall
 
 Needs tectonic (https://tectonic-typesetting.github.io); it downloads the LaTeX packages it needs.
 """
@@ -396,7 +397,7 @@ class Paper(Report):
         rows = self.matrix_rows()
         listed = {n: title for title, names in SIGNAL_CLASSES for n in names}
         cols = self.matrix_columns(rows)
-        ch, left = 0.31, 3.3
+        ch, left = 0.37, 3.3  # row height in cm: Figure 4 fills a page of its own
         cw = min(0.36, (MATRIX_WIDTH - left) / len(cols))
         # Rows with a heading line before each class of signal.
         lines = []
@@ -930,10 +931,45 @@ class Paper(Report):
         return '\n'.join(out) + '\n'
 
 
+def page_layout(pdf, sources):
+    """One line per page: the headings, figures and tables on it and the blank space at its foot.
+
+    Heights are fractions of the text block, measured from its top; a figure or table is located by
+    the first line of its caption. Read with pdftotext (poppler); the margins come from style.tex.
+    """
+    if not shutil.which('pdftotext'):
+        return ['  (pages not listed: pdftotext is not installed)']
+    prose = '\n'.join(f.read_text(encoding='utf-8') for f in sources)
+    margins = re.search(r'\\geometry\{[^}]*top=([\d.]+)cm[^}]*bottom=([\d.]+)cm', prose)
+    top, bottom = [float(v) * 72 / 2.54 for v in (margins.groups() if margins else (2.2, 2.3))]
+    titles = set(re.findall(r'\\(?:sub)?section\*?\{([^{}]*)\}', prose))
+    xml = subprocess.run(['pdftotext', '-bbox-layout', str(pdf), '-'], capture_output=True, text=True).stdout
+    rows = []
+    for number, page in enumerate(xml.split('<page ')[1:], 1):
+        height = float(re.search(r'height="([\d.]+)"', page).group(1))
+        foot, block = height - bottom, height - top - bottom
+        marks, last = [], top
+        for y0, y1, words in re.findall(r'<line xMin="[\d.]+" yMin="([\d.]+)" xMax="[\d.]+" yMax="([\d.]+)">(.*?)</line>', page, re.S):
+            y0, y1 = float(y0), float(y1)
+            if y1 > foot + 4:  # the page number
+                continue
+            last = max(last, y1)
+            text = ' '.join(re.findall(r'<word[^>]*>(.*?)</word>', words)).replace('&amp;', '&')
+            float_ = re.match(r'(Figure|Table) \d+(?=:)', text)
+            if float_:
+                marks.append((y0, float_.group(0)))
+            elif re.sub(r'^\d+(\.\d+)? ', '', text) in titles:
+                marks.append((y0, text if len(text) < 34 else text[:32] + '…'))
+        where = ' | '.join(f'{name} {max(0, 100 * (y - top) / block):.0f}%' for y, name in sorted(marks))
+        rows.append(f'  p{number:<3} blank {max(0, 100 * (foot - last) / block):4.1f}%   {where}')
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--no-build', action='store_true', help='reuse web/data.js instead of running build.py')
     parser.add_argument('--final', action='store_true', help='fail on TODO marks or missing member details')
+    parser.add_argument('--layout', action='store_true', help='list where headings, figures and tables fall on the pages')
     args = parser.parse_args()
 
     if not shutil.which('tectonic'):
@@ -995,6 +1031,8 @@ def main():
     words = len(re.sub(r'\\[A-Za-z]+(\[[^\]]*\])?|[{}$%&~]', ' ', re.sub(r'(?m)^%.*$', '', prose)).split())
     todo = [f'{f.relative_to(SRC_DIR)}:{i + 1}' for f in sources for i, line in enumerate(f.read_text(encoding='utf-8').splitlines()) if 'TODO' in line]
     print(f'wrote {OUT.relative_to(ROOT)} ({pages.group(1) if pages else "?"} pages; the text without figures is about {words} words)')
+    if args.layout:
+        print('\n'.join(page_layout(OUT, sources)))
     if missing:
         print(f'  glyphs missing from a font: {" ".join(missing)}')
     if overfull:

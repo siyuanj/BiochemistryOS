@@ -12,10 +12,25 @@
 \usepackage{tabularx}
 \usepackage{placeins}
 \geometry{a4paper, left=2.2cm, right=2.2cm, top=2.2cm, bottom=2.3cm}
-\linespread{1.16}
-\setlength{\parskip}{0.35em}
-\captionsetup{font={small, sf}, labelfont={bf}, skip=6pt}
-\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+% Leading of the running text. The figures keep the leading they were laid out with.
+\linespread{1.10}
+\AtBeginEnvironment{figure}{\linespread{1.16}\selectfont}
+% No single line of a paragraph alone at the top or the bottom of a page.
+\widowpenalty=10000 \clubpenalty=10000
+\makeatletter
+% A figure on a page of its own starts at the top of the page.
+\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}
+% The title starts at the top margin, so that the first page holds more of the introduction.
+\patchcmd{\@maketitle}{\null\vskip 2em}{\null\vskip -0.6em}{}{\errmessage{The title block of the class has changed}}
+% Slightly less space around the headings than in the article class.
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.0ex \@plus -1ex \@minus -.2ex}{1.9ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.7ex \@plus -1ex \@minus -.2ex}{1.2ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\setlength{\parskip}{0.3em}
+% Captions are set tighter than the running text.
+\DeclareCaptionFont{tight}{\linespread{1.02}\selectfont}
+\captionsetup{font={small, sf, tight}, labelfont={bf}, skip=6pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 \setlength{\floatsep}{10pt plus 2pt minus 2pt}
 \renewcommand{\topfraction}{0.95}
 \renewcommand{\bottomfraction}{0.9}

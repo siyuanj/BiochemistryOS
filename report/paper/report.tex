@@ -17,8 +17,8 @@
 % One author: the English name with the student number under it.
 \newcommand{\authorblock}[1]{\begin{tabular}[t]{@{}c@{}}\member{#1}{name_en}\\[-1pt]{\small\member{#1}{id}}\end{tabular}}
 \author{\authorblock{siyuanj} \and \authorblock{gjt} \and \authorblock{quanshengjie604-beep} \and \authorblock{ChristAmour8}}
-\institute{Biochemistry (2) (English) \textperiodcentered{} Comprehensive homework}
-\date{December 2026}
+\institute{Biochemistry (2) (English) \textperiodcentered{} Comprehensive homework \textperiodcentered{} December 2026}
+\date{}
 
 \begin{document}
 \maketitle
@@ -44,37 +44,27 @@ Metabolic pathways are taught sequentially, yet the central questions of metabol
 
 Here we combine the two approaches. Starting from the overview of metabolism in Fig.~15-1 of the textbook \rf{lehninger}, we constructed a course-scale network in which every reaction is stoichiometrically explicit and every statement about enzymes and regulation carries its textbook source. The network is validated automatically on every change and is presented through five complementary views in BiochemistryOS, a web application modeled on a desktop operating system. The main metabolites and key enzymes of each pathway, the coordinated regulation of catabolism and biosynthesis, and the interconnections among pathways are derived from the same data.
 
+% Page layout: each figure is declared in front of the heading of its subsection and set at the foot
+% of the page ([!b]), so it lands on the page where the subsection starts, below its first lines.
+% Figure 3 heads the page after its heading ([!t]) and Figure 4 has a page of its own ([!p]).
+% The page breaks depend on the length of the text: check them with tools/report_pdf.py --layout.
+\input{figures/fig1}
+
 \section{Results}\label{sec:network}
 
 \subsection{Design of BiochemistryOS}\label{sec:design}
 
 BiochemistryOS separates the content of the network from its presentation (Figure~\ref{fig:architecture}). The network is defined in plain-text data files: pathway maps in the Escher format \rf{escher}; one annotation record per reaction, giving the enzyme, EC number, pathway, regulatory interactions and textbook source; and the definitions of the growth steps, clinical cases, atom maps, and tissue and cell profiles. Each fact is stored once and is used by every view. The complete data set is validated by script on every change (Figure~\ref{fig:architecture}a; Section~\ref{sec:methods}).
 
-\input{figures/fig1}
-
 The interface follows the conventions of a desktop operating system (Figure~\ref{fig:architecture}b). The metabolic map forms the desktop, and five applications each present the network from one perspective (Figure~\ref{fig:architecture}c). \textit{Grow} constructs the network step by step; \textit{Atlas} displays the complete map together with regulatory signals, route finding and energy balances; \textit{Stress-test} applies diseases and drugs; \textit{Trace} follows isotopically labeled atoms; and \textit{Cell} places the reactions in their subcellular compartments. Selecting a metabolite or an enzyme opens a record with its structure, reaction equation, regulators and textbook references.
-
-\subsection{Network content: metabolites and key enzymes}\label{sec:map}
-
-The network comprises \stat{reactions} reactions and \stat{metabolites} metabolites in \stat{pathways} pathways (Figure~\ref{fig:network}a). Carbohydrate metabolism occupies the center of the map: glycolysis, fermentation, the pentose phosphate pathway, gluconeogenesis and glycogen metabolism. It is surrounded by the pyruvate dehydrogenase complex and the citric acid cycle, oxidative phosphorylation, fatty acid oxidation and ketone body metabolism, the synthesis of fatty acids, cholesterol, triacylglycerols and phospholipids, amino acid catabolism and the urea cycle, the biosynthesis of amino acids and nucleotides, and the pathways specific to plants (the light reactions, the Calvin cycle, photorespiration and the glyoxylate cycle).
-
-Each reaction is drawn as an arrow in the color of its pathway and each metabolite as a node (Figure~\ref{fig:network}b). Key enzymes are marked with a star, and their activators and inhibitors are shown beside them. Shaded regions denote organelles, and a metabolite present in two compartments is drawn in each. Every reaction is annotated with its enzyme, EC number and textbook source. The \stat{key_enzymes} key enzymes and the other regulated steps together carry \stat{regulation_entries} regulatory interactions, each classified as allosteric, covalent, hormonal or transcriptional and linked to its source. The record of an enzyme presents this information together with the reaction drawn as chemical structures, in which the atoms that change are highlighted (Figure~\ref{fig:network}c). Table~\ref{tab:steps} lists the key enzymes by growth step.
 
 \input{figures/fig2}
 
-\subsection{Stepwise construction from metabolic needs}\label{sec:grow}
-
-To expose the logic of the network, \textit{Grow} assembles it in \stat{stages} steps, beginning with the energy and redox carriers ATP and NAD(P)H (Figure~\ref{fig:grow}a, b; Table~\ref{tab:steps}). Steps 1--6 add catabolic pathways and steps 7--11 add biosynthetic pathways. Step 12 adds no reactions; it revisits the complete network from the perspective of organs and hormones.
-
-Each step is organized around five elements: the physiological need, the pathway added to meet it, its connections to the existing network, the conflict that the new pathway introduces, and the regulatory mechanism that resolves the conflict. Step 8 illustrates the scheme (Figure~\ref{fig:grow}c). The brain and erythrocytes depend on glucose, which must be synthesized during fasting, and gluconeogenesis is therefore added. Gluconeogenesis shares seven reversible reactions with glycolysis, and simultaneous operation of the two pathways would constitute a futile cycle. Fructose 2,6-bisphosphate activates PFK-1 and inhibits FBPase-1, and glucagon lowers its concentration, so that the two pathways are regulated reciprocally. Key enzymes, regulation and interconnections are thus presented together, in the context of the need that each pathway serves.
-
-\input{figures/fig3}
-
 \begin{table}[!b]
 \caption{Growth steps of the network. Ch., textbook chapter; New, number of reactions added; key enzymes are those designated as such at each step.}\label{tab:steps}
-\centering\footnotesize
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{3.7cm}cc>{\raggedright\arraybackslash}X@{}}
+\centering\linespread{1}\fontsize{8.5}{10.2}\selectfont
+\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}p{3.75cm}>{\raggedright\arraybackslash}p{4.25cm}cc>{\raggedright\arraybackslash}X@{}}
 \toprule
  & \textbf{Need} & \textbf{What is added} & \textbf{Ch.} & \textbf{New} & \textbf{Key enzymes} \\
 \midrule
@@ -82,6 +72,22 @@ Each step is organized around five elements: the physiological need, the pathway
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\subsection{Network content: metabolites and key enzymes}\label{sec:map}
+
+The network comprises \stat{reactions} reactions and \stat{metabolites} metabolites in \stat{pathways} pathways (Figure~\ref{fig:network}a). Carbohydrate metabolism occupies the center of the map: glycolysis, fermentation, the pentose phosphate pathway, gluconeogenesis and glycogen metabolism. It is surrounded by the pyruvate dehydrogenase complex and the citric acid cycle, oxidative phosphorylation, fatty acid oxidation and ketone body metabolism, the synthesis of fatty acids, cholesterol, triacylglycerols and phospholipids, amino acid catabolism and the urea cycle, the biosynthesis of amino acids and nucleotides, and the pathways specific to plants (the light reactions, the Calvin cycle, photorespiration and the glyoxylate cycle).
+
+Each reaction is drawn as an arrow in the color of its pathway and each metabolite as a node (Figure~\ref{fig:network}b). Key enzymes are marked with a star, and their activators and inhibitors are shown beside them. Shaded regions denote organelles, and a metabolite present in two compartments is drawn in each. Every reaction is annotated with its enzyme, EC number and textbook source. The \stat{key_enzymes} key enzymes and the other regulated steps together carry \stat{regulation_entries} regulatory interactions, each classified as allosteric, covalent, hormonal or transcriptional and linked to its source. The record of an enzyme presents this information together with the reaction drawn as chemical structures, in which the atoms that change are highlighted (Figure~\ref{fig:network}c). Table~\ref{tab:steps} lists the key enzymes by growth step.
+
+\input{figures/fig3}
+
+\subsection{Stepwise construction from metabolic needs}\label{sec:grow}
+
+To expose the logic of the network, \textit{Grow} assembles it in \stat{stages} steps, beginning with the energy and redox carriers ATP and NAD(P)H (Figure~\ref{fig:grow}a, b; Table~\ref{tab:steps}). Steps 1--6 add catabolic pathways and steps 7--11 add biosynthetic pathways. Step 12 adds no reactions; it revisits the complete network from the perspective of organs and hormones.
+
+Each step is organized around five elements: the physiological need, the pathway added to meet it, its connections to the existing network, the conflict that the new pathway introduces, and the regulatory mechanism that resolves the conflict. Step 8 illustrates the scheme (Figure~\ref{fig:grow}c). The brain and erythrocytes depend on glucose, which must be synthesized during fasting, and gluconeogenesis is therefore added. Gluconeogenesis shares seven reversible reactions with glycolysis, and simultaneous operation of the two pathways would constitute a futile cycle. Fructose 2,6-bisphosphate activates PFK-1 and inhibits FBPase-1, and glucagon lowers its concentration, so that the two pathways are regulated reciprocally. Key enzymes, regulation and interconnections are thus presented together, in the context of the need that each pathway serves.
+
+\input{figures/fig4}
 
 \subsection{Coordinated regulation of catabolism and biosynthesis}\label{sec:regulation}
 
@@ -94,7 +100,7 @@ Figure~\ref{fig:regulation}a relates every signal that acts on at least two enzy
 
 In addition, biosynthetic pathways are subject to feedback inhibition by their end products; GMP and dATP act in this way on nucleotide synthesis.
 
-\input{figures/fig4}
+\input{figures/fig5}
 
 \subsection{Interconnections between pathways}\label{sec:junctions}
 
@@ -102,7 +108,7 @@ Pathways are connected through metabolites that participate in the reactions of 
 
 Routes between pathways can also be computed. The route-finding function of \textit{Atlas} returns the shortest route between two metabolites along the carbon skeleton, as defined by the atom maps. Alanine is converted to glucose in \pathalasteps\ steps through pyruvate, mitochondrial oxaloacetate and the malate shuttle (Figure~\ref{fig:junctions}b), and glucose to palmitate in \pathpalmsteps\ steps through pyruvate, mitochondrial citrate and cytosolic acetyl-CoA (Figure~\ref{fig:junctions}c).
 
-\input{figures/fig5}
+\input{figures/fig6}
 
 \subsection{Validation by isotope tracing, energy balance and clinical cases}\label{sec:tests}
 
@@ -114,13 +120,11 @@ We assessed the network against three kinds of textbook results (Figure~\ref{fig
 
 \textbf{Clinical cases.} Each of the \stat{cases_ready} cases specifies the reactions that are accelerated, slowed or blocked and describes, step by step and with textbook references, the metabolites that accumulate or are depleted. In uncontrolled diabetes (Figure~\ref{fig:tests}c), hepatic gluconeogenesis and fatty acid oxidation proceed simultaneously, oxaloacetate is depleted, and acetyl-CoA is diverted to ketone bodies.
 
-\input{figures/fig6}
+\input{figures/fig7}
 
 \subsection{Subcellular and tissue organization}\label{sec:cells}
 
 The \textit{Cell} application places the reactions of the network in a schematic cell (Figure~\ref{fig:cells}). Each reaction is assigned to the compartment of its metabolites, following the compartment annotation of the underlying metabolic models \rff{recon}{bigg}. Transporters and respiratory complexes are positioned on the membranes they span, and \stat{proteins} of them are drawn as outlines derived from structures in the Protein Data Bank \rf{pdb}, at a common scale. In the hepatocyte, \cellmaincount\ reactions are distributed among the cytosol, the mitochondrial matrix, the inner mitochondrial membrane, the endoplasmic reticulum, the peroxisome and the plasma membrane (Figure~\ref{fig:cells}a). The application provides \stat{cells} cell types. In the cells of specific tissues, the characteristic functions of the tissue are emphasized and the pathways it lacks are indicated, each with its textbook reference (Figure~\ref{fig:cells}b): skeletal muscle lacks glucose 6-phosphatase and therefore does not release glucose into the blood \tb{p.~615}, and mature erythrocytes lack mitochondria \tb{p.~163}.
-
-\input{figures/fig7}
 
 \section{Discussion}\label{sec:discussion}
 
