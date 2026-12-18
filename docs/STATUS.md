@@ -1,5 +1,25 @@
 # STATUS
 
+## 2026-12-17 22:30 EST · macOS 无头浏览器隔离（Codex）
+
+### 1. 这次做了什么
+- 用户要求查明后台 Chrome 的来源并防止它截走外部链接。12 月 10 日 13:12:53 的 Antigravity 临时测试 `verify_ui.mjs` 创建了 `biochem-verify-` 用户目录。13:12:58 的步骤 282 记录了变量 b 重复声明导致的异常。原脚本在成功路径才关闭浏览器，异常退出后无头进程留在后台。排查时未发现定时启动该脚本的配置。
+- 我的判断是同时隔离应用标识和进程生命周期。本地提交 `e6f4144` 将 `perf.mjs`、`promo_clips.mjs`、`report_figures.mjs` 接到 `tools/headless_chrome.mjs`，更新了项目规则、README、AI 记录。仓库外原会话的 `verify_ui.mjs`、`verify_p2_browser.mjs` 也已改用同一个启动器。旧副本在本机 `.cache/chrome-isolation-Pgxrnxba/backup/`，未改动测试历史记录。
+
+### 2. 现在真实状态
+- macOS 27.0、Node v26.10.0。Google 官方 Chrome for Testing 159.0.8154.112 装在本地 `.cache/chrome-mac-arm64/`，下载包 SHA-256 为 `5e17989f49537c43cc79c976d395f59fdae24d3e5c819922fd7ead662d9ad743`。无头工具只使用临时配置。自审和交叉审查后补了重复信号与连接断开时的清理。
+- `node --test tools/headless_chrome.test.mjs` 通过 5/5，覆盖拒绝日常 Chrome、抛错、连接断开、SIGTERM、SIGKILL。22:28 EST 两个浏览器并行时，文本编辑中的 HTTPS 链接在日常 Chrome 打开，结束后无残留测试进程。未改 macOS 默认应用。
+- 两份临时脚本各生成 7 张、1 张图，均报告 0 个运行时错误。`report_figures.mjs --only fig1` 生成 2880×1800 PNG，`promo_clips.mjs --probe` 正常返回和故意抛错两种情况已检查，`perf.mjs` 指定普通 Chrome 被拒绝。核查文件在本地 `.cache/chrome-isolation-Pgxrnxba/`。`python3 tools/build.py --check --require-complete all` 最后一行 `OK`。仅做本地提交。
+
+### 3. 卡在哪
+- 无。清除项目缓存后按 README 重新安装 Chrome for Testing。
+
+### 4. 还没验证的
+- 本次只验证浏览器启动、网页加载和回收，未重做课程内容核对、全片录制或完整性能基准。SIGKILL 可留下临时目录，测试确认浏览器退出。其他项目独立启动日常 Chrome 的行为不受此处限制。
+
+### 5. 要用户定的
+- 无。
+
 ## 2026-12-12 01:45 EST · 报告 PDF 已提交到网络学堂（Claude）
 
 ### 1. 这次做了什么
