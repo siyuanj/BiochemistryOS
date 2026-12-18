@@ -11,12 +11,12 @@
 // --trace records that one gesture again with tracing on and lists where the time went, by thread
 // and event (CrGpuMain · Scheduler::RunTask is the GPU process's busy time, DrawAndSwap the frames drawn).
 //
-// Needs Node 22+ (built-in WebSocket) and Google Chrome. Numbers from headless Chrome are for
+// Needs Node 22+ (built-in WebSocket) and Chrome for Testing on macOS. Numbers from headless Chrome are for
 // comparing two versions on the same machine, not absolute frame rates on a user's device.
-import { spawn, execFileSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
+import { withChrome } from './headless_chrome.mjs';
 import { createServer } from 'node:http';
-import { mkdtempSync, readFileSync, rmSync, existsSync, writeFileSync, statSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, existsSync, writeFileSync, statSync } from 'node:fs';
 import { join, resolve, extname, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -33,7 +33,7 @@ const THROTTLE = Number(opt('throttle', 1));
 // --only pan,zoom: run just the gestures whose names start with these words.
 const ONLY = opt('only', '').split(',').filter(Boolean);
 const wanted = (name) => !ONLY.length || ONLY.some((w) => name.startsWith(w));
-const CHROME = opt('chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
+const CHROME = opt('chrome');
 const W = 1440;
 const H = 900;
 const DPR = 2;
@@ -53,18 +53,11 @@ function serve() {
 }
 
 // ---- DevTools protocol over the browser's WebSocket (flattened sessions)
-async function launch() {
-  const dir = mkdtempSync(join(tmpdir(), 'perf-chrome-'));
-  const proc = spawn(CHROME, [
-    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, `--window-size=${W},${H}`,
-    `--force-device-scale-factor=${DPR}`, '--no-first-run', '--no-default-browser-check', '--hide-scrollbars',
-    '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-extensions', 'about:blank',
-  ], { stdio: 'ignore' });
-  const portFile = join(dir, 'DevToolsActivePort');
-  for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100);
-  const [port, path] = readFileSync(portFile, 'utf8').trim().split('\n');
-  const ws = new WebSocket(`ws://127.0.0.1:${port}${path}`);
-  await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+const FLAGS = [
+  `--window-size=${W},${H}`, `--force-device-scale-factor=${DPR}`, '--hide-scrollbars',
+  '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-extensions',
+];
+function protocol(ws) {
   let id = 0;
   const pending = new Map();
   const handlers = new Set();
@@ -81,8 +74,7 @@ async function launch() {
     pending.set(i, { res, rej, method });
     ws.send(JSON.stringify({ id: i, method, params, sessionId }));
   });
-  const close = () => { try { ws.close(); } catch (e) { /* closed */ } proc.kill(); setTimeout(() => rmSync(dir, { recursive: true, force: true }), 500); };
-  return { send, handlers, close };
+  return { send, handlers };
 }
 
 async function openPage(cdp, url) {
@@ -310,8 +302,8 @@ const srv = await serve();
 const results = [];
 try {
   for (let i = 0; i < RUNS; i++) {
-    const cdp = await launch();
-    try {
+    await withChrome({ chrome: CHROME, flags: FLAGS }, async ws => {
+      const cdp = protocol(ws);
       if (i === 0) {
         const info = await cdp.send('SystemInfo.getInfo');
         const fs = info.gpu.featureStatus || {};
@@ -319,7 +311,7 @@ try {
       }
       results.push(await run(srv.address().port, cdp));
       console.error(`run ${i + 1}/${RUNS} done`);
-    } finally { cdp.close(); }
+    });
   }
 } finally { srv.close(); }
 const summary = combine(results);

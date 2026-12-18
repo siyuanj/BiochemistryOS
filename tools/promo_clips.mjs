@@ -10,7 +10,7 @@
 //   node tools/promo_clips.mjs [--only grow,trace] [--chrome PATH]
 //   node tools/promo_clips.mjs --probe 'mode=atlas&lang=en' 'JS expression'   # look at the page
 //
-// Needs Node 22+ (built-in WebSocket), Google Chrome and ffmpeg.
+// Needs Node 22+ (built-in WebSocket), ffmpeg and Chrome for Testing on macOS.
 //
 // How a clip is recorded. Chrome cannot take sharp pictures as fast as the page animates, so the
 // page's clock is replaced (CLOCK below): performance.now, requestAnimationFrame, timers and CSS
@@ -18,7 +18,8 @@
 // a picture after each step. One second of the clip is therefore exactly one second of the
 // page's time (or `speed` seconds), however long the pictures take, and each action lands on a
 // chosen frame, which lets the film (video/src/Promo.tsx) cut to the beat of its music.
-import { spawn, execFileSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
+import { withChrome } from './headless_chrome.mjs';
 import { createServer } from 'node:http';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, existsSync, writeFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -32,7 +33,7 @@ const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : dflt; };
 const ONLY = opt('only', '').split(',').filter(Boolean);
 const PROBE = args.includes('--probe') ? args.slice(args.indexOf('--probe') + 1) : null;
-const CHROME = opt('chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
+const CHROME = opt('chrome');
 const VIEW = { width: 1280, height: 720 };
 const SCALE = 2; // 2560 x 1440 pictures: the film shows them 1440 wide
 const FPS = 30;
@@ -280,16 +281,8 @@ const clips = CLIPS.filter((c) => !ONLY.length || ONLY.includes(c.name));
 if (!PROBE && !clips.length) { console.error(`no clip named ${ONLY.join(', ')}; there are: ${CLIPS.map((c) => c.name).join(', ')}`); process.exit(1); }
 const srv = await serve();
 const base = `http://127.0.0.1:${srv.address().port}/index.html`;
-const dir = mkdtempSync(join(tmpdir(), 'promo-chrome-'));
-const proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`,
-  '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 let failed = false;
-try {
-  const portFile = join(dir, 'DevToolsActivePort');
-  for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100);
-  const [port, wsPath] = readFileSync(portFile, 'utf8').trim().split('\n');
-  const ws = new WebSocket(`ws://127.0.0.1:${port}${wsPath}`);
-  await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+async function capture(ws) {
   let id = 0;
   const pending = new Map();
   ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
@@ -370,15 +363,15 @@ try {
     rmSync(tmp, { recursive: true, force: true });
     console.log(`wrote ${mp4.slice(ROOT.length + 1)}: ${frame} frames (${(frame / FPS).toFixed(1)} s) in ${((Date.now() - began) / 1000).toFixed(0)} s`);
   }
-  ws.close();
+}
+
+try {
+  await withChrome({ chrome: CHROME, flags: ['--hide-scrollbars'] }, capture);
 } catch (e) {
   failed = true;
   console.error(e.message || e);
 } finally {
-  proc.kill();
   srv.close();
-  await sleep(500);
-  try { rmSync(dir, { recursive: true, force: true }); } catch { /* Chrome may still hold files */ }
 }
 process.exit(failed ? 1 : 0);
 

@@ -12,11 +12,10 @@
 //   node tools/report_figures.mjs [--set report|slides|social|paper] [--only fig1,fig3b] [--out DIR] [--chrome PATH]
 //
 // Retake the figures after the network changes (new modules change Figure 1 and the cells).
-// Needs Node 22+ (built-in WebSocket) and Google Chrome.
-import { spawn } from 'node:child_process';
+// Needs Node 22+ (built-in WebSocket) and Chrome for Testing on macOS.
+import { withChrome } from './headless_chrome.mjs';
 import { createServer } from 'node:http';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, existsSync, writeFileSync, statSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readFileSync, existsSync, writeFileSync, statSync } from 'node:fs';
 import { join, resolve, extname, normalize, sep, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,7 +28,7 @@ if (!['report', 'slides', 'social', 'paper'].includes(SET)) { console.error(`unk
 const OUT = resolve(opt('out', { slides: join(ROOT, 'slides', 'fig'), social: join(ROOT, 'docs', 'media'), report: join(ROOT, 'report', 'fig'), paper: join(ROOT, 'report', 'paper', 'fig') }[SET]));
 const VIEW = { slides: { width: 1280, height: 900 }, social: { width: 1200, height: 800 }, report: { width: 1440, height: 900 }, paper: { width: 1440, height: 900 } }[SET];
 const ONLY = opt('only', '').split(',').filter(Boolean);
-const CHROME = opt('chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
+const CHROME = opt('chrome');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Removes the welcome notification, which would cover part of the picture.
@@ -254,15 +253,7 @@ if (!existsSync(join(WEB, 'data.js'))) {
 }
 const srv = await serve();
 const base = `http://127.0.0.1:${srv.address().port}/index.html`;
-const dir = mkdtempSync(join(tmpdir(), 'figs-chrome-'));
-const proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`,
-  '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
-try {
-  const portFile = join(dir, 'DevToolsActivePort');
-  for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100);
-  const [port, wsPath] = readFileSync(portFile, 'utf8').trim().split('\n');
-  const ws = new WebSocket(`ws://127.0.0.1:${port}${wsPath}`);
-  await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+async function capture(ws) {
   let id = 0;
   const pending = new Map();
   ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
@@ -318,10 +309,10 @@ try {
       console.log(`wrote ${relative(ROOT, data)}`);
     }
   }
-  ws.close();
+}
+
+try {
+  await withChrome({ chrome: CHROME, flags: ['--hide-scrollbars'] }, capture);
 } finally {
-  proc.kill();
   srv.close();
-  await sleep(500);
-  try { rmSync(dir, { recursive: true, force: true }); } catch { /* Chrome may still hold files */ }
 }

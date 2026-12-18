@@ -10,4 +10,5 @@
 - 提交前运行 `python3 tools/build.py --check --require-complete all`，最后一行是 `OK` 才提交；加内容的流程见 `CONTRIBUTING.md`。
 - 新通路用 `tools/new_map.py`（按 spec 生成）或 `tools/import_escher.py`（导入手画地图）加入，不直接手写地图 JSON。
 - 本项目没有计算任务：校验脚本和静态网页预览在本机运行，不用上 UF 集群。
+- macOS 的无头网页测试、截图和录制（包括临时脚本）用 `tools/headless_chrome.mjs` 的 `withChrome` 启动 Chrome for Testing。不要用日常 Chrome 跑无头任务，以免接走其他应用的链接。
 - 每位组员的 AI 使用记录写在 `docs/ai-log/` 下各自的文件里。

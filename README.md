@@ -174,6 +174,14 @@ python3 tools/build.py --single
 
 结果在 `dist/metabolic-network.html`。
 
+### 在 Mac 上自动截图、录制和测量渲染性能
+
+`tools/report_figures.mjs`、`tools/promo_clips.mjs` 和 `tools/perf.mjs` 共用 `tools/headless_chrome.mjs`。它用独立的应用标识和临时用户目录启动 Chrome for Testing，避免 macOS 将日常浏览器的链接转给无头进程。
+
+使用 Node 22 或更高版本。从 [Google 官方下载页](https://googlechromelabs.github.io/chrome-for-testing/) 下载对应芯片的 Stable 版 `chrome` 压缩包，解压到仓库的 `.cache/` 下，保留 `chrome-mac-arm64/` 或 `chrome-mac-x64/` 这一层目录。也可以把 `Google Chrome for Testing.app` 放在 `/Applications/`，或给以上三个工具传入 `--chrome` 和测试版的可执行文件路径。找不到测试版时工具会停止。
+
+配置好默认路径后，运行 `node --test tools/headless_chrome.test.mjs` 可检查浏览器选择和异常退出时的清理行为。
+
 ### 仓库结构
 
 | 路径 | 内容 |
