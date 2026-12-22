@@ -35,7 +35,7 @@ import { deflateSync, crc32 } from 'node:zlib';
 const HERE = resolve(fileURLToPath(import.meta.url), '..');
 const FIG = join(HERE, 'fig');
 const OUT_DIR = join(ROOT, 'dist', 'slides');
-const SITE = 'https://siyuanj.github.io/biochem-metabolic-network/';
+const SITE = 'https://siyuanj.github.io/BiochemistryOS/';
 const W = 13.333; // 16:9 at the course decks' 7.5 in height
 const H = 7.5;
 
