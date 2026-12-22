@@ -8,6 +8,7 @@ again: this script changes only what it names below and leaves everything else a
 - the seven screenshots (fig/s2..s8), the QR code and the web address
 - the film on the video slide, and the length of its play command
 - four new slides with figures of the report (../tools/slide_figures.py)
+- a plain white background in place of the layouts' gradient pictures
 
 Usage (Python with python-pptx):
   node tools/report_figures.mjs --set slides && python3 tools/slide_figures.py
@@ -24,7 +25,8 @@ from pathlib import Path
 
 from PIL import Image
 from pptx import Presentation
-from pptx.oxml.ns import qn
+from pptx.oxml import parse_xml
+from pptx.oxml.ns import nsdecls, qn
 from pptx.util import Emu
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -229,6 +231,25 @@ def tree_parts(slide):
     return shapes[100], shapes[101]
 
 
+def whiten(prs) -> int:
+    """Give every layout with a picture background a white one; the slides have none of their own."""
+    changed = 0
+    for layout in prs.slide_layouts:
+        blip = layout._element.find(f"{qn('p:cSld')}/{qn('p:bg')}//{qn('a:blip')}")
+        if blip is None:
+            continue
+        old = layout._element.cSld.find(qn('p:bg'))
+        old.addprevious(parse_xml(
+            f'<p:bg {nsdecls("p", "a")}><p:bgPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>'))
+        old.getparent().remove(old)
+        layout.part.drop_rel(blip.get(qn('r:embed')))
+        changed += 1
+    own = [i for i, s in enumerate(prs.slides, 1) if s._element.cSld.find(qn('p:bg')) is not None]
+    if not changed or own:
+        sys.exit(f'error: {changed} layouts made white, slides with a background of their own: {own}')
+    return changed
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('source', type=Path)
@@ -279,6 +300,7 @@ def main() -> None:
     tones = {'key': tone(source, '0071E3'), 'text': tone(source, '424245'), 'alt': tone(find(prs, REACTION), '248A3D')}
     for spec in NEW:
         add_slide(prs, spec, source, tones)
+    whiten(prs)
 
     args.target.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(args.target))

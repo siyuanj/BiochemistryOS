@@ -8,6 +8,8 @@ pictures and words, and the music is quiet.
 
 Made with [Remotion](https://www.remotion.dev) (React components rendered frame by frame).
 
+The [Blender workflow](iw/README.md) covers the current 9.6-second close-up cut (faster gem landings, a push into the snapping fingers), the armor cut it is built from and the earlier 12-second classroom cut. All keep the continuous 3D pullback and the independently animated wrist.
+
 ## Make it
 
 ```console
