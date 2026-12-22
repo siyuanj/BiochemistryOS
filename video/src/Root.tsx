@@ -3,6 +3,7 @@ import { Promo } from "./Promo";
 import { Cell } from "./scenes/Cell";
 import { Count } from "./scenes/Count";
 import { Explained } from "./scenes/Explained";
+import { Gauntlet } from "./scenes/Gauntlet";
 import { Grow } from "./scenes/Grow";
 import { Intro } from "./scenes/Intro";
 import { Network } from "./scenes/Network";
@@ -18,7 +19,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Promo"
         component={Promo}
-        durationInFrames={1764}
+        durationInFrames={1944}
         fps={30}
         width={1920}
         height={1080}
@@ -145,14 +146,23 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ at: 1440, duration: 144, cases: 16 }}
         />
         <Composition
+          id="Gauntlet"
+          component={Gauntlet}
+          durationInFrames={216}
+          fps={30}
+          width={1920}
+          height={1080}
+          defaultProps={{ at: 1584, duration: 216 }}
+        />
+        <Composition
           id="Outro"
           component={Outro}
-          durationInFrames={180}
+          durationInFrames={144}
           fps={30}
           width={1920}
           height={1080}
           defaultProps={{
-            at: 1584,
+            at: 1800,
             names: ["Member 1", "Member 2", "Member 3", "Member 4"],
           }}
         />

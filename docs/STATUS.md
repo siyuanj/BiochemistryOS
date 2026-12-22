@@ -1,5 +1,47 @@
 # STATUS
 
+## 2026-12-21 23:35 EST · 宣传片加宝石手套片尾；报告图导出给 PPT；PPT 待取回（Claude）
+
+### 1. 这次做了什么
+- 用户要求：“我刚刚把PPT发送到slack里面了 修改一下 然后更新视频 报告里面的一些图也可以放进去”；片尾“5个图标像复仇者联盟的无限宝石一样 然后装到灭霸的手套里面 … 视频最后显示这几个功能变成宝石 然后进入灭霸的手套 然后打响指 弹出我们的二维码”。
+- 宣传片片尾（`video/`）：
+  - 新增 `src/scenes/Gauntlet.tsx`（216 帧，3 小节）：标题 “Five apps. One network.”，网页 Dock 里五个应用的图标（Grow、Atlas、Stress-test、Trace、Cell）弹出后变成切面宝石，升到顶部；金色手套从下方升起；宝石按半拍一颗飞进拇指和四指的槽位；五条光线汇到手背，中间的 Kernel 宝石点亮；手套发光、轻抖，中指下折、拇指回弹，冲击环和彩色碎片，画面变白。
+  - `src/scenes/Outro.tsx` 改写（144 帧）：从白屏淡出，二维码卡片带回弹弹出、六色碎片散开；左边片名、四人姓名、课程名、网址。
+  - 新增 `src/Glove.tsx`（手套）、`src/Gem.tsx`（宝石）、`src/gems.ts`（五个应用的颜色和图标路径，图标照抄 `web/app.js` 的 ICONS）。
+  - `make_bgm.mjs`：配乐延长到 27 小节；每颗宝石落位一声上行钟音（F5、A5、C6、D6、F6），Kernel 点亮一个和弦，响指前一段渐强，响指是一声短促的高频噪声加低频闷响；琶音和低音延到第 24.5 小节，片尾钟音挪到第 25–26 小节。
+  - `render.mjs`：每次渲染都重新生成配乐（保证配乐长度跟片长一致），并从 `docs/media/qr.png` 复制二维码到 `video/public/qr.png`（`video/.gitignore` 排除）。
+  - `src/Promo.tsx`、`src/Root.tsx`：时间线加 Gauntlet，全片 1764 帧改为 1944 帧。
+  - 先重录了 7 段网页录屏（`node tools/promo_clips.mjs`），顺带验证 12-17 换过的 Chrome for Testing 启动器整段录制可用。
+- 报告图导出给 PPT：新增 `tools/slide_figures.py`，用报告自己的构建目录（`dist/report/paper/`）和 LaTeX preview 包，把 8 张图（去掉图注）和 23 个 panel 各排成一页，再用 pdftoppm 转成 300 dpi PNG，写到 `dist/slides/report-fig/`（Git 忽略）。
+- `README.md`、`video/README.md` 同步。
+- 我的判断：
+  - “5 个图标”取报告图 1c 和 Dock 里的五个应用；手套上第六个槽位放 Kernel（图 1a 的 “BiochemistryOS (Kernel)”），表示五个应用读同一个网络。
+  - 手套、宝石都是自己画的 SVG，片中不出现漫威的图片、角色名、片名或音乐，只借“宝石装进手套、打响指”这个梗。
+  - 片长由 58.8 秒变 64.8 秒；前面七段功能没删减。
+  - 宝石配色：Grow 绿、Atlas 蓝、Stress-test 红、Trace 橙、Cell 紫、Kernel 黄。
+  - 打响指只做了简化表现（中指缩短表示下折、拇指转动），没有画逐帧的手指动画。
+
+### 2. 现在真实状态
+- 成片（2026-12-21 23:26 EST 渲染，ffprobe 实测）：1920×1080，30 帧每秒，1944 帧，64.8 秒；有声版 31.0 MB（另有 AAC），无声版 28.4 MB；两版画面流 MD5 相同（1e2030ec3dfb07e414ababc9e40ad259）。blackdetect 0 处黑帧。配乐整体 −23.9 LUFS（原来 −23.7），true peak −9.7 dBFS；分段峰值：正片 −10.8、宝石钟音 −12.6、响指 −10.5 dBFS。
+- 片尾最后一帧（第 1943 帧）的二维码用 jsqr 1.4.0 解码，结果是 `https://siyuanj.github.io/BiochemistryOS/`。片尾 360 帧按半尺寸渲染逐段看过（图标、变宝石、飞入、光线、发光、下折、闪白、二维码卡片、署名）。
+- 重录的 7 段录屏帧数与场景要求一致（152、188、332、152、116、188、116），用时 2 分 22 秒，结束后没有残留的测试浏览器；`web/data.js` 重新生成后与仓库一致。新旧录屏的亮度 PSNR 约 34–36 dB：差别是网页菜单栏的时钟（旧 “Fri, Dec 11 09:37 AM”，新 “Mon, Dec 21 11:19 PM”）和新版浏览器的字形渲染，内容逐帧对照一致（抽看 grow 第 249 帧）。
+- `npx tsc --noEmit` 和 `npx eslint src`（video/）无报错。
+- `python3 tools/slide_figures.py`：31 秒，写出 fig1–fig8 和 fig1a–fig8c 共 31 张 PNG（例如 fig4a 1994×1595、fig8 1994×964），末行 `OK`；图 4a、5a、6c、8 看过，与 PDF 一致。图里不含成员姓名（`figures/*.tex` 里 `\member` 0 处）。
+- 门禁 `python3 tools/build.py --check --require-complete all`（23:32 EST）末行 `OK`。
+- 旧成片和旧录屏备份在 `.cache/backup-20261221-gauntlet/`（Git 忽略）。
+
+### 3. 卡在哪
+- PPT 文件没拿到：Slack 私信里的 `BiochemistryOS-keynote-final.pptx`（2026-12-22 12:12 北京时间发出，14.2 MB）超过 Slack 连接器 10 MB 的读取上限；Claude in Chrome 扩展连续两次显示未连接；应用内置浏览器打开的是 Stanford Slack 登录页，账号密码只能由用户输入。下一步：用户在 Slack 里下载这份文件到“下载”文件夹（或在内置浏览器里登录 Slack），再按第 5 项改 PPT。
+
+### 4. 还没验证的
+- 新片尾没有人耳试听，没有在教室电脑和投影上播放过；二维码没有用手机对着屏幕扫过。
+- 打响指的动作是否一眼看得出是“打响指”，需要人看一遍成片判断。
+- 新片 64.8 秒，超出最初定的 30–60 秒范围。
+- PPT 还没改：两版 PPT 的数字、截图、网址和二维码仍是 12-10 的旧版。
+
+### 5. 要用户定的
+- 把 Slack 里那份 PPT 下载到本机（或在内置浏览器里登录 Slack）。
+
 ## 2026-12-17 22:30 EST · macOS 无头浏览器隔离（Codex）
 
 ### 1. 这次做了什么

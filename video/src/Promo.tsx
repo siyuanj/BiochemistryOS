@@ -3,6 +3,7 @@ import { AbsoluteFill, Series, staticFile, useVideoConfig } from "remotion";
 import { Cell } from "./scenes/Cell";
 import { Count } from "./scenes/Count";
 import { Explained } from "./scenes/Explained";
+import { Gauntlet } from "./scenes/Gauntlet";
 import { Grow } from "./scenes/Grow";
 import { Intro } from "./scenes/Intro";
 import { Network } from "./scenes/Network";
@@ -11,8 +12,8 @@ import { Trace } from "./scenes/Trace";
 import { WhatIf } from "./scenes/WhatIf";
 import type { Facts } from "./theme";
 
-// The opening film: the name, seven features shown by recordings of the app itself, the close.
-// 1764 frames at 30 fps (58.8 s). Scene lengths are whole or half bars of the music (72 frames
+// The opening film: the name, seven features shown by recordings of the app itself, the close
+// (the five apps become gems in a glove, a snap, the QR code). 1944 frames at 30 fps (64.8 s). Scene lengths are whole or half bars of the music (72 frames
 // a bar), so every scene starts on a beat; each scene's `at` is the frame it starts on, and
 // each feature's clip is its length minus 28 frames (tools/promo_clips.mjs; render.mjs checks).
 // The film says everything in pictures and words: with `music` off it is complete.
@@ -61,8 +62,11 @@ export const Promo: React.FC<Facts> = ({
         <Series.Sequence name="Ask what if" durationInFrames={144} premountFor={fps}>
           <WhatIf at={1440} duration={144} cases={cases} />
         </Series.Sequence>
-        <Series.Sequence name="Outro" durationInFrames={180} premountFor={fps}>
-          <Outro at={1584} names={names} />
+        <Series.Sequence name="Gauntlet" durationInFrames={216} premountFor={fps}>
+          <Gauntlet at={1584} duration={216} />
+        </Series.Sequence>
+        <Series.Sequence name="Outro" durationInFrames={144} premountFor={fps}>
+          <Outro at={1800} names={names} />
         </Series.Sequence>
       </Series>
     </AbsoluteFill>

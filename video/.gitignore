@@ -6,7 +6,9 @@ dist
 # Rendered frames and videos (the film itself goes to ../dist/video/)
 out
 
-# Made again by scripts: recordings of the web app, the music, and the props with the names
+# Made again by scripts: recordings of the web app, the music, the QR code (a copy of
+# ../docs/media/qr.png) and the props with the names
 public/clips/
 public/bgm.wav
+public/qr.png
 props.local.json

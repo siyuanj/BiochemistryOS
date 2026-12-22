@@ -5,13 +5,12 @@
 // Usage (from video/, after `npm install`):
 //   python3 ../tools/build.py          # web/data.js must be current
 //   node ../tools/promo_clips.mjs      # records public/clips/*.mp4 from the web app
-//   node make_bgm.mjs                  # writes public/bgm.wav (done here if it is missing)
 //   node render.mjs
 //
 // The counts and the members' names are read from the project (tools/facts.mjs) and passed
 // to the film as props, written to props.local.json (not in Git: it holds the names).
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT, buildStats, memberNames, stageNeeds } from '../tools/facts.mjs';
@@ -30,7 +29,10 @@ for (const [name, frames] of Object.entries(CLIPS)) {
   const got = JSON.parse(readFileSync(meta, 'utf8')).frames;
   if (got !== frames) throw new Error(`clip ${name} is ${got} frames long, its scene needs ${frames}: record it again or change the scene`);
 }
-if (!existsSync(join(HERE, 'public', 'bgm.wav'))) execFileSync('node', ['make_bgm.mjs'], { cwd: HERE, stdio: 'inherit' });
+// The music is made again every time (a second or two), so it always has the film's length.
+execFileSync('node', ['make_bgm.mjs'], { cwd: HERE, stdio: 'inherit' });
+// The QR code on the last card is the project's own (docs/media/README.md says how it is made).
+copyFileSync(join(ROOT, 'docs', 'media', 'qr.png'), join(HERE, 'public', 'qr.png'));
 
 const stats = buildStats();
 const props = {

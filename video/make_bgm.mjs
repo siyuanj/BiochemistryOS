@@ -15,12 +15,12 @@ const HERE = resolve(fileURLToPath(import.meta.url), '..');
 const SR = 44100;
 const BEAT = 0.6; // seconds, 100 BPM
 const BAR = 4 * BEAT;
-const FILM_BARS = 24.5; // 58.8 s, the length of the film
+const FILM_BARS = 27; // 64.8 s, the length of the film
 const BARS = Math.ceil(FILM_BARS);
 const TAIL = 0.2; // a little silence after the last frame
 const N = Math.ceil((FILM_BARS * BAR + TAIL) * SR);
 // Scene starts in bars (see src/Promo.tsx): each gets a bell.
-const SCENE_BARS = [0, 2, 4.5, 7.5, 12.5, 15, 17, 20, 22];
+const SCENE_BARS = [0, 2, 4.5, 7.5, 12.5, 15, 17, 20, 22, 25];
 const PEAK = 0.30; // final peak level; quiet on purpose (about -24 LUFS)
 
 const L = new Float32Array(N);
@@ -69,21 +69,23 @@ for (let bar = 0; bar < BARS; bar++) {
   const full = bar >= 2 && bar < 22;
   chordAt(bar).pad.forEach((m, k) => note(bar * BAR, BAR + 0.9, hz(m), full ? 0.05 : 0.065, (k - 1.5) * 0.35, padShape, padEnv, 0.5));
 }
-// Arpeggio: eighth notes over the chord an octave up, bars 2 to 22.
+// Arpeggio: eighth notes over the chord an octave up, bars 2 to 24.5, softer under the glove
+// scene (from bar 22) and silent for the last half bar before the snap.
 const ARP = [0, 2, 1, 3, 2, 3, 1, 2];
-for (let bar = 2; bar < 22; bar++) {
+for (let bar = 2; bar < 25; bar++) {
   const tones = chordAt(bar).pad.map((m) => m + 12);
   for (let e = 0; e < 8; e++) {
+    if (bar + e / 8 >= 24.5) break;
     const m = tones[ARP[(e + (bar % 2) * 3) % 8]] + (e === 5 && bar % 4 === 3 ? 12 : 0);
-    const vel = (e % 2 === 0 ? 0.075 : 0.05) * (0.85 + 0.3 * rnd());
+    const vel = (e % 2 === 0 ? 0.075 : 0.05) * (0.85 + 0.3 * rnd()) * (bar >= 22 ? 0.75 : 1);
     note(bar * BAR + e * BEAT / 2, 1.2, hz(m), vel, e % 2 ? 0.45 : -0.45, pluckShape, pluckEnv, 0.45);
   }
 }
-// Bass: the root twice a bar, bars 2 to 22.
-for (let bar = 2; bar < 22; bar++) {
+// Bass: the root twice a bar, bars 2 to 24.5.
+for (let bar = 2; bar < 25; bar++) {
   const f = hz(chordAt(bar).bass);
   note(bar * BAR, BEAT * 1.9, f, 0.11, 0, bassShape, bassEnv, 0.05);
-  note(bar * BAR + 2 * BEAT, BEAT * 1.9, f, 0.09, 0, bassShape, bassEnv, 0.05);
+  if (bar < 24) note(bar * BAR + 2 * BEAT, BEAT * 1.9, f, 0.09, 0, bassShape, bassEnv, 0.05);
 }
 // Kick (beats 1 and 3) and shaker (off-beats), bars 4 to 22, both far back in the mix.
 for (let bar = 4; bar < 22; bar++) {
@@ -115,8 +117,49 @@ SCENE_BARS.forEach((bar, k) => {
   note(bar * BAR, 3.2, hz(c[2] + 24), 0.06, k % 2 ? 0.3 : -0.3, bellShape, bellEnv, 0.7);
   note(bar * BAR, 3.2, hz(c[0] + 12), 0.035, 0, bellShape, bellEnv, 0.7);
 });
-for (const [bar, beat, deg] of [[0, 2, 3], [1, 0, 1], [1, 2.5, 2], [22, 2, 3], [23, 0, 2], [23, 2, 1], [24, 0, 2]]) {
+for (const [bar, beat, deg] of [[0, 2, 3], [1, 0, 1], [1, 2.5, 2], [25, 2, 3], [26, 0, 2], [26, 2, 1]]) {
   note(bar * BAR + beat * BEAT, 3.0, hz(chordAt(bar).pad[deg] + 12), 0.05, deg % 2 ? 0.4 : -0.4, bellShape, bellEnv, 0.7);
+}
+
+// The glove scene (src/scenes/Gauntlet.tsx, from film frame 1584): a rising chime as each of
+// the five gems lands (scene frames 117 + 9i, on the half beats), a chord when the kernel
+// lights (171), a swell into the snap (198), the snap itself and a soft low thump under it.
+const at = (sceneFrame) => (1584 + sceneFrame) / 30;
+[77, 81, 84, 86, 89].forEach((m, i) => {
+  note(at(117 + 9 * i), 2.4, hz(m), 0.05, -0.5 + 0.25 * i, bellShape, bellEnv, 0.6);
+});
+for (const m of [65, 69, 72, 79]) note(at(171), 3.0, hz(m), 0.032, (m - 70) / 20, bellShape, bellEnv, 0.7);
+note(at(171), 1.6, hz(41), 0.08, 0, bassShape, bassEnv, 0.1);
+{
+  // The swell: a tone rising an octave and a breath of noise, both getting louder.
+  const i0 = Math.floor(at(171) * SR);
+  const i1 = Math.floor(at(198) * SR);
+  let ph = 0; let lp = 0;
+  for (let i = i0; i < i1; i++) {
+    const u = (i - i0) / (i1 - i0);
+    ph += TAU * (330 * 2 ** u) / SR;
+    lp += 0.08 * ((rnd() * 2 - 1) - lp);
+    const v = (Math.sin(ph) * 0.02 + lp * 0.05) * u * u;
+    L[i] += v; R[i] += v; wetL[i] += v * 0.5; wetR[i] += v * 0.5;
+  }
+}
+{
+  // The snap: a very short crack of bright noise, then the thump.
+  const i0 = Math.floor(at(198) * SR);
+  let prev = 0;
+  for (let i = 0; i < 0.03 * SR && i0 + i < N; i++) {
+    const x = rnd() * 2 - 1;
+    const hp = x - prev; prev = x;
+    const v = hp * Math.exp(-(i / SR) / 0.004) * 0.22;
+    L[i0 + i] += v; R[i0 + i] += v; wetL[i0 + i] += v * 0.8; wetR[i0 + i] += v * 0.8;
+  }
+  let ph = 0;
+  for (let i = 0; i < 0.9 * SR && i0 + i < N; i++) {
+    const t = i / SR;
+    ph += TAU * (40 + 50 * Math.exp(-t / 0.06)) / SR;
+    const v = Math.sin(ph) * Math.exp(-t / 0.28) * 0.14;
+    L[i0 + i] += v; R[i0 + i] += v;
+  }
 }
 
 // Echo on the wet bus (dotted eighth, ping-pong), then a small Schroeder reverb.
