@@ -12,7 +12,7 @@
     "en": "Glycolysis: glucose → 2 pyruvate"
    },
    "summary": {
-    "zh": "醛缩酶之后每步都走两次，所以后半段的系数是 2；净得 2 ATP 和 2 个胞质 NADH。",
+    "zh": "醛缩酶之后的每步反应均进行两次，因此后半段各反应系数均为 2；净产 2 ATP 与 2 分子胞质 NADH。",
     "en": "Every step after aldolase runs twice, so the second half has coefficient 2; the net gain is 2 ATP and 2 cytosolic NADH."
    },
    "reactions": [
@@ -101,12 +101,12 @@
    "id": "tca",
    "stage": 3,
    "title": {
-    "zh": "三羧酸循环：每个乙酰辅酶 A",
+    "zh": "三羧酸循环：每分子乙酰辅酶 A",
     "en": "Citric acid cycle: per acetyl-CoA"
    },
    "summary": {
-    "zh": "一圈放出 2 CO₂，把电子交给 3 NADH 和 1 FADH₂，另有 1 GTP；按 P/O 比折合 10 ATP。",
-    "en": "One turn releases 2 CO₂, passes electrons to 3 NADH and 1 FADH₂, and makes 1 GTP; at the textbook P/O ratios that is 10 ATP."
+    "zh": "每运转一圈释放 2 分子 CO₂，生成 3 NADH、1 FADH₂ 与 1 GTP；按教材 P/O 比折合 10 ATP。",
+    "en": "One turn releases 2 CO₂ and generates 3 NADH, 1 FADH₂, and 1 GTP, yielding 10 ATP at the textbook P/O ratios."
    },
    "reactions": [
     "CSm",
@@ -126,8 +126,8 @@
     1
    ],
    "note": {
-    "zh": "琥珀酰辅酶 A 合成酶在图上按合成方向书写，这里算出的系数是 −1，即按循环方向反向运行。",
-    "en": "Succinyl-CoA synthetase is drawn in the synthetic direction, so its coefficient comes out as −1: it runs in reverse, the way the cycle needs."
+    "zh": "琥珀酰辅酶 A 合成酶在图中按合成方向书写，因此求得的系数为 −1，表示其相对书写方向逆向进行，以契合三羧酸循环方向。",
+    "en": "Succinyl-CoA synthetase is drawn in the synthetic direction, so its solved coefficient is −1, meaning it runs in reverse to follow the citric acid cycle."
    },
    "expect": {
     "text": {
@@ -165,8 +165,8 @@
     "en": "Complete oxidation of glucose: glucose → 6 CO₂"
    },
    "summary": {
-    "zh": "糖酵解 + 丙酮酸进线粒体 + PDH + 三羧酸循环。胞质 NADH 经甘油-3-磷酸穿梭只得 1.5 ATP，经苹果酸-天冬氨酸穿梭得 2.5 ATP，所以总产量是 30 或 32 ATP。",
-    "en": "Glycolysis + pyruvate import + PDH + citric acid cycle. Cytosolic NADH gives 1.5 ATP via the glycerol 3-phosphate shuttle or 2.5 via the malate–aspartate shuttle, hence 30 or 32 ATP."
+    "zh": "包含糖酵解、丙酮酸转运入线粒体、PDH 反应与三羧酸循环。胞质 NADH 经甘油-3-磷酸穿梭可得 1.5 ATP，经苹果酸–天冬氨酸穿梭可得 2.5 ATP，因此总产量为 30 或 32 ATP。",
+    "en": "Combines glycolysis, mitochondrial pyruvate import, PDH, and the citric acid cycle. Cytosolic NADH yields 1.5 ATP via the glycerol 3-phosphate shuttle or 2.5 ATP via the malate–aspartate shuttle, giving a total of 30 or 32 ATP."
    },
    "reactions": [
     "HEX1",
@@ -199,8 +199,8 @@
    ],
    "expect": {
     "text": {
-     "zh": "Table 16-1 的合计：每个葡萄糖得到 6 CO₂、10 NADH、2 FADH₂、2 ATP 和 2 GTP",
-     "en": "Totals of Table 16-1: per glucose 6 CO₂, 10 NADH, 2 FADH₂, 2 ATP and 2 GTP"
+     "zh": "Table 16-1 合计：每分子葡萄糖生成 6 CO₂、10 NADH、2 FADH₂、2 ATP 与 2 GTP",
+     "en": "Table 16-1 totals: 6 CO₂, 10 NADH, 2 FADH₂, 2 ATP, and 2 GTP per glucose"
     },
     "species": {
      "glc__D": -1,
@@ -236,8 +236,8 @@
     "en": "β-Oxidation: palmitoyl-CoA → 8 acetyl-CoA"
    },
    "summary": {
-    "zh": "7 轮，每轮产生 1 FADH₂ 和 1 NADH；图上第一轮画了四步，其余 6 轮合并为一步。",
-    "en": "Seven rounds, each yielding 1 FADH₂ and 1 NADH; the map draws the four steps of the first round and lumps the other six."
+    "zh": "共进行 7 轮 β-氧化，每轮生成 1 FADH₂ 与 1 NADH；图中详细绘出第一轮的四步反应，其余 6 轮合并为一步。",
+    "en": "Seven rounds, each yielding 1 FADH₂ and 1 NADH; the map shows all four steps of the first round and combines the remaining six into a single step."
    },
    "reactions": [
     "ACOAD16m",
@@ -281,8 +281,8 @@
     "en": "Complete oxidation of palmitate: palmitate → 16 CO₂"
    },
    "summary": {
-    "zh": "活化（ATP → AMP，相当于 2 ATP）+ 肉碱穿梭 + 7 轮 β-氧化 + 8 圈三羧酸循环，净得 106 ATP。",
-    "en": "Activation (ATP → AMP, worth 2 ATP) + carnitine shuttle + 7 rounds of β-oxidation + 8 turns of the citric acid cycle: a net 106 ATP."
+    "zh": "活化（ATP → AMP，消耗 2 ATP 当量）+ 肉碱穿梭 + 7 轮 β-氧化 + 8 圈三羧酸循环，净产 106 ATP。",
+    "en": "Activation (ATP → AMP, costing 2 ATP equivalents) + carnitine shuttle + 7 rounds of β-oxidation + 8 turns of the citric acid cycle, yielding a net 106 ATP."
    },
    "reactions": [
     "FACOAL160",
@@ -313,8 +313,8 @@
     1
    ],
    "note": {
-    "zh": "图上的转运只画了脂酰肉碱进入线粒体；肉碱由同一个转位酶换回胞质，这里不画，所以肉碱作为进出项列出。",
-    "en": "The map draws only acyl-carnitine entering the mitochondrion; carnitine returns to the cytosol through the same translocase, which is not drawn, so carnitine is listed as a boundary species."
+    "zh": "图中转运步骤仅绘出脂酰肉碱进入线粒体，未单独画出同一转位酶将游离肉碱反向运回胞质的过程，因此肉碱在此作为边界物质列出。",
+    "en": "The map shows only acyl-carnitine entering the mitochondrion and omits the reverse export of free carnitine via the same translocase, so carnitine is listed as a boundary species."
    },
    "expect_atp": {
     "low": 106,
@@ -360,8 +360,8 @@
     1
    ],
    "note": {
-    "zh": "草酰乙酸以苹果酸的形式出线粒体，转运时换进 α-酮戊二酸；α-酮戊二酸的返回途径这里不画，所以它作为进出项列出。",
-    "en": "Oxaloacetate leaves the mitochondrion as malate in exchange for α-ketoglutarate; the return of α-ketoglutarate is not drawn, so it is listed as a boundary species."
+    "zh": "草酰乙酸以苹果酸形式运出线粒体，并同时反向换入 α-酮戊二酸；图中未纳入 α-酮戊二酸的返回途径，因此将其作为边界物质列出。",
+    "en": "Oxaloacetate leaves the mitochondrion as malate in exchange for α-ketoglutarate; because the return of α-ketoglutarate is not drawn, α-ketoglutarate is listed as a boundary species."
    },
    "expect": {
     "text": {
@@ -393,7 +393,7 @@
     "en": "Fatty acid synthesis: 8 acetyl-CoA → palmitate"
    },
    "summary": {
-    "zh": "7 次乙酰辅酶 A 羧化耗 7 ATP，7 轮还原耗 14 NADPH；NADPH 来自磷酸戊糖途径和苹果酸酶。",
+    "zh": "7 次乙酰辅酶 A 羧化消耗 7 ATP，7 轮还原消耗 14 NADPH；所需 NADPH 由磷酸戊糖途径与苹果酸酶提供。",
     "en": "Seven carboxylations of acetyl-CoA cost 7 ATP and seven rounds of reduction cost 14 NADPH, supplied by the pentose phosphate pathway and malic enzyme."
    },
    "reactions": [
@@ -432,12 +432,12 @@
    "id": "urea_cycle",
    "stage": 6,
    "title": {
-    "zh": "尿素循环：每个尿素",
+    "zh": "尿素循环：每分子尿素",
     "en": "Urea cycle: per molecule of urea"
    },
    "summary": {
-    "zh": "一个氮来自 NH₄⁺，另一个来自天冬氨酸；耗 3 ATP，其中一个变成 AMP，共 4 个高能磷酸键。",
-    "en": "One nitrogen comes from NH₄⁺ and the other from aspartate; 3 ATP are used, one of them going to AMP: four high-energy phosphate bonds in all."
+    "zh": "尿素中的两个氮原子分别来自 NH₄⁺ 与天冬氨酸；每循环消耗 3 分子 ATP（其中 1 分子水解为 AMP），相当于消耗 4 个高能磷酸键。",
+    "en": "One nitrogen atom comes from NH₄⁺ and the other from aspartate; each turn consumes 3 ATP—one hydrolyzed to AMP—representing four high-energy phosphate bonds in total."
    },
    "reactions": [
     "CBPSam",
@@ -459,8 +459,8 @@
     1
    ],
    "note": {
-    "zh": "教材第 709 页的总式把天冬氨酸的氨基也记作 NH₄⁺，并把 PPi 水解成 2Pi：2NH₄⁺ + HCO₃⁻ + 3ATP + H₂O → 尿素 + 2ADP + 4Pi + AMP + 2H⁺。这里保留天冬氨酸和延胡索酸。",
-    "en": "The overall equation on p. 709 counts the amino group of aspartate as a second NH₄⁺ and hydrolyzes PPi to 2Pi: 2NH₄⁺ + HCO₃⁻ + 3ATP + H₂O → urea + 2ADP + 4Pi + AMP + 2H⁺. Aspartate and fumarate are kept here."
+    "zh": "教材第 709 页的总反应式将天冬氨酸的氨基亦记作 NH₄⁺，并将 PPi 水解计为 2Pi：2NH₄⁺ + HCO₃⁻ + 3ATP + H₂O → 尿素 + 2ADP + 4Pi + AMP + 2H⁺。本表则保留天冬氨酸与延胡索酸。",
+    "en": "The overall equation on p. 709 counts the amino group of aspartate as a second NH₄⁺ and includes the hydrolysis of PPi to 2Pi: 2NH₄⁺ + HCO₃⁻ + 3ATP + H₂O → urea + 2ADP + 4Pi + AMP + 2H⁺. Aspartate and fumarate are retained here."
    },
    "expect": {
     "text": {
@@ -534,7 +534,7 @@
    },
    "summary": {
     "zh": "葡萄糖在胞质磷酸化后又在内质网中被水解回游离葡萄糖，净结果同样是水解 1 分子 ATP。肝细胞依靠互逆调控及葡萄糖激酶的高 Km 特性避免形成无效循环。",
-    "en": "Glucose is phosphorylated and then hydrolyzed back in the ER, again consuming one ATP with no net chemical change. Hepatocytes prevent a futile cycle through reciprocal control and the high Km of glucokinase."
+    "en": "Glucose is phosphorylated in the cytosol and then hydrolyzed back to free glucose in the ER, again consuming one ATP with no net chemical change. Hepatocytes prevent a futile cycle through reciprocal control and the high Km of glucokinase."
    },
    "reactions": [
     "HEX1",

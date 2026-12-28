@@ -27,7 +27,7 @@
   },
   "resolution": {
    "zh": "将吸能反应与 ATP 水解等强放能反应偶联，使总反应的自由能变化为负。",
-   "en": "Couple endergonic steps to strongly exergonic reactions such as ATP hydrolysis so the overall ΔG is negative."
+   "en": "Cells couple endergonic steps to strongly exergonic reactions such as ATP hydrolysis so that the overall ΔG is negative."
   },
   "hubs": [],
   "ref": [
@@ -101,7 +101,7 @@
    "en": "Branches from G6P and rejoins glycolysis via fructose 6-phosphate and glyceraldehyde 3-phosphate."
   },
   "conflict": {
-   "zh": "进入细胞的 G6P 如何在糖酵解产能与磷酸戊糖途径合成之间分配？",
+   "zh": "进入细胞的 G6P 如何在糖酵解产能与磷酸戊糖途径之间分配？",
    "en": "How is cellular G6P partitioned between glycolysis and the pentose phosphate pathway?"
   },
   "resolution": {
@@ -139,7 +139,7 @@
    "en": "Pyruvate enters the mitochondrion, the PDH complex converts it to acetyl-CoA, and each turn of the citric acid cycle releases 2 CO₂ while generating 3 NADH, 1 FADH₂, and 1 GTP."
   },
   "connects": {
-   "zh": "丙酮酸经乙酰辅酶 A 与草酰乙酸缩合生成柠檬酸；循环中的多种中间产物同时也是生物合成的前体。",
+   "zh": "丙酮酸生成的乙酰辅酶 A 与草酰乙酸缩合形成柠檬酸；循环中的多种中间产物同时也是生物合成的前体。",
    "en": "Pyruvate yields acetyl-CoA, which condenses with oxaloacetate to form citrate; cycle intermediates also serve as biosynthetic precursors."
   },
   "conflict": {
@@ -170,11 +170,11 @@
   ],
   "title": {
    "zh": "电子传递与氧化磷酸化：呼吸链与 ATP 合酶",
-   "en": "Electron transfer to ATP: the respiratory chain and ATP synthase"
+   "en": "Electron transfer and oxidative phosphorylation: the respiratory chain and ATP synthase"
   },
   "need": {
-   "zh": "将 NADH 与 FADH₂ 携带的高能电子转化为可供细胞直接利用的 ATP。",
-   "en": "Convert the energy carried by NADH and FADH₂ electrons into ATP."
+   "zh": "细胞需要将 NADH 与 FADH₂ 携带的电子能量转化为可供直接利用的 ATP。",
+   "en": "Cells must convert the energy carried by electrons from NADH and FADH₂ into ATP."
   },
   "adds": {
    "zh": "呼吸链复合体 I–IV 将电子传递至 O₂ 并跨膜泵出质子（每对电子：NADH 泵出 10 个，琥珀酸泵出 6 个）；ATP 合酶利用质子动力合成 ATP（连同底物转运每合成 1 分子 ATP 约需 4 个质子）；两条穿梭途径将胞质 NADH 的还原当量送入线粒体。",
@@ -220,7 +220,7 @@
    "en": "Fat stores far more energy per gram than carbohydrate, making fatty acid oxidation a major fuel pathway."
   },
   "adds": {
-   "zh": "脂肪组织脂解动员三酰甘油（ATGL/HSL/MGL），甘油经肝脏甘油激酶进入糖代谢；脂肪酸活化后经肉碱穿梭进入线粒体；每轮 β-氧化切下一个乙酰辅酶 A；肝脏将过剩乙酰辅酶 A 转化为酮体。",
+   "zh": "脂肪组织脂解动员三酰甘油（ATGL/HSL/MGL），甘油经肝脏甘油激酶进入糖代谢；脂肪酸活化后经肉碱穿梭进入线粒体；每轮 β-氧化生成一分子乙酰辅酶 A；肝脏将过剩乙酰辅酶 A 转化为酮体。",
    "en": "Adipose lipolysis mobilizes triacylglycerols (ATGL/HSL/MGL) and hepatic glycerol kinase routes glycerol into glucose metabolism; activated fatty acids enter mitochondria via the carnitine shuttle; each round of β-oxidation yields one acetyl-CoA; the liver forms ketone bodies from surplus acetyl-CoA."
   },
   "connects": {
@@ -320,8 +320,8 @@
    "en": "The Calvin cycle shares enzymes and intermediates with glycolysis and the pentose phosphate pathway, risking futile cycling; Rubisco also binds O₂, initiating costly photorespiration."
   },
   "resolution": {
-   "zh": "光照通过硫氧还蛋白还原二硫键以及基质 pH 与 Mg²⁺ 升高激活 Calvin 循环关键酶，暗处则关闭；乙醇酸途径跨三种细胞器回收四分之三的碳。",
-   "en": "Light activates key Calvin cycle enzymes via thioredoxin disulfide reduction and stromal pH/Mg²⁺ shifts, turning them off in darkness; the glycolate pathway salvages three-fourths of the carbon across three organelles."
+   "zh": "光照经由硫氧还蛋白还原二硫键，并促使叶绿体基质 pH 与 Mg²⁺ 浓度升高，从而激活 Calvin 循环关键酶，暗处则将其关闭；乙醇酸途径跨越三种细胞器回收四分之三的碳。",
+   "en": "Light activates key Calvin cycle enzymes via thioredoxin-mediated disulfide reduction and increases in stromal pH and Mg²⁺, and they turn off in darkness; the glycolate pathway salvages three-fourths of the carbon across three organelles."
   },
   "hubs": [
    "g3p",
@@ -344,7 +344,7 @@
   ],
   "title": {
    "zh": "从非糖前体合成葡萄糖：糖异生与乙醛酸循环",
-   "en": "Glucose synthesis from noncarbohydrate precursors: gluconeogenesis"
+   "en": "Glucose synthesis from noncarbohydrate precursors: gluconeogenesis and the glyoxylate cycle"
   },
   "need": {
    "zh": "脑和红细胞高度依赖葡萄糖供能，在空腹或饥饿条件下机体必须由非糖前体合成葡萄糖。",
@@ -392,7 +392,7 @@
   },
   "need": {
    "zh": "进食后需要将多余的葡萄糖储存起来，空腹或运动时再迅速动员释放。",
-   "en": "Store surplus glucose after feeding and mobilize it rapidly during fasting or exercise."
+   "en": "The body must store surplus glucose after feeding and mobilize it rapidly during fasting or exercise."
   },
   "adds": {
    "zh": "糖原合酶负责延长糖原链，糖原磷酸化酶则通过磷酸解将其分解为葡萄糖-1-磷酸。",
@@ -436,7 +436,7 @@
   },
   "adds": {
    "zh": "乙酰辅酶 A 羧化酶生成丙二酸单酰辅酶 A；脂肪酸合酶合成软脂酸；另有三酰甘油与胆固醇合成以及血浆脂蛋白转运。",
-   "en": "Acetyl-CoA carboxylase produces malonyl-CoA; fatty acid synthase builds palmitate; accompanied by triacylglycerol and cholesterol synthesis and lipoprotein transport."
+   "en": "Acetyl-CoA carboxylase produces malonyl-CoA and fatty acid synthase builds palmitate, alongside triacylglycerol and cholesterol synthesis and lipoprotein transport."
   },
   "connects": {
    "zh": "柠檬酸将乙酰基由线粒体运至胞质；合成所需 NADPH 来自磷酸戊糖途径与苹果酸酶。",
@@ -532,7 +532,7 @@
    "en": "How are catabolic and anabolic pathways coordinated from subcellular compartments to whole organs without working at cross-purposes?"
   },
   "resolution": {
-   "zh": "依托四层机制：不可逆步骤由不同酶催化并实施互逆调控；相反途径分隔于不同区室；以 NADH 和 NADPH 分别承担产能与合成的电子传递；由细胞能量状态与激素信号统筹各器官的代谢方向。",
+   "zh": "依靠四项核心机制：不可逆步骤由不同酶催化并受互逆调控；相反途径分隔于不同区室；NADH 与 NADPH 分别承担产能与合成的电子传递；细胞能量状态与激素信号统筹各器官的代谢方向。",
    "en": "Four overarching mechanisms: distinct enzymes at irreversible steps under reciprocal control; physical separation in different compartments; separate electron pools (NADH vs. NADPH) for catabolism and biosynthesis; and integration by cellular energy status and hormones."
   },
   "hubs": [

@@ -83,7 +83,7 @@
   "ec": "1.1.3.15",
   "note": {
    "en": "The peroxisomal oxidase forms H₂O₂, which peroxidases in the peroxisome render harmless (p. 814); plant peroxisomes also contain catalase (p. 840).",
-   "zh": "过氧化物酶体里的乙醇酸氧化酶生成 H₂O₂，由过氧化物酶体里的过氧化物酶清除（p. 814）；植物过氧化物酶体也含过氧化氢酶（p. 840）。"
+   "zh": "过氧化物酶体中的乙醇酸氧化酶生成 H₂O₂，由其中的过氧化物酶清除（p. 814）；植物过氧化物酶体也含过氧化氢酶（p. 840）。"
   }
  },
  "GGATx": {
@@ -103,7 +103,7 @@
   "ec": "2.6.1.4",
   "note": {
    "en": "The textbook says only that glyoxylate is transaminated to glycine (p. 814); glutamate as the amino donor follows the iRC1080 model and is not stated in the textbook.",
-   "zh": "教材只写乙醛酸经转氨生成甘氨酸（p. 814）；氨基供体按 iRC1080 模型写作谷氨酸，教材没有写明。"
+   "zh": "教材仅说明乙醛酸经转氨生成甘氨酸而未指明氨基供体（p. 814）；本图依 iRC1080 模型以谷氨酸作为氨基供体。"
   }
  },
  "GLY_xm": {

@@ -8,8 +8,8 @@
    "en": "The Warburg effect: aerobic glycolysis in tumors"
   },
   "summary": {
-   "zh": "许多肿瘤摄取葡萄糖和进行糖酵解的速度约为正常组织的 10 倍，丙酮酸主要变成乳酸排出，而不是进入线粒体氧化。",
-   "en": "In many tumors glucose uptake and glycolysis run about 10 times faster than in normal tissue; pyruvate is mostly converted to lactate and exported instead of being oxidized in mitochondria."
+   "zh": "许多肿瘤细胞的葡萄糖摄取与糖酵解速率约为正常组织的 10 倍；生成的丙酮酸主要转化为乳酸排出，而非进入线粒体氧化。",
+   "en": "In many tumors, glucose uptake and glycolysis proceed about 10 times faster than in normal tissue; most pyruvate is converted to lactate and exported rather than oxidized in mitochondria."
   },
   "effects": {
    "reactions": {
@@ -42,7 +42,7 @@
    {
     "text": {
      "zh": "肿瘤细胞大量合成 GLUT1、GLUT3 和糖酵解酶（受 HIF-1 诱导），葡萄糖摄取与糖酵解大幅加快。",
-     "en": "Tumor cells make much more GLUT1, GLUT3 and glycolytic enzymes (induced by HIF-1), so glucose uptake and glycolysis speed up greatly."
+     "en": "HIF-1 induces elevated expression of GLUT1, GLUT3, and glycolytic enzymes in tumor cells, greatly accelerating glucose uptake and glycolysis."
     },
     "focus": {
      "reactions": [
@@ -60,7 +60,7 @@
    },
    {
     "text": {
-     "zh": "丙酮酸被乳酸脱氢酶还原成乳酸并排出细胞，同时再生 NAD⁺；每个葡萄糖只得到 2 ATP，所以必须消耗更多葡萄糖。",
+     "zh": "乳酸脱氢酶将丙酮酸还原为乳酸并排出细胞，同时再生 NAD⁺；每分子葡萄糖仅净产 2 分子 ATP，因此细胞需消耗更多葡萄糖。",
      "en": "Pyruvate is reduced to lactate by lactate dehydrogenase and exported, regenerating NAD⁺; only 2 ATP are gained per glucose, so far more glucose must be consumed."
     },
     "focus": {
@@ -116,8 +116,8 @@
    },
    {
     "text": {
-     "zh": "应用：己糖激酶抑制剂（2-脱氧葡萄糖、氯尼达明、3-溴丙酮酸）可作为化疗思路；FDG-PET 利用肿瘤高摄取葡萄糖来成像。",
-     "en": "Applications: hexokinase inhibitors (2-deoxyglucose, lonidamine, 3-bromopyruvate) are candidate chemotherapies; FDG-PET images tumors through their high glucose uptake."
+     "zh": "应用：己糖激酶抑制剂（2-脱氧葡萄糖、氯尼达明、3-溴丙酮酸）可作为潜在的化疗药物；FDG-PET 成像则利用肿瘤高摄取葡萄糖的特点进行检测。",
+     "en": "Applications: hexokinase inhibitors (2-deoxyglucose, lonidamine, 3-bromopyruvate) are candidate chemotherapies; FDG-PET images tumors by exploiting their high glucose uptake."
     },
     "focus": {
      "reactions": [
@@ -147,7 +147,7 @@
   },
   "summary": {
    "zh": "G6PD 缺陷使磷酸戊糖途径的氧化阶段受阻，NADPH 不足，红细胞抵抗氧化损伤的能力下降。",
-   "en": "G6PD deficiency blocks the oxidative phase of the pentose phosphate pathway; NADPH falls short and red blood cells lose protection against oxidative damage."
+   "en": "G6PD deficiency blocks the oxidative phase of the pentose phosphate pathway, limiting NADPH production and leaving red blood cells vulnerable to oxidative damage."
   },
   "effects": {
    "reactions": {
@@ -188,8 +188,8 @@
    },
    {
     "text": {
-     "zh": "NADPH 生成减少。红细胞靠 NADPH 维持谷胱甘肽的还原态来清除 H₂O₂，NADPH 不足时容易受氧化损伤。",
-     "en": "Less NADPH is made. Red blood cells need NADPH to keep glutathione reduced and remove H₂O₂, so they become vulnerable to oxidative damage."
+     "zh": "NADPH 生成减少。红细胞依赖 NADPH 维持还原型谷胱甘肽以清除 H₂O₂；一旦 NADPH 不足，红细胞便易受氧化损伤。",
+     "en": "NADPH production declines. Red blood cells rely on NADPH to keep glutathione reduced and detoxify H₂O₂, leaving them vulnerable to oxidative damage."
     },
     "focus": {
      "reactions": [
@@ -206,7 +206,7 @@
    },
    {
     "text": {
-     "zh": "多数患者平时无症状；吃蚕豆（含蚕豆嘧啶）、服伯氨喹或磺胺类药物造成强氧化压力时，红细胞裂解。这种缺陷同时带来对疟疾的抵抗力。",
+     "zh": "多数患者平时无症状；食用蚕豆（含蚕豆嘧啶）或服用伯氨喹、磺胺类药物引发强烈氧化应激时，红细胞会发生溶血裂解。该缺陷同时也赋予携带者对疟疾的抵抗力。",
      "en": "Most carriers have no symptoms; strong oxidative stress from fava beans (divicine), primaquine or sulfa drugs causes red cells to lyse. The deficiency also confers resistance to malaria."
     },
     "focus": {
@@ -221,7 +221,7 @@
    },
    {
     "text": {
-     "zh": "非氧化阶段的反应均可逆，因此核糖-5-磷酸仍可由果糖-6-磷酸和甘油醛-3-磷酸生成；换言之，受限的主要是 NADPH 而非核糖（据反应可逆性推知，教材未单独指出）。",
+     "zh": "非氧化阶段的反应均可逆，因此核糖-5-磷酸仍可由果糖-6-磷酸和甘油醛-3-磷酸生成，主要受限的是 NADPH 而非核糖（据反应可逆性推知，教材未单独指出）。",
      "en": "Because the nonoxidative reactions are reversible, ribose 5-phosphate can still be generated from fructose 6-phosphate and glyceraldehyde 3-phosphate; the limiting deficit is NADPH rather than ribose (inferred from reaction reversibility, not stated explicitly in the textbook)."
     },
     "focus": {
@@ -256,8 +256,8 @@
    "en": "Fed → fasting → prolonged starvation"
   },
   "summary": {
-   "zh": "按三个阶段看肝怎样调度燃料：饱食时胰岛素让肝储存糖原、合成脂肪；空腹几小时后胰高血糖素让肝分解糖原、开始糖异生；长期饥饿时糖原耗尽，肝用氨基酸做糖异生，把脂肪酸转成酮体供脑使用。每一步在图上标出该阶段的升降；不选步骤时显示长期饥饿相对饱食的变化。",
-   "en": "Three phases of how the liver dispatches fuel: after a meal insulin makes it store glycogen and make fat; a few hours later glucagon makes it break down glycogen and start gluconeogenesis; in prolonged fasting glycogen is gone, amino acids feed gluconeogenesis and fatty acids are turned into ketone bodies for the brain. Each step marks the changes of its own phase; with no step picked the map shows prolonged fasting compared with the fed state."
+   "zh": "从三个阶段观察肝脏的燃料代谢调节：饱食时胰岛素促使肝脏储存糖原并合成脂肪；空腹数小时后，胰高血糖素促使肝脏分解糖原并启动糖异生；长期饥饿时肝糖原耗尽，肝脏以氨基酸为底物进行糖异生，并将脂肪酸转化为酮体供脑利用。点击各步可查看对应阶段的代谢变化；未选定步骤时，图中默认显示长期饥饿相对于饱食状态的变化。",
+   "en": "Three phases of hepatic fuel regulation: after a meal, insulin promotes glycogen storage and lipogenesis; a few hours later, glucagon stimulates glycogen breakdown and initiates gluconeogenesis; during prolonged fasting, glycogen is depleted, amino acids supply gluconeogenesis, and fatty acids are converted into ketone bodies for the brain. Each step highlights the changes for that phase; when no step is selected, the map compares prolonged fasting with the fed state."
   },
   "effects": {
    "reactions": {
@@ -297,8 +297,8 @@
   "steps": [
    {
     "text": {
-     "zh": "饱食：血糖升高，胰岛素分泌。肌肉和脂肪组织经 GLUT4 摄取葡萄糖；肝里糖原合酶被激活、糖原磷酸化酶被抑制，葡萄糖-6-磷酸大量转成糖原。胰岛素还让 PFK-2 生成果糖-2,6-二磷酸、激活 PDH 和乙酰辅酶 A 羧化酶：多余的葡萄糖经乙酰辅酶 A 合成脂肪酸，以 VLDL 送到脂肪组织。新生成的丙二酸单酰辅酶 A 同时抑制肉碱酰基转移酶 I，刚合成的脂肪酸不会马上被氧化。",
-     "en": "Fed: blood glucose rises and insulin is released. Muscle and adipose tissue take up glucose through GLUT4; in the liver glycogen synthase is activated and glycogen phosphorylase inactivated, so much of the glucose 6-phosphate goes into glycogen. Insulin also raises fructose 2,6-bisphosphate through PFK-2 and activates PDH and acetyl-CoA carboxylase: excess glucose becomes fatty acids via acetyl-CoA and leaves the liver in VLDL for adipose tissue. The new malonyl-CoA inhibits carnitine acyltransferase I, so newly made fatty acids are not burned at once."
+     "zh": "饱食：血糖升高，刺激胰岛素分泌。肌肉和脂肪组织经 GLUT4 摄取葡萄糖；肝细胞内糖原合酶被激活、糖原磷酸化酶被抑制，大量葡萄糖-6-磷酸转化为糖原。胰岛素还经 PFK-2 提高果糖-2,6-二磷酸水平，并激活 PDH 和乙酰辅酶 A 羧化酶：过剩的葡萄糖经乙酰辅酶 A 合成脂肪酸，以 VLDL 形式运往脂肪组织。同时，新生成的丙二酸单酰辅酶 A 抑制肉碱酰基转移酶 I，避免刚合成的脂肪酸立即进入 β-氧化。",
+     "en": "Fed: blood glucose rises, stimulating insulin secretion. Muscle and adipose tissue take up glucose via GLUT4; in the liver, glycogen synthase is activated and glycogen phosphorylase is inactivated, channeling glucose 6-phosphate into glycogen. Insulin also raises fructose 2,6-bisphosphate via PFK-2 and activates PDH and acetyl-CoA carboxylase, so excess glucose is converted via acetyl-CoA into fatty acids and exported to adipose tissue in VLDL. Malonyl-CoA simultaneously inhibits carnitine acyltransferase I, preventing newly synthesized fatty acids from being oxidized immediately."
     },
     "focus": {
      "reactions": [
@@ -349,8 +349,8 @@
    },
    {
     "text": {
-     "zh": "空腹几小时后：血糖略降，胰高血糖素分泌。经 cAMP 和蛋白激酶 A，肝糖原磷酸化酶被激活、糖原合酶被抑制，糖原分解出的葡萄糖-6-磷酸水解成葡萄糖送入血液。果糖-2,6-二磷酸下降，PFK-1 减慢、FBPase-1 加快；丙酮酸激酶被磷酸化抑制，积累的 PEP 流向糖异生，PEP 羧激酶的合成也增加。脂肪组织动员脂肪酸，肝以脂肪酸为主要燃料，多余的乙酰辅酶 A 开始生成酮体。",
-     "en": "A few hours later: blood glucose falls slightly and glucagon is released. Through cAMP and protein kinase A, liver glycogen phosphorylase is activated and glycogen synthase inactivated; glucose 6-phosphate from glycogen is hydrolyzed and the glucose goes to the blood. Fructose 2,6-bisphosphate falls, slowing PFK-1 and relieving FBPase-1; pyruvate kinase is inhibited by phosphorylation, so PEP accumulates and flows into gluconeogenesis, and more PEP carboxykinase is made. Adipose tissue releases fatty acids, the liver burns them as its main fuel, and excess acetyl-CoA begins to form ketone bodies."
+     "zh": "空腹数小时后：血糖略降，刺激胰高血糖素分泌。经 cAMP 和蛋白激酶 A 信号通路，肝糖原磷酸化酶被激活、糖原合酶被抑制，糖原分解产生的葡萄糖-6-磷酸水解为葡萄糖并释放入血。果糖-2,6-二磷酸水平下降，使 PFK-1 活性降低、FBPase-1 活性增强；丙酮酸激酶因磷酸化而受抑，蓄积的 PEP 转向糖异生，PEP 羧激酶的合成也随之增加。脂肪组织动员脂肪酸，肝脏以脂肪酸为主要燃料，过剩的乙酰辅酶 A 开始转化为酮体。",
+     "en": "A few hours after a meal: blood glucose falls slightly, triggering glucagon secretion. Via cAMP and protein kinase A, liver glycogen phosphorylase is activated and glycogen synthase is inactivated; glucose 6-phosphate from glycogen breakdown is hydrolyzed and released into the blood as glucose. Fructose 2,6-bisphosphate falls, lowering PFK-1 activity and relieving inhibition of FBPase-1; phosphorylation inhibits pyruvate kinase so PEP accumulates for gluconeogenesis, and PEP carboxykinase synthesis increases. Adipose tissue mobilizes fatty acids, which the liver oxidizes as its primary fuel, while excess acetyl-CoA begins to form ketone bodies."
     },
     "focus": {
      "reactions": [
@@ -402,8 +402,8 @@
    },
    {
     "text": {
-     "zh": "长期饥饿（几天后）：肝糖原已耗尽，糖异生成为脑所需葡萄糖的主要来源。肝分解一部分蛋白质，氨基酸经转氨、脱氨，氨基变成尿素排出，碳骨架进入糖异生。三羧酸循环的草酰乙酸被糖异生抽走，脂肪酸氧化产生的乙酰辅酶 A 进不了循环而堆积，于是大量转成乙酰乙酸和 β-羟丁酸送进血液。",
-     "en": "Prolonged fasting (days): liver glycogen is gone, and gluconeogenesis becomes the main source of glucose for the brain. The liver degrades some proteins; their amino acids are transaminated and deaminated, the amino groups leave as urea and the carbon skeletons enter gluconeogenesis. Gluconeogenesis draws off oxaloacetate from the citric acid cycle, so acetyl-CoA from fatty acid oxidation cannot enter the cycle and accumulates; it is turned into acetoacetate and β-hydroxybutyrate and exported to the blood."
+     "zh": "长期饥饿（数日后）：肝糖原耗尽，糖异生成为脑部葡萄糖的主要来源。肝脏分解部分蛋白质，氨基酸经转氨和脱氨后，氨基转化为尿素排出，碳骨架进入糖异生。由于三羧酸循环中的草酰乙酸被大量抽调用于糖异生，脂肪酸氧化产生的乙酰辅酶 A 难以进入循环而蓄积，继而大量转化为乙酰乙酸和 β-羟丁酸释放入血。",
+     "en": "Prolonged fasting (days): liver glycogen is depleted, and gluconeogenesis becomes the main glucose source for the brain. Hepatic protein degradation yields amino acids that are transaminated and deaminated; their amino groups are excreted as urea while the carbon skeletons enter gluconeogenesis. Because gluconeogenesis draws oxaloacetate out of the citric acid cycle, acetyl-CoA from fatty acid oxidation cannot enter the cycle, accumulates, and is converted into acetoacetate and β-hydroxybutyrate for export to the blood."
     },
     "focus": {
      "reactions": [
@@ -457,8 +457,8 @@
    },
    {
     "text": {
-     "zh": "脑改用酮体：空腹 2～4 天后血中酮体明显升高，以 β-羟丁酸为主。酮体能通过血脑屏障，脑把 β-羟丁酸氧化回乙酰乙酸、由硫转移酶活化后切成乙酰辅酶 A（这些步骤在脑里逆着图上画的肝的方向进行），长期饥饿时可提供脑能量的 60%～70%。脑少用葡萄糖，肌肉蛋白因此得以节省；丙酮不再代谢，从呼气排出。",
-     "en": "The brain switches to ketone bodies: after 2 to 4 days of fasting blood ketone bodies rise sharply, mostly β-hydroxybutyrate. Ketone bodies cross the blood-brain barrier; the brain oxidizes β-hydroxybutyrate back to acetoacetate, activates it with thiophorase and splits it into acetyl-CoA (in the brain these steps run against the arrows, which are drawn in the liver's direction), covering 60% to 70% of its energy in prolonged fasting. The brain needs less glucose, which spares muscle protein; acetone is not metabolized and is breathed out."
+     "zh": "脑转向利用酮体：空腹 2～4 天后血中酮体显著升高，以 β-羟丁酸为主。酮体可穿过血脑屏障；脑组织将 β-羟丁酸重新氧化为乙酰乙酸，经硫转移酶活化后裂解为乙酰辅酶 A（图中按肝脏生酮方向绘制，脑内酮体利用则沿反方向进行），在长期饥饿时可提供脑部 60%～70% 的能量。脑对葡萄糖的需求随之下降，从而减少肌肉蛋白的分解消耗；丙酮不再被代谢，经呼气排出。",
+     "en": "The brain shifts to ketone bodies: after 2 to 4 days of fasting, blood ketone levels—principally β-hydroxybutyrate—rise sharply. Ketone bodies cross the blood-brain barrier, where the brain oxidizes β-hydroxybutyrate back to acetoacetate, activates it via thiophorase, and cleaves it into acetyl-CoA (drawn here in the hepatic ketogenic direction; cerebral utilization runs in reverse), supplying 60%–70% of the brain's energy during prolonged fasting. Lower cerebral glucose demand spares muscle protein; acetone is not metabolized and is exhaled."
     },
     "focus": {
      "reactions": [
@@ -516,8 +516,8 @@
    "en": "Uncontrolled diabetes and ketoacidosis"
   },
   "summary": {
-   "zh": "胰岛素缺乏（1 型）或作用不足（2 型）时，肌肉和脂肪组织不能经 GLUT4 摄取葡萄糖，肝仍在糖异生，血糖升高；脂肪酸成为主要燃料，肝里的 β-氧化过度而不完全，乙酰辅酶 A 转成酮体，超过肝外组织的利用能力，导致酮症和酸中毒。图上按未控制的 1 型糖尿病标注。",
-   "en": "Without insulin (type 1) or without a proper response to it (type 2), muscle and adipose tissue cannot take up glucose through GLUT4 while the liver keeps making glucose, so blood glucose rises; fatty acids become the main fuel, the liver oxidizes them excessively but incompletely, and the acetyl-CoA is turned into ketone bodies faster than other tissues can use them: ketosis and acidosis. The map shows uncontrolled type 1 diabetes."
+   "zh": "胰岛素缺乏（1 型）或作用受阻（2 型）时，肌肉和脂肪组织无法经 GLUT4 有效摄取葡萄糖，而肝脏仍持续进行糖异生，导致血糖升高；脂肪酸成为主要燃料，肝脏中 β-氧化旺盛但不完全，大量乙酰辅酶 A 转化为酮体并超出肝外组织的利用能力，引发酮症与酸中毒。图中按未控制的 1 型糖尿病状态标注。",
+   "en": "When insulin is absent (type 1) or ineffective (type 2), muscle and adipose tissue cannot take up glucose via GLUT4 while hepatic gluconeogenesis continues, raising blood glucose. Fatty acids become the main fuel; excessive yet incomplete hepatic β-oxidation converts acetyl-CoA into ketone bodies faster than extrahepatic tissues can use them, resulting in ketosis and acidosis. The map illustrates uncontrolled type 1 diabetes."
   },
   "effects": {
    "reactions": {
@@ -555,8 +555,8 @@
   "steps": [
    {
     "text": {
-     "zh": "两型糖尿病都不能有效摄取血糖：胰岛素本应让 GLUT4 转运体移到肌肉和脂肪细胞的质膜上。1 型是胰岛 β 细胞被自身免疫破坏、胰岛素不足；2 型是胰岛素有、但应答系统有缺陷（胰岛素抵抗）。大量葡萄糖随尿排出（糖尿），带走水分，出现多尿和口渴。",
-     "en": "In both types glucose is not taken up efficiently from the blood: insulin is what moves GLUT4 transporters to the plasma membrane of muscle and adipose cells. In type 1 the pancreatic β cells are destroyed by autoimmunity and insulin is lacking; in type 2 insulin is made but the response to it is defective (insulin resistance). Large amounts of glucose are excreted in the urine (glucosuria), taking water with it: frequent urination and thirst."
+     "zh": "两型糖尿病均表现为外周组织无法有效摄取血糖：正常情况下，胰岛素促使 GLUT4 转运体转位至肌肉和脂肪细胞质膜。1 型糖尿病因自身免疫破坏胰岛 β 细胞而导致胰岛素缺乏；2 型糖尿病虽能分泌胰岛素，但靶细胞信号应答受损（胰岛素抵抗）。大量葡萄糖随尿排出（糖尿）并带走水分，引起多尿和口渴。",
+     "en": "In both types, tissues fail to clear blood glucose efficiently because insulin normally triggers GLUT4 translocation to the plasma membrane of muscle and adipose cells. In type 1 diabetes, autoimmune destruction of pancreatic β cells causes insulin deficiency; in type 2, insulin is produced but the cellular response is impaired (insulin resistance). Large amounts of glucose are excreted in the urine (glucosuria), drawing water along and causing frequent urination and thirst."
     },
     "focus": {
      "reactions": [
@@ -596,8 +596,8 @@
    },
    {
     "text": {
-     "zh": "丙二酸单酰辅酶 A 的水平下降，解除了它对肉碱酰基转移酶 I 的抑制，脂肪酸大量进入线粒体做 β-氧化，成为主要燃料。",
-     "en": "Malonyl-CoA levels fall, relieving its inhibition of carnitine acyltransferase I; fatty acids pour into mitochondria for β oxidation and become the main fuel."
+     "zh": "丙二酸单酰辅酶 A 水平下降，解除对肉碱酰基转移酶 I 的抑制，使大量脂肪酸进入线粒体进行 β-氧化并成为主要燃料。",
+     "en": "Malonyl-CoA levels fall, relieving inhibition of carnitine acyltransferase I; fatty acids enter mitochondria rapidly for β-oxidation and become the primary fuel."
     },
     "focus": {
      "reactions": [
@@ -617,8 +617,8 @@
    },
    {
     "text": {
-     "zh": "乙酰辅酶 A 进不了三羧酸循环：草酰乙酸等循环中间物被糖异生抽走，β-氧化产生的高 [NADH]/[NAD⁺] 又抑制循环中三步脱氢反应。乙酰辅酶 A 堆积，加速生成乙酰乙酸和 β-羟丁酸。",
-     "en": "Acetyl-CoA cannot pass through the citric acid cycle: oxaloacetate and other intermediates have been drawn off for gluconeogenesis, and the high [NADH]/[NAD⁺] ratio from β oxidation inhibits the cycle's three NAD⁺-linked steps. Acetyl-CoA accumulates and speeds up the formation of acetoacetate and β-hydroxybutyrate."
+     "zh": "乙酰辅酶 A 难以进入三羧酸循环：草酰乙酸等循环中间物被糖异生大量消耗，同时 β-氧化产生的高 [NADH]/[NAD⁺] 比值抑制循环中的三步脱氢反应。蓄积的乙酰辅酶 A 因而加速转化为乙酰乙酸和 β-羟丁酸。",
+     "en": "Acetyl-CoA cannot be oxidized normally in the citric acid cycle: oxaloacetate and other intermediates are drawn off for gluconeogenesis, and the high [NADH]/[NAD⁺] ratio from β-oxidation inhibits the cycle's three NAD⁺-linked dehydrogenases. Accumulating acetyl-CoA drives increased formation of acetoacetate and β-hydroxybutyrate."
     },
     "focus": {
      "reactions": [
@@ -663,7 +663,7 @@
    },
    {
     "text": {
-     "zh": "治疗：1 型需要终身注射胰岛素。2 型靠减重、运动和药物：运动和二甲双胍激活 AMPK（见案例“AMPK 与脂联素”），磺脲类作用于 β 细胞的 ATP 门控 K⁺ 通道、促进胰岛素分泌，噻唑烷二酮类经 PPARγ 提高血中脂联素。",
+     "zh": "治疗：1 型需终身注射胰岛素；2 型主要通过减重、运动和药物控制：运动和二甲双胍激活 AMPK（见案例“AMPK 与脂联素”），磺脲类药物作用于 β 细胞的 ATP 门控 K⁺ 通道以促进胰岛素分泌，噻唑烷二酮类则经 PPARγ 提高血浆脂联素水平。",
      "en": "Treatment: type 1 needs lifelong insulin injections. Type 2 is managed by weight loss, exercise and drugs: exercise and metformin activate AMPK (see the case \"AMPK and adiponectin\"), sulfonylureas act on the ATP-gated K⁺ channels of β cells to stimulate insulin release, and thiazolidinediones act through PPARγ to raise plasma adiponectin."
     },
     "focus": {
@@ -697,8 +697,8 @@
    "en": "Statins: inhibition of HMG-CoA reductase"
   },
   "summary": {
-   "zh": "他汀类药物模拟甲羟戊酸结构，竞争性抑制胆固醇合成的限速酶 HMG-CoA 还原酶；胞内胆固醇下降后经 SREBP 激活 LDL 受体转录，加速清除血浆 LDL-胆固醇。图中仅画到甲羟戊酸，下游胆固醇未画出。",
-   "en": "Statins mimic mevalonate to competitively inhibit HMG-CoA reductase, the committed step of cholesterol synthesis; lower cellular cholesterol activates SREBP, increasing LDL receptor expression and clearing plasma LDL-cholesterol. The map stops at mevalonate; downstream cholesterol is not drawn."
+   "zh": "他汀类药物模拟甲羟戊酸结构，竞争性抑制胆固醇合成的限速酶 HMG-CoA 还原酶；胞内胆固醇下降后经 SREBP 激活 LDL 受体转录，加速清除血浆 LDL-胆固醇。图中通路仅绘至甲羟戊酸，未画出下游的胆固醇合成步骤。",
+   "en": "Statins mimic mevalonate to competitively inhibit HMG-CoA reductase, which catalyzes the committed step of cholesterol synthesis; lower cellular cholesterol activates SREBP, increasing LDL receptor expression and accelerating clearance of plasma LDL-cholesterol. The map stops at mevalonate and omits the downstream steps to cholesterol."
   },
   "effects": {
    "reactions": {
@@ -712,8 +712,8 @@
   "steps": [
    {
     "text": {
-     "zh": "胆固醇合成的限速步骤与主要调控点：胞质中 3 分子乙酰辅酶 A 经硫解酶和 HMG-CoA 合酶缩合为 HMG-CoA，再由 HMG-CoA 还原酶（消耗 2 NADPH）还原为甲羟戊酸，随后经活化异戊二烯和鲨烯等多步反应生成胆固醇（图中仅画到甲羟戊酸）。HMG-CoA 还原酶是胆固醇合成的定向限速步骤及主要调控点（受 SREBP、Insig 介导蛋白降解、AMPK、胰岛素和胰高血糖素调控）。",
-     "en": "Rate-limiting and main regulatory step of cholesterol synthesis: three cytosolic acetyl-CoA molecules condense via thiolase and HMG-CoA synthase to HMG-CoA, which HMG-CoA reductase (using 2 NADPH) reduces to mevalonate; further steps through activated isoprenes and squalene produce cholesterol (not drawn on the map). HMG-CoA reductase is the committed, rate-limiting step and major control point (regulated by SREBP, Insig-mediated proteolysis, AMPK, insulin and glucagon)."
+     "zh": "胆固醇合成的限速步骤与主要调控点：胞质中 3 分子乙酰辅酶 A 经硫解酶和 HMG-CoA 合酶缩合为 HMG-CoA，再由 HMG-CoA 还原酶（消耗 2 NADPH）还原为甲羟戊酸，随后经活化异戊二烯和鲨烯等多步反应生成胆固醇（图中仅绘至甲羟戊酸）。HMG-CoA 还原酶催化胆固醇合成的限速定向步骤，也是该通路的主要调控点（受 SREBP、Insig 介导的蛋白降解、AMPK、胰岛素和胰高血糖素调控）。",
+     "en": "Rate-limiting and main regulatory step of cholesterol synthesis: three cytosolic acetyl-CoA molecules condense via thiolase and HMG-CoA synthase to HMG-CoA, which HMG-CoA reductase (using 2 NADPH) reduces to mevalonate; further steps through activated isoprenes and squalene produce cholesterol (not drawn on the map). HMG-CoA reductase catalyzes the committed, rate-limiting step and serves as the major control point (regulated by SREBP, Insig-mediated proteolysis, AMPK, insulin, and glucagon)."
     },
     "focus": {
      "reactions": [
@@ -794,7 +794,7 @@
    },
    {
     "text": {
-     "zh": "多效获益与不良反应：除显著降低冠心病风险外，他汀还能改善血流、稳定动脉粥样硬化斑块、减少血小板聚集并减轻血管炎症；其中部分效应在血浆胆固醇下降前即已出现，可能与他汀次级抑制异戊二烯类物质合成有关。少数患者（多见于与其他降脂药联用时）会出现肌肉疼痛或无力。",
+     "zh": "多效获益与不良反应：除显著降低冠心病风险外，他汀还能改善血流、稳定动脉粥样硬化斑块、减少血小板聚集并减轻血管炎症；其中部分效应在血浆胆固醇下降前即已出现，可能与他汀伴随抑制异戊二烯类物质合成有关。少数患者（多见于与其他降脂药联用时）会出现肌肉疼痛或无力。",
      "en": "Pleiotropic benefits and side effects: besides substantially lowering coronary heart disease risk, statins improve blood flow, stabilize atherosclerotic plaques, reduce platelet aggregation, and dampen vascular inflammation. Several of these effects appear before serum cholesterol drops and may reflect secondary inhibition of isoprenoid synthesis. A small proportion of patients (especially on combination lipid-lowering therapy) experience muscle pain or weakness."
     },
     "focus": {
@@ -830,8 +830,8 @@
    "en": "AMPK and adiponectin"
   },
   "summary": {
-   "zh": "AMPK 是细胞的能量感受器：ATP 被消耗、AMP 增多时它被激活，磷酸化一批关键酶，关掉耗能的合成途径（脂肪酸、胆固醇、糖原合成），打开产能的分解途径（脂肪酸氧化、葡萄糖摄取和酵解）。运动、长期饥饿时脂肪组织分泌的脂联素、瘦素和治疗 2 型糖尿病的二甲双胍都通过 AMPK 起作用。",
-   "en": "AMPK is the cell's energy sensor: when ATP is used up and AMP accumulates it is activated and phosphorylates key enzymes, switching off energy-consuming synthesis (of fatty acids, cholesterol and glycogen) and switching on energy-yielding breakdown (fatty acid oxidation, glucose uptake and glycolysis). Exercise, adiponectin released by adipose tissue in a long fast, leptin and the type 2 diabetes drug metformin all act through AMPK."
+   "zh": "AMPK 是细胞的能量感受器：当 ATP 消耗、AMP 蓄积时被激活，通过磷酸化多种关键酶，抑制耗能的合成途径（脂肪酸、胆固醇和糖原合成），同时激活产能的分解途径（脂肪酸氧化、葡萄糖摄取和糖酵解）。运动、瘦素、长期饥饿时脂肪组织分泌的脂联素，以及治疗 2 型糖尿病的二甲双胍，均通过 AMPK 发挥作用。",
+   "en": "AMPK is the cell's energy sensor: when ATP falls and AMP accumulates, AMPK becomes active and phosphorylates key enzymes, suppressing energy-consuming anabolic pathways (fatty acid, cholesterol, and glycogen synthesis) while activating energy-yielding catabolic pathways (fatty acid oxidation, glucose uptake, and glycolysis). Exercise, adiponectin secreted by adipose tissue during prolonged fasting, leptin, and the type 2 diabetes drug metformin all act through AMPK."
   },
   "effects": {
    "reactions": {
@@ -858,8 +858,8 @@
   "steps": [
    {
     "text": {
-     "zh": "感受能量：合成反应消耗 ATP 产生 ADP，腺苷酸激酶把 ADP 转成 AMP，AMP 激活 AMPK。运动使 [AMP]/[ATP] 升高，也激活 AMPK。",
-     "en": "Sensing energy: synthetic reactions turn ATP into ADP, adenylate kinase converts ADP to AMP, and AMP activates AMPK. Exercise raises [AMP]/[ATP] and so also activates AMPK."
+     "zh": "能量感知：生物合成反应消耗 ATP 生成 ADP，腺苷酸激酶将 ADP 转化为 AMP，进而激活 AMPK。运动会提高 [AMP]/[ATP] 比值，同样激活 AMPK。",
+     "en": "Energy sensing: biosynthetic reactions convert ATP to ADP, adenylate kinase converts ADP to AMP, and AMP activates AMPK. Exercise elevates the [AMP]/[ATP] ratio, likewise activating AMPK."
     },
     "focus": {
      "reactions": [],
@@ -899,8 +899,8 @@
    },
    {
     "text": {
-     "zh": "糖类：在骨骼肌，AMPK 让 GLUT1/GLUT4 摄取更多葡萄糖；在心肌，它激活 PFK-2，果糖-2,6-二磷酸增加，糖酵解加快；糖原合酶被抑制。脂联素和二甲双胍还减少肝的葡萄糖输出：教材只说抑制肝糖异生、没有点名哪一步，图上标在糖异生专属的 PEP 羧激酶和葡萄糖-6-磷酸酶上（推断）。",
-     "en": "Carbohydrate: in skeletal muscle AMPK increases glucose uptake through GLUT1 and GLUT4; in heart it activates PFK-2, raising fructose 2,6-bisphosphate and speeding glycolysis; glycogen synthase is inhibited. Adiponectin and metformin also lower glucose output by the liver: the textbook says gluconeogenesis is blocked without naming a step, so the map marks the gluconeogenesis-only enzymes PEP carboxykinase and glucose 6-phosphatase (inferred)."
+     "zh": "糖类：在骨骼肌中，AMPK 促进经 GLUT1/GLUT4 的葡萄糖摄取；在心肌中，AMPK 激活 PFK-2，提高果糖-2,6-二磷酸水平以加快糖酵解；同时糖原合酶受到抑制。脂联素和二甲双胍还可减少肝脏的葡萄糖输出：教材指出其抑制肝糖异生但未具体指明作用步骤，故图中标注于糖异生特有的 PEP 羧激酶和葡萄糖-6-磷酸酶（推断）。",
+     "en": "Carbohydrates: in skeletal muscle, AMPK increases glucose uptake via GLUT1 and GLUT4; in cardiac muscle, it activates PFK-2, raising fructose 2,6-bisphosphate and accelerating glycolysis; glycogen synthase is also inhibited. Adiponectin and metformin likewise reduce hepatic glucose output: because the textbook notes that gluconeogenesis is suppressed without specifying an enzyme, the map marks the gluconeogenesis-specific enzymes PEP carboxykinase and glucose 6-phosphatase (inferred)."
     },
     "focus": {
      "reactions": [
@@ -923,8 +923,8 @@
    },
    {
     "text": {
-     "zh": "脂联素：长期饥饿时脂肪组织的三酰甘油储备减少，脂肪细胞分泌脂联素。它经受体激活肝和肌肉的 AMPK，增加肌肉摄取和氧化脂肪酸，阻断肝的脂肪酸合成和糖异生，使组织对胰岛素更敏感。肥胖和 2 型糖尿病患者血中脂联素偏低；噻唑烷二酮类药物提高脂联素，二甲双胍直接激活 AMPK。瘦素在肝和肌肉中也激活 AMPK。",
-     "en": "Adiponectin: in a long fast the triacylglycerol stores of adipose tissue shrink and adipocytes release adiponectin. Through its receptors it activates AMPK in liver and muscle, increasing fatty acid uptake and oxidation in muscle, blocking fatty acid synthesis and gluconeogenesis in the liver, and making tissues more sensitive to insulin. People with obesity or type 2 diabetes have low blood adiponectin; thiazolidinediones raise it, and metformin activates AMPK directly. Leptin also stimulates AMPK in liver and muscle."
+     "zh": "脂联素：长期饥饿时，脂肪组织的三酰甘油储备减少，脂肪细胞随之分泌脂联素。脂联素经其受体激活肝脏和肌肉中的 AMPK，促进肌肉摄取和氧化脂肪酸，抑制肝脏脂肪酸合成和糖异生，从而提高组织对胰岛素的敏感性。肥胖和 2 型糖尿病患者血浆脂联素水平偏低；噻唑烷二酮类药物可升高脂联素水平，二甲双胍则直接激活 AMPK。瘦素同样在肝脏和肌肉中激活 AMPK。",
+     "en": "Adiponectin: during prolonged fasting, adipose triacylglycerol stores shrink and adipocytes secrete adiponectin. Acting through its receptors, adiponectin activates AMPK in liver and muscle, enhancing fatty acid uptake and oxidation in muscle, inhibiting hepatic fatty acid synthesis and gluconeogenesis, and improving insulin sensitivity. Individuals with obesity or type 2 diabetes have low plasma adiponectin; thiazolidinediones raise plasma adiponectin levels, whereas metformin activates AMPK directly. Leptin also stimulates AMPK in liver and muscle."
     },
     "focus": {
      "reactions": [
@@ -960,8 +960,8 @@
    "en": "Respiratory chain inhibitors and uncoupling"
   },
   "summary": {
-   "zh": "氧化磷酸化中电子传递、质子泵送、ATP 合成与 ADP/ATP 转运严格偶联。不同抑制剂分别阻断呼吸链各复合体、ATP 合酶或转位酶；解偶联剂与产热蛋白则耗散质子梯度，使氧化继续而不产 ATP、能量以热散失。分步查看时每步会高亮对应复合体、合酶/转位酶或解偶联效应（全案总览按氰化物阻断复合体 IV 标注）。",
-   "en": "Electron transfer, proton pumping, ATP synthesis and ADP/ATP exchange are obligately coupled in oxidative phosphorylation. Inhibitors block individual respiratory complexes, ATP synthase or the translocase, whereas uncouplers and thermogenin dissipate the proton gradient so oxidation runs as heat without making ATP. Stepping through the case highlights each inhibitor's or uncoupler's targets on the map (the overview marks cyanide blocking Complex IV)."
+   "zh": "氧化磷酸化中，电子传递、质子泵送、ATP 合成与 ADP/ATP 转运严格偶联。不同抑制剂分别阻断呼吸链各复合体、ATP 合酶或转位酶；解偶联剂与产热蛋白则耗散质子梯度，使氧化继续进行但不再合成 ATP，能量以热能形式散失。点击各步可高亮对应的复合体、合酶/转位酶或解偶联效应；总览默认按氰化物阻断复合体 IV 标注。",
+   "en": "Electron transfer, proton pumping, ATP synthesis, and ADP/ATP exchange are obligately coupled in oxidative phosphorylation. Inhibitors block individual respiratory complexes, ATP synthase, or the translocase, whereas uncouplers and thermogenin dissipate the proton gradient so oxidation continues without ATP synthesis and the energy is released as heat. Stepping through the case highlights the targets of each inhibitor or uncoupler on the map (the overview marks cyanide blocking Complex IV)."
   },
   "effects": {
    "reactions": {
@@ -1047,8 +1047,8 @@
    },
    {
     "text": {
-     "zh": "复合体 IV 抑制剂（氰化物、一氧化碳）：氰化物（CN⁻）和 CO 抑制细胞色素氧化酶（复合体 IV），阻断电子传给 O₂，耗氧与 ATP 合成同时停止（Fig. 19-20a；全图高亮所示）。上游呼吸链与 ATP 合酶随之停滞，细胞转向无氧糖酵解再生 NAD⁺，乳酸脱氢酶反应增强（推断：由氧化磷酸化受阻后的无氧产能代偿推出）。",
-     "en": "Complex IV inhibitors (cyanide, carbon monoxide): cyanide (CN⁻) and CO inhibit cytochrome oxidase (Complex IV), halting electron transfer to O₂ so both O₂ consumption and ATP synthesis stop (Fig. 19-20a; shown in map highlights). Upstream complexes and ATP synthase stall, and cells shift toward anaerobic glycolysis to regenerate NAD⁺ with increased lactate dehydrogenase flux (inferred from anaerobic compensation when oxidative phosphorylation is blocked)."
+     "zh": "复合体 IV 抑制剂（氰化物、一氧化碳）：氰化物（CN⁻）和 CO 抑制细胞色素氧化酶（复合体 IV），阻断电子向 O₂ 传递，使耗氧与 ATP 合成同时停止（Fig. 19-20a；总览默认以此为例）。上游呼吸链与 ATP 合酶随之停滞，细胞转向无氧糖酵解以再生 NAD⁺，乳酸脱氢酶通量增强（由氧化磷酸化受阻后的无氧产能代偿推知）。",
+     "en": "Complex IV inhibitors (cyanide, carbon monoxide): cyanide (CN⁻) and CO inhibit cytochrome oxidase (Complex IV), halting electron transfer to O₂ so both O₂ consumption and ATP synthesis stop (Fig. 19-20a; shown in the case overview). Upstream complexes and ATP synthase stall, and cells shift toward anaerobic glycolysis to regenerate NAD⁺ with increased lactate dehydrogenase flux (inferred from anaerobic compensation when oxidative phosphorylation is blocked)."
     },
     "effects": {
      "reactions": {
@@ -1092,7 +1092,7 @@
    },
    {
     "text": {
-     "zh": "ATP 合酶抑制剂（寡霉素）：寡霉素（及杀鱼菌素 venturicidin；DCCD 也阻断质子流）结合在 ATP 合酶的 Fo 质子通道上（金黄霉素 aurovertin 抑制 F1）。因为电子传递与磷酸化严格偶联，质子无法回流，质子动力持续升高直至反抗质子泵送所需自由能，于是 ATP 合成与耗氧同时停止（Fig. 19-20b）。",
+     "zh": "ATP 合酶抑制剂（寡霉素）：寡霉素（及杀鱼菌素 venturicidin；DCCD 亦阻断质子流）结合于 ATP 合酶的 Fo 质子通道（金黄霉素 aurovertin 则抑制 F1）。由于电子传递与磷酸化严格偶联，质子无法回流，质子动力不断升高，直至继续泵送质子在热力学上不再可行，从而使 ATP 合成与耗氧同时停止（Fig. 19-20b）。",
      "en": "ATP synthase inhibitor (oligomycin): oligomycin (and venturicidin; DCCD also blocks proton flow) binds the Fo proton channel of ATP synthase (aurovertin inhibits F1). Because electron transfer and phosphorylation are obligately coupled, protons cannot reenter the matrix, the proton-motive force builds up until further pumping is energetically impossible, and both ATP synthesis and O₂ consumption stop (Fig. 19-20b)."
     },
     "effects": {
@@ -1161,8 +1161,8 @@
    },
    {
     "text": {
-     "zh": "化学解偶联剂（2,4-二硝基苯酚 DNP、FCCP）：DNP 和 FCCP 是疏水弱酸，能在质子化状态下自由穿过线粒体内膜、在基质释放质子并带负电返回，从而耗散质子梯度（缬氨霉素则是 K⁺ 离子载体，耗散跨膜电位；Table 19-4）。加入 DNP 即使在寡霉素存在时也能恢复快速耗氧，但 ATP 合成仍为零，氧化自由能全部以热散失（Fig. 19-20b、Fig. 19-21）。",
-     "en": "Chemical uncouplers (2,4-dinitrophenol [DNP], FCCP): DNP and FCCP are hydrophobic weak acids that carry protons across the inner mitochondrial membrane into the matrix and return as resonance-stabilized anions, dissipating the proton gradient (valinomycin is a K⁺ ionophore that collapses the electrical potential; Table 19-4). Adding DNP restores rapid O₂ consumption even when oligomycin is present, but ATP synthesis stays zero and oxidation energy is lost as heat (Fig. 19-20b, Fig. 19-21)."
+     "zh": "化学解偶联剂（2,4-二硝基苯酚 DNP、FCCP）：DNP 和 FCCP 是疏水弱酸，可在质子化状态下自由穿过线粒体内膜，在基质中释放质子后以阴离子形式返回，从而耗散质子梯度（缬氨霉素则是 K⁺ 离子载体，耗散跨膜电位；Table 19-4）。即使在寡霉素存在时，加入 DNP 仍能恢复快速耗氧，但 ATP 合成仍为零，氧化释放的自由能全部以热能散失（Fig. 19-20b、Fig. 19-21）。",
+     "en": "Chemical uncouplers (2,4-dinitrophenol [DNP], FCCP): DNP and FCCP are hydrophobic weak acids that carry protons across the inner mitochondrial membrane into the matrix and return as resonance-stabilized anions, dissipating the proton gradient (valinomycin is a K⁺ ionophore that collapses the electrical potential; Table 19-4). Adding DNP restores rapid O₂ consumption even when oligomycin is present, yet ATP synthesis remains zero and the energy of oxidation is dissipated as heat (Fig. 19-20b, Fig. 19-21)."
     },
     "effects": {
      "reactions": {
@@ -1196,7 +1196,7 @@
    },
    {
     "text": {
-     "zh": "棕色脂肪的生理性解偶联：产热蛋白（UCP1 / thermogenin）：新生哺乳动物和冬眠动物的棕色脂肪组织富含线粒体（高细胞色素含量使其呈棕色），其内膜表达产热蛋白 UCP1（Table 19-4、Slides: Ch23 p.23）。UCP1 提供一条绕过 FoF1 的质子回流通道，使燃料氧化释放的能量不合成 ATP 而直接以热的形式散失，维持体温（Fig. 19-36）。",
+     "zh": "棕色脂肪的生理性解偶联（产热蛋白 UCP1 / thermogenin）：新生哺乳动物和冬眠动物的棕色脂肪组织富含线粒体（高细胞色素含量使其呈棕色），其内膜表达产热蛋白 UCP1（Table 19-4、Slides: Ch23 p.23）。UCP1 提供一条绕过 FoF1 的质子回流通道，使燃料氧化释放的能量不用于合成 ATP，而是直接以热能散失以维持体温（Fig. 19-36）。",
      "en": "Physiological uncoupling in brown adipose tissue (thermogenin / UCP1): brown adipose tissue of newborn and hibernating mammals is packed with mitochondria whose inner membrane contains uncoupling protein 1 (UCP1, thermogenin; Table 19-4, Slides: Ch23 p.23). UCP1 forms an alternative proton-conducting pore back to the matrix bypassing FoF1, dissipating the energy of fuel oxidation as heat for thermogenesis (Fig. 19-36)."
     },
     "effects": {
@@ -1287,7 +1287,7 @@
   "steps": [
    {
     "text": {
-     "zh": "肝中果糖绕过 PFK-1 进入糖酵解：在肌肉和肾中，己糖激酶把果糖在 C-6 磷酸化成 F6P，仍需经过 PFK-1；而在肝中，果糖激酶将其在 C-1 磷酸化为果糖-1-磷酸（F1P），由醛缩酶 B 裂解为磷酸二羟丙酮（DHAP）和甘油醛，后者再经丙糖激酶磷酸化为甘油醛-3-磷酸（G3P），两个三碳产物直接汇入 PFK-1 下游的糖酵解。",
+     "zh": "肝中果糖绕过 PFK-1 进入糖酵解：在肌肉和肾脏中，己糖激酶在 C-6 位将果糖磷酸化为 F6P，仍须经过 PFK-1；而在肝脏中，果糖激酶在 C-1 位将其磷酸化为果糖-1-磷酸（F1P），再由醛缩酶 B 裂解为磷酸二羟丙酮（DHAP）和甘油醛，后者经丙糖激酶磷酸化为甘油醛-3-磷酸（G3P），两个三碳产物直接汇入 PFK-1 下游的糖酵解。",
      "en": "Hepatic fructose bypasses PFK-1: in muscle and kidney, hexokinase phosphorylates fructose at C-6 to F6P upstream of PFK-1, whereas in liver fructokinase phosphorylates it at C-1 to fructose 1-phosphate (F1P). Aldolase B cleaves F1P into DHAP and glyceraldehyde, and triose kinase phosphorylates glyceraldehyde to glyceraldehyde 3-phosphate (G3P), so both trioses enter glycolysis below PFK-1."
     },
     "focus": {
@@ -1312,7 +1312,7 @@
    },
    {
     "text": {
-     "zh": "不受 ATP 和柠檬酸的反馈制动：正常糖酵解中，细胞能量充足时高 ATP 和柠檬酸会强烈变构抑制 PFK-1，限制葡萄糖碳流继续下流（Fig. 15-16）。肝果糖途径直接绕开 PFK-1，使碳流不经过这一步的反馈控制而持续流经糖酵解下半段（磷酸丙糖异构酶至丙酮酸激酶各步）和丙酮酸脱氢酶，生成大量丙酮酸和乙酰辅酶 A（由绕过 PFK-1 调控点推出，属生理机制推断）。",
+     "zh": "不受 ATP 和柠檬酸的反馈抑制：正常糖酵解中，细胞能量充足时高水平 ATP 和柠檬酸会强烈变构抑制 PFK-1，减缓葡萄糖碳流向下游推进（Fig. 15-16）。肝果糖途径直接绕过 PFK-1，使碳流不受该步反馈控制而持续流经糖酵解下半段（磷酸丙糖异构酶至丙酮酸激酶各步）和丙酮酸脱氢酶，生成大量丙酮酸和乙酰辅酶 A（据绕过 PFK-1 调控点推知）。",
      "en": "Bypassing ATP and citrate feedback inhibition: normally, when ATP and citrate are abundant, they allosterically inhibit PFK-1 to throttle glycolytic flux (Fig. 15-16). Because hepatic fructose entry bypasses PFK-1, carbon flows into the payoff phase of glycolysis (from triose phosphate isomerase through pyruvate kinase) and pyruvate dehydrogenase without feedback restraint at PFK-1, generating pyruvate and acetyl-CoA (inferred from bypassing PFK-1's feedback control)."
     },
     "focus": {
@@ -1339,8 +1339,8 @@
    },
    {
     "text": {
-     "zh": "过剩碳流转向脂肪酸从头合成：线粒体中生成的大量乙酰辅酶 A 与草酰乙酸缩合为柠檬酸并运出线粒体（柠檬酸穿梭），在胞质中由 ATP-柠檬酸裂解酶重新裂解为乙酰辅酶 A，为乙酰辅酶 A 羧化酶和脂肪酸合酶提供原料与变构激活信号，促进软脂酸等脂肪酸合成。",
-     "en": "Diversion of excess carbon to de novo fatty acid synthesis: abundant mitochondrial acetyl-CoA condenses with oxaloacetate to citrate, which exits mitochondria on the citrate shuttle and is cleaved by ATP-citrate lyase into cytosolic acetyl-CoA, supplying substrate and allosteric activation for acetyl-CoA carboxylase and fatty acid synthase to produce palmitate."
+     "zh": "过剩碳流转向脂肪酸从头合成：线粒体中生成的大量乙酰辅酶 A 与草酰乙酸缩合为柠檬酸，经柠檬酸穿梭运出线粒体；胞质柠檬酸一方面变构激活乙酰辅酶 A 羧化酶，另一方面经 ATP-柠檬酸裂解酶裂解为胞质乙酰辅酶 A，为乙酰辅酶 A 羧化酶和脂肪酸合酶提供底物，促进软脂酸等脂肪酸合成。",
+     "en": "Diversion of excess carbon to de novo fatty acid synthesis: abundant mitochondrial acetyl-CoA condenses with oxaloacetate to form citrate, which exits mitochondria via the citrate shuttle. In the cytosol, citrate allosterically activates acetyl-CoA carboxylase and is cleaved by ATP-citrate lyase into cytosolic acetyl-CoA, supplying substrate for acetyl-CoA carboxylase and fatty acid synthase to produce palmitate."
     },
     "focus": {
      "reactions": [
@@ -1364,7 +1364,7 @@
    },
    {
     "text": {
-     "zh": "课程阅读材料（Goncalves et al., Science 2019）：每日适度口服高果糖玉米糖浆（HFCS）可显著增大 Apc 突变小鼠肠道肿瘤的体积和恶性程度，且这一促瘤效应独立于肥胖和代谢综合征。肿瘤摄取果糖后由果糖激酶催化生成 F1P，激活糖酵解并大幅上调脂肪酸从头合成以提供细胞膜脂质；敲除果糖激酶或脂肪酸合酶等关键酶则可消除 HFCS 的促瘤作用。",
+     "zh": "课程阅读材料（Goncalves et al., Science 2019）：每日适量口服高果糖玉米糖浆（HFCS）可显著增大 Apc 突变小鼠的肠道肿瘤体积并提高其恶性程度，且该促瘤效应不依赖于肥胖或代谢综合征。肿瘤摄取果糖后由果糖激酶催化生成 F1P，增强糖酵解并大幅上调脂肪酸从头合成以提供细胞膜脂质；敲除果糖激酶或脂肪酸合酶等关键酶则可消除 HFCS 的促瘤作用。",
      "en": "Course reading (Goncalves et al., Science 2019): moderate daily oral high-fructose corn syrup (HFCS) substantially increases intestinal tumor size and grade in Apc-mutant mice independently of obesity or metabolic syndrome. Tumors take up fructose and phosphorylate it via fructokinase to F1P, boosting glycolysis and de novo fatty acid synthesis to supply membrane lipids for proliferation; deleting fructokinase or fatty acid synthesis enzymes abolishes HFCS-driven tumor enhancement."
     },
     "focus": {
@@ -1403,7 +1403,7 @@
    "en": "Inborn errors: single-enzyme defects in amino acid catabolism"
   },
   "summary": {
-   "zh": "氨基酸分解与尿素循环中单个酶的遗传缺陷会使上游底物或有毒副产物堆积，引起神经发育障碍、酸中毒或高氨血症。本案例涵盖苯丙酮尿症、尿黑酸尿症、I 型酪氨酸血症、甲基丙二酸血症、同型胱氨酸尿症与尿素循环障碍；分步查看时每步会高亮对应缺陷酶（全案总览按苯丙酮尿症标注）。",
+   "zh": "氨基酸分解与尿素循环中单个酶的遗传缺陷会使上游底物或有毒副产物蓄积，引起神经发育障碍、酸中毒或高氨血症。本案例涵盖苯丙酮尿症、尿黑酸尿症、I 型酪氨酸血症、甲基丙二酸血症、同型胱氨酸尿症与尿素循环障碍；点击各步可高亮对应的缺陷酶，总览默认以苯丙酮尿症为例标注。",
    "en": "A genetic defect in a single enzyme of amino acid catabolism or the urea cycle causes substrates or toxic byproducts to accumulate, leading to neurological deficits, acidemia or hyperammonemia. This case covers PKU, alkaptonuria, tyrosinemia I, methylmalonic acidemia, homocystinuria and urea cycle defects; stepping through the case highlights each defective enzyme on the map (the overview marks phenylketonuria)."
   },
   "effects": {
@@ -1418,7 +1418,7 @@
   "steps": [
    {
     "text": {
-     "zh": "苯丙酮尿症（PKU）：苯丙氨酸羟化酶或再生四氢生物蝶呤（BH₄）的二氢生物蝶呤还原酶缺陷（Fig. 18-24），使苯丙氨酸不能正常羟化为酪氨酸（图上按苯丙氨酸羟化酶缺陷标注）。过量苯丙氨酸经一条平时很少使用的转氨旁路生成苯丙酮酸，并进一步生成苯乙酸（使尿带特殊气味）和苯乳酸（Fig. 18-25），损害婴儿脑发育。新生儿筛查及严格限制苯丙氨酸摄入（避免阿斯巴甜）可预防智力障碍；BH₄ 再生缺陷型还需补充 L-多巴和 5-羟色氨酸前体。",
+     "zh": "苯丙酮尿症（PKU）：苯丙氨酸羟化酶或负责再生四氢生物蝶呤（BH₄）的二氢生物蝶呤还原酶缺陷（Fig. 18-24），使苯丙氨酸无法正常羟化为酪氨酸（图中按苯丙氨酸羟化酶缺陷标注）。过量苯丙氨酸经次要的转氨旁路生成苯丙酮酸，并进一步生成苯乙酸（使尿液带特殊气味）和苯乳酸（Fig. 18-25），损害婴儿脑发育。新生儿筛查及严格限制苯丙氨酸摄入（避免含阿斯巴甜的食品）可预防智力障碍；BH₄ 再生缺陷型还需补充神经递质前体 L-多巴和 5-羟色氨酸。",
      "en": "Phenylketonuria (PKU): deficiency of phenylalanine hydroxylase or of dihydrobiopterin reductase, which regenerates tetrahydrobiopterin (BH₄, Fig. 18-24), blocks conversion of phenylalanine to tyrosine (marked here as phenylalanine hydroxylase deficiency). Excess phenylalanine enters a minor transamination shunt to phenylpyruvate, phenylacetate (giving urine a characteristic odor) and phenyllactate (Fig. 18-25), impairing infant brain development. Newborn screening and strict dietary phenylalanine restriction (avoiding aspartame) prevent intellectual disability; BH₄-regeneration defects also require dietary L-dopa and 5-hydroxytryptophan."
     },
     "effects": {
@@ -1450,8 +1450,8 @@
    },
    {
     "text": {
-     "zh": "尿黑酸尿症：酪氨酸降解中尿黑酸 1,2-双加氧酶缺陷，使芳香环无法开环（Fig. 18-23）。大量尿黑酸随尿排出，氧化后使尿液变黑，患者年长后还易发生关节炎（Table 18-2）。该病具有里程碑意义：Archibald Garrod 在 20 世纪初首次由此把人类遗传性状与单个酶的缺失联系起来（p. 721）。",
-     "en": "Alkaptonuria: deficiency of homogentisate 1,2-dioxygenase prevents cleavage of the aromatic ring in tyrosine catabolism (Fig. 18-23). Large amounts of homogentisate are excreted in urine and oxidize to turn the urine black, with late-developing arthritis (Table 18-2). Historically, Archibald Garrod first linked a human inherited trait to the absence of a single enzyme through alkaptonuria (p. 721)."
+     "zh": "尿黑酸尿症：酪氨酸降解途径中尿黑酸 1,2-双加氧酶缺陷，使芳香环无法开裂（Fig. 18-23）。大量尿黑酸随尿排出，经氧化使尿液变黑，患者年长后还易发生关节炎（Table 18-2）。在遗传学史上，Archibald Garrod 于 20 世纪初首次通过该病将人类遗传性状与单个酶的缺失联系起来（p. 721）。",
+     "en": "Alkaptonuria: deficiency of homogentisate 1,2-dioxygenase prevents cleavage of the aromatic ring in tyrosine catabolism (Fig. 18-23). Large amounts of homogentisate are excreted and oxidize in air to turn the urine black; patients also tend to develop arthritis later in life (Table 18-2). Historically, Archibald Garrod first linked a human inherited trait to the absence of a single enzyme through alkaptonuria (p. 721)."
     },
     "effects": {
      "reactions": {
@@ -1513,7 +1513,7 @@
    {
     "text": {
      "zh": "甲基丙二酸血症（MMA）：奇数碳脂肪酸及支链氨基酸（异亮氨酸、缬氨酸）分解产生丙酰辅酶 A，经羧化和差向异构生成 L-甲基丙二酸单酰辅酶 A，再由依赖辅酶 B₁₂（5′-脱氧腺苷钴胺素）的甲基丙二酸单酰辅酶 A 变位酶重排为琥珀酰辅酶 A 进入三羧酸循环（Fig. 17-12、Box 17-2）。该酶缺陷导致甲基丙二酸堆积，引起呕吐、惊厥、智力障碍及早夭，症状极似乙二醇中毒（Box 18-2 Patricia Stallings 案）。",
-     "en": "Methylmalonic acidemia (MMA): propionyl-CoA from odd-chain fatty acids and branched-chain amino acids (Ile, Val) is carboxylated and epimerized to L-methylmalonyl-CoA, then rearranged to succinyl-CoA for the citric acid cycle by coenzyme B₁₂ (5′-deoxyadenosylcobalamin)-dependent methylmalonyl-CoA mutase (Fig. 17-12, Box 17-2). Deficiency causes methylmalonic acid buildup, vomiting, convulsions, mental retardation and early death, closely mimicking ethylene glycol poisoning (Box 18-2, the Patricia Stallings case)."
+     "en": "Methylmalonic acidemia (MMA): propionyl-CoA from odd-chain fatty acids and branched-chain amino acids (Ile, Val) is carboxylated and epimerized to L-methylmalonyl-CoA, then rearranged to succinyl-CoA for the citric acid cycle by methylmalonyl-CoA mutase, which requires coenzyme B₁₂ (5′-deoxyadenosylcobalamin) (Fig. 17-12, Box 17-2). Deficiency causes methylmalonic acid buildup, vomiting, convulsions, intellectual disability, and early death, closely mimicking ethylene glycol poisoning (Box 18-2, the Patricia Stallings case)."
     },
     "effects": {
      "reactions": {
@@ -1548,8 +1548,8 @@
    },
    {
     "text": {
-     "zh": "同型胱氨酸尿症：Table 18-2 把它列为甲硫氨酸降解缺陷（约每 10 万出生 0.5 例）。甲硫氨酸经 S-腺苷甲硫氨酸转成同型半胱氨酸（Fig. 18-18）；同型半胱氨酸与丝氨酸由胱硫醚 β-合酶缩合成胱硫醚，胱硫醚 γ-裂解酶再把它分解为半胱氨酸和 α-酮丁酸，α-酮丁酸经丙酰辅酶 A 生成琥珀酰辅酶 A（Fig. 18-27、Fig. 22-16）。教材没有点名缺陷的是哪个酶，图上按同型半胱氨酸进入胱硫醚这一步受阻标注。教材在叶酸缺乏处提到，血中同型半胱氨酸升高与心脏病、高血压和卒中有关（p. 714）。",
-     "en": "Homocystinuria: Table 18-2 lists it as a defect in methionine degradation (about 0.5 per 100,000 births). Methionine is converted via S-adenosylmethionine to homocysteine (Fig. 18-18); cystathionine β-synthase condenses homocysteine with serine to cystathionine, and cystathionine γ-lyase splits that into cysteine and α-ketobutyrate, which goes on via propionyl-CoA to succinyl-CoA (Fig. 18-27, Fig. 22-16). The textbook does not name the defective enzyme; the map marks the step that takes homocysteine into cystathionine as blocked. In discussing folate deficiency the textbook notes that high blood homocysteine is linked to heart disease, hypertension and stroke (p. 714)."
+     "zh": "同型胱氨酸尿症：Table 18-2 将其列为甲硫氨酸降解缺陷（约每 10 万活产 0.5 例）。甲硫氨酸经 S-腺苷甲硫氨酸转化为同型半胱氨酸（Fig. 18-18）；同型半胱氨酸与丝氨酸在胱硫醚 β-合酶催化下缩合为胱硫醚，再由胱硫醚 γ-裂解酶裂解为半胱氨酸和 α-酮丁酸，后者经丙酰辅酶 A 生成琥珀酰辅酶 A（Fig. 18-27、Fig. 22-16）。教材未指明具体缺陷酶，图中按同型半胱氨酸缩合为胱硫醚这一步受阻标注。此外，教材在讨论叶酸缺乏时指出，血中同型半胱氨酸升高与心脏病、高血压和卒中有关（p. 714）。",
+     "en": "Homocystinuria: Table 18-2 lists this disorder as a defect in methionine degradation (about 0.5 per 100,000 births). Methionine is converted via S-adenosylmethionine to homocysteine (Fig. 18-18); cystathionine β-synthase condenses homocysteine with serine to form cystathionine, which cystathionine γ-lyase cleaves into cysteine and α-ketobutyrate, leading via propionyl-CoA to succinyl-CoA (Fig. 18-27, Fig. 22-16). Because the textbook does not name the defective enzyme, the map marks the condensation of homocysteine to cystathionine as blocked. In discussing folate deficiency, the textbook notes that elevated blood homocysteine is linked to heart disease, hypertension, and stroke (p. 714)."
     },
     "effects": {
      "reactions": {
@@ -1584,8 +1584,8 @@
    },
    {
     "text": {
-     "zh": "尿素循环酶缺陷与高氨血症：尿素循环任一酶（如 Table 18-2 所列的氨甲酰磷酸合成酶 I、精氨琥珀酸裂解酶、精氨酸酶；图上以第一步氨甲酰磷酸合成酶 I 阻断为例）缺陷都会使肝脏无法将有毒的 NH₄⁺ 转化为尿素，导致高氨血症、呕吐、嗜睡、惊厥甚至早夭，并使对应步骤上游的循环中间物在血和尿中升高（p. 709）。因人体不能缺少必需氨基酸而无法完全无蛋白饮食，临床可用芳香酸排氮：苯甲酸转成苯甲酰辅酶 A 后与甘氨酸结合为马尿酸排出，苯丁酸经 β-氧化后与谷氨酰胺结合为苯乙酰谷氨酰胺排出（Fig. 18-14）；N-乙酰谷氨酸合酶缺陷则可用氨甲酰谷氨酸激活 CPS I（p. 710）。",
-     "en": "Urea cycle defects and hyperammonemia: a genetic defect in any urea cycle enzyme (such as carbamoyl phosphate synthetase I, argininosuccinase or arginase in Table 18-2; illustrated here by blocking the entry step CPS I) prevents conversion of toxic NH₄⁺ into urea, causing hyperammonemia, vomiting, lethargy, convulsions or early death and elevating upstream cycle intermediates in blood and urine (p. 709). Since essential amino acids forbid a protein-free diet, treatment uses aromatic acids to scavenge nitrogen: benzoate forms benzoyl-CoA and exits as hippurate with glycine, and phenylbutyrate undergoes β oxidation and exits as phenylacetylglutamine with glutamine (Fig. 18-14); N-acetylglutamate synthase deficiency is treated with carbamoyl glutamate to activate CPS I (p. 710)."
+     "zh": "尿素循环酶缺陷与高氨血症：尿素循环中任一酶发生缺陷（如 Table 18-2 所列的氨甲酰磷酸合成酶 I、精氨琥珀酸裂解酶或精氨酸酶；图中以第一步氨甲酰磷酸合成酶 I 受阻为例），都会使肝脏无法将有毒的 NH₄⁺ 转化为尿素，导致高氨血症、呕吐、嗜睡、惊厥甚至早夭，并引起受阻步骤上游的循环中间物在血和尿中升高（p. 709）。由于人体需要必需氨基酸而无法采用完全无蛋白饮食，临床可利用芳香酸促进排氮：苯甲酸转化为苯甲酰辅酶 A 后与甘氨酸结合为马尿酸排出，苯丁酸经 β-氧化后与谷氨酰胺结合为苯乙酰谷氨酰胺排出（Fig. 18-14）；N-乙酰谷氨酸合酶缺陷则可用氨甲酰谷氨酸激活 CPS I（p. 710）。",
+     "en": "Urea cycle defects and hyperammonemia: a genetic defect in any urea cycle enzyme (such as carbamoyl phosphate synthetase I, argininosuccinase, or arginase in Table 18-2; illustrated here by blocking the entry step CPS I) prevents conversion of toxic NH₄⁺ into urea, causing hyperammonemia, vomiting, lethargy, convulsions, or early death and elevating upstream cycle intermediates in blood and urine (p. 709). Because essential amino acids preclude a protein-free diet, treatment uses aromatic acids to scavenge nitrogen: benzoate forms benzoyl-CoA, conjugates with glycine, and is excreted as hippurate, while phenylbutyrate undergoes β-oxidation, conjugates with glutamine, and is excreted as phenylacetylglutamine (Fig. 18-14); N-acetylglutamate synthase deficiency is treated with carbamoyl glutamate to activate CPS I (p. 710)."
     },
     "effects": {
      "reactions": {
@@ -1653,8 +1653,8 @@
    "en": "Chemotherapy targets: nucleotide synthesis"
   },
   "summary": {
-   "zh": "癌细胞增殖快、对核苷酸需求高，对核苷酸合成抑制剂比正常细胞更敏感。胸苷酸合酶和二氢叶酸还原酶（DHFR）构成细胞合成 dTMP 的唯一途径，是氟尿嘧啶和甲氨蝶呤的靶点；谷氨酰胺类似物重氮丝氨酸和阿西维辛则抑制核苷酸合成中的多个谷氨酰胺酰胺转移酶。分步查看时每步会高亮对应药物的阻断位点（默认全案标注氟尿嘧啶对胸苷酸合酶的自杀性抑制）。",
-   "en": "Fast-growing cancer cells need more nucleotides and are more sensitive than normal cells to inhibitors of nucleotide synthesis. Thymidylate synthase and dihydrofolate reductase (DHFR) provide the only cellular route to dTMP and are targets of fluorouracil and methotrexate; the glutamine analogs azaserine and acivicin inhibit several glutamine amidotransferases of nucleotide synthesis. Stepping through the case highlights each drug's block on the map (the overview marks suicide inhibition of thymidylate synthase by fluorouracil)."
+   "zh": "癌细胞增殖迅速、对核苷酸需求高，因而对核苷酸合成抑制剂比正常细胞更敏感。胸苷酸合酶和二氢叶酸还原酶（DHFR）构成细胞合成 dTMP 的唯一途径，分别为氟尿嘧啶和甲氨蝶呤的靶点；谷氨酰胺类似物重氮丝氨酸和阿西维辛则抑制核苷酸合成中的多个谷氨酰胺酰胺转移酶。点击各步可高亮对应药物的阻断位点；总览默认以氟尿嘧啶对胸苷酸合酶的自杀性抑制为例标注。",
+   "en": "Fast-growing cancer cells require more nucleotides and are more sensitive than normal cells to inhibitors of nucleotide synthesis. Thymidylate synthase and dihydrofolate reductase (DHFR) provide the only cellular route to dTMP and are targets of fluorouracil and methotrexate; the glutamine analogs azaserine and acivicin inhibit several glutamine amidotransferases of nucleotide synthesis. Stepping through the case highlights the steps blocked by each drug on the map (the overview marks suicide inhibition of thymidylate synthase by fluorouracil)."
   },
   "effects": {
    "reactions": {
@@ -1668,7 +1668,7 @@
   "steps": [
    {
     "text": {
-     "zh": "dTMP 合成与四氢叶酸循环：UDP 经核糖核苷酸还原酶、核苷二磷酸激酶和 dUTPase（维持低 dUTP 防止尿嘧啶掺入 DNA）生成 dUMP。胸苷酸合酶以 N⁵,N¹⁰-亚甲基四氢叶酸为碳和电子供体把 dUMP 转成 dTMP，同时把四氢叶酸氧化为 7,8-二氢叶酸；后者必须由二氢叶酸还原酶（DHFR，消耗 NADPH）再生，再由丝氨酸羟甲基转移酶重新装上一碳单位。这是细胞合成胸腺嘧啶脱氧核苷酸的唯一途径。",
+     "zh": "dTMP 合成与四氢叶酸循环：UDP 经核糖核苷酸还原酶、核苷二磷酸激酶和 dUTPase（维持低水平 dUTP 以防止尿嘧啶掺入 DNA）生成 dUMP。胸苷酸合酶以 N⁵,N¹⁰-亚甲基四氢叶酸为碳源和电子供体，将 dUMP 转化为 dTMP，同时将四氢叶酸氧化为 7,8-二氢叶酸；后者须经二氢叶酸还原酶（DHFR，消耗 NADPH）再生，再由丝氨酸羟甲基转移酶重新引入一碳单位。这是细胞合成胸腺嘧啶脱氧核苷酸的唯一途径。",
      "en": "dTMP synthesis and the THF cycle: UDP is converted via ribonucleotide reductase, nucleoside diphosphate kinase and dUTPase (which keeps dUTP low to prevent uracil incorporation into DNA) to dUMP. Thymidylate synthase transfers a one-carbon unit and electrons from N⁵,N¹⁰-methylenetetrahydrofolate to dUMP to form dTMP, oxidizing THF to 7,8-dihydrofolate; DHFR (using NADPH) must regenerate THF and serine hydroxymethyltransferase reloads the methylene group. This is the only cellular pathway for thymine synthesis."
     },
     "focus": {
@@ -1695,8 +1695,8 @@
    },
    {
     "text": {
-     "zh": "氟尿嘧啶（fluorouracil）自杀性抑制胸苷酸合酶：氟尿嘧啶本身并无抑制活性，需先经胞内补救途径转化为 FdUMP。FdUMP 是胸苷酸合酶经典的基于机制的（自杀性）灭活剂：反应前两步正常进行，但 C-5 位氟原子无法像质子一样离去，阻断了第 4 步 1,3-氢负离子转移，使酶、FdUMP 与四氢叶酸捕获在稳定的共价死端复合物中，导致 dUMP 堆积、dTMP 合成受阻。",
-     "en": "Suicide inhibition of thymidylate synthase by fluorouracil: fluorouracil itself is inactive until cellular salvage pathways convert it to FdUMP. FdUMP is a classic mechanism-based (suicide) inactivator of thymidylate synthase: the first two steps proceed normally, but the C-5 fluorine cannot depart as H⁺, blocking the step 4 1,3-hydride shift and trapping the enzyme, FdUMP, and tetrahydrofolate in a dead-end covalent complex so dUMP accumulates and dTMP synthesis ceases."
+     "zh": "氟尿嘧啶（fluorouracil）自杀性抑制胸苷酸合酶：氟尿嘧啶本身并无抑制活性，需先经胞内补救途径转化为 FdUMP。FdUMP 是胸苷酸合酶经典的机理依赖性（自杀性）灭活剂：反应前两步正常进行，但 C-5 位氟原子无法像质子一样离去，阻断了第 4 步的 1,3-氢负离子转移，使酶、FdUMP 与四氢叶酸被锁定在无法继续反应的稳定共价复合物（死端复合物）中，导致 dUMP 蓄积、dTMP 合成受阻。",
+     "en": "Suicide inhibition of thymidylate synthase by fluorouracil: fluorouracil itself is inactive until cellular salvage pathways convert it to FdUMP. FdUMP is a classic mechanism-based (suicide) inactivator of thymidylate synthase: the first two steps proceed normally, but the C-5 fluorine cannot depart as H⁺, blocking the 1,3-hydride shift in step 4 and trapping the enzyme, FdUMP, and tetrahydrofolate in a dead-end covalent complex so dUMP accumulates and dTMP synthesis ceases."
     },
     "focus": {
      "reactions": [
@@ -1752,8 +1752,8 @@
    },
    {
     "text": {
-     "zh": "谷氨酰胺类似物（重氮丝氨酸、阿西维辛）：核苷酸合成中至少有六个反应以谷氨酰胺为氮供体，这些谷氨酰胺酰胺转移酶结合谷氨酰胺和提取氨的位点、机制很相似，多数被重氮丝氨酸和阿西维辛强烈抑制。重氮丝氨酸是最早发现的基于机制的（自杀性）灭活剂之一；阿西维辛有望成为抗癌药（p. 923）。图上用谷氨酰胺的有谷氨酰胺-PRPP 酰胺转移酶、嘌呤合成合并步骤（含第 4 步）、GMP 合成酶、氨甲酰磷酸合成酶 II 和 CTP 合成酶。Fig. 22-51 图注指出，这两种类似物还干扰几条氨基酸合成途径。",
-     "en": "Glutamine analogs (azaserine, acivicin): glutamine is the nitrogen donor in at least half a dozen reactions of nucleotide synthesis, and the glutamine-binding sites and the way ammonia is extracted of these glutamine amidotransferases are quite similar; most are strongly inhibited by azaserine and acivicin. Azaserine was one of the first known mechanism-based (suicide) inactivators, and acivicin shows promise as a cancer drug (p. 923). On the map, glutamine is used by glutamine-PRPP amidotransferase, the lumped purine steps (including step 4), GMP synthetase, carbamoyl phosphate synthetase II and CTP synthetase. The legend of Fig. 22-51 notes that these analogs also interfere with several amino acid biosynthetic pathways."
+     "zh": "谷氨酰胺类似物（重氮丝氨酸、阿西维辛）：核苷酸合成中至少有六个反应以谷氨酰胺为氮供体；这些谷氨酰胺酰胺转移酶的谷氨酰胺结合位点与脱氨机制高度相似，多数会被重氮丝氨酸和阿西维辛强烈抑制。重氮丝氨酸是最早发现的机理依赖性（自杀性）灭活剂之一，阿西维辛也有望作为抗癌药物（p. 923）。图中以谷氨酰胺为氮供体的反应包括谷氨酰胺-PRPP 酰胺转移酶、嘌呤从头合成的合并步骤（含第 4 步）、GMP 合成酶、氨甲酰磷酸合成酶 II 和 CTP 合成酶。此外，这两种类似物还会干扰多条氨基酸合成途径（Fig. 22-51 图注）。",
+     "en": "Glutamine analogs (azaserine, acivicin): glutamine serves as the nitrogen donor in at least half a dozen reactions of nucleotide synthesis; these glutamine amidotransferases share very similar glutamine-binding sites and mechanisms for extracting ammonia, and most are strongly inhibited by azaserine and acivicin. Azaserine was one of the first known mechanism-based (suicide) inactivators, and acivicin shows promise as a cancer drug (p. 923). On the map, glutamine is used by glutamine-PRPP amidotransferase, the combined purine-synthesis steps (including step 4), GMP synthetase, carbamoyl phosphate synthetase II, and CTP synthetase. These analogs also interfere with several amino acid biosynthetic pathways (Fig. 22-51 legend)."
     },
     "effects": {
      "reactions": {
@@ -1792,7 +1792,7 @@
    },
    {
     "text": {
-     "zh": "快速分裂细胞的敏感性与副作用：癌细胞增殖不受正常生长调控，对 DNA 和 RNA 前体（核苷酸）的需求远高于多数正常组织，因此对核苷酸合成抑制剂更敏感（p. 923）。但所有快速生长的细胞都可能受影响（p. 925）；正常人体中骨髓、肠黏膜和皮肤等快速分裂、同样大量需要核苷酸的组织（p. 575）也会被累及，因而出现骨髓抑制、胃肠道黏膜损伤和脱发等经典化疗副作用（副作用由快速分裂正常细胞的共同核苷酸需求推断，教材未逐一列出临床不良反应）。",
+     "zh": "快速分裂细胞的敏感性与副作用：癌细胞增殖不受正常生长调控，对 DNA 和 RNA 前体（核苷酸）的需求远高于多数正常组织，因此对核苷酸合成抑制剂更敏感（p. 923）。但所有快速增殖的细胞都可能受到影响（p. 925）；骨髓、肠黏膜和皮肤等快速分裂的正常组织同样高度依赖核苷酸（p. 575），受累后便会出现骨髓抑制、胃肠道黏膜损伤和脱发等经典化疗不良反应（由快速分裂正常组织对核苷酸的高需求推知，教材未逐一列举临床不良反应）。",
      "en": "Sensitivity of rapidly dividing cells and side effects: cancer cells lack normal growth control and have far greater requirements for DNA and RNA nucleotide precursors than most normal tissues, making them more sensitive to inhibitors of nucleotide biosynthesis (p. 923). However, all fast-growing cells are potential targets (p. 925); rapidly dividing normal tissues such as bone marrow, intestinal mucosa and skin (p. 575) are also affected, accounting for classic chemotherapy toxicities such as myelosuppression, mucosal injury and hair loss (side effects on normal fast-dividing tissues inferred from their shared high nucleotide demand; not enumerated individually in the textbook)."
     },
     "effects": {
@@ -1847,8 +1847,8 @@
    "en": "Glycogen storage diseases: enzyme defects in glycogen metabolism"
   },
   "summary": {
-   "zh": "Gerty Cori 研究了肝里贮存过多糖原的一类遗传病，找出其中几种的生化缺陷，并证明可以用少量活检组织测定糖原代谢酶来诊断。Box 15-4 表 1 列出 13 型，其中 0、Ia、Ib、III、V、VI、VII 型的缺陷酶在图上。分步查看时每步高亮对应的缺陷酶（全案总览按 Ia 型 von Gierke 病标注）。",
-   "en": "Gerty Cori studied genetic diseases in which too much glycogen is stored in the liver, identified the biochemical defect in several of them and showed that they can be diagnosed by assaying glycogen enzymes in small biopsy samples. Table 1 of Box 15-4 lists 13 types; the defective enzymes of types 0, Ia, Ib, III, V, VI and VII are on the map. Stepping through the case highlights each defective enzyme (the overview marks type Ia, von Gierke disease)."
+   "zh": "Gerty Cori 研究了一类以肝脏过度蓄积糖原为特征的遗传病，阐明了其中多种类型的生化缺陷，并证明可通过测定少量活检组织中的糖原代谢酶活性进行诊断。Box 15-4 表 1 共列出 13 型，其中 0、Ia、Ib、III、V、VI 和 VII 型的缺陷酶均已绘于本图。点击各步可高亮对应的缺陷酶；总览默认按 Ia 型（von Gierke 病）标注。",
+   "en": "Gerty Cori studied genetic disorders characterized by excessive hepatic glycogen storage, identified the biochemical defects in several of them, and showed that they can be diagnosed by assaying glycogen-metabolizing enzymes in small biopsy samples. Table 1 of Box 15-4 lists 13 types; the defective enzymes of types 0, Ia, Ib, III, V, VI, and VII are represented on the map. Stepping through the case highlights each defective enzyme (the overview marks type Ia, von Gierke disease)."
   },
   "effects": {
    "reactions": {
@@ -1863,7 +1863,7 @@
   "steps": [
    {
     "text": {
-     "zh": "0 型：糖原合酶缺陷，主要累及肝。肝不能用 UDP-葡萄糖合成糖原，症状是低血糖、酮体升高、早夭（Box 15-4 表 1）。",
+     "zh": "0 型：糖原合酶缺陷，主要累及肝脏。肝细胞无法以 UDP-葡萄糖合成糖原，表现为低血糖、酮体升高及早夭（Box 15-4 表 1）。",
      "en": "Type 0: glycogen synthase deficiency, affecting mainly the liver. The liver cannot build glycogen from UDP-glucose; symptoms are low blood glucose, high ketone bodies and early death (Box 15-4, Table 1)."
     },
     "effects": {
@@ -1893,8 +1893,8 @@
    },
    {
     "text": {
-     "zh": "Ia 型（von Gierke 病）：葡萄糖-6-磷酸酶缺陷。这个酶的活性位点在内质网腔里：G6P 先由转运体 T1 运进内质网再水解，生成的葡萄糖经 GLUT2 离开肝细胞（Fig. 15-30）。酶缺陷时，糖原分解和糖异生得到的 G6P 都不能变成游离葡萄糖；患者肝肿大、肾衰竭（Box 15-4 表 1）。图上 G6P 堆积、肝输出的葡萄糖减少是由这一步的位置推出的。",
-     "en": "Type Ia (von Gierke disease): glucose 6-phosphatase deficiency. The active site of this enzyme faces the ER lumen: transporter T1 carries G6P into the ER, where it is hydrolyzed, and the glucose leaves the hepatocyte via GLUT2 (Fig. 15-30). Without the enzyme, G6P from glycogen breakdown and from gluconeogenesis cannot become free glucose; patients have an enlarged liver and kidney failure (Box 15-4, Table 1). The rise in G6P and the fall in glucose output shown on the map are inferred from where this step sits."
+     "zh": "Ia 型（von Gierke 病）：葡萄糖-6-磷酸酶缺陷。该酶的活性位点面向内质网腔：G6P 先由转运体 T1 转运进入内质网水解，生成的游离葡萄糖再经 GLUT2 离开肝细胞（Fig. 15-30）。该酶缺陷时，糖原分解与糖异生产生的 G6P 均无法转化为游离葡萄糖，患者表现为肝肿大和肾衰竭（Box 15-4 表 1）。图中标示的 G6P 蓄积与肝脏葡萄糖输出减少，系根据该步在通路中的位置推知。",
+     "en": "Type Ia (von Gierke disease): glucose 6-phosphatase deficiency. The active site of this enzyme faces the ER lumen: transporter T1 imports G6P into the ER for hydrolysis, and the resulting glucose exits the hepatocyte via GLUT2 (Fig. 15-30). Without this enzyme, G6P from glycogenolysis and gluconeogenesis cannot be converted to free glucose; patients develop hepatomegaly and kidney failure (Box 15-4, Table 1). The rise in G6P and fall in hepatic glucose output shown on the map are inferred from this step's position in the pathway."
     },
     "effects": {
      "reactions": {
@@ -1926,7 +1926,7 @@
    },
    {
     "text": {
-     "zh": "Ib 型：内质网 G6P 转运体（T1）缺陷，症状同 Ia 型，另外容易发生细菌感染；Ic 型是内质网 Pi 转运体缺陷，症状也同 Ia 型（Box 15-4 表 1；Pi 转运体不在图上）。p. 615 正文把 T1 缺陷也算作 Ia 型，表 1 则把它单列为 Ib 型。",
+     "zh": "Ib 型：内质网 G6P 转运体（T1）缺陷，临床表现与 Ia 型相同，且更易发生细菌感染；Ic 型为内质网 Pi 转运体缺陷，表现亦同 Ia 型（Box 15-4 表 1；图中未绘出 Pi 转运体）。注：p. 615 正文将 T1 缺陷归入 Ia 型，而表 1 将其单列为 Ib 型。",
      "en": "Type Ib: defect in the microsomal G6P transporter (T1), with the symptoms of type Ia plus high susceptibility to bacterial infections. Type Ic, a defect in the microsomal Pi transporter, also resembles type Ia (Box 15-4, Table 1; the Pi transporter is not drawn). The text on p. 615 counts T1 defects as type Ia, whereas Table 1 lists them separately as type Ib."
     },
     "effects": {
@@ -1957,8 +1957,8 @@
    },
    {
     "text": {
-     "zh": "III 型（Cori 病或 Forbes 病）：脱支酶缺陷。糖原磷酸化酶磷酸解到离 α(1→6) 分支点 4 个葡萄糖残基处就停下，要等脱支酶转移分支、水解 C-6 上的葡萄糖残基后才能继续（p. 614，Fig. 15-28）。IIIa 型累及肝、骨骼肌和心肌，婴儿期肝肿大，并有肌病；IIIb 型只缺肝脏的脱支酶，表现为婴儿期肝肿大（Box 15-4 表 1）。图上磷酸化酶减慢是由这一机制推出的。",
-     "en": "Type III (Cori or Forbes disease): debranching enzyme deficiency. Glycogen phosphorylase stops four glucose residues away from an (α1→6) branch point and can continue only after the debranching enzyme transfers the branch and hydrolyzes the glucosyl residue at C-6 (p. 614, Fig. 15-28). Type IIIa affects liver, skeletal and cardiac muscle (enlarged liver in infants, myopathy); type IIIb lacks only the liver enzyme (enlarged liver in infants) (Box 15-4, Table 1). The slower phosphorylase on the map is inferred from this mechanism."
+     "zh": "III 型（Cori 病或 Forbes 病）：糖原脱支酶缺陷。糖原磷酸化酶在距 α(1→6) 分支点 4 个葡萄糖残基处即停止磷酸解，须待脱支酶转移分支并水解 C-6 位葡萄糖残基后方可继续（p. 614，Fig. 15-28）。IIIa 型累及肝脏、骨骼肌和心肌，表现为婴儿期肝肿大伴肌病；IIIb 型仅缺乏肝脏脱支酶，表现为婴儿期肝肿大（Box 15-4 表 1）。图中标示糖原磷酸化酶反应减慢，系据此机制推知。",
+     "en": "Type III (Cori or Forbes disease): debranching enzyme deficiency. Glycogen phosphorylase stops four glucose residues from an (α1→6) branch point and can proceed only after the debranching enzyme transfers the branch and hydrolyzes the glucosyl residue at C-6 (p. 614, Fig. 15-28). Type IIIa affects liver, skeletal, and cardiac muscle (infant hepatomegaly and myopathy), whereas type IIIb lacks only the liver enzyme (infant hepatomegaly; Box 15-4, Table 1). The reduced phosphorylase flux marked on the map is inferred from this mechanism."
     },
     "effects": {
      "reactions": {
@@ -1987,8 +1987,8 @@
    },
    {
     "text": {
-     "zh": "V 型（McArdle 病）缺肌肉的糖原磷酸化酶，运动时肌肉痉挛、疼痛，尿中出现肌红蛋白；VI 型（Hers 病）缺肝脏的磷酸化酶，表现为肝肿大（Box 15-4 表 1）。骨骼肌和肝的糖原磷酸化酶是调节性质不同的同工酶（p. 602），图上只画了一个 GLYP。",
-     "en": "Type V (McArdle disease) lacks muscle glycogen phosphorylase: exercise brings cramps and pain, and myoglobin appears in the urine. Type VI (Hers disease) lacks liver phosphorylase and causes an enlarged liver (Box 15-4, Table 1). Skeletal muscle and liver phosphorylases are isozymes with different regulatory properties (p. 602); the map draws a single GLYP."
+     "zh": "V 型（McArdle 病）因缺乏肌肉糖原磷酸化酶引起，表现为运动时肌肉痉挛、疼痛及肌红蛋白尿；VI 型（Hers 病）因缺乏肝脏糖原磷酸化酶引起，表现为肝肿大（Box 15-4 表 1）。骨骼肌和肝脏的糖原磷酸化酶是调节性质不同的同工酶（p. 602），图中将其合并绘为单一反应 GLYP。",
+     "en": "Type V (McArdle disease) results from muscle glycogen phosphorylase deficiency, causing exercise-induced cramps, pain, and myoglobinuria; type VI (Hers disease) results from liver phosphorylase deficiency and causes an enlarged liver (Box 15-4, Table 1). Skeletal muscle and liver phosphorylases are distinct regulatory isozymes (p. 602), represented here by a single GLYP reaction."
     },
     "effects": {
      "reactions": {
@@ -2018,8 +2018,8 @@
    },
    {
     "text": {
-     "zh": "VII 型（Tarui 病）：肌肉 PFK-1 缺陷，累及肌肉和红细胞，症状同 V 型，另有溶血性贫血（Box 15-4 表 1）。图上 PFK-1 上游的 F6P 堆积、果糖-1,6-二磷酸减少是由这一步的位置推出的。",
-     "en": "Type VII (Tarui disease): muscle PFK-1 deficiency, affecting muscle and erythrocytes, with the symptoms of type V plus hemolytic anemia (Box 15-4, Table 1). The build-up of F6P above PFK-1 and the fall in fructose 1,6-bisphosphate shown on the map are inferred from where this step sits."
+     "zh": "VII 型（Tarui 病）：肌肉型 PFK-1 缺陷，累及肌肉和红细胞，临床表现与 V 型相似，并伴有溶血性贫血（Box 15-4 表 1）。图中标示 PFK-1 上游的 F6P 蓄积而下游果糖-1,6-二磷酸减少，系根据该步在通路中的位置推知。",
+     "en": "Type VII (Tarui disease): muscle PFK-1 deficiency affecting muscle and erythrocytes, presenting with the symptoms of type V plus hemolytic anemia (Box 15-4, Table 1). The buildup of F6P upstream of PFK-1 and decrease in fructose 1,6-bisphosphate shown on the map are inferred from this step's position in glycolysis."
     },
     "effects": {
      "reactions": {
@@ -2047,8 +2047,8 @@
    },
    {
     "text": {
-     "zh": "其余几型的缺陷不在图上：II 型（Pompe 病）缺溶酶体葡糖苷酶，婴儿型 2 岁前死亡；IV 型（Andersen 病）缺分支酶，肝脾肿大；VIb、VIII、IX 型缺磷酸化酶激酶，肝肿大；XI 型（Fanconi-Bickel 综合征）缺葡萄糖转运体 GLUT2，生长迟缓、肝肿大、佝偻病、肾功能障碍（Box 15-4 表 1）。肌肉和脂肪组织本来就没有葡萄糖-6-磷酸酶，不能把糖原分解得到的 G6P 变成葡萄糖，所以不向血液提供葡萄糖（p. 615）。",
-     "en": "The remaining types involve enzymes that are not drawn: type II (Pompe) lacks lysosomal glucosidase (infantile form: death by age 2); type IV (Andersen) lacks the branching enzyme (enlarged liver and spleen); types VIb, VIII and IX lack phosphorylase kinase (enlarged liver); type XI (Fanconi-Bickel) lacks the glucose transporter GLUT2 (failure to thrive, enlarged liver, rickets, kidney dysfunction) (Box 15-4, Table 1). Muscle and adipose tissue have no glucose 6-phosphatase anyway, so they cannot turn the G6P from glycogen breakdown into glucose and do not contribute glucose to the blood (p. 615)."
+     "zh": "其余类型的缺陷蛋白未在图中绘出（Box 15-4 表 1）：II 型（Pompe 病）缺乏溶酶体葡糖苷酶，婴儿型常在 2 岁前死亡；IV 型（Andersen 病）缺乏糖原分支酶，表现为肝脾肿大；VIb、VIII、IX 型缺乏磷酸化酶激酶，表现为肝肿大；XI 型（Fanconi-Bickel 综合征）缺乏葡萄糖转运体 GLUT2，表现为生长迟缓、肝肿大、佝偻病及肾功能障碍。此外，肌肉和脂肪组织本身不含葡萄糖-6-磷酸酶，无法将糖原分解产生的 G6P 水解为游离葡萄糖，因此不向血液输出葡萄糖（p. 615）。",
+     "en": "The remaining types involve proteins not drawn on the map (Box 15-4, Table 1): type II (Pompe disease) is caused by lysosomal glucosidase deficiency (infantile form fatal by age 2); type IV (Andersen disease), branching enzyme deficiency (enlarged liver and spleen); types VIb, VIII, and IX, phosphorylase kinase deficiency (enlarged liver); and type XI (Fanconi-Bickel syndrome), GLUT2 transporter deficiency (failure to thrive, enlarged liver, rickets, and kidney dysfunction). Muscle and adipose tissue normally lack glucose 6-phosphatase, so they cannot convert G6P from glycogen breakdown into free glucose and do not release glucose into the blood (p. 615)."
     },
     "effects": {},
     "focus": {
@@ -2084,8 +2084,8 @@
    "en": "Citric acid cycle poisons and thiamine deficiency"
   },
   "summary": {
-   "zh": "三羧酸循环的几个酶是经典毒物的靶点：氟乙酸在细胞内生成氟柠檬酸，抑制乌头酸酶；丙二酸竞争性抑制琥珀酸脱氢酶；砷酸盐抑制 α-酮戊二酸脱氢酶。缺乏维生素 B₁（脚气病）时，以焦磷酸硫胺素为辅基的丙酮酸脱氢酶和 α-酮戊二酸脱氢酶复合体活性下降。循环受阻后 NADH 生成停止，电子传递和呼吸随之停止。分步查看时每步高亮对应的受阻位点（全案总览按氟乙酸中毒标注）。",
-   "en": "Several citric acid cycle enzymes are targets of classic poisons: fluoroacetate becomes fluorocitrate in the cell and inhibits aconitase, malonate competitively inhibits succinate dehydrogenase, and arsenate inhibits α-ketoglutarate dehydrogenase. In thiamine deficiency (beriberi) the pyruvate and α-ketoglutarate dehydrogenase complexes, which use thiamine pyrophosphate, lose activity. A block in the cycle stops NADH formation, which stops electron transfer and respiration. Stepping through the case highlights each block (the overview marks fluoroacetate poisoning)."
+   "zh": "三羧酸循环中的多个关键酶是经典毒物的靶点：氟乙酸在细胞内生成氟柠檬酸，抑制乌头酸酶；丙二酸竞争性抑制琥珀酸脱氢酶；砷酸盐抑制 α-酮戊二酸脱氢酶。缺乏维生素 B₁（脚气病）时，以焦磷酸硫胺素为辅基的丙酮酸脱氢酶和 α-酮戊二酸脱氢酶复合体活性下降。循环受阻后 NADH 生成中止，电子传递和细胞呼吸随之停止。点击各步可高亮对应的受阻位点；总览默认按氟乙酸中毒标注。",
+   "en": "Several citric acid cycle enzymes are targets of classic poisons: fluoroacetate is converted to fluorocitrate in the cell and inhibits aconitase, malonate competitively inhibits succinate dehydrogenase, and arsenate inhibits α-ketoglutarate dehydrogenase. In thiamine deficiency (beriberi), the pyruvate and α-ketoglutarate dehydrogenase complexes, which use thiamine pyrophosphate, lose activity. Blocking the cycle halts NADH formation, arresting electron transfer and respiration. Stepping through the case highlights each block (the overview marks fluoroacetate poisoning)."
   },
   "effects": {
    "reactions": {
@@ -2114,7 +2114,7 @@
   "steps": [
    {
     "text": {
-     "zh": "氟乙酸是灭鼠药，南非的一种植物也能合成。进入细胞后由乙酸硫激酶转成氟乙酰辅酶 A，进入三羧酸循环生成氟柠檬酸。氟柠檬酸与柠檬酸竞争，强烈抑制乌头酸酶：离体大鼠心脏灌注实验中，柠檬酸升到正常的 10 倍，其余循环中间物都低于正常（p. 663 第 22 题，答案 p. 1216、p. 1218）。没有循环提供的还原当量，氧化磷酸化减慢到致命的程度（p. 1218）。",
+     "zh": "氟乙酸是一种灭鼠药，南非的一种植物也能合成。它进入细胞后由乙酸硫激酶转化为氟乙酰辅酶 A，进入三羧酸循环生成氟柠檬酸。氟柠檬酸与柠檬酸竞争，强烈抑制乌头酸酶：离体大鼠心脏灌注实验中，柠檬酸浓度升至正常水平的 10 倍，其余循环中间物均低于正常值（p. 663 第 22 题，答案 p. 1216、p. 1218）。缺乏循环提供的还原当量后，氧化磷酸化严重受阻并危及生命（p. 1218）。",
      "en": "Fluoroacetate is a rodenticide, also made by a South African plant. In the cell, acetate thiokinase converts it to fluoroacetyl-CoA, which enters the citric acid cycle and forms fluorocitrate. Fluorocitrate competes with citrate and strongly inhibits aconitase: in perfused rat hearts citrate rose to 10 times normal while the other cycle intermediates fell below normal (Problem 22 on p. 663; answers on p. 1216 and p. 1218). Without reducing equivalents from the cycle, oxidative phosphorylation slows fatally (p. 1218)."
     },
     "focus": {
@@ -2137,7 +2137,7 @@
    },
    {
     "text": {
-     "zh": "同一实验中，心脏摄取葡萄糖和糖酵解都减慢，G6P 和 F6P 堆积（p. 663）。原因是柠檬酸和氟柠檬酸都抑制 PFK-1（答案 p. 1216）；柠檬酸本来就是 PFK-1 的变构抑制剂（Fig. 15-16，p. 762）。大量柠檬酸可以抵消氟柠檬酸对乌头酸酶的竞争性抑制，但产生 ATP 所需的分解代谢全部停下，所以中毒是致命的（p. 1216）。",
+     "zh": "同一实验中，心肌的葡萄糖摄取和糖酵解均减慢，G6P 和 F6P 蓄积（p. 663），原因是柠檬酸和氟柠檬酸均抑制 PFK-1（答案 p. 1216）；柠檬酸本身就是 PFK-1 的变构抑制剂（Fig. 15-16，p. 762）。虽然大量柠檬酸可抵消氟柠檬酸对乌头酸酶的竞争性抑制，但产生 ATP 所需的分解代谢已全面受阻，因而氟乙酸中毒会致死（p. 1216）。",
      "en": "In the same experiment, glucose uptake and glycolysis slowed and G6P and F6P accumulated (p. 663). Citrate and fluorocitrate both inhibit PFK-1 (answer, p. 1216); citrate is a normal allosteric inhibitor of PFK-1 (Fig. 15-16, p. 762). A large excess of citrate can overcome the competition at aconitase, but all the catabolic processes needed to make ATP shut down, which is why the poisoning is fatal (p. 1216)."
     },
     "focus": {
@@ -2162,8 +2162,8 @@
    },
    {
     "text": {
-     "zh": "丙二酸是琥珀酸的结构类似物，细胞里通常没有，是琥珀酸脱氢酶的强竞争性抑制剂，加到线粒体里会阻断三羧酸循环（p. 646-647）。以丙酮酸为燃料的线粒体加入丙二酸后琥珀酸堆积，呼吸很快停止：循环受阻，NADH 不再生成，电子传递和呼吸都停下来；加入大量底物琥珀酸可以抵消这种竞争性抑制（p. 663 第 15 题，答案 p. 1216）。",
-     "en": "Malonate, an analog of succinate not normally present in cells, is a strong competitive inhibitor of succinate dehydrogenase and blocks the citric acid cycle when added to mitochondria (p. 646-647). Mitochondria respiring on pyruvate accumulate succinate and soon stop respiring: the block stops NADH formation, which stops electron transfer and respiration. A large excess of the substrate succinate overcomes the competitive inhibition (Problem 15 on p. 663; answer on p. 1216)."
+     "zh": "丙二酸是琥珀酸的结构类似物，细胞内通常不存在；它强效竞争性抑制琥珀酸脱氢酶，加入线粒体后可阻断三羧酸循环（p. 646-647）。以丙酮酸为底物的线粒体加入丙二酸后，琥珀酸蓄积、呼吸迅速停止，因为循环受阻导致 NADH 不再生成，电子传递随之终止；加入过量底物琥珀酸可解除这种竞争性抑制（p. 663 第 15 题，答案 p. 1216）。",
+     "en": "Malonate, a structural analog of succinate not normally present in cells, is a strong competitive inhibitor of succinate dehydrogenase and blocks the citric acid cycle when added to mitochondria (p. 646-647). Mitochondria oxidizing pyruvate accumulate succinate and soon cease respiring, because blocking the cycle halts NADH formation and shuts down electron transfer. A large excess of succinate overcomes this competitive inhibition (Problem 15 on p. 663; answer on p. 1216)."
     },
     "effects": {
      "reactions": {
@@ -2201,7 +2201,7 @@
    },
    {
     "text": {
-     "zh": "砷酸盐：Krebs 之前的研究者发现砷酸盐抑制 α-酮戊二酸脱氢酶、丙二酸抑制琥珀酸脱氢酶。Krebs 的实验中，有砷酸盐时 5.48 mmol 柠檬酸转成 5.07 mmol α-酮戊二酸；有丙二酸时柠檬酸大量转成琥珀酸，只有少量 α-酮戊二酸（p. 665 数据分析题）。",
+     "zh": "砷酸盐：在 Krebs 之前，研究者已发现砷酸盐抑制 α-酮戊二酸脱氢酶，而丙二酸抑制琥珀酸脱氢酶。在 Krebs 的实验中，加入砷酸盐时 5.48 mmol 柠檬酸转化为 5.07 mmol α-酮戊二酸；加入丙二酸时，柠檬酸大量转化为琥珀酸，仅生成少量 α-酮戊二酸（p. 665 数据分析题）。",
      "en": "Arsenate: researchers before Krebs had found that arsenate inhibits α-ketoglutarate dehydrogenase and malonate inhibits succinate dehydrogenase. In Krebs's experiments, with arsenate present 5.48 mmol of citrate was converted to 5.07 mmol of α-ketoglutarate; with malonate present citrate was converted to large amounts of succinate and small amounts of α-ketoglutarate (data analysis problem, p. 665)."
     },
     "effects": {
@@ -2234,8 +2234,8 @@
    },
    {
     "text": {
-     "zh": "维生素 B₁（硫胺素）缺乏与脚气病：硫胺素用于合成焦磷酸硫胺素（TPP），TPP 是丙酮酸脱氢酶和 α-酮戊二酸脱氢酶复合体的辅基；缺乏时这两个复合体活性下降，血中丙酮酸和 α-酮戊二酸升高（p. 663 第 19 题，答案 p. 1216）。脑通常完全靠葡萄糖的有氧氧化供能，必须经过丙酮酸氧化，所以脚气病表现为神经功能丧失。多见于以精白米为主食的人群（米的硫胺素大多在米糠里），长期大量饮酒的人也会缺乏（p. 637）。",
-     "en": "Thiamine deficiency and beriberi: thiamine is needed to make thiamine pyrophosphate (TPP), the prosthetic group of the pyruvate and α-ketoglutarate dehydrogenase complexes. Deficiency lowers the activity of both complexes, and pyruvate and α-ketoglutarate rise in the blood (Problem 19 on p. 663; answer on p. 1216). The brain usually gets all its energy from aerobic oxidation of glucose, which requires pyruvate oxidation, so beriberi shows as loss of neural function. It occurs mainly where people eat mostly polished rice (most of the thiamine is in the hulls) and in heavy drinkers (p. 637)."
+     "zh": "维生素 B₁（硫胺素）缺乏与脚气病：硫胺素用于合成焦磷酸硫胺素（TPP），后者是丙酮酸脱氢酶和 α-酮戊二酸脱氢酶复合体的辅基；缺乏时两种复合体活性下降，血中丙酮酸和 α-酮戊二酸升高（p. 663 第 19 题，答案 p. 1216）。脑组织通常完全依赖葡萄糖的有氧氧化供能，必须经过丙酮酸氧化，因此脚气病主要表现为神经功能障碍。该病多见于以精白米为主食的人群（稻米中的硫胺素主要存在于米糠中），也常见于长期大量饮酒者（p. 637）。",
+     "en": "Thiamine deficiency and beriberi: thiamine is required to synthesize thiamine pyrophosphate (TPP), the prosthetic group of the pyruvate and α-ketoglutarate dehydrogenase complexes. Deficiency lowers the activity of both complexes, elevating blood pyruvate and α-ketoglutarate (Problem 19 on p. 663; answer on p. 1216). Because the brain normally obtains virtually all its energy from aerobic glucose oxidation via pyruvate, beriberi manifests as loss of neural function. It occurs primarily in populations subsisting largely on polished rice (whose thiamine resides mainly in the hulls) and in heavy drinkers (p. 637)."
     },
     "effects": {
      "reactions": {
@@ -2286,8 +2286,8 @@
    "en": "Fatty acid oxidation defects: MCAD, trifunctional protein and carnitine deficiency"
   },
   "summary": {
-   "zh": "储存的三酰甘油通常是肌肉收缩的主要能源，不能氧化脂肪酸会严重损害健康（p. 682）。美国和北欧人群中最常见的脂肪酸分解遗传缺陷是中链酰基辅酶 A 脱氢酶（MCAD）缺陷；三功能蛋白的长链 β-羟酰辅酶 A 脱氢酶缺陷是最严重的一类之一；肉碱缺乏使脂肪酰基难以进入线粒体。空腹、运动等需要脂肪供能的时候，这些缺陷就会显现。分步查看时每步高亮对应的缺陷位点（全案总览按 MCAD 缺陷标注）。",
-   "en": "Stored triacylglycerols are typically the chief source of energy for muscle contraction, and an inability to oxidize fatty acids has serious consequences for health (p. 682). The most common genetic defect in fatty acid catabolism in U.S. and northern European populations is in medium-chain acyl-CoA dehydrogenase (MCAD); loss of the long-chain β-hydroxyacyl-CoA dehydrogenase activity of the trifunctional protein is among the most severe; carnitine deficiency slows the entry of fatty acyl groups into mitochondria. The defects show when the body turns to fat for energy, as in fasting or exercise. Stepping through the case highlights each defect (the overview marks MCAD deficiency)."
+   "zh": "储存的三酰甘油通常是肌肉收缩的主要能源，脂肪酸氧化障碍会严重损害健康（p. 682）。美国和北欧人群中最常见的脂肪酸分解遗传缺陷是中链酰基辅酶 A 脱氢酶（MCAD）缺陷；三功能蛋白的长链 β-羟酰辅酶 A 脱氢酶活性缺失则属于最为严重的类型之一；肉碱缺乏会阻碍脂肪酰基进入线粒体。在空腹、运动等高度依赖脂肪供能的情况下，这些缺陷便会显现。点击各步可高亮对应的缺陷位点；总览默认按 MCAD 缺陷标注。",
+   "en": "Stored triacylglycerols are typically the chief source of energy for muscle contraction, and an inability to oxidize fatty acids has serious consequences for health (p. 682). The most common genetic defect in fatty acid catabolism in U.S. and northern European populations is in medium-chain acyl-CoA dehydrogenase (MCAD); loss of the long-chain β-hydroxyacyl-CoA dehydrogenase activity of the trifunctional protein is among the most severe; carnitine deficiency slows the entry of fatty acyl groups into mitochondria. These defects become apparent when the body relies on fat for energy, as during fasting or exercise. Stepping through the case highlights each defect (the overview marks MCAD deficiency)."
   },
   "effects": {
    "reactions": {
@@ -2303,8 +2303,8 @@
   "steps": [
    {
     "text": {
-     "zh": "MCAD 缺陷：北欧人群中携带者约占 1/40，约 1 万人中有 1 人带两个突变等位基因而患病，不能氧化 6～12 个碳的脂肪酸。发作时脂肪在肝里堆积，血中辛酸（8:0）升高，伴低血糖、嗜睡、呕吐和昏迷；尿中 6～10 碳二羧酸多、酮体少，可据此诊断（p. 682）。图上把棕榈酰辅酶 A 第一轮之后的六轮合并成 FAOXC140，MCAD 负责其中中链的几轮，所以按这条合并反应受阻标注；酮体生成减少是由乙酰辅酶 A 来源减少推出的。",
-     "en": "MCAD deficiency: among northern Europeans about 1 in 40 people carry the recessive mutation, and about 1 in 10,000 has two mutant alleles and cannot oxidize fatty acids of 6 to 12 carbons. Episodes include fat accumulation in the liver, high blood octanoate (8:0), low blood glucose, sleepiness, vomiting and coma; the urine has high levels of 6- to 10-carbon dicarboxylic acids and low levels of ketone bodies, which helps diagnosis (p. 682). The map lumps the six rounds after the first palmitoyl-CoA round into FAOXC140, and MCAD acts in its medium-chain rounds, so that lumped reaction is marked as blocked; the lower ketone body synthesis is inferred from the smaller supply of acetyl-CoA."
+     "zh": "MCAD 缺陷：北欧人群中携带者约占 1/40，约每 1 万人中有 1 人携带两个突变等位基因而患病，无法氧化 6～12 碳脂肪酸。发作时肝内脂肪蓄积，血中辛酸（8:0）升高，伴低血糖、嗜睡、呕吐和昏迷；尿中 6～10 碳二羧酸升高而酮体偏低，可据此诊断（p. 682）。由于图中将棕榈酰辅酶 A 首轮 β-氧化之后的其余六轮合并表示为 FAOXC140，而 MCAD 催化其中的中链阶段，故标注 FAOXC140 受阻；酮体生成减少则系根据乙酰辅酶 A 供应减少推知。",
+     "en": "MCAD deficiency: among northern Europeans, about 1 in 40 people carries the recessive mutation, and about 1 in 10,000 has two mutant alleles and cannot oxidize fatty acids of 6 to 12 carbons. Episodes include hepatic fat accumulation, elevated blood octanoate (8:0), hypoglycemia, sleepiness, vomiting, and coma; high urinary 6- to 10-carbon dicarboxylic acids with low ketone bodies aid diagnosis (p. 682). Because the map combines the six cycles following the first round of palmitoyl-CoA β-oxidation into a single reaction (FAOXC140), in which MCAD catalyzes the medium-chain steps, FAOXC140 is marked as blocked; reduced ketone body synthesis is inferred from the diminished supply of acetyl-CoA."
     },
     "focus": {
      "reactions": [
@@ -2325,8 +2325,8 @@
    },
    {
     "text": {
-     "zh": "ω 氧化在肝和肾的内质网中进行，从离羧基最远的 ω 碳开始，产物是二羧酸。哺乳动物平时很少走这条路，β 氧化有缺陷（突变或肉碱缺乏等）时它变得重要（p. 685，Fig. 17-17），MCAD 患者尿中的二羧酸就来自 ω 氧化（p. 682）。患者在两次发作之间可以没有症状；早期发现、低脂高糖饮食、避免两餐间隔过长，预后良好（p. 682）。",
-     "en": "ω oxidation in the endoplasmic reticulum of liver and kidney starts at the carbon most distant from the carboxyl group and yields dicarboxylic acids. It is normally a minor pathway in mammals but becomes more important when β oxidation is defective, through mutation or carnitine deficiency for example (p. 685, Fig. 17-17); the dicarboxylic acids in the urine of MCAD patients come from it (p. 682). Patients may have no symptoms between episodes; with early detection, a low-fat high-carbohydrate diet and no long intervals between meals, the prognosis is good (p. 682)."
+     "zh": "ω-氧化在肝脏和肾脏的内质网中进行，从距羧基最远的 ω-碳起始，产物为二羧酸。该途径在正常哺乳动物中占比很小，但在 β-氧化缺陷（如酶突变或肉碱缺乏）时代偿增强（p. 685，Fig. 17-17），MCAD 缺陷患者尿中的二羧酸即来源于此（p. 682）。患者在发作间期可无症状；早期发现、采用低脂高碳水化合物饮食并避免长时间空腹，预后良好（p. 682）。",
+     "en": "ω-Oxidation in the endoplasmic reticulum of liver and kidney begins at the carbon most distant from the carboxyl group and yields dicarboxylic acids. Normally a minor pathway in mammals, it becomes more important when β-oxidation is impaired (for example, by mutation or carnitine deficiency; p. 685, Fig. 17-17), generating the dicarboxylic acids excreted in the urine of MCAD patients (p. 682). Patients may be asymptomatic between episodes; with early detection, a low-fat, high-carbohydrate diet, and avoidance of prolonged intervals between meals, the prognosis is good (p. 682)."
     },
     "focus": {
      "reactions": [
@@ -2342,8 +2342,8 @@
    },
    {
     "text": {
-     "zh": "12 个碳以上的脂肪酰基，β 氧化的后三步（水合、脱氢、硫解）由线粒体内膜上的三功能蛋白（TFP）完成（p. 674）。失去 TFP 的长链 β-羟酰辅酶 A 脱氢酶活性是最严重的脂肪酸氧化病之一；α 或 β 亚基的缺陷会同时影响三种活性，引起严重的心脏病和骨骼肌异常（p. 682）。其他脂肪酸转运或氧化缺陷也有记录，但都比 MCAD 缺陷少见得多（p. 682）。",
-     "en": "For fatty acyl chains of 12 or more carbons, the last three steps of each β-oxidation round (hydration, dehydrogenation, thiolysis) are catalyzed by the trifunctional protein (TFP) on the inner mitochondrial membrane (p. 674). Loss of the long-chain β-hydroxyacyl-CoA dehydrogenase activity of TFP is one of the most severe fatty acid oxidation disorders; defects in the α or β subunit affect all three activities and cause serious heart disease and abnormal skeletal muscle (p. 682). Other defects in fatty acid transport or oxidation have been documented, most much less common than MCAD deficiency (p. 682)."
+     "zh": "对于 12 个碳以上的脂肪酰基，β-氧化的后三步（水合、脱氢、硫解）由线粒体内膜上的三功能蛋白（TFP）催化（p. 674）。TFP 的长链 β-羟酰辅酶 A 脱氢酶活性缺失是最严重的脂肪酸氧化障碍之一；α 或 β 亚基缺陷会同时累及全部三种酶活性，引起严重的心脏病和骨骼肌异常（p. 682）。其他脂肪酸转运或氧化缺陷亦有报道，但均远较 MCAD 缺陷罕见（p. 682）。",
+     "en": "For fatty acyl chains of 12 or more carbons, the last three steps of each β-oxidation round (hydration, dehydrogenation, thiolysis) are catalyzed by the trifunctional protein (TFP) on the inner mitochondrial membrane (p. 674). Loss of the long-chain β-hydroxyacyl-CoA dehydrogenase activity of TFP is one of the most severe fatty acid oxidation disorders; defects in the α or β subunit affect all three activities and cause serious heart disease and skeletal muscle abnormalities (p. 682). Other defects in fatty acid transport or oxidation have been documented, most of them far less common than MCAD deficiency (p. 682)."
     },
     "effects": {
      "reactions": {
@@ -2374,7 +2374,7 @@
    },
    {
     "text": {
-     "zh": "肉碱缺乏：一位患者进行性肌无力、肌肉疼痛性痉挛，空腹、运动和高脂饮食时加重；患者肌肉匀浆氧化油酸比正常人慢，加入肉碱后恢复正常（p. 691 第 12 题）。肉碱介导的脂肪酸进入线粒体是脂肪酸氧化的限速步骤，肉碱不足就减慢脂肪酸氧化；空腹、运动和高脂饮食都增加对脂肪酸氧化的需求。肉碱缺乏可能来自其前体赖氨酸不足，或肉碱合成中某个酶的缺陷（答案 p. 1218）。",
+     "zh": "肉碱缺乏：一位患者表现为进行性肌无力与痛性肌肉痉挛，在空腹、运动和高脂饮食时加重；其肌肉匀浆对油酸的氧化速率低于正常水平，加入肉碱后恢复正常（p. 691 第 12 题）。肉碱介导的脂肪酸跨线粒体膜转运是脂肪酸氧化的限速步骤，肉碱不足会显著减慢这一过程，而空腹、运动和高脂饮食均增加对脂肪酸氧化的需求。肉碱缺乏可能源于其前体赖氨酸不足，或肉碱合成途径中某一酶的缺陷（答案 p. 1218）。",
      "en": "Carnitine deficiency: a patient had progressive muscle weakness and aching cramps, made worse by fasting, exercise and a high-fat diet; the patient's muscle homogenate oxidized oleate more slowly than normal, and added carnitine restored the rate (Problem 12 on p. 691). Carnitine-mediated entry of fatty acids into mitochondria is the rate-limiting step in fatty acid oxidation, so carnitine deficiency slows it; fasting, exercise and a high-fat diet all raise the need for fatty acid oxidation. The deficiency might result from a lack of lysine, its precursor, or from a defect in an enzyme of carnitine synthesis (answer on p. 1218)."
     },
     "effects": {
@@ -2429,8 +2429,8 @@
    "en": "Mitochondrial DNA mutations: LHON, MERRF and mitochondrial diabetes"
   },
   "summary": {
-   "zh": "人线粒体 DNA 有 37 个基因，其中 13 个编码呼吸链蛋白的亚基（Table 19-6）。胚胎的线粒体全部来自卵细胞，这类病总是母系遗传；同一组织里突变和正常线粒体的比例不同（异质性），同一突变的患者轻重不一。神经元、骨骼肌和心肌细胞、胰岛 β 细胞最难耐受 ATP 生成下降。分步查看时每步高亮受影响的复合体（全案总览按 LHON 的复合体 I 缺陷标注）。",
-   "en": "Human mitochondrial DNA has 37 genes, 13 of which encode subunits of respiratory chain proteins (Table 19-6). An embryo gets all its mitochondria from the egg, so these diseases are inherited from the mother; cells differ in their proportion of mutant mitochondria (heteroplasmy), so people with the same mutation differ in severity. Neurons, skeletal and cardiac myocytes and pancreatic β cells are least able to tolerate lowered ATP production. Stepping through the case highlights the affected complexes (the overview marks the Complex I defect of LHON)."
+   "zh": "人线粒体 DNA 含 37 个基因，其中 13 个编码呼吸链蛋白亚基（Table 19-6）。胚胎的线粒体全部来自卵细胞，因此这类疾病呈母系遗传；不同细胞中突变型与野生型线粒体的比例各异（异质性），使携带相同突变的患者症状轻重不一。神经元、骨骼肌和心肌细胞以及胰岛 β 细胞最难耐受 ATP 生成下降。点击各步可高亮受影响的复合体；总览默认按 LHON 的复合体 I 缺陷标注。",
+   "en": "Human mitochondrial DNA contains 37 genes, 13 of which encode subunits of respiratory chain proteins (Table 19-6). Because an embryo inherits all its mitochondria from the egg, these disorders are maternally inherited; cells differ in their proportion of mutant mitochondria (heteroplasmy), so individuals carrying the same mutation vary in clinical severity. Neurons, skeletal and cardiac myocytes, and pancreatic β cells are least able to tolerate reduced ATP production. Stepping through the case highlights the affected complexes (the overview marks the Complex I defect of LHON)."
   },
   "effects": {
    "reactions": {
@@ -2445,7 +2445,7 @@
    {
     "text": {
      "zh": "线粒体基因组是环状双链 DNA（16,569 bp），37 个基因中 13 个编码呼吸链蛋白的亚基，其余编码 rRNA 和 tRNA；约 1,100 种线粒体蛋白由核基因编码（p. 765）。按 Table 19-6，复合体 I 有 7 个亚基、复合体 III 有 1 个、复合体 IV 有 3 个、ATP 合酶有 2 个由线粒体 DNA 编码，复合体 II 全部由核基因编码。受精卵的线粒体全部来自母亲；突变线粒体在细胞分裂中随机分配，各细胞突变比例不同，表型从接近正常到明显异常（Fig. 19-43，p. 766-767）。",
-     "en": "The mitochondrial genome is a circular double-stranded DNA of 16,569 bp; 13 of its 37 genes encode subunits of respiratory chain proteins and the rest encode rRNAs and tRNAs, while about 1,100 mitochondrial proteins are encoded by nuclear genes (p. 765). By Table 19-6, mitochondrial DNA encodes 7 subunits of Complex I, 1 of Complex III, 3 of Complex IV and 2 of ATP synthase; Complex II is entirely nuclear-encoded. All mitochondria of the zygote are maternal; mutant mitochondria are distributed randomly at cell division, so cells differ in their proportion of mutants and phenotypes range from almost normal to abnormal (Fig. 19-43, p. 766-767)."
+     "en": "The mitochondrial genome is a circular double-stranded DNA of 16,569 bp; 13 of its 37 genes encode subunits of respiratory chain proteins and the rest encode rRNAs and tRNAs, while about 1,100 mitochondrial proteins are encoded by nuclear genes (p. 765). According to Table 19-6, mitochondrial DNA encodes 7 subunits of Complex I, 1 of Complex III, 3 of Complex IV, and 2 of ATP synthase; Complex II is entirely nuclear-encoded. All mitochondria of the zygote are maternal; mutant mitochondria segregate randomly during cell division, so cells vary in their proportion of mutant mitochondria and phenotypes range from nearly normal to severely abnormal (Fig. 19-43, p. 766-767)."
     },
     "effects": {},
     "focus": {
@@ -2467,8 +2467,8 @@
    },
    {
     "text": {
-     "zh": "Leber 遗传性视神经病（LHON）累及中枢神经系统和视神经，成年早期双眼失明。线粒体 ND4 基因的一个碱基替换使复合体 I 一个亚基的 Arg 变成 His，电子从 NADH 到泛醌的传递部分受阻。这些线粒体仍能靠琥珀酸的电子生成一些 ATP，但不足以支持神经元旺盛的代谢，结果视神经受损（p. 767-768）。细胞色素 b（复合体 III）基因的一个碱基替换也能引起 LHON，说明病因是线粒体功能的整体下降，而不只是复合体 I 的电子传递缺陷（p. 768）。",
-     "en": "Leber's hereditary optic neuropathy (LHON) affects the central nervous system, including the optic nerves, causing bilateral loss of vision in early adulthood. A single base change in the mitochondrial gene ND4 changes an Arg to a His in a Complex I polypeptide, and electron transfer from NADH to ubiquinone is partially defective. These mitochondria can still make some ATP with electrons from succinate, but not enough for the very active metabolism of neurons, and the optic nerve is damaged (p. 767-768). A single base change in the gene for cytochrome b (Complex III) also produces LHON, showing that the pathology results from a general reduction of mitochondrial function, not specifically from a defect in electron transfer through Complex I (p. 768)."
+     "zh": "Leber 遗传性视神经病（LHON）累及中枢神经系统和视神经，导致成年早期双眼失明。线粒体 ND4 基因的单碱基替换使复合体 I 某亚基中的一个 Arg 变为 His，导致电子从 NADH 向泛醌的传递部分受阻。这些线粒体仍可利用来自琥珀酸的电子合成少量 ATP，但不足以维持神经元旺盛的代谢需求，最终导致视神经受损（p. 767-768）。细胞色素 b（复合体 III）基因的单碱基替换同样可引起 LHON，说明其病因在于线粒体功能的整体下降，而不限于复合体 I 的电子传递缺陷（p. 768）。",
+     "en": "Leber's hereditary optic neuropathy (LHON) affects the central nervous system, including the optic nerves, causing bilateral loss of vision in early adulthood. A single base substitution in the mitochondrial gene ND4 replaces an Arg with a His in a Complex I polypeptide, partially impairing electron transfer from NADH to ubiquinone. These mitochondria can still synthesize some ATP using electrons from succinate, but not enough to sustain the high metabolic demand of neurons, resulting in optic nerve damage (p. 767-768). A single base substitution in the gene for cytochrome b (Complex III) also produces LHON, showing that the pathology results from a general reduction in mitochondrial function rather than specifically from impaired electron transfer through Complex I (p. 768)."
     },
     "effects": {
      "reactions": {
@@ -2497,7 +2497,7 @@
    },
    {
     "text": {
-     "zh": "ATP6 基因的突变影响 ATP 合酶的质子通道：呼吸链完好，但 ATP 合成很慢。NADH 的电子继续进入呼吸链，造成氧化应激，活性氧（ROS）增多；ROS 损伤线粒体，形成恶性循环。携带这一突变的人有一半在出生后几天到几个月内死亡（p. 768）。",
+     "zh": "ATP6 基因突变会影响 ATP 合酶的质子通道：呼吸链本身完好，但 ATP 合成速率显著降低。来自 NADH 的电子继续进入呼吸链，引发氧化应激并使活性氧（ROS）增多；ROS 进一步损伤线粒体，形成恶性循环。约半数携带该突变的患儿在出生后数天至数月内死亡（p. 768）。",
      "en": "A mutation in ATP6 that affects the proton pore of ATP synthase leads to low rates of ATP synthesis while leaving the respiratory chain intact. The continued supply of electrons from NADH causes oxidative stress and more ROS, and ROS damage to mitochondria sets up a vicious cycle. Half of individuals with this mutation die within days or months of birth (p. 768)."
     },
     "effects": {
@@ -2524,8 +2524,8 @@
    },
    {
     "text": {
-     "zh": "肌阵挛癫痫伴破碎红纤维病（MERRF）由编码赖氨酸 tRNA 的线粒体基因突变引起，表现为无法控制的肌肉抽动；需要线粒体 tRNA 才能合成的几种蛋白都受影响。患者骨骼肌纤维里的线粒体形状异常，有时含类晶体结构（p. 768，Fig. 19-40b）。图上按 Table 19-6 把含线粒体编码亚基的复合体 I、III、IV 和 ATP 合酶都标为减慢，全部由核基因编码的复合体 II 不受影响（由表推出）。",
-     "en": "Myoclonic epilepsy with ragged-red fiber disease (MERRF) is caused by a mutation in the mitochondrial gene for a lysine tRNA. It is characterized by uncontrollable muscular jerking and apparently results from defective production of several proteins that require mitochondrial tRNAs for their synthesis. Skeletal muscle fibers of patients have abnormally shaped mitochondria that sometimes contain paracrystalline structures (p. 768, Fig. 19-40b). Following Table 19-6, the map slows Complexes I, III and IV and ATP synthase, which have mitochondrially encoded subunits, and leaves the entirely nuclear-encoded Complex II unchanged (inferred from the table)."
+     "zh": "肌阵挛癫痫伴破碎红纤维病（MERRF）由编码赖氨酸 tRNA 的线粒体基因突变引起，表现为无法控制的肌肉抽动；多种依赖线粒体 tRNA 合成的蛋白均受影响。患者骨骼肌纤维中的线粒体形态异常，有时可见类晶体结构（p. 768，Fig. 19-40b）。图中依据 Table 19-6 将含线粒体编码亚基的复合体 I、III、IV 及 ATP 合酶标为减慢，而全部由核基因编码的复合体 II 不受影响（据表推知）。",
+     "en": "Myoclonic epilepsy with ragged-red fiber disease (MERRF) is caused by a mutation in the mitochondrial gene for a lysine tRNA. It is characterized by uncontrollable muscular jerking and apparently results from defective production of several proteins that require mitochondrial tRNAs for their synthesis. Skeletal muscle fibers of patients have abnormally shaped mitochondria that sometimes contain paracrystalline structures (p. 768, Fig. 19-40b). Following Table 19-6, the map marks Complexes I, III, and IV and ATP synthase—each containing mitochondrially encoded subunits—as slowed, while leaving the entirely nuclear-encoded Complex II unchanged (inferred from the table)."
     },
     "effects": {
      "reactions": {
@@ -2600,7 +2600,7 @@
    "en": "The herbicide DCMU: blocking photosynthetic electron flow"
   },
   "summary": {
-   "zh": "DCMU（敌草隆）是强效除草剂，Table 19-4 将其列为电子传递抑制剂。它阻断光系统 II 与首个 ATP 生成位点之间的电子传递，导致叶绿体的 O₂ 释放与光合磷酸化随之停止（p. 796，答案 p. 1221）；线性电子流中断后不再供应 NADPH 与 ATP，Calvin 循环亦随之停滞（据通路关联推知）。本案为植物案例，可结合植物细胞视图或全图中的光合模块查看，分步浏览会依次高亮受影响的反应（总览标注光系统 II 下游阻断）。",
+   "zh": "DCMU（敌草隆）是一种强效除草剂，Table 19-4 将其列为电子传递抑制剂。它阻断光系统 II 与首个 ATP 生成位点之间的电子传递，使叶绿体的 O₂ 释放与光合磷酸化停止（p. 796，答案 p. 1221）；线性电子流中断后，NADPH 与 ATP 供应中止，Calvin 循环亦随之停滞（据通路关联推知）。该案例为植物代谢案例，可结合“细胞”视图中的植物细胞或全图的光合模块查看；点击各步可依次高亮受影响的反应（总览默认标注光系统 II 下游阻断）。",
    "en": "DCMU (diuron) is a potent herbicide listed in Table 19-4 as an electron-transfer inhibitor. It blocks electron flow between photosystem II and the first ATP-forming site, halting chloroplast O₂ evolution and photophosphorylation (p. 796; answer on p. 1221); without linear electron flow supplying NADPH and ATP, the Calvin cycle also stalls (inferred). As the sole plant case, it is best viewed in the plant cell or the photosynthesis module; stepping through highlights each affected reaction (the overview marks the block downstream of PSII)."
   },
   "effects": {
@@ -2618,8 +2618,8 @@
   "steps": [
    {
     "text": {
-     "zh": "用 DCMU 处理叶绿体后，O₂ 释放和光合磷酸化都停止（p. 796 第 32 题）。教材答案：DCMU 阻断光系统 II 与第一个 ATP 生成位点之间的电子传递（p. 1221）。对照 Fig. 19-58，这一段是光系统 II 把电子交给质体醌、质体醌再交给细胞色素 b₆f 复合体；b₆f 是线性电子流中泵质子的复合体，下游的光系统 I、生成 NADPH 的铁氧还蛋白-NADP⁺ 还原酶和 ATP 合酶因此都得不到电子或质子梯度（由图推出）。",
-     "en": "When chloroplasts are treated with DCMU, O₂ evolution and photophosphorylation cease (Problem 32 on p. 796). The textbook answer: DCMU blocks electron transfer between PSII and the first site of ATP production (p. 1221). In Fig. 19-58 this is where PSII passes electrons to plastoquinone and plastoquinone passes them to the cytochrome b₆f complex, the proton pump of linear electron flow; downstream PSI, the ferredoxin-NADP⁺ reductase that makes NADPH, and ATP synthase are therefore left without electrons or a proton gradient (inferred from the figure)."
+     "zh": "用 DCMU 处理叶绿体后，O₂ 释放与光合磷酸化均停止（p. 796 第 32 题），原因是 DCMU 阻断了光系统 II 与首个 ATP 生成位点之间的电子传递（答案 p. 1221）。对照 Fig. 19-58，这一区段对应光系统 II 将电子传递给质体醌、再经质体醌传递给细胞色素 b₆f 复合体的过程；由于 b₆f 复合体负责线性电子流中的质子泵送，下游的光系统 I、生成 NADPH 的铁氧还蛋白-NADP⁺ 还原酶和 ATP 合酶均随之失去电子或质子梯度来源（据 Fig. 19-58 推知）。",
+     "en": "Treating chloroplasts with DCMU halts both O₂ evolution and photophosphorylation (Problem 32 on p. 796), because DCMU blocks electron transfer between PSII and the first site of ATP production (answer on p. 1221). In Fig. 19-58, this segment corresponds to electron transfer from PSII to plastoquinone and onward to the cytochrome b₆f complex—the proton pump of linear electron flow—leaving downstream PSI, ferredoxin-NADP⁺ reductase (which generates NADPH), and ATP synthase without electrons or a proton gradient (inferred from the figure)."
     },
     "focus": {
      "reactions": [
@@ -2644,8 +2644,8 @@
    },
    {
     "text": {
-     "zh": "同一题中，加入外源电子受体（Hill 试剂）可以恢复 O₂ 释放，但不能恢复光合磷酸化（p. 796）。Hill 试剂是一种人工电子受体（例如二氯酚靛酚），光照下叶绿体把水的电子交给它并放出 O₂（p. 770）。推断：Hill 试剂在阻断点之前从光系统 II 接走电子，水的裂解得以继续，但电子不经过 b₆f 复合体，不建立质子梯度，所以没有 ATP。",
-     "en": "In the same problem, adding an external electron acceptor (a Hill reagent) restores O₂ evolution but not photophosphorylation (p. 796). A Hill reagent is an artificial electron acceptor, such as dichlorophenolindophenol, that illuminated chloroplasts reduce with electrons from water while evolving O₂ (p. 770). Inferred: the reagent takes electrons from PSII before the block, so water splitting continues, but the electrons bypass the b₆f complex, no proton gradient forms and no ATP is made."
+     "zh": "同一题中，加入外源电子受体（Hill 试剂）可恢复 O₂ 释放，但不能恢复光合磷酸化（p. 796）。Hill 试剂是人工电子受体（如二氯酚靛酚），光照下叶绿体可将来自水的电子传递给它并释放 O₂（p. 770）。由此可知，Hill 试剂在阻断点上游从光系统 II 接收电子，使水的光解得以继续，但电子绕过了 b₆f 复合体而无法建立质子梯度，因此不能合成 ATP（推断）。",
+     "en": "In the same problem, adding an external electron acceptor (a Hill reagent—an artificial acceptor such as dichlorophenolindophenol that illuminated chloroplasts reduce with electrons from water while evolving O₂; p. 770) restores O₂ evolution but not photophosphorylation (p. 796). Because the reagent accepts electrons from PSII upstream of the block, water splitting continues, but the electrons bypass the cytochrome b₆f complex so no proton gradient forms and no ATP is synthesized (inferred)."
     },
     "focus": {
      "reactions": [
@@ -2662,8 +2662,8 @@
    },
    {
     "text": {
-     "zh": "卡尔文循环每固定 3 个 CO₂ 生成 1 个丙糖磷酸，要消耗 9 个 ATP 和 6 个 NADPH（Fig. 20-14），二者都来自光反应（Fig. 20-17）；卡尔文循环的几个酶还要靠光还原的铁氧还蛋白经硫氧还蛋白激活（Fig. 20-19）。推断（教材答案只写了阻断位置）：DCMU 切断线性电子流后，磷酸甘油酸激酶、NADP⁺-甘油醛-3-磷酸脱氢酶和核酮糖-5-磷酸激酶缺少 ATP 和 NADPH，光激活的酶也回到无活性状态，RuBP 不能再生，碳固定停止。",
-     "en": "For every three CO₂ fixed, the Calvin cycle makes one triose phosphate and consumes nine ATP and six NADPH (Fig. 20-14), both supplied by the light reactions (Fig. 20-17); several Calvin cycle enzymes are also activated by light-reduced ferredoxin through thioredoxin (Fig. 20-19). Inferred (the textbook answer gives only the site of the block): once DCMU cuts linear electron flow, phosphoglycerate kinase, NADP⁺-glyceraldehyde 3-phosphate dehydrogenase and ribulose 5-phosphate kinase lack ATP and NADPH, the light-activated enzymes return to their inactive forms, RuBP is not regenerated and carbon fixation stops."
+     "zh": "Calvin 循环每固定 3 分子 CO₂ 生成 1 分子丙糖磷酸，需消耗 9 分子 ATP 和 6 分子 NADPH（Fig. 20-14），二者均由光反应提供（Fig. 20-17）；循环中的多个关键酶还依赖光还原的铁氧还蛋白经硫氧还蛋白激活（Fig. 20-19）。DCMU 阻断线性电子流后，磷酸甘油酸激酶、NADP⁺-甘油醛-3-磷酸脱氢酶和核酮糖-5-磷酸激酶缺乏 ATP 和 NADPH，光激活酶亦恢复无活性状态，导致 RuBP 无法再生、碳固定停止（推断；教材答案仅指明电子传递阻断位置）。",
+     "en": "For every three CO₂ fixed, the Calvin cycle produces one triose phosphate at the expense of nine ATP and six NADPH (Fig. 20-14), both supplied by the light reactions (Fig. 20-17); several Calvin cycle enzymes are also activated by light-reduced ferredoxin via thioredoxin (Fig. 20-19). Once DCMU interrupts linear electron flow, phosphoglycerate kinase, NADP⁺-glyceraldehyde 3-phosphate dehydrogenase, and ribulose 5-phosphate kinase lack ATP and NADPH, the light-activated enzymes revert to their inactive forms, RuBP cannot be regenerated, and carbon fixation halts (inferred; the textbook answer specifies only the site of the block)."
     },
     "effects": {
      "reactions": {
@@ -2702,7 +2702,7 @@
    },
    {
     "text": {
-     "zh": "循环电子流只经过光系统 I：电子从铁氧还蛋白经 b₆f 复合体回到质体蓝素和 P700，伴随质子泵送和 ATP 合成，但不生成 NADPH，也不放出 O₂（p. 783，Fig. 19-58）。教材第 30 题：抑制电子经过脱镁叶绿素的传递时，光系统 II 的电子流停止，光系统 I 的电子流减慢，一部分经循环途径继续（答案 p. 1221）。图上没有画循环电子流；第 32 题的离体叶绿体实验中，加 DCMU 后光合磷酸化是停止的（p. 796）。",
+     "zh": "循环电子流仅经过光系统 I：电子从铁氧还蛋白经 b₆f 复合体返回质体蓝素和 P700，伴随质子泵送与 ATP 合成，但不生成 NADPH，也不释放 O₂（p. 783，Fig. 19-58）。在教材第 30 题中，抑制电子经脱镁叶绿素传递时，光系统 II 电子流停止，光系统 I 电子流减慢，但部分电子仍经循环途径继续传递（答案 p. 1221）。本图未绘出循环电子流；而在第 32 题的离体叶绿体实验中，加入 DCMU 后光合磷酸化完全停止（p. 796）。",
      "en": "Cyclic electron flow involves only PSI: electrons pass from ferredoxin back through the b₆f complex to plastocyanin and P700, pumping protons and making ATP without forming NADPH or evolving O₂ (p. 783, Fig. 19-58). In Problem 30, an inhibitor of electron passage through pheophytin stops electron flow through PSII and slows flow through PSI, with some flow continuing by the cyclic pathway (answer on p. 1221). Cyclic flow is not drawn on the map, and in the isolated chloroplasts of Problem 32 photophosphorylation stopped with DCMU (p. 796)."
     },
     "focus": {
@@ -2745,7 +2745,7 @@
    "en": "Hyperinsulinism-hyperammonemia syndrome: glutamate dehydrogenase escapes GTP inhibition"
   },
   "summary": {
-   "zh": "哺乳动物的谷氨酸脱氢酶受 ADP 激活、GTP 抑制。改变 GTP 变构结合位点或以其他方式使酶持续活化的突变，引起人类遗传病高胰岛素-高血氨综合征：血氨升高并伴低血糖（p. 702）。分步依次看谷氨酸脱氢酶、血氨、胰岛素分泌和低血糖；教材没有讲的中间机制已标为推断（全案总览按谷氨酸脱氢酶持续活化标注）。",
+   "zh": "哺乳动物的谷氨酸脱氢酶受 ADP 激活、GTP 抑制。若突变改变其 GTP 变构结合位点或以其他方式使该酶持续活化，便会引发人类遗传病——高胰岛素-高血氨综合征，表现为血氨升高伴低血糖（p. 702）。以下分步说明谷氨酸脱氢酶活化、血氨升高、胰岛素分泌与低血糖的关联，教材未详述的中间机制均已注明为推断；总览默认标注谷氨酸脱氢酶持续活化。",
    "en": "Mammalian glutamate dehydrogenase is activated by ADP and inhibited by GTP. Mutations that alter the allosteric GTP site or otherwise cause permanent activation of the enzyme lead to the human genetic disorder hyperinsulinism-hyperammonemia syndrome: elevated blood ammonia with hypoglycemia (p. 702). The steps cover the enzyme, blood ammonia, insulin secretion and hypoglycemia; links the textbook does not explain are marked as inferred (the overview marks permanently active glutamate dehydrogenase)."
   },
   "effects": {
@@ -2760,7 +2760,7 @@
   "steps": [
    {
     "text": {
-     "zh": "肝细胞中，谷氨酸从胞质运进线粒体，由 L-谷氨酸脱氢酶氧化脱氨，生成 α-酮戊二酸和 NH₄⁺（p. 700，Fig. 18-7）；哺乳动物肝脏的这个酶既能用 NAD⁺ 也能用 NADP⁺。它受一组复杂的变构调节物影响，研究最清楚的是正调节物 ADP 和负调节物 GTP。改变 GTP 结合位点或使酶持续活化的突变引起高胰岛素-高血氨综合征（p. 702）。",
+     "zh": "肝细胞中，谷氨酸从胞质转运至线粒体，由 L-谷氨酸脱氢酶催化氧化脱氨，生成 α-酮戊二酸和 NH₄⁺（p. 700，Fig. 18-7）；哺乳动物肝脏的该酶既可利用 NAD⁺，也可利用 NADP⁺。它受多种变构效应物精细调控，其中研究最清楚的是正调节物 ADP 和负调节物 GTP。改变 GTP 结合位点或使该酶持续活化的突变会导致高胰岛素-高血氨综合征（p. 702）。",
      "en": "In hepatocytes, glutamate is transported from the cytosol into mitochondria, where L-glutamate dehydrogenase deaminates it oxidatively to α-ketoglutarate and NH₄⁺ (p. 700, Fig. 18-7); the mammalian liver enzyme can use either NAD⁺ or NADP⁺. It responds to a complicated array of allosteric modulators, the best studied being the positive modulator ADP and the negative modulator GTP. Mutations that alter the GTP site or otherwise cause permanent activation lead to hyperinsulinism-hyperammonemia syndrome (p. 702)."
     },
     "focus": {
@@ -2781,7 +2781,7 @@
    },
    {
     "text": {
-     "zh": "血氨升高是这个综合征的特征之一（p. 702）。氨对动物组织毒性很大，血中氨的水平受到调节（p. 702）；肝线粒体里释放的 NH₄⁺ 正常情况下由氨甲酰磷酸合成酶 I 引入尿素循环（Fig. 18-10）。",
+     "zh": "血氨升高是该综合征的重要特征之一（p. 702）。氨对动物组织毒性很大，血氨浓度受到严格调控（p. 702）；正常情况下，肝线粒体中释放的 NH₄⁺ 由氨甲酰磷酸合成酶 I 引入尿素循环（Fig. 18-10）。",
      "en": "Elevated blood ammonia is one hallmark of the syndrome (p. 702). Ammonia is quite toxic to animal tissues and its level in blood is regulated (p. 702); NH₄⁺ released in liver mitochondria normally enters the urea cycle through carbamoyl phosphate synthetase I (Fig. 18-10)."
     },
     "focus": {
@@ -2800,8 +2800,8 @@
    },
    {
     "text": {
-     "zh": "胰岛素分泌：β 细胞中葡萄糖代谢使 ATP 升高，ATP 关闭 ATP 门控 K⁺ 通道，质膜去极化，Ca²⁺ 进入，触发胰岛素分泌（Fig. 23-27、Fig. 23-28）。推断（p. 702 只写了症状，没有讲机制）：β 细胞里谷氨酸脱氢酶持续活化，更多 α-酮戊二酸进入三羧酸循环，ATP 升高，血糖不高时也分泌胰岛素。可以对照 p. 955：Kir6.2 或 SUR1 突变使 K⁺ 通道持续关闭、胰岛素持续释放，引起婴儿先天性高胰岛素血症，严重低血糖会造成不可逆的脑损伤。",
-     "en": "Insulin secretion: glucose metabolism in β cells raises ATP, which closes ATP-gated K⁺ channels, depolarizes the membrane and lets Ca²⁺ in, triggering insulin release (Fig. 23-27, Fig. 23-28). Inferred (p. 702 gives only the symptoms): permanently active glutamate dehydrogenase in β cells feeds more α-ketoglutarate into the citric acid cycle, ATP rises and insulin is released even when blood glucose is not high. Compare p. 955: Kir6.2 or SUR1 mutations that keep the K⁺ channels closed cause continuous insulin release and congenital hyperinsulinism, whose severe hypoglycemia can cause irreversible brain damage."
+     "zh": "胰岛素分泌：胰岛 β 细胞代谢葡萄糖使胞内 ATP 升高，关闭 ATP 门控 K⁺ 通道，引起质膜去极化与 Ca²⁺ 内流，从而触发胰岛素分泌（Fig. 23-27、Fig. 23-28）。当 β 细胞中谷氨酸脱氢酶持续活化时，更多 α-酮戊二酸进入三羧酸循环并提高 ATP 水平，即使血糖不高也会刺激胰岛素分泌（推断；p. 702 仅述及症状，未说明机制）。作为对照，Kir6.2 或 SUR1 突变同样使 K⁺ 通道持续关闭、胰岛素持续释放，引起婴儿先天性高胰岛素血症，严重低血糖可造成不可逆的脑损伤（p. 955）。",
+     "en": "Insulin secretion: glucose metabolism in β cells raises ATP, closing ATP-gated K⁺ channels, depolarizing the membrane, and triggering Ca²⁺ influx and insulin release (Fig. 23-27, Fig. 23-28). Permanently active glutamate dehydrogenase in β cells feeds more α-ketoglutarate into the citric acid cycle, raising ATP and stimulating insulin release even when blood glucose is not elevated (inferred; p. 702 gives only the symptoms). By comparison, Kir6.2 or SUR1 mutations that keep K⁺ channels closed cause continuous insulin secretion and congenital hyperinsulinism, whose severe hypoglycemia can lead to irreversible brain damage (p. 955)."
     },
     "effects": {
      "reactions": {
@@ -2830,8 +2830,8 @@
    },
    {
     "text": {
-     "zh": "低血糖：胰岛素使肌肉和脂肪组织摄取葡萄糖增加；在肝里激活糖原合酶、使糖原磷酸化酶失活，把 G6P 引向糖原（p. 951，Table 23-3）；还降低糖异生酶 PEP 羧激酶和葡萄糖-6-磷酸酶的基因表达（Table 15-5，p. 609）。胰岛素过多，血糖就降下来。",
-     "en": "Hypoglycemia: insulin increases glucose uptake by muscle and adipose tissue; in the liver it activates glycogen synthase and inactivates glycogen phosphorylase, channeling G6P into glycogen (p. 951, Table 23-3), and it slows expression of the genes for the gluconeogenic enzymes PEP carboxykinase and glucose 6-phosphatase (Table 15-5, p. 609). With too much insulin, blood glucose falls."
+     "zh": "低血糖：胰岛素促进肌肉和脂肪组织摄取葡萄糖；在肝脏中激活糖原合酶、抑制糖原磷酸化酶，使 G6P 流向糖原合成（p. 951，Table 23-3）；同时降低糖异生酶 PEP 羧激酶和葡萄糖-6-磷酸酶的基因表达（Table 15-5，p. 609）。胰岛素分泌过多因而导致低血糖。",
+     "en": "Hypoglycemia: insulin increases glucose uptake by muscle and adipose tissue; in the liver, it activates glycogen synthase and inactivates glycogen phosphorylase, channeling G6P into glycogen (p. 951, Table 23-3), and represses expression of the genes encoding the gluconeogenic enzymes PEP carboxykinase and glucose 6-phosphatase (Table 15-5, p. 609). Excess insulin therefore causes hypoglycemia."
     },
     "effects": {
      "reactions": {

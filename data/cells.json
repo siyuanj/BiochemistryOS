@@ -1,7 +1,7 @@
 {
   "about": {
-    "zh": "细胞视图按亚细胞定位排布各条反应：所有代谢物位于同一区室的反应直接标在该区室内，跨膜转运蛋白与呼吸链复合体则排布在对应的膜上。区室定位依据代谢模型（RECON1 等）的标注，不包含模型边界上的交换反应。本图为功能示意图，为清晰呈现反应式，各类细胞器均仅绘制单个且作了放大处理，配色参照教材图 1-7。切换具体组织的细胞时，高亮规则与组织视图一致：✓ 表示教材明确提及的主要代谢功能，✕ 表示该组织缺乏或活性极低的步骤，其余浅色反应为未作专门标注的常规通路。每条反应以反应式呈现：箭头上方为酶名，下方小字列出其余底物（+）与产物（→），双向箭头表示可逆反应。",
-    "en": "The cell view places each reaction in its subcellular compartment, with transporters and respiratory complexes positioned on the membranes they span. Compartments follow the source metabolic models (RECON1 and others), excluding boundary exchange reactions. Each cell is drawn as a schematic (colored after Fig. 1-7) with single enlarged organelles to keep reaction equations legible. For tissue-specific cells, highlighting matches the tissue view: ✓ marks principal functions noted in the textbook, ✕ marks absent or minimal steps, and faint reactions are unmarked. Each equation shows the enzyme above the arrow, additional substrates (+) and products (→) below, and a double arrow for reversible steps."
+    "zh": "细胞视图按亚细胞定位排布各条反应：所有代谢物位于同一区室的反应直接标在该区室内，跨膜转运蛋白与呼吸链复合体则排布在对应的膜上。区室定位依据代谢模型（RECON1 等）的标注，不包含模型边界上的交换反应。本图为功能示意图，为清晰呈现反应式，每种细胞器均仅绘制单个并适当放大，配色参照教材图 1-7。切换具体组织的细胞时，高亮规则与组织视图一致：✓ 表示教材明确提及的主要代谢功能，✕ 表示该组织缺乏或活性极低的步骤，其余淡色显示的反应仅表示未作专门标注。每条反应以反应式呈现：箭头上方为酶名，下方小字列出其余底物（+）与产物（→），双向箭头表示可逆反应。",
+    "en": "The cell view places each reaction in its subcellular compartment, with transporters and respiratory complexes positioned on the membranes they span. Compartments follow the source metabolic models (RECON1 and others), excluding boundary exchange reactions. Each cell is drawn as a schematic (colored after Fig. 1-7), showing a single enlarged copy of each organelle to keep reaction equations legible. For tissue-specific cells, highlighting matches the tissue view: ✓ marks principal functions noted in the textbook, ✕ marks absent or minimal steps, and faint reactions are unmarked. Each equation shows the enzyme above the arrow, additional substrates (+) and products (→) below, and a double arrow for reversible steps."
   },
   "frame": [1536, 1024],
   "cells": [
@@ -16,7 +16,7 @@
         "en": "A representative eukaryotic animal cell"
       },
       "summary": {
-        "zh": "参照教材图 1-7 的配色绘制细胞核、粗面内质网、高尔基体、过氧化物酶体、溶酶体与线粒体，网络反应按定位分布于胞质、线粒体基质与内膜、内质网及质膜。",
+        "zh": "参照教材图 1-7 的配色绘制细胞核、粗面内质网、高尔基体、过氧化物酶体、溶酶体与线粒体，代谢网络中的反应按定位分布于胞质、线粒体基质与内膜、内质网及质膜。",
         "en": "Shows the nucleus, rough ER, Golgi complex, peroxisome, lysosome, and mitochondrion colored after Fig. 1-7, with network reactions distributed across the cytosol, mitochondrial matrix and inner membrane, ER, and plasma membrane."
       },
       "ref": ["Fig. 1-7"],
@@ -87,7 +87,7 @@
           "pathways": ["photosynthesis", "glyoxylate"],
           "why": {
             "zh": "动物细胞没有叶绿体；脊椎动物也没有乙醛酸循环，不能由乙酰辅酶 A 净合成葡萄糖。",
-            "en": "Animal cells have no chloroplasts, and vertebrates have no glyoxylate cycle: they cannot make glucose from acetyl-CoA."
+            "en": "Animal cells have no chloroplasts, and vertebrates lack the glyoxylate cycle: they cannot achieve net synthesis of glucose from acetyl-CoA."
           },
           "ref": ["Fig. 1-7", "p. 656-657"]
         },
@@ -95,7 +95,7 @@
           "reactions": ["NIT", "GLUSy"],
           "why": {
             "zh": "固氮酶仅见于部分细菌和古菌，动物也缺乏谷氨酸合酶；总图中包含它们以说明还原态氮如何进入生物圈。",
-            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; they are included in the full network to illustrate how reduced nitrogen enters the biosphere."
+            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; both reactions are included in the full network to illustrate how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
         },
@@ -175,7 +175,7 @@
       },
       "summary": {
         "zh": "肝细胞加工来自肠道的营养物质并分配给其他组织：合成与输出葡萄糖、脂类和酮体，并将多余的氮转化为尿素。左下角颗粒示意糖原储存；教材图 23-14 亦以类似方式将肝脏通路排布于胞质与线粒体中。",
-        "en": "Processes intestinal nutrients for other tissues by synthesizing and exporting glucose, lipids, and ketone bodies while converting excess nitrogen to urea. Granules at the lower left indicate glycogen stores, mirroring the cytosolic–mitochondrial layout of Fig. 23-14."
+        "en": "Processes intestinal nutrients for other tissues by synthesizing and exporting glucose, lipids, and ketone bodies while converting excess nitrogen to urea. Granules at the lower left represent glycogen stores; as in Fig. 23-14, hepatic pathways are arranged across the cytosol and mitochondrion."
       },
       "ref": ["Fig. 23-14", "Fig. 23-11"],
       "tissue": "liver",
@@ -253,7 +253,7 @@
           "reactions": ["NIT", "GLUSy"],
           "why": {
             "zh": "固氮酶仅见于部分细菌和古菌，动物也缺乏谷氨酸合酶；总图中包含它们以说明还原态氮如何进入生物圈。",
-            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; they are included in the full network to illustrate how reduced nitrogen enters the biosphere."
+            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; both reactions are included in the full network to illustrate how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
         },
@@ -363,7 +363,7 @@
           "type": "nucleus",
           "ellipse": [170, 114, 128, 30],
           "label": {
-            "zh": "细胞核（多个，贴在肌膜下）",
+            "zh": "细胞核（多个，位于肌膜下）",
             "en": "Nuclei (several, under the sarcolemma)"
           },
           "labelSize": 15,
@@ -435,7 +435,7 @@
           "reactions": ["NIT", "GLUSy"],
           "why": {
             "zh": "固氮酶仅见于部分细菌和古菌，动物也缺乏谷氨酸合酶；总图中包含它们以说明还原态氮如何进入生物圈。",
-            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; they are included in the full network to illustrate how reduced nitrogen enters the biosphere."
+            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; both reactions are included in the full network to illustrate how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
         },
@@ -560,7 +560,7 @@
           "type": "lipid",
           "ellipse": [340, 526, 288, 418],
           "label": {
-            "zh": "脂滴（甘油三酯）",
+            "zh": "脂滴（三酰甘油）",
             "en": "Lipid droplet (triacylglycerol)"
           },
           "labelSize": 24
@@ -600,7 +600,7 @@
           "reactions": ["NIT", "GLUSy"],
           "why": {
             "zh": "固氮酶仅见于部分细菌和古菌，动物也缺乏谷氨酸合酶；总图中包含它们以说明还原态氮如何进入生物圈。",
-            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; they are included in the full network to illustrate how reduced nitrogen enters the biosphere."
+            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; both reactions are included in the full network to illustrate how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
         },
@@ -793,7 +793,7 @@
           "reactions": ["NIT", "GLUSy"],
           "why": {
             "zh": "固氮酶仅见于部分细菌和古菌，动物也缺乏谷氨酸合酶；总图中包含它们以说明还原态氮如何进入生物圈。",
-            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; they are included in the full network to illustrate how reduced nitrogen enters the biosphere."
+            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; both reactions are included in the full network to illustrate how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
         },
@@ -913,7 +913,7 @@
           "reactions": ["NIT", "GLUSy"],
           "why": {
             "zh": "固氮酶仅见于部分细菌和古菌，动物也缺乏谷氨酸合酶；总图中包含它们以说明还原态氮如何进入生物圈。",
-            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; they are included in the full network to illustrate how reduced nitrogen enters the biosphere."
+            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; both reactions are included in the full network to illustrate how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
         },
@@ -975,8 +975,8 @@
             "en": "No mitochondria"
           },
           "why": {
-            "zh": "成熟红细胞没有线粒体：丙酮酸脱氢酶、三羧酸循环、呼吸链、β-氧化和尿素循环都无法进行，即使有氧也只能把葡萄糖变成乳酸。",
-            "en": "A mature erythrocyte has no mitochondria: no pyruvate dehydrogenase, citric acid cycle, respiratory chain, β-oxidation or urea cycle; even with oxygen it can only turn glucose into lactate."
+            "zh": "成熟红细胞缺乏线粒体，因此丙酮酸脱氢酶反应、三羧酸循环、呼吸链、β-氧化与尿素循环均无法进行；即使在有氧条件下，也只能经糖酵解将葡萄糖转化为乳酸。",
+            "en": "Mature erythrocytes lack mitochondria, so pyruvate dehydrogenase, the citric acid cycle, the respiratory chain, β-oxidation, and the urea cycle are all absent; even in the presence of oxygen, they can only ferment glucose to lactate."
           },
           "ref": ["p. 163", "p. 563", "p. 950"]
         },
@@ -988,8 +988,8 @@
             "en": "No endoplasmic reticulum"
           },
           "why": {
-            "zh": "成熟红细胞也失去了内质网，质膜是它唯一的膜。",
-            "en": "A mature erythrocyte has lost its ER too; the plasma membrane is its only membrane."
+            "zh": "成熟红细胞同样缺乏内质网，质膜是其仅存的膜结构。",
+            "en": "Mature erythrocytes also lack an endoplasmic reticulum, leaving the plasma membrane as their only membrane."
           },
           "ref": ["p. 163", "p. 390"]
         }
@@ -1089,8 +1089,8 @@
         "pathways": ["glycolysis", "pdh_tca", "oxphos", "photosynthesis"],
         "reactions": ["CO2t", "CO2tm", "PYRt2m", "ATPtm", "PIt2m", "FBP", "PGMT", "GALUi", "CATp"],
         "why": {
-          "zh": "植物叶肉细胞视图仅纳入教材中明确涉及植物的通路：糖酵解、三羧酸循环、氧化磷酸化与光合作用（其余按人体 RECON1 模型绘制的通路不在此显示）；同时保留胞质中将运出的磷酸丙糖转化为果糖-6-磷酸与 UDP-葡萄糖以合成蔗糖的几步反应（果糖-1,6-二磷酸酶、磷酸葡萄糖变位酶、UDP-葡萄糖焦磷酸化酶，Fig. 20-24），以及过氧化物酶体中的过氧化氢酶（Fig. 21-8）。",
-          "en": "The plant mesophyll view includes only pathways the textbook covers in plants—glycolysis, the citric acid cycle, oxidative phosphorylation, and photosynthesis (excluding pathways drawn solely from the human RECON1 model)—plus the cytosolic steps converting exported triose phosphates to fructose 6-phosphate and UDP-glucose for sucrose synthesis (FBPase, phosphoglucomutase, UDP-glucose pyrophosphorylase; Fig. 20-24) and peroxisomal catalase (Fig. 21-8)."
+          "zh": "植物叶肉细胞视图仅纳入教材中明确涉及植物的通路，即糖酵解、三羧酸循环、氧化磷酸化与光合作用（其余依据人体 RECON1 模型绘制的通路不在此显示）。此外，图中还保留了胞质内参与蔗糖合成的几步反应——将叶绿体输出的磷酸丙糖转化为果糖-6-磷酸与 UDP-葡萄糖（果糖-1,6-二磷酸酶、磷酸葡萄糖变位酶、UDP-葡萄糖焦磷酸化酶，Fig. 20-24），以及过氧化物酶体中的过氧化氢酶（Fig. 21-8）。",
+          "en": "The plant mesophyll view includes only pathways the textbook covers in plants—glycolysis, the citric acid cycle, oxidative phosphorylation, and photosynthesis—excluding pathways drawn solely from the human RECON1 model. It also retains peroxisomal catalase (Fig. 21-8) and the cytosolic steps that convert exported triose phosphates into fructose 6-phosphate and UDP-glucose for sucrose synthesis (FBPase, phosphoglucomutase, and UDP-glucose pyrophosphorylase; Fig. 20-24)."
         },
         "ref": ["Fig. 1-7", "Fig. 20-24", "Fig. 21-8"]
       },

@@ -13,7 +13,7 @@
   "flip": true,
   "note": {
    "en": "The inner chloroplast membrane is impermeable to most phosphorylated compounds but exchanges one triose phosphate for one Pi: dihydroxyacetone phosphate leaves for sucrose synthesis in the cytosol, and Pi enters for photophosphorylation. It can also carry 3-phosphoglycerate (p. 809, Fig. 20-15).",
-   "zh": "叶绿体内膜对大多数磷酸化合物不通透，但能把磷酸丙糖与 Pi 一对一交换：磷酸二羟丙酮出去，在胞质中合成蔗糖；Pi 进来，用于光合磷酸化。它也能转运 3-磷酸甘油酸（p. 809，Fig. 20-15）。"
+   "zh": "叶绿体内膜对大多数磷酸化化合物不通透，但该转运体可 1:1 交换磷酸丙糖与 Pi：运出磷酸二羟丙酮供胞质合成蔗糖，同时运入 Pi 用于光合磷酸化；它也可转运 3-磷酸甘油酸（p. 809，Fig. 20-15）。"
   },
   "ref": [
    "p. 809",
@@ -74,7 +74,7 @@
   "regulation": [],
   "note": {
    "en": "Inside the chloroplast, fructose 6-phosphate from the Calvin cycle is isomerized to glucose 6-phosphate on the way to starch (p. 809).",
-   "zh": "在叶绿体内，Calvin 循环产生的果糖-6-磷酸被异构为葡萄糖-6-磷酸，走向淀粉（p. 809）。"
+   "zh": "在叶绿体内，Calvin 循环产生的果糖-6-磷酸异构化为葡萄糖-6-磷酸，进入淀粉合成途径（p. 809）。"
   },
   "ref": [
    "p. 809"
@@ -112,7 +112,7 @@
   "regulation": [],
   "note": {
    "en": "Removes the phosphate, making sucrose available for export to other tissues. The synthase step is only mildly exergonic (ΔG′° = −5.7 kJ/mol), but this hydrolysis (ΔG′° = −16.5 kJ/mol) makes the overall synthesis of sucrose essentially irreversible (p. 819, Fig. 20-24).",
-   "zh": "去掉磷酸基，蔗糖就可以运往其他组织。合酶那一步放能不多（ΔG′° = −5.7 kJ/mol），这一步水解（ΔG′° = −16.5 kJ/mol）使蔗糖的整体合成基本不可逆（p. 819，Fig. 20-24）。"
+   "zh": "脱去磷酸基团后，游离蔗糖即可输出至其他组织。蔗糖-6-磷酸合酶催化的一步放能较少（ΔG′° = −5.7 kJ/mol），而本步水解（ΔG′° = −16.5 kJ/mol）使蔗糖的整体合成基本不可逆（p. 819，Fig. 20-24）。"
   },
   "ref": [
    "p. 819",
@@ -131,7 +131,7 @@
   "regulation": [],
   "note": {
    "en": "Transfers glucose residues from ADP-glucose to the nonreducing ends of existing starch molecules. Starch is counted here as one glucose residue. A chloroplast branching enzyme, like the glycogen-branching enzyme, adds the (α1→6) branches of amylopectin (p. 819).",
-   "zh": "把 ADP-葡萄糖上的葡萄糖残基转到已有淀粉分子的非还原端。这里把淀粉按一个葡萄糖残基计量。叶绿体中有类似糖原分支酶的分支酶，形成支链淀粉的 (α1→6) 分支（p. 819）。"
+   "zh": "将 ADP-葡萄糖中的葡萄糖残基转移至已有淀粉分子的非还原端；本图以单个葡萄糖残基计量淀粉。叶绿体中存在类似糖原分支酶的分支酶，催化形成支链淀粉的 (α1→6) 分支（p. 819）。"
   },
   "ref": [
    "p. 819"

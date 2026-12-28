@@ -1,6 +1,6 @@
 {
  "about": {
-  "zh": "清华大学《生物化学(2)(英文)》的代谢反应网络大作业至少自 2018 年起便有延续。本页收录在 GitHub 上公开、可确认属于本课程的历届与同届同学作品，仅保留链接与简短介绍。",
+  "zh": "清华大学《生物化学(2)(英文)》的代谢反应网络大作业至少自 2018 年起延续至今。本页收录在 GitHub 上公开、可确认属于本课程的历届与同届同学作品，仅保留链接与简介。",
   "en": "The metabolic reaction network project for Tsinghua University's Biochemistry (2) (English) has been running since at least 2018. This directory lists confirmed public repositories from current and past students, with links and short summaries."
  },
  "disclaimer": {
@@ -11,17 +11,17 @@
   {
    "year": "2018",
    "title": {"zh": "早期题目留存", "en": "Earliest archived prompt"},
-   "note": {"zh": "课程网站保留了 2018-12-23 截止的旧版 Comprehensive homework，核心三条要求与今年相同。", "en": "The archived course page (hw22.html) preserves the Dec 2018 prompt with the same three core network requirements."}
+   "note": {"zh": "课程网站保留了 2018-12-23 截止的旧版 Comprehensive homework，三条核心要求与今年相同。", "en": "The archived course page (hw22.html) preserves the Dec 2018 prompt with the same three core network requirements."}
   },
   {
    "year": "2020",
    "title": {"zh": "Escher 与 COBRApy 实践", "en": "Escher and COBRApy"},
-   "note": {"zh": "早期公开仓库开始结合 Escher 绘制通路、COBRApy 做通量分析，将代谢图谱做成可计算的网络。", "en": "An early public submission combined Escher pathway maps, COBRApy flux analysis, and BioRender illustrations."}
+   "note": {"zh": "早期公开仓库开始结合 Escher 通路绘图与 COBRApy 通量分析，将代谢图谱构建为可计算的网络。", "en": "An early public submission combined Escher pathway maps, COBRApy flux analysis, and BioRender illustrations."}
   },
   {
    "year": "2025",
    "title": {"zh": "交互网页与多元形式", "en": "Interactive web apps & games"},
-   "note": {"zh": "四组公开作品尝试了不同方向：静态交互图谱、碳原子示踪、Cytoscape 自动排布，以及代谢策略卡牌游戏 Metapoly。", "en": "Four public repositories explored interactive web explorers, carbon tracing, Cytoscape layouts, and the Metapoly strategy card game."}
+   "note": {"zh": "四组公开作品尝试了不同方向：静态交互图谱、碳原子示踪、Cytoscape 自动排布，以及代谢策略卡牌游戏 Metapoly。", "en": "Four public repositories branched into interactive web atlases, carbon tracing, Cytoscape layouts, and the Metapoly strategy card game."}
   },
   {
    "year": "2026",
@@ -39,11 +39,11 @@
    "tags": ["Single-file", "25 pathways", "Quiz (80 Qs)", "Path finder"],
    "summary": {
     "zh": "单文件离线网页：包含 25 张通路图、调控矩阵、路线查找、对比视图与 80 题自测（答案附课件页码），支持四套主题与手机端。",
-    "en": "Single-file offline web app featuring 25 pathway maps, regulation matrix, path finder, comparison view, 80 review questions with slide citations, four themes and mobile layout."
+    "en": "Single-file offline web app featuring 25 pathway maps, a regulation matrix, a path finder, a comparison view, 80 review questions with slide citations, four themes, and a mobile layout."
    },
    "notice": {
     "zh": "原作者 README 注明页面仅供课程复习使用，请勿转载课程衍生内容。",
-    "en": "Author's README notes the page is shared for course review only; do not redistribute course-derived content."
+    "en": "The author's README notes that the page is shared for course review only; please do not redistribute course-derived content."
    }
   },
   {
@@ -54,7 +54,7 @@
    "web_url": "https://jiangchuanlinyu.github.io/metabolic-atlas/",
    "tags": ["PPT → Web", "1053 objects", "Cell filter", "Path finder"],
    "summary": {
-    "zh": "将一整张 PowerPoint 代谢总图逐对象（1053 个）导入为可交互网页，支持按通路高亮、按细胞类型筛选与两点找路线。",
+    "zh": "将一整张 PowerPoint 代谢总图中的 1,053 个对象逐一导入可交互网页，支持按通路高亮、按细胞类型筛选与两点路径查找。",
     "en": "Imports a hand-crafted PowerPoint master map object-by-object (1,053 elements) into an interactive web atlas with pathway highlights, cell-type filters and two-point path finding."
    }
   },
@@ -78,7 +78,7 @@
    "web_url": "https://ayanokoujisakurai.github.io/biochemistry-metabolic-network/",
    "tags": ["Multi-page site", "Liver/Muscle/Brain", "Card game"],
    "summary": {
-    "zh": "多页代谢网站（总览、反应网络、关键分子与酶、肝/肌/脑细胞视角），并附带一套 2–4 人代谢策略卡牌游戏 Metapoly。",
+    "zh": "多页面代谢学习网站（包含总览、反应网络、关键分子与酶及肝/肌/脑细胞视角），并附带一套 2–4 人代谢策略卡牌游戏 Metapoly。",
     "en": "Multi-page site covering network overview, key molecules and enzymes, and liver/muscle/brain views, alongside a 2–4 player metabolic strategy card game (Metapoly)."
    }
   },
@@ -115,7 +115,7 @@
    "tags": ["Cytoscape", "py4cytoscape", "yFiles"],
    "summary": {
     "zh": "基于 Cytoscape（.cys）构建的代谢网络，使用 py4cytoscape 与 yFiles 自动排布，并导出网页版与课堂汇报版（内容在 master 分支）。",
-    "en": "Cytoscape (.cys) metabolic network automated with py4cytoscape and yFiles layouts, with exported HTML and presentation versions (on the master branch)."
+    "en": "Cytoscape (.cys) metabolic network with automated py4cytoscape and yFiles layouts, exported in HTML and presentation formats (on the master branch)."
    }
   },
   {
@@ -127,7 +127,7 @@
    "tags": ["Escher", "COBRApy", "FBA", "BioRender"],
    "summary": {
     "zh": "2020 年的早期公开仓库：使用 Escher 绘制代谢通路、COBRApy 做通量平衡分析，并以 BioRender 补图，同样以 Lehninger 为参考。",
-    "en": "An early 2020 repository combining Escher pathway maps, COBRApy flux balance analysis, and BioRender illustrations based on Lehninger."
+    "en": "An early public repository from 2020 combining Escher pathway maps, COBRApy flux balance analysis, and BioRender illustrations based on Lehninger."
    }
   }
  ]

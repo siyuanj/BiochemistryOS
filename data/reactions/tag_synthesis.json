@@ -54,7 +54,7 @@
   "regulation": [],
   "note": {
    "en": "Strategy 2 (the Kennedy pathway): the head group is activated instead, and diacylglycerol displaces CMP from CDP-choline to form phosphatidylcholine (Fig. 21-24, p. 856). Except in the liver, this is the only route to phosphatidylcholine in mammalian tissues (p. 856).",
-   "zh": "策略二（Kennedy 途径）：被活化的是头部，二酰甘油从 CDP-胆碱上置换出 CMP，生成磷脂酰胆碱（Fig. 21-24，p. 856）。哺乳动物中除肝以外的组织，磷脂酰胆碱只能这样合成（p. 856）。"
+   "zh": "策略二（Kennedy 途径）：改由极性头部先被活化，二酰甘油从 CDP-胆碱上置换出 CMP，生成磷脂酰胆碱（Fig. 21-24，p. 856）。在哺乳动物除肝脏外的组织中，这是合成磷脂酰胆碱的唯一途径（p. 856）。"
   },
   "ref": [
    "Fig. 21-24",
@@ -75,7 +75,7 @@
   "regulation": [],
   "note": {
    "en": "Transesterification with a third fatty acyl-CoA makes the triacylglycerol (p. 849, Fig. 21-18). Insulin stimulates the conversion of dietary carbohydrate and protein into stored triacylglycerol (Fig. 21-19); hydrolysis by lipases and resynthesis form the triacylglycerol cycle (Fig. 21-20).",
-   "zh": "与第三个脂酰辅酶 A 进行转酯，生成三酰甘油（p. 849，Fig. 21-18）。胰岛素促进把食物中的糖和蛋白质转化为储存的三酰甘油（Fig. 21-19）；脂肪酶水解与再合成构成三酰甘油循环（Fig. 21-20）。"
+   "zh": "与第三分子脂酰辅酶 A 发生转酯反应，生成三酰甘油（p. 849，Fig. 21-18）。胰岛素促进将膳食中的糖类和蛋白质转化为储存的三酰甘油（Fig. 21-19）；脂肪酶水解与再合成共同构成三酰甘油循环（Fig. 21-20）。"
   },
   "ref": [
    "p. 849",

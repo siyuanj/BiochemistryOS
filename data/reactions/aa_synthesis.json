@@ -68,7 +68,7 @@
   "kind": "spontaneous",
   "note": {
    "en": "No enzyme: the semialdehyde undergoes rapid, reversible cyclization to Δ1-pyrroline-5-carboxylate (P5C), with the equilibrium favoring P5C (p. 892-893). This cyclization is why ornithine cannot simply be made from the semialdehyde in the proline pathway; bacteria avoid it by acetylating glutamate first (Fig. 22-12).",
-   "zh": "无需酶：半醛快速、可逆地环化为 Δ¹-吡咯啉-5-羧酸（P5C），平衡偏向 P5C（p. 892-893）。正因为这一环化，脯氨酸途径中的半醛难以大量转为鸟氨酸；细菌先把谷氨酸乙酰化来避开环化（Fig. 22-12）。"
+   "zh": "非酶促自发反应：半醛快速、可逆地环化为 Δ¹-吡咯啉-5-羧酸（P5C），平衡偏向 P5C（p. 892-893）。正因这一环化，脯氨酸途径中的半醛难以大量转为鸟氨酸；细菌通过先将谷氨酸乙酰化来避免环化（Fig. 22-12）。"
   },
   "ref": [
    "Fig. 22-12",
@@ -87,7 +87,7 @@
   "stage": 11,
   "note": {
    "en": "Reduces the acyl phosphate with NADPH or NADH to glutamate γ-semialdehyde (Fig. 22-12, p. 892); drawn with NADPH as in the model.",
-   "zh": "用 NADPH 或 NADH 把酰基磷酸还原为谷氨酸 γ-半醛（Fig. 22-12，p. 892）；按模型画成 NADPH。"
+   "zh": "利用 NADPH 或 NADH 将酰基磷酸还原为谷氨酸 γ-半醛（Fig. 22-12，p. 892）；本图依代谢模型以 NADPH 表示。"
   },
   "ref": [
    "Fig. 22-12",
@@ -162,7 +162,7 @@
   "stage": 11,
   "note": {
    "en": "Biological N2 fixation, found only in certain bacteria and archaea (p. 882); drawn here to show where reduced nitrogen enters the biosphere. Overall: N2 + 10H+ + 8e− + 16ATP + 16H2O → 2NH4+ + H2 + 16ADP + 16Pi (p. 883). In the equation drawn here the 16 H+ released by ATP hydrolysis are netted against the 10 H+ consumed, leaving 6 H+ as products. Electrons come from reduced ferredoxin through dinitrogenase reductase (Fig. 22-4). Both proteins are inactivated by O2 (reductase half-life about 30 s in air, dinitrogenase about 10 min), so legume root nodules keep O2 low with leghemoglobin (p. 887).",
-   "zh": "生物固氮，只有部分细菌和古菌能进行（p. 882）；画在这里是为了说明还原态氮从哪里进入生物圈。总反应：N₂ + 10H⁺ + 8e⁻ + 16ATP + 16H₂O → 2NH₄⁺ + H₂ + 16ADP + 16Pi（p. 883）。这里画出的反应式把 ATP 水解释放的 16 个 H⁺ 与消耗的 10 个 H⁺ 相抵，因此产物一侧剩 6 个 H⁺。电子由还原型铁氧还蛋白经固氮酶还原酶传给固氮酶（Fig. 22-4）。两种蛋白都会被 O₂ 失活（空气中还原酶半衰期约 30 s，固氮酶约 10 min），豆科根瘤用豆血红蛋白把 O₂ 维持在低水平（p. 887）。"
+   "zh": "生物固氮仅见于部分细菌和古菌（p. 882），纳入此步以说明还原态氮进入生物圈的起点。总反应为 N₂ + 10H⁺ + 8e⁻ + 16ATP + 16H₂O → 2NH₄⁺ + H₂ + 16ADP + 16Pi（p. 883）；本图反应式将 ATP 水解释放的 16 个 H⁺ 与消耗的 10 个 H⁺ 抵消，因此产物侧净余 6 个 H⁺。电子由还原型铁氧还蛋白经固氮酶还原酶传给固氮酶（Fig. 22-4）。两种蛋白均易被 O₂ 失活（空气中还原酶半衰期约 30 s，固氮酶约 10 min），豆科根瘤借豆血红蛋白将 O₂ 维持在低水平（p. 887）。"
   },
   "ref": [
    "p. 883",
@@ -220,7 +220,7 @@
   "stage": 11,
   "note": {
    "en": "First step of serine synthesis, the same in all organisms: the hydroxyl group of the glycolytic intermediate 3-phosphoglycerate is oxidized (NAD+) to 3-phosphohydroxypyruvate (Fig. 22-14).",
-   "zh": "丝氨酸合成第一步，各种生物相同：糖酵解中间物 3-磷酸甘油酸的羟基被氧化（NAD⁺）为 3-磷酸羟基丙酮酸（Fig. 22-14）。"
+   "zh": "丝氨酸合成第一步，各类生物均相同：糖酵解中间体 3-磷酸甘油酸的羟基在 NAD⁺ 参与下被氧化为 3-磷酸羟基丙酮酸（Fig. 22-14）。"
   },
   "ref": [
    "Fig. 22-14",

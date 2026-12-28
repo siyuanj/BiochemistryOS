@@ -86,7 +86,7 @@
    }
   ],
   "note": {
-   "en": "Adds the glucose of UDP-glucose to the nonreducing end of a glycogen chain by an α1→4 bond. Drawn per glucose residue: one residue in, one out.",
+   "en": "Adds the glucose moiety of UDP-glucose to the nonreducing end of a glycogen chain via an (α1→4) linkage. The reaction is represented per single glucose residue added.",
    "zh": "把 UDP-葡萄糖中的葡萄糖以 α1→4 键连到糖原链的非还原端。这里按“一个葡萄糖残基”计量。"
   },
   "ref": [
@@ -155,7 +155,7 @@
   ],
   "note": {
    "en": "Phosphorolysis: Pi attacks the α1→4 bond at a nonreducing end, releasing glucose 1-phosphate without spending ATP. It stops four residues from a branch point.",
-   "zh": "磷酸解：Pi 攻击非还原端的 α1→4 糖苷键，释放葡萄糖-1-磷酸，不消耗 ATP。在距分支点 4 个残基处停止。"
+   "zh": "磷酸解：Pi 进攻非还原端的 α1→4 糖苷键，释放葡萄糖-1-磷酸，不消耗 ATP；反应在距分支点 4 个残基处停止。"
   },
   "ref": [
    "Fig. 15-27",
@@ -175,8 +175,8 @@
   "pathway": "glycogen",
   "stage": 9,
   "note": {
-   "en": "Its transferase activity moves three residues of a branch to a nonreducing end; its α1→6 glucosidase activity then releases the last residue at the branch point as free glucose (Fig. 15-28). Only this glucosidase step is drawn.",
-   "zh": "其转移酶活性把分支上的 3 个残基移到非还原端，α1→6 葡萄糖苷酶活性再把分支点上的最后一个残基以游离葡萄糖释放（Fig. 15-28）。图上只画葡萄糖苷酶这一步。"
+   "en": "Its transferase activity moves three residues of a branch to a nonreducing end, and its (α1→6) glucosidase activity then releases the remaining branch-point residue as free glucose (Fig. 15-28). Only the glucosidase step is shown here.",
+   "zh": "其转移酶活性将分支上的 3 个残基转移至非还原端，随后 α1→6 葡萄糖苷酶活性将分支点残留的最后一个残基以游离葡萄糖形式释放（Fig. 15-28）。本图仅表示葡萄糖苷酶催化的一步。"
   },
   "ref": [
    "Fig. 15-28"
@@ -196,7 +196,7 @@
   "regulation": [],
   "note": {
    "en": "Glycogen synthase cannot make (α1→6) bonds. The branching enzyme (amylo (1→4) to (1→6) transglycosylase) moves a terminal fragment of 6 or 7 residues from a branch of at least 11 residues to the C-6 hydroxyl of a residue further inside, creating a new branch point (p. 619, Fig. 15-33). Its deficiency is type IV (Andersen) glycogen storage disease (Box 15-4).",
-   "zh": "糖原合酶不能形成 (α1→6) 键。分支酶（淀粉 (1→4)→(1→6) 转糖基酶）把至少 11 个残基长的分支末端 6～7 个残基转到更靠内的一个残基的 C-6 羟基上，形成新的分支点（p. 619，Fig. 15-33）。它的缺陷是 IV 型（Andersen 病）糖原贮积病（Box 15-4）。"
+   "zh": "糖原合酶不能形成 (α1→6) 键。分支酶（淀粉 (1→4)→(1→6) 转糖基酶）将长度不少于 11 个残基的支链末端 6–7 个残基转移至更内侧残基的 C-6 羟基上，形成新的分支点（p. 619，Fig. 15-33）。该酶缺陷导致 IV 型糖原贮积病（Andersen 病，Box 15-4）。"
   },
   "ref": [
    "p. 619",

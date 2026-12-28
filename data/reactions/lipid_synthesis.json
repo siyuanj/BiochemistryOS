@@ -12,7 +12,7 @@
   "flip": true,
   "note": {
    "en": "Acetyl groups leave the mitochondrion as citrate, because acetyl-CoA itself cannot cross the inner membrane. Citrate is exported when mitochondrial acetyl-CoA and ATP are high (p. 840-841). In the model it is exchanged for malate.",
-   "zh": "乙酰辅酶 A 不能穿过线粒体内膜，乙酰基以柠檬酸的形式运出。线粒体内乙酰辅酶 A 和 ATP 充足时柠檬酸被运出（p. 840-841）。模型里它与苹果酸交换。"
+   "zh": "乙酰辅酶 A 不能穿过线粒体内膜，乙酰基因而以柠檬酸的形式运出。线粒体内乙酰辅酶 A 和 ATP 充足时柠檬酸外运（p. 840-841）；本模型中以与苹果酸反向交换的方式表示。"
   },
   "ref": [
    "Fig. 21-10",
@@ -232,8 +232,8 @@
    }
   ],
   "note": {
-   "en": "Committed step of cholesterol synthesis and its major control point (p. 869). Mevalonate goes on through activated isoprenes and squalene to cholesterol (Fig. 21-33). Statins resemble mevalonate and are competitive inhibitors (p. 873, Box 21-3). Drawn in the cytosol: in the model the enzyme sits in the ER lumen and peroxisome, which the textbook does not show.",
-   "zh": "胆固醇合成的定向步骤和主要调控点（p. 869）。甲羟戊酸再经活化异戊二烯、鲨烯生成胆固醇（Fig. 21-33）。他汀类药物结构类似甲羟戊酸，是它的竞争性抑制剂（p. 873，Box 21-3）。这里画在胞质：模型把该酶放在内质网腔和过氧化物酶体中，教材没有这样画。"
+   "en": "Committed step of cholesterol synthesis and its major control point (p. 869). Mevalonate proceeds through activated isoprenes and squalene to cholesterol (Fig. 21-33). Statins resemble mevalonate and act as competitive inhibitors (p. 873, Box 21-3). Shown in the cytosol to match the textbook scheme (RECON1 assigns this enzyme to the ER lumen and peroxisome).",
+   "zh": "胆固醇合成的定向步骤和主要调控点（p. 869）。甲羟戊酸随后经活化异戊二烯和鲨烯生成胆固醇（Fig. 21-33）。他汀类药物结构类似甲羟戊酸，为该酶的竞争性抑制剂（p. 873，Box 21-3）。本图依教材简化绘于胞质（RECON1 模型将该酶定位于内质网腔与过氧化物酶体）。"
   },
   "ref": [
    "Fig. 21-34",

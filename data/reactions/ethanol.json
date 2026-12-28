@@ -13,7 +13,7 @@
   "flip": true,
   "note": {
    "en": "Reduces acetaldehyde to ethanol with NADH from glyceraldehyde 3-phosphate dehydrogenase, so NAD⁺ is regenerated and glycolysis can go on without O₂ (p. 565, Fig. 14-14). In humans the same enzyme works in the opposite direction, oxidizing ethanol (p. 565).",
-   "zh": "用甘油醛-3-磷酸脱氢酶产生的 NADH 把乙醛还原成乙醇，从而再生 NAD⁺，使糖酵解在无氧时继续（p. 565，Fig. 14-14）。在人体内同一个酶反方向工作，把乙醇氧化（p. 565）。"
+   "zh": "利用甘油醛-3-磷酸脱氢酶产生的 NADH 将乙醛还原为乙醇，从而再生 NAD⁺，使糖酵解在无氧条件下继续进行（p. 565，Fig. 14-14）。在人体内，同一酶催化逆反应以氧化乙醇（p. 565）。"
   },
   "ref": [
    "p. 565",

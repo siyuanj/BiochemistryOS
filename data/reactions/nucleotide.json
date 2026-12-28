@@ -42,7 +42,7 @@
     "mode": "allosteric",
     "note": {
      "en": "Excess AMP inhibits its own branch without affecting GMP synthesis (p. 914). Fig. 22-37 shows the E. coli enzymes; regulation differs in other organisms.",
-     "zh": "AMP 过多时抑制自身分支，不影响 GMP 合成（p. 914）。Fig. 22-37 画的是大肠杆菌的酶，其他生物的调控有所不同。"
+     "zh": "AMP 过多时抑制自身分支，不影响 GMP 合成（p. 914）。Fig. 22-37 以大肠杆菌酶为例，其他生物的调控机制有所不同。"
     }
    }
   ]
@@ -137,7 +137,7 @@
   "stage": 11,
   "note": {
    "en": "Regenerates tetrahydrofolate from the dihydrofolate made by thymidylate synthase; serine hydroxymethyltransferase then reloads the one-carbon unit (Fig. 22-47, p. 920). Drug target: methotrexate inhibits this enzyme (p. 923, Fig. 22-52).",
-   "zh": "把胸苷酸合酶生成的二氢叶酸还原为四氢叶酸；之后丝氨酸羟甲基转移酶重新装上一碳单位（Fig. 22-47，p. 920）。药物靶点：甲氨蝶呤抑制这个酶（p. 923，Fig. 22-52）。"
+   "zh": "将胸苷酸合酶生成的二氢叶酸还原为四氢叶酸，随后由丝氨酸羟甲基转移酶重新引入一碳单位（Fig. 22-47，p. 920）。药物靶点：甲氨蝶呤抑制该酶（p. 923，Fig. 22-52）。"
   },
   "ref": [
    "Fig. 22-47",
@@ -157,8 +157,8 @@
   "pathway": "nucleotide",
   "stage": 11,
   "note": {
-   "en": "Oxidizes dihydroorotate to orotate (Fig. 22-38). The textbook names NAD+ as the ultimate electron acceptor (p. 915); the RECON1 model draws the human enzyme passing electrons to mitochondrial ubiquinone, which is shown here.",
-   "zh": "把二氢乳清酸氧化为乳清酸（Fig. 22-38）。教材写的最终电子受体是 NAD⁺（p. 915）；RECON1 模型中人体的这个酶把电子交给线粒体的泛醌，这里按模型画。"
+   "en": "Oxidizes dihydroorotate to orotate (Fig. 22-38). While the textbook lists NAD+ as the ultimate electron acceptor (p. 915), RECON1 represents the human enzyme as transferring electrons to mitochondrial ubiquinone, which is shown here.",
+   "zh": "将二氢乳清酸氧化为乳清酸（Fig. 22-38）。教材中最终电子受体写作 NAD⁺（p. 915），而 RECON1 模型按人源酶将电子传递至线粒体泛醌，本图采用后者表示。"
   },
   "ref": [
    "Fig. 22-38",
@@ -177,8 +177,8 @@
   "stage": 11,
   "flip": true,
   "note": {
-   "en": "Removal of water closes the pyrimidine ring, giving L-dihydroorotate (p. 915, Fig. 22-38). The model writes the reaction in reverse.",
-   "zh": "脱水使嘧啶环闭合，生成 L-二氢乳清酸（p. 915，Fig. 22-38）。模型把反应写成反方向。"
+   "en": "Dehydration closes the pyrimidine ring to form L-dihydroorotate (p. 915, Fig. 22-38). RECON1 defines this stoichiometry in the reverse direction; it is displayed here in the biosynthetic direction.",
+   "zh": "脱水使嘧啶环闭合，生成 L-二氢乳清酸（p. 915，Fig. 22-38）。RECON1 原始模型将该反应记为逆方向，本图按生物合成方向展示。"
   },
   "ref": [
    "Fig. 22-38",
@@ -196,8 +196,8 @@
   "pathway": "nucleotide",
   "stage": 11,
   "note": {
-   "en": "Converts dUTP to dUMP, the immediate precursor of thymidylate. It must be efficient to keep dUTP low so that uracil is not incorporated into DNA (p. 920, Fig. 22-46). Not in RECON1; written here from the textbook.",
-   "zh": "把 dUTP 水解为 dUMP（胸苷酸的直接前体）。这一步必须高效，使 dUTP 保持低水平，避免尿嘧啶掺入 DNA（p. 920，Fig. 22-46）。RECON1 没有这个反应，按教材自定义。"
+   "en": "Converts dUTP to dUMP, the immediate precursor of thymidylate. High catalytic efficiency keeps dUTP levels low so that uracil is not incorporated into DNA (p. 920, Fig. 22-46). Not included in RECON1; added here from the textbook.",
+   "zh": "将 dUTP 水解为胸苷酸的直接前体 dUMP。该步骤须高效进行，使 dUTP 维持在低水平，防止尿嘧啶掺入 DNA（p. 920，Fig. 22-46）。RECON1 未收录此反应，本图依教材补充。"
   },
   "ref": [
    "Fig. 22-46",
@@ -232,7 +232,7 @@
     "mode": "allosteric",
     "note": {
      "en": "End-product feedback inhibition (p. 914). Fig. 22-37 shows the E. coli enzymes; regulation differs in other organisms.",
-     "zh": "终产物反馈抑制（p. 914）。Fig. 22-37 画的是大肠杆菌的酶，其他生物的调控有所不同。"
+     "zh": "终产物反馈抑制（p. 914）。Fig. 22-37 以大肠杆菌酶为例，其他生物的调控机制有所不同。"
     }
    },
    {
@@ -241,7 +241,7 @@
     "mode": "allosteric",
     "note": {
      "en": "End product; acts synergistically with GMP (concerted inhibition, p. 914).",
-     "zh": "终产物；与 GMP 协同抑制（协同抑制，p. 914）。"
+     "zh": "终产物；与 GMP 共同发挥协同抑制作用（p. 914）。"
     }
    },
    {
@@ -298,7 +298,7 @@
     "mode": "allosteric",
     "note": {
      "en": "Excess GMP inhibits its own branch without affecting AMP synthesis (p. 914). Fig. 22-37 shows the E. coli enzymes; regulation differs in other organisms.",
-     "zh": "GMP 过多时抑制自身分支，不影响 AMP 合成（p. 914）。Fig. 22-37 画的是大肠杆菌的酶，其他生物的调控有所不同。"
+     "zh": "GMP 过多时抑制自身分支，不影响 AMP 合成（p. 914）。Fig. 22-37 以大肠杆菌酶为例，其他生物的调控机制有所不同。"
     }
    }
   ]
@@ -368,8 +368,8 @@
   "stage": 11,
   "flip": true,
   "note": {
-   "en": "The finished pyrimidine ring receives its ribose 5-phosphate from PRPP, giving orotidylate (OMP); unlike purines, the ring is made first (p. 915, Fig. 22-38). The model writes the reaction in reverse.",
-   "zh": "已闭合的嘧啶环从 PRPP 接上 5-磷酸核糖，生成乳清苷酸（OMP）；与嘌呤不同，嘧啶是先成环再接核糖（p. 915，Fig. 22-38）。模型把反应写成反方向。"
+   "en": "The completed pyrimidine ring receives ribose 5-phosphate from PRPP to form orotidylate (OMP); unlike purines, the ring is assembled before sugar attachment (p. 915, Fig. 22-38). RECON1 defines this stoichiometry in the reverse direction; it is displayed here in the biosynthetic direction.",
+   "zh": "已闭合的嘧啶环从 PRPP 获得 5-磷酸核糖，生成乳清苷酸（OMP）；与嘌呤不同，嘧啶先成环再连接核糖（p. 915，Fig. 22-38）。RECON1 原始模型将该反应记为逆方向，本图按生物合成方向展示。"
   },
   "ref": [
    "Fig. 22-38",
@@ -388,8 +388,8 @@
   "stage": 11,
   "kind": "lumped",
   "note": {
-   "en": "Nine model reactions drawn as one step. The side substrates are the ring-atom sources of Fig. 22-34: glycine (C-4, C-5, N-7), two formyl groups from N10-formyltetrahydrofolate (C-2, C-8), the amide N of a second glutamine (N-3), CO2 (C-6) and aspartate (N-1, released carbon skeleton as fumarate); N-9 came from glutamine in the previous step. Four ATP are used here (Fig. 22-35); in higher eukaryotes AIR is carboxylated directly (step 6a), as in the model.",
-   "zh": "模型里 9 个反应合成一步画。侧底物就是 Fig. 22-34 中嘌呤环原子的来源：甘氨酸（C-4、C-5、N-7）、N¹⁰-甲酰四氢叶酸提供的两个甲酰基（C-2、C-8）、第二个谷氨酰胺的酰胺氮（N-3）、CO₂（C-6）和天冬氨酸（N-1，碳骨架以延胡索酸放出）；N-9 在上一步来自谷氨酰胺。这一段消耗 4 个 ATP（Fig. 22-35）；高等真核生物中 AIR 直接羧化（步骤 6a），与模型一致。"
+   "en": "Combines nine sequential reactions into one summary step. The cosubstrates correspond to the purine ring-atom sources in Fig. 22-34: glycine (C-4, C-5, N-7), two formyl groups from N10-formyltetrahydrofolate (C-2, C-8), the amide N of a second glutamine (N-3), CO2 (C-6), and aspartate (N-1, whose carbon skeleton leaves as fumarate); N-9 was supplied by glutamine in the previous step. Four ATP are consumed here (Fig. 22-35); in higher eukaryotes AIR is carboxylated directly (step 6a), matching the RECON1 stoichiometry.",
+   "zh": "此处将 9 步连续反应合并为一步表示。参与反应的辅底物对应 Fig. 22-34 中嘌呤环各原子的来源：甘氨酸（C-4、C-5、N-7）、N¹⁰-甲酰四氢叶酸提供的两个甲酰基（C-2、C-8）、第二分子谷氨酰胺的酰胺氮（N-3）、CO₂（C-6）以及天冬氨酸（N-1，碳骨架以延胡索酸释放）；N-9 已在上一步由谷氨酰胺提供。本段共消耗 4 分子 ATP（Fig. 22-35）；高等真核生物中 AIR 直接羧化（步骤 6a），与模型一致。"
   },
   "ref": [
    "Fig. 22-34",
@@ -425,7 +425,7 @@
     "mode": "allosteric",
     "note": {
      "en": "Binds the primary regulation (activity) site and activates the enzyme (Fig. 22-44, p. 919). Described for E. coli.",
-     "zh": "结合主要调节（活性）位点，激活酶（Fig. 22-44，p. 919）。教材描述的是大肠杆菌的酶。"
+     "zh": "结合主要调节（活性调节）位点并激活该酶（Fig. 22-44，p. 919）。教材以大肠杆菌的酶为例。"
     }
    },
    {
@@ -434,7 +434,7 @@
     "mode": "allosteric",
     "note": {
      "en": "At the activity site dATP inactivates the enzyme (Fig. 22-44, p. 919).",
-     "zh": "dATP 结合活性位点使酶失活（Fig. 22-44，p. 919）。"
+     "zh": "dATP 结合活性调节位点使该酶失活（Fig. 22-44，p. 919）。"
     }
    },
    {
@@ -474,7 +474,7 @@
     "mode": "allosteric",
     "note": {
      "en": "Activity site (Fig. 22-44). ATP or a little dATP at the substrate-specificity site also favors reduction of UDP and CDP (p. 919).",
-     "zh": "活性位点（Fig. 22-44）。ATP 或少量 dATP 结合底物专一性位点时，还促进 UDP、CDP 的还原（p. 919）。"
+     "zh": "结合活性调节位点以激活该酶（Fig. 22-44）。ATP 或少量 dATP 结合底物专一性位点时，还促进 UDP 和 CDP 的还原（p. 919）。"
     }
    },
    {
@@ -483,7 +483,7 @@
     "mode": "allosteric",
     "note": {
      "en": "Activity site: inactivates the enzyme (Fig. 22-44). In small amounts dATP binds the substrate-specificity site instead and increases the reduction of pyrimidine nucleotides (p. 919).",
-     "zh": "活性位点：使酶失活（Fig. 22-44）。少量 dATP 则结合底物专一性位点，促进嘧啶核苷酸（UDP、CDP）的还原（p. 919）。"
+     "zh": "结合活性调节位点使该酶失活（Fig. 22-44）。低浓度 dATP 则结合底物专一性位点，促进嘧啶核苷酸（UDP、CDP）的还原（p. 919）。"
     }
    }
   ]
@@ -546,13 +546,13 @@
     "mode": "competitive",
     "note": {
      "en": "The same drug acts on this first step, because one enzyme, xanthine oxidase, oxidizes both hypoxanthine and xanthine; oxypurinol stays bound to the reduced enzyme (Fig. 22-50, p. 923).",
-     "zh": "同一种药也作用于这一步：次黄嘌呤和黄嘌呤都由同一个酶（黄嘌呤氧化酶）氧化；氧嘌醇紧密结合还原态酶（Fig. 22-50，p. 923）。"
+     "zh": "该药物同样抑制此步：次黄嘌呤和黄嘌呤均由黄嘌呤氧化酶催化氧化；氧嘌醇紧密结合还原态酶（Fig. 22-50，p. 923）。"
     }
    }
   ],
   "note": {
    "en": "First oxidation step of purine catabolism catalyzed by xanthine oxidase (a Mo/Fe-S flavoenzyme using O₂), converting hypoxanthine to xanthine and H₂O₂ (Fig. 22-48, p. 921). Drawn in cytosol as in mammalian purine catabolism (RECON1 places XAO2x in peroxisomes).",
-   "zh": "嘌呤分解中由黄嘌呤氧化酶（含钼和铁硫簇的黄素酶，以 O₂ 为电子受体）催化的第一步氧化，将次黄嘌呤氧化为黄嘌呤并产生 H₂O₂（Fig. 22-48，p. 921）。按哺乳动物定位画在胞质（RECON1 模型记在过氧化物酶体）。"
+   "zh": "嘌呤分解中由黄嘌呤氧化酶（含钼和铁硫簇的黄素酶，以 O₂ 为电子受体）催化的第一步氧化，将次黄嘌呤氧化为黄嘌呤并产生 H₂O₂（Fig. 22-48，p. 921）。本图依哺乳动物定位绘于胞质（RECON1 模型将其归入过氧化物酶体）。"
   },
   "ref": [
    "Fig. 22-48",
@@ -577,7 +577,7 @@
     "effect": "inhibit",
     "mode": "competitive",
     "note": {
-     "en": "Substrate-analog drug used to treat gout (gout: p. 922): xanthine oxidase converts allopurinol at its active site to oxypurinol, a strong competitive inhibitor that remains tightly bound to the reduced enzyme and blocks uric acid formation (Fig. 22-50, p. 923).",
+     "en": "Substrate-analog drug used to treat gout (p. 922): xanthine oxidase converts allopurinol at its active site to oxypurinol, a strong competitive inhibitor that remains tightly bound to the reduced enzyme and blocks uric acid formation (Fig. 22-50, p. 923).",
      "zh": "治疗痛风（p. 922）的底物类似物药物：黄嘌呤氧化酶在活性位点将别嘌醇转化为氧嘌醇，后者是紧密结合还原态酶的强竞争性抑制剂，阻断尿酸生成（Fig. 22-50，p. 923）。"
     }
    }

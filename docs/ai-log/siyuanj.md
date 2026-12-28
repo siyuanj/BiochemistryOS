@@ -938,3 +938,12 @@
 - AI 自己判断的部分：移动端停用毛玻璃改为高不透明度纯净表面以换取 60fps；仅在部署产物 `_site/data.js` 启用 `JSON.parse` 包装而不改仓库 `web/data.js` 以保持 `tools/report.py` 兼容；Service Worker 仅在 `https:` 注册。
 - AI 自己核对过的：`python3 tools/build.py --check --require-complete all` 末行 `OK`；在 Chrome for Testing 4× CPU 节流下完成移动端（390×844 DPR 3）前后实测（双指缩放与抽屉拖动均降至 0 掉帧、max 16.8 ms，抽屉拖动 layout 90.4 ms → 0 ms，点选耗时减半，细胞视图二次切换提速约 5×）；桌面端 `tools/perf.mjs --throttle 4 --runs 2` 无回退；验证了 `dist/metabolic-network.html` 离线结构式绘制与 4 张移动端截图。
 - 还需要人工核对的：推送后在 GitHub Actions 确认 `pages.yml` 部署成功，并用真机（iOS Safari / Android Chrome）实测流畅度与二次打开缓存。
+
+## 2026-12-28 任务：全站文案二轮深度审校与润色
+
+- 工具：Antigravity；Chrome for Testing（`tools/headless_chrome.mjs`）验证构建产物与页面渲染。
+- 我的提示词（原话）：“你可以直接判断一下 读着不够自然的都进行修改”
+- AI 做了什么：按模块对全站 31 个数据与界面文件（`data/` 全部顶层文件、18 份反应注释文件及 `web/app.js`）逐条审校中英文文本，共修订约 390 处；修复了若干语病、误译、术语瑕疵（如“用 ¹⁴CO₂ 短暂照射绿藻”“直接抑制并激活 PDH 激酶”“协同抑制（协同抑制）”“活性位点”误译、“低脂高糖饮食”误译等），清理了残余的 AI 腔、生硬翻译腔、口语表达及漏出的内部构建用语（如“全案总览”“手写：”“在 spec 中写成”“画了…未画”等），并重新构建 `web/data.js` 与 `dist/metabolic-network.html`。
+- AI 自己判断的部分：保留所有生化事实、化学计量、教材引用与“推断 vs 教材”边界标注，不改动组员独立原型 `extras/glucose-model/`；将 `web/app.js` 设置项中面向桌面的“电脑”统一改为“系统”以兼顾移动端；统一 `Calvin 循环`、`β-氧化`、`三酰甘油` 等术语写法。
+- AI 自己核对过的：`node --check web/app.js`、`tools/report.py` 数据读取、`python3 tools/build.py --check --require-complete all`（末行 `OK`），以及通过 Chrome for Testing 在中英文视图下核验 0 运行时报错及关键修正条目。
+- 还需要人工核对的：线上自动部署后审阅润色后的中英文表述是否自然贴合课程语境。

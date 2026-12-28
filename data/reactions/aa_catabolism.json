@@ -10,7 +10,7 @@
   "stage": 6,
   "note": {
    "en": "Glucose-alanine cycle: in muscle the amino group of glutamate goes to pyruvate and alanine carries it to the liver; in liver cytosol the same enzyme returns it to α-ketoglutarate, and the pyruvate goes to gluconeogenesis. Like all aminotransferases it uses pyridoxal phosphate and is freely reversible.",
-   "zh": "葡萄糖-丙氨酸循环：肌肉中谷氨酸的氨基转给丙酮酸，丙氨酸把氨基运到肝；在肝细胞胞质中同一个酶把氨基交回 α-酮戊二酸，生成的丙酮酸去糖异生。和所有转氨酶一样以磷酸吡哆醛为辅基，反应可逆。"
+   "zh": "葡萄糖-丙氨酸循环：肌肉中谷氨酸的氨基转给丙酮酸，丙氨酸将氨基运至肝；在肝细胞胞质中，同一酶将氨基转回 α-酮戊二酸，生成的丙酮酸进入糖异生途径。与所有转氨酶一样以磷酸吡哆醛为辅基，反应可逆。"
   },
   "ref": [
    "Fig. 18-4",
@@ -36,7 +36,7 @@
     "mode": "allosteric",
     "note": {
      "en": "Six end products of glutamine metabolism each inhibit partially; together the effects are more than additive (cumulative feedback inhibition). Described for the E. coli enzyme (Fig. 22-8, p. 889).",
-     "zh": "谷氨酰胺代谢的 6 种终产物各自只部分抑制，合在一起效果大于相加（累积反馈抑制）。教材以大肠杆菌的酶为例（Fig. 22-8，p. 889）。"
+     "zh": "谷氨酰胺代谢的 6 种终产物各自仅部分抑制该酶，共同作用时抑制效应大于简单加和（累积反馈抑制）。教材以大肠杆菌的酶为例（Fig. 22-8，p. 889）。"
     }
    },
    {
@@ -45,7 +45,7 @@
     "mode": "allosteric",
     "note": {
      "en": "Indicators of the general state of amino acid metabolism; with the six end products, all eight inhibitors together virtually shut the enzyme down (Fig. 22-8).",
-     "zh": "反映细胞氨基酸代谢的总体状况；与 6 种终产物合计 8 种抑制剂同时存在时，酶几乎完全关闭（Fig. 22-8）。"
+     "zh": "反映细胞氨基酸代谢的总体状况；与 6 种终产物合计 8 种抑制剂同时存在时，该酶几乎完全失活（Fig. 22-8）。"
     }
    },
    {
@@ -119,8 +119,8 @@
    }
   ],
   "note": {
-   "en": "Oxidative deamination in the mitochondrial matrix releases the amino group as NH4+ for the urea cycle and returns α-ketoglutarate to the citric acid cycle. The only enzyme that can use either NAD+ or NADP+; drawn here with NADP+ as in the model. Aminotransferase plus glutamate dehydrogenase = transdeamination.",
-   "zh": "在线粒体基质中氧化脱氨，把氨基以 NH₄⁺ 的形式交给尿素循环，α-酮戊二酸回到三羧酸循环。它是唯一既能用 NAD⁺ 也能用 NADP⁺ 的酶，这里按模型画成 NADP⁺。转氨酶加谷氨酸脱氢酶合称联合脱氨（transdeamination）。"
+   "en": "Oxidative deamination in the mitochondrial matrix releases the amino group as NH4+ for the urea cycle and returns α-ketoglutarate to the citric acid cycle. It is the only enzyme that can use either NAD+ or NADP+ (shown here with NADP+ following the metabolic model). Together, aminotransferase and glutamate dehydrogenase carry out transdeamination.",
+   "zh": "在线粒体基质中催化氧化脱氨，将氨基以 NH₄⁺ 的形式送入尿素循环，并将 α-酮戊二酸送回三羧酸循环。它是唯一可同时利用 NAD⁺ 或 NADP⁺ 的酶，本图依代谢模型以 NADP⁺ 表示。转氨酶与谷氨酸脱氢酶合称联合脱氨（transdeamination）。"
   },
   "ref": [
    "Fig. 18-7",
@@ -140,7 +140,7 @@
   "kind": "transport",
   "note": {
    "en": "Glutamine arriving from the blood enters liver mitochondria, where glutaminase acts (Fig. 18-8).",
-   "zh": "从血液来的谷氨酰胺进入肝线粒体，谷氨酰胺酶在那里起作用（Fig. 18-8）。"
+   "zh": "经血液运至肝脏的谷氨酰胺进入肝线粒体，由线粒体内的谷氨酰胺酶催化水解（Fig. 18-8）。"
   },
   "ref": [
    "Fig. 18-8"
@@ -238,7 +238,7 @@
   "stage": 6,
   "note": {
    "en": "Mixed-function oxidase: one O atom of O2 goes to tyrosine, the other to water; tetrahydrobiopterin is oxidized and dihydrobiopterin reductase regenerates it with NAD(P)H. Drawn as the net reaction, as in Fig. 18-23. Lack of the hydroxylase, or of biopterin regeneration, causes phenylketonuria (PKU).",
-   "zh": "混合功能氧化酶：O₂ 的一个氧原子进入酪氨酸，另一个生成水；四氢生物蝶呤被氧化，再由二氢生物蝶呤还原酶用 NAD(P)H 还原。这里按 Fig. 18-23 画成净反应。缺乏羟化酶或生物蝶呤再生障碍都会导致苯丙酮尿症（PKU）。"
+   "zh": "混合功能氧化酶：O₂ 的一个氧原子进入酪氨酸，另一个生成水；四氢生物蝶呤被氧化后，由二氢生物蝶呤还原酶利用 NAD(P)H 再生。本图依 Fig. 18-23 以净反应表示。缺乏该羟化酶或生物蝶呤再生障碍均可导致苯丙酮尿症（PKU）。"
   },
   "ref": [
    "Fig. 18-23",
@@ -333,7 +333,7 @@
   "stage": 6,
   "note": {
    "en": "Splits the skeleton into fumarate (glucogenic, enters the citric acid cycle) and acetoacetate (ketogenic). Phe and Tyr are therefore both glucogenic and ketogenic (Fig. 18-15). Defect: tyrosinemia I.",
-   "zh": "把碳骨架切成延胡索酸（生糖，进入三羧酸循环）和乙酰乙酸（生酮）。所以苯丙氨酸和酪氨酸既生糖又生酮（Fig. 18-15）。缺陷导致 I 型酪氨酸血症。"
+   "zh": "将碳骨架裂解为延胡索酸（生糖，进入三羧酸循环）和乙酰乙酸（生酮），因此苯丙氨酸和酪氨酸兼具生糖与生酮性质（Fig. 18-15）。该酶缺陷导致 I 型酪氨酸血症。"
   },
   "ref": [
    "Fig. 18-23",

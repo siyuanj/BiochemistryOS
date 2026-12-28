@@ -1,7 +1,7 @@
 {
  "about": {
   "en": "Each traced metabolite carries numbered carbon and nitrogen atoms, and each mapped reaction specifies where every atom moves (bidirectional for reversible steps). Symmetric molecules such as succinate and fumarate randomize labels across equivalent positions; carrier molecules (CoA, carnitine, THF) track only the transferred acyl or one-carbon group. Metabolites without atom numbering (such as ATP or CoA) act as exits where a label leaves the traced network. Textbook presets disable unrelated branches where needed to match the original problem conditions, and every expected outcome is verified automatically.",
-  "zh": "同位素示踪基于各代谢物的碳、氮原子编号与逐反应的原子映射：每步沿反应方向传递标记（可逆反应双向传递）。琥珀酸、延胡索酸等对称分子会将标记均分至等价位置；辅酶 A、肉碱、四氢叶酸等载体分子仅追踪其携带的酰基或一碳单位；未编号的辅因子（如 ATP、CoA）仅作为标记离开追踪网络的出口。各教材预设会按题目设定关闭无关支路，所有预期结论均经脚本自动校验。"
+  "zh": "同位素示踪基于各代谢物的碳、氮原子编号与逐反应的原子映射：每步沿反应方向传递标记（可逆反应双向传递）。琥珀酸、延胡索酸等对称分子会将标记均分至等价位置；辅酶 A、肉碱、四氢叶酸等载体分子仅追踪其携带的酰基或一碳单位；未编号的辅因子（如 ATP、CoA）仅作为标记离开追踪网络的出口。各教材预设会按题目设定关闭无关支路，所有预期结论均经自动核验。"
  },
  "atoms": {
   "glc__D": {
@@ -900,8 +900,8 @@
   "tag": {
    "C": 51,
    "note": {
-    "en": "Tripalmitin carbon numbering for the lumped HSL hydrolysis: C1–C3 are the glycerol backbone; C4–C19, C20–C35 and C36–C51 are the three palmitoyl chains, each ordered from carboxyl to methyl carbon (a numbering convention of this project; the textbook gives none). Ester hydrolysis retains these carbon skeletons (Fig. 17-3, pp. 669–670).",
-    "zh": "用于 HSL 合并水解的三软脂酸甘油酯碳编号：C1–C3 为甘油骨架；C4–C19、C20–C35 和 C36–C51 为三条软脂酰链，每条从羧基碳排到甲基碳（编号是本项目的约定，教材没有给出）。酯键水解保留各碳骨架（Fig. 17-3，pp. 669–670）。"
+    "en": "Carbon numbering for tripalmitin (used to trace triacylglycerol hydrolysis): C1–C3 form the glycerol backbone; C4–C19, C20–C35, and C36–C51 are the three palmitoyl chains, each numbered from carboxyl to methyl carbon (a numbering convention adopted here, as the textbook specifies none). Ester hydrolysis preserves these carbon skeletons (Fig. 17-3, pp. 669–670).",
+    "zh": "三软脂酸甘油酯的碳编号（用于追踪三酰甘油水解）：C1–C3 为甘油骨架；C4–C19、C20–C35、C36–C51 为三条软脂酰链，每条均从羧基碳编至甲基碳（教材未规定该编号，此处按此约定编号）。酯键水解保留各碳骨架（Fig. 17-3，pp. 669–670）。"
    }
   },
   "acald": {
@@ -1010,8 +1010,8 @@
    ],
    "partial": true,
    "note": {
-    "en": "Only the glucose carbons are traced; the ADP part comes from ATP, which has no atoms in this project.",
-    "zh": "只追踪葡萄糖部分的碳；ADP 部分来自 ATP，本项目不给 ATP 编号。"
+    "en": "Only the glucose carbons are traced; the ADP moiety comes from ATP, whose atoms are not tracked in the tracing network.",
+    "zh": "仅追踪葡萄糖部分的碳；ADP 部分来自 ATP，而 ATP 的原子未纳入示踪编号。"
    }
   },
   "suc6p": {
@@ -1064,8 +1064,8 @@
   "pa160": {
    "C": 35,
    "note": {
-    "en": "Project numbering (the textbook gives none): C1–C3 are the glycerol backbone (C1 at sn-1, C3 at sn-3 carrying the phosphate or head group); then each palmitoyl chain from carboxyl to methyl carbon, the sn-1 chain first (C4–C19), then the sn-2 chain (C20–C35).",
-    "zh": "本项目的编号（教材没有给出）：C1–C3 为甘油骨架（C1 在 sn-1，C3 在 sn-3，连磷酸或头部）；之后是各软脂酰链，从羧基碳排到甲基碳，先 sn-1 链（C4–C19），再 sn-2 链（C20–C35）。"
+    "en": "Numbering convention (not specified in the textbook): C1–C3 form the glycerol backbone (C1 at sn-1; C3 at sn-3, carrying the phosphate or head group), followed by the palmitoyl chains from carboxyl to methyl carbon—first the sn-1 chain (C4–C19), then the sn-2 chain (C20–C35).",
+    "zh": "编号约定（教材未规定）：C1–C3 为甘油骨架（C1 为 sn-1 位，C3 为 sn-3 位，连磷酸基或极性头基）；随后为两条软脂酰链，均从羧基碳编至甲基碳，先 sn-1 链（C4–C19），再 sn-2 链（C20–C35）。"
    }
   },
   "dag160": {
@@ -1196,8 +1196,8 @@
    ],
    "partial": true,
    "note": {
-    "en": "Only the choline part is traced; the CMP part leaves the network as CMP.",
-    "zh": "只追踪胆碱部分；CMP 部分以 CMP 离开网络。"
+    "en": "Only the choline moiety is traced; the released CMP exits the traced network.",
+    "zh": "仅追踪胆碱部分，释放的 CMP 离开示踪网络。"
    }
   }
  },
@@ -1381,8 +1381,8 @@
   "CEPTC160": "dag160_c(abcdefghijklmnopqrstuvwxyzABCDEFGHI) + cdpchol_c(QRSTU:V) -> pc160_c(abcdefghijklmnopqrstuvwxyzABCDEFGHIQRSTU:V)"
  },
  "skipped": {
-  "en": "Unmapped reactions: boundary exchange reactions, electron transport and ATP synthesis (no C/N transfer into traced metabolites), NDPK1m, phenylalanine/tyrosine ring-cleavage steps, ADP reduction by ribonucleotide reductase (RNDR1), and dihydrofolate reductase (carrier regeneration only).",
-  "zh": "以下反应未建立原子映射：边界交换反应、电子传递与 ATP 合成（不涉及被追踪代谢物的碳氮转移）、NDPK1m、苯丙氨酸与酪氨酸的开环降解步骤、ADP 的核糖核苷酸还原（RNDR1）以及二氢叶酸还原酶（仅涉及辅酶载体再生）。"
+  "en": "Unmapped reactions: boundary exchange reactions, electron transport and ATP synthesis (no C/N transfer into traced metabolites), mitochondrial nucleoside diphosphate kinase (phosphoryl transfer between untracked nucleotides), phenylalanine/tyrosine ring-cleavage steps, ADP reduction by ribonucleotide reductase, and dihydrofolate reductase (cofactor regeneration only).",
+  "zh": "以下反应未建立原子映射：边界交换反应、电子传递与 ATP 合成（不涉及被追踪代谢物的碳氮转移）、线粒体核苷二磷酸激酶（仅在未追踪核苷酸间转移磷酰基）、苯丙氨酸与酪氨酸的开环降解步骤、核糖核苷酸还原酶对 ADP 的还原，以及二氢叶酸还原酶（仅涉及辅酶再生）。"
  },
  "presets": [
   {
@@ -1412,28 +1412,28 @@
     "MALS"
    ],
    "summary": {
-    "en": "Glucose C1 becomes C1 of fructose 1,6-bisphosphate, then C3 of glyceraldehyde 3-phosphate, the methyl of pyruvate and of acetyl-CoA. In the citric acid cycle it becomes C4 of α-ketoglutarate; after symmetric succinate it is spread over C2 and C3 of oxaloacetate.",
+    "en": "Glucose C1 becomes C1 of fructose 1,6-bisphosphate, then C3 of glyceraldehyde 3-phosphate, and the methyl carbon of pyruvate and acetyl-CoA. In the citric acid cycle it becomes C4 of α-ketoglutarate; after symmetric succinate it is split between C2 and C3 of oxaloacetate.",
     "zh": "葡萄糖 C1 依次成为果糖-1,6-二磷酸 C1、甘油醛-3-磷酸 C3、丙酮酸与乙酰 CoA 的甲基；进入柠檬酸循环后成为 α-酮戊二酸 C4，经过对称的琥珀酸后平分到草酰乙酸 C2 和 C3。"
    },
    "facts": [
     {
      "en": "Aldolase and triose phosphate isomerase send glucose C1 and C6 to the same carbon (C3) of glyceraldehyde 3-phosphate.",
-     "zh": "醛缩酶加磷酸丙糖异构酶使葡萄糖 C1 与 C6 落到甘油醛-3-磷酸的同一个碳（C3）。",
+     "zh": "醛缩酶与磷酸丙糖异构酶共同作用，使葡萄糖的 C1 与 C6 均进入甘油醛-3-磷酸的 C3。",
      "ref": "Fig. 14-7"
     },
     {
-     "en": "Pyruvate carboxylase is switched off here, as the problem follows only the glycolysis → cycle route; switch it on and oxaloacetate gets C3 one step after pyruvate.",
-     "zh": "本预设关闭了丙酮酸羧化酶，因为题目只沿糖酵解→循环这条路；打开后草酰乙酸在丙酮酸之后一步就标记在 C3。",
+     "en": "Pyruvate carboxylase is turned off here because the problem follows only the glycolysis → citric acid cycle route; enabling it labels oxaloacetate at C3 in one step from pyruvate.",
+     "zh": "为贴合题意（仅追踪糖酵解→柠檬酸循环路径），此处关闭了丙酮酸羧化酶；若重新开启，丙酮酸经一步羧化即可将标记直接引入草酰乙酸 C3。",
      "ref": "Fig. 14-18"
     },
     {
      "en": "Succinate is symmetric, so the label that entered as one carbon is split between two positions.",
-     "zh": "琥珀酸是对称分子，一个位置进入的标记被分到两个位置。",
+     "zh": "琥珀酸为对称分子，原本单一碳位上的标记会平分到两个等价位置。",
      "ref": "Fig. 16-7"
     },
     {
-     "en": "The answer key gives citrate C-4. This site numbers citrate from the acetyl arm (C1 carboxyl, C2 CH2), so the same CH2 from the acetyl methyl is called C2 here; all other answers use the same numbers as the key.",
-     "zh": "书后答案写柠檬酸 C-4。本网站从乙酰臂开始给柠檬酸编号（C1 为羧基，C2 为 CH2），所以来自乙酰甲基的同一个 CH2 在这里叫 C2；其余各项与答案编号相同。",
+     "en": "The textbook answer key designates this carbon as citrate C-4. Here, citrate is numbered from the acetyl-CoA arm (C1 carboxyl, C2 CH₂), so the same CH₂ from the acetyl methyl appears as C2; all other atom numbers match the answer key.",
+     "zh": "教材答案将该位置记为柠檬酸 C-4。此处柠檬酸自乙酰基一臂起编号（C1 为羧基，C2 为 CH₂），因此源自乙酰基甲基的同一个 CH₂ 记为 C2；其余碳位编号均与教材答案一致。",
      "ref": "p. 663"
     }
    ],
@@ -1495,7 +1495,7 @@
    ],
    "title": {
     "en": "Equivalence of triose phosphates",
-    "zh": "两种磷酸丙糖等价"
+    "zh": "两种磷酸丙糖的等价性"
    },
    "source": {
     "en": "Ch. 14, Problem 9",
@@ -1511,7 +1511,7 @@
    ],
    "summary": {
     "en": "Glyceraldehyde 3-phosphate labeled at C1 gives fructose 1,6-bisphosphate labeled at C4 directly (aldolase), and at C3 one step later through dihydroxyacetone phosphate (triose phosphate isomerase).",
-    "zh": "C1 标记的甘油醛-3-磷酸经醛缩酶逆反应直接给出 C4 标记的果糖-1,6-二磷酸；经磷酸丙糖异构酶转成磷酸二羟丙酮后，晚一步给出 C3 标记。"
+    "zh": "C1 标记的甘油醛-3-磷酸经醛缩酶逆反应可直接生成 C4 标记的果糖-1,6-二磷酸；同时经磷酸丙糖异构酶转化为磷酸二羟丙酮后，再经一步缩合将标记引入 C3。"
    },
    "facts": [
     {
@@ -1589,7 +1589,7 @@
     },
     {
      "en": "The same bicarbonate also labels carbamoyl phosphate, so urea carbon is labeled too.",
-     "zh": "同一个碳酸氢根也进入氨甲酰磷酸，所以尿素的碳也被标记。",
+     "zh": "碳酸氢根同样参与合成氨甲酰磷酸，因此尿素中的碳也会带上标记。",
      "ref": "Fig. 18-10"
     }
    ],
@@ -1653,12 +1653,12 @@
    ],
    "summary": {
     "en": "The pyruvate carboxyl becomes C1 of oxaloacetate and of PEP, and ends up at C3 and C4 of glucose. The same carbon is lost as CO2 if pyruvate goes through pyruvate dehydrogenase instead.",
-    "zh": "丙酮酸的羧基成为草酰乙酸与 PEP 的 C1，最终落在葡萄糖 C3、C4。若丙酮酸改走丙酮酸脱氢酶，这个碳就以 CO2 失去。"
+    "zh": "丙酮酸的羧基成为草酰乙酸与 PEP 的 C1，最终进入葡萄糖的 C3、C4。若丙酮酸经丙酮酸脱氢酶复合体氧化脱羧，该羧基碳则会以 CO₂ 形式脱去。"
    },
    "facts": [
     {
      "en": "Two PEP molecules make one hexose; PEP C1 becomes C3 in one half and C4 in the other.",
-     "zh": "两分子 PEP 合成一分子己糖；PEP C1 在两半中分别成为 C3 和 C4。",
+     "zh": "两分子 PEP 缩合生成一分子己糖，两分子 PEP 的 C1 分别成为己糖的 C3 和 C4。",
      "ref": "Fig. 14-17"
     },
     {
@@ -1728,8 +1728,8 @@
      "ref": "Fig. 16-7"
     },
     {
-     "en": "Pyruvate carboxylase is switched off to follow the problem, which asks only about the cycle.",
-     "zh": "按题意只看循环，本预设关闭了丙酮酸羧化酶。",
+     "en": "Pyruvate carboxylase is turned off here to match the textbook problem, which considers only the citric acid cycle.",
+     "zh": "为贴合题意（仅追踪柠檬酸循环），此处关闭了丙酮酸羧化酶。",
      "ref": "p. 663"
     }
    ],
@@ -1851,8 +1851,8 @@
      "ref": "Fig. 17-12"
     },
     {
-     "en": "The answer key calls the product [3-¹⁴C]succinyl-CoA, counting from the free carboxyl. This site counts the succinyl group from the thioester carbonyl (C1), so the same CH2, next to the thioester, is C2 here; oxaloacetate C2 and C3 agree.",
-     "zh": "书后答案写作 [3-¹⁴C]琥珀酰 CoA，从游离羧基一端数起。本网站从硫酯羰基（C1）数琥珀酰基，所以紧邻硫酯的同一个 CH2 在这里是 C2；草酰乙酸的 C2、C3 与答案相同。",
+     "en": "The textbook answer key names the product [3-¹⁴C]succinyl-CoA, numbering from the free carboxyl end. Here, the succinyl group is numbered from the thioester carbonyl (C1), so the same CH₂ adjacent to the thioester appears as C2; oxaloacetate C2 and C3 match the answer key.",
+     "zh": "教材答案从游离羧基端起编号，将该产物记为 [3-¹⁴C]琥珀酰 CoA；此处琥珀酰基从硫酯羰基（C1）起编号，因此紧邻硫酯的同一个 CH₂ 记为 C2。草酰乙酸的 C2、C3 编号与教材答案一致。",
      "ref": "p. 692"
     }
    ],
@@ -1883,7 +1883,7 @@
     "14C"
    ],
    "title": {
-    "en": "[U-¹⁴C]Palmitate: label in glucose, no net glucose",
+    "en": "[U-¹⁴C]Palmitate: label in glucose, no net synthesis",
     "zh": "[U-¹⁴C]软脂酸：葡萄糖有标记，但没有净合成"
    },
    "source": {
@@ -1929,8 +1929,8 @@
      "ref": "p. 656"
     },
     {
-     "en": "The labeled glucose below is where the atom maps let the carbon go, not an amount made. The two CO2 lost in a turn are not the acetyl carbons (Fig. 16-7): labeled carbons take the place of oxaloacetate carbons, so oxaloacetate and glucose become labeled while no carbon is gained.",
-     "zh": "下面“葡萄糖被标记”说的是原子映射允许碳走到哪里，不是生成量。一轮循环释放的两个 CO2 不是乙酰基的碳（Fig. 16-7）：标记碳顶替了草酰乙酸原有的碳，所以草酰乙酸和葡萄糖带上标记，但碳总量没有增加。",
+     "en": "Labeled glucose in the checks reflects carbon transfer rather than net synthesis. The two CO₂ molecules lost per turn are not the incoming acetyl carbons (Fig. 16-7): labeled carbons replace existing oxaloacetate carbons, so oxaloacetate and glucose become labeled without any net gain of carbon.",
+     "zh": "核验项中出现“葡萄糖带标记”仅反映碳原子可经代谢路径传递至此，不代表有净合成。每轮循环释放的两分子 CO₂ 并非新进入的乙酰基碳（Fig. 16-7）：标记碳置换了草酰乙酸原有的碳骨架，因此草酰乙酸与葡萄糖虽带上标记，总碳量并未净增。",
      "ref": "Fig. 16-7"
     }
    ],
@@ -1976,7 +1976,7 @@
     }
    ],
    "summary": {
-    "en": "The acetyl-CoA that primes fatty acid synthase becomes C15 and C16 of palmitate, the methyl end. The other 14 carbons come from malonyl-CoA, which reaches them one step later because acetyl-CoA carboxylase must act first. With excess unlabeled malonyl-CoA, only C15 and C16 are labeled.",
+    "en": "The acetyl-CoA that primes fatty acid synthase supplies C15 and C16 of palmitate (the methyl end). The remaining 14 carbons come from malonyl-CoA, so the label reaches them one step later after acetyl-CoA carboxylase acts. With excess unlabeled malonyl-CoA, only C15 and C16 are labeled.",
     "zh": "作为引物的乙酰 CoA 成为软脂酸的 C15、C16（甲基端）。其余 14 个碳来自丙二酸单酰 CoA，需先经乙酰 CoA 羧化酶，因此晚一步才被标记。若加入过量未标记的丙二酸单酰 CoA，只有 C15、C16 被标记。"
    },
    "facts": [
@@ -2032,7 +2032,7 @@
    ],
    "summary": {
     "en": "Three acetyl-CoA make mevalonate. Acetate carboxyl carbons end up at C1, C3 and C5 of mevalonate, methyl carbons at C2, C4 and C6. Bloch fed methyl- or carboxyl-labeled acetate and used this pattern to work out how cholesterol is built.",
-    "zh": "三分子乙酰 CoA 合成甲羟戊酸。乙酸的羧基碳落在甲羟戊酸 C1、C3、C5，甲基碳落在 C2、C4、C6。Bloch 分别喂甲基或羧基标记的乙酸，据此推出胆固醇的合成方式。"
+    "zh": "三分子乙酰 CoA 缩合生成甲羟戊酸：乙酸的羧基碳进入甲羟戊酸的 C1、C3、C5，甲基碳进入 C2、C4、C6。Bloch 分别以甲基标记或羧基标记的乙酸进行饲喂实验，由此推导出胆固醇的生物合成途径。"
    },
    "facts": [
     {
@@ -2106,7 +2106,7 @@
    ],
    "summary": {
     "en": "The nitrogen reaches urea by two routes: as NH4+ released by glutamate dehydrogenase into carbamoyl phosphate, and through aspartate made by transamination. The carbon follows α-ketoglutarate into the cycle and arrives at C1/C4 of succinate. As in the answer key, ornithine stays unlabeled; citrulline carries ¹⁵N only in the carbamoyl nitrogen, arginine in the two terminal guanidino nitrogens, and aspartate in its amino group, with ¹⁴C in both carboxyls once oxaloacetate is made from labeled succinate.",
-    "zh": "氮经两条路进入尿素：经谷氨酸脱氢酶释放为 NH4+ 后进入氨甲酰磷酸；经转氨生成的天冬氨酸进入精氨琥珀酸。碳随 α-酮戊二酸进入循环，到达琥珀酸 C1/C4。与书后答案一致：鸟氨酸不带标记；瓜氨酸只在氨甲酰氮带 ¹⁵N，精氨酸在胍基两个末端氮带 ¹⁵N；天冬氨酸氨基带 ¹⁵N，由标记琥珀酸生成草酰乙酸后，两个羧基碳带 ¹⁴C。"
+    "zh": "氮经两条途径进入尿素：一是由谷氨酸脱氢酶释放为 NH₄⁺ 后进入氨甲酰磷酸，二是经转氨进入天冬氨酸，再进入精氨琥珀酸。碳随 α-酮戊二酸进入三羧酸循环，到达琥珀酸的 C1/C4。与教材答案一致：鸟氨酸不带标记；瓜氨酸仅在氨甲酰氮带 ¹⁵N，精氨酸在胍基两个末端氮带 ¹⁵N；天冬氨酸氨基带 ¹⁵N，且经标记琥珀酸生成草酰乙酸后，两个羧基碳带 ¹⁴C。"
    },
    "facts": [
     {
@@ -2115,13 +2115,13 @@
      "ref": "Fig. 18-10"
     },
     {
-     "en": "In this network CO2 is not turned back into HCO3-, so ¹⁴C cannot reach urea through carbamoyl phosphate.",
-     "zh": "本网络没有 CO2 → HCO3- 的反应，因此 ¹⁴C 不能经氨甲酰磷酸进入尿素。",
+     "en": "Because CO₂–HCO₃⁻ interconversion is not included in the traced network, ¹⁴C does not reach urea through carbamoyl phosphate.",
+     "zh": "示踪网络未包含 CO₂ 与 HCO₃⁻ 的相互转化，因此 ¹⁴C 不会经氨甲酰磷酸进入尿素。",
      "ref": "Fig. 18-11"
     },
     {
-     "en": "Ornithine δ-aminotransferase is switched off here, because the answer key leaves ornithine unlabeled. Switch it on and glutamate's nitrogen and carbon also reach ornithine through glutamate γ-semialdehyde, and from there citrulline and arginine; that is an extension of the open network, not part of the textbook answer.",
-     "zh": "本预设关闭了鸟氨酸 δ-转氨酶，因为书后答案里鸟氨酸不带标记。打开后，谷氨酸的氮和碳还会经谷氨酸-γ-半醛进入鸟氨酸，再进入瓜氨酸和精氨酸；这是开放网络的延伸，不是教材答案的一部分。",
+     "en": "Ornithine δ-aminotransferase is turned off here to match the textbook answer key, where ornithine remains unlabeled. Enabling it allows glutamate's carbon and nitrogen to also enter ornithine—and subsequently citrulline and arginine—via glutamate γ-semialdehyde, a pathway beyond the scope of the textbook problem.",
+     "zh": "为与教材答案一致（鸟氨酸保持未标记），此处关闭了鸟氨酸 δ-转氨酶。若重新开启，谷氨酸的碳和氮还会经谷氨酸-γ-半醛进入鸟氨酸，进而流向瓜氨酸和精氨酸；该支路超出原题讨论范围。",
      "ref": "p. 892"
     }
    ],
@@ -2479,7 +2479,7 @@
     "en": "¹⁴CO₂ fixation: Calvin’s green-alga pulse experiment"
    },
    "source": {
-    "zh": "Ch. 20 经典实验与第 3 题（p. 801–802、p. 829）",
+    "zh": "第 20 章经典实验与习题 3（p. 801–802、p. 829）",
     "en": "Ch. 20 classic experiment & Problem 3 (p. 801–802, p. 829)"
    },
    "label": [
@@ -2492,22 +2492,22 @@
    ],
    "off": [],
    "summary": {
-    "zh": "用 ¹⁴CO₂ 短暂照射绿藻，最先带上标记的是 3-磷酸甘油酸的 C-1（羧基碳）；随后标记经 1,3-BPG、G3P、DHAP 进入果糖-1,6-二磷酸的 C-3 与 C-4，并在第 3 阶段再生时重新进入核酮糖-1,5-二磷酸（RuBP）。",
+    "zh": "在光照条件下向绿藻短暂通入 ¹⁴CO₂，最先带上标记的是 3-磷酸甘油酸的 C-1（羧基碳）；随后标记经 1,3-二磷酸甘油酸、甘油醛-3-磷酸和磷酸二羟丙酮进入果糖-1,6-二磷酸的 C-3 与 C-4，并在第 3 阶段再生时重新进入核酮糖-1,5-二磷酸（RuBP）。",
     "en": "After a brief pulse of ¹⁴CO₂ in illuminated algae, label appears first in C-1 (the carboxyl carbon) of 3-phosphoglycerate, then moves through triose phosphates into C-3 and C-4 of fructose 1,6-bisphosphate and back into ribulose 1,5-bisphosphate during regeneration."
    },
    "facts": [
     {
-     "zh": "Rubisco 将 CO₂ 固定到 3-磷酸甘油酸的 C-1（羧基碳），是光反应后最先出现标记的稳定产物。",
+     "zh": "Rubisco 将 CO₂ 固定到 3-磷酸甘油酸的 C-1（羧基碳），该化合物是 ¹⁴CO₂ 固定后最先出现标记的稳定产物。",
      "en": "Rubisco fixes CO₂ into C-1 (the carboxyl) of 3-phosphoglycerate, the first stable labeled product.",
      "ref": "p. 802"
     },
     {
-     "zh": "经 PGK、NADPH-GAPDH 和 TPI 后，G3P 的 C-1 与 DHAP 的 C-3 带标记，醛缩酶将两者缩合到 F1,6BP 的 C-3 与 C-4（第 14 章第 9 题答案：G3P 的 C-1 相当于果糖的 C-4）。",
+     "zh": "经 PGK、NADPH-GAPDH 和 TPI 后，G3P 的 C-1 与 DHAP 的 C-3 带标记，醛缩酶将两者缩合生成果糖-1,6-二磷酸，使标记落在 C-3 与 C-4（第 14 章习题 9 答案：G3P 的 C-1 相当于果糖的 C-4）。",
      "en": "After PGK, GAPDH and TPI, G3P C-1 and DHAP C-3 carry label, which aldolase places at C-3 and C-4 of fructose 1,6-bisphosphate (answer to Problem 14-9: C-1 of glyceraldehyde 3-phosphate is equivalent to C-4 of fructose).",
      "ref": "p. 1213"
     },
     {
-     "zh": "经转酮酶和再生阶段，标记最终进入 RuBP（Ch. 20 第 3 题中的化合物 Y，p. 829），继续循环。",
+     "zh": "经转酮酶和再生阶段，标记最终进入 RuBP（第 20 章习题 3 中的化合物 Y，p. 829），继续循环。",
      "en": "Through transketolase and regeneration, label reaches RuBP (compound Y in Ch. 20 Problem 3, p. 829).",
      "ref": "p. 1222"
     }
@@ -2562,7 +2562,7 @@
     "en": "[2-¹⁴C]Acetyl-CoA in the glyoxylate cycle: net C₄ synthesis"
    },
    "source": {
-    "zh": "Ch. 16.4 乙醛酸循环（Fig. 16-22，p. 657）",
+    "zh": "第 16.4 节 乙醛酸循环（Fig. 16-22，p. 657）",
     "en": "Ch. 16.4 Glyoxylate cycle (Fig. 16-22, p. 657)"
    },
    "label": [
@@ -2585,12 +2585,12 @@
    },
    "facts": [
     {
-     "zh": "在第一轮循环中，[2-¹⁴C]乙酰辅酶 A 经 CS 进柠檬酸 C-2，经 ICL 成为琥珀酸 C-2/C-3；同时经 MALS 进入苹果酸 C-3、草酰乙酸 C-3。",
-     "en": "In the first turn, [2-¹⁴C]acetyl-CoA enters citrate C-2 → succinate C-2/C-3 via ICL, and malate C-3 → oxaloacetate C-3 via MALS.",
+     "zh": "第一轮循环中，一分子 [2-¹⁴C]乙酰辅酶 A 经柠檬酸合酶进入柠檬酸 C-2，再经异柠檬酸裂合酶成为琥珀酸的 C-2/C-3；另一分子经苹果酸合酶进入苹果酸 C-3，进而成为草酰乙酸 C-3。",
+     "en": "In the first turn, one [2-¹⁴C]acetyl-CoA enters citrate at C-2 and becomes succinate C-2/C-3 via isocitrate lyase, while a second enters malate at C-3 and then oxaloacetate C-3 via malate synthase.",
      "ref": "Fig. 16-22"
     },
     {
-     "zh": "进入草酰乙酸的标记随后可经 PEPCK 进入 PEP 与葡萄糖，且与动物不同，这里是真正的净碳合成。",
+     "zh": "进入草酰乙酸的标记随后可经 PEP 羧激酶流向 PEP 与葡萄糖；与动物不同，该过程实现了碳的净合成。",
      "en": "Label in oxaloacetate flows via PEPCK to PEP and glucose—and unlike in animals, represents net carbon synthesis.",
      "ref": "p. 657"
     }

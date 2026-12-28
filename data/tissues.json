@@ -16,11 +16,11 @@
       "groups": [
         {
           "state": "on",
-          "title": {"zh": "向血液放出葡萄糖", "en": "Releases glucose to the blood"},
+          "title": {"zh": "向血液释放葡萄糖", "en": "Releases glucose to the blood"},
           "reactions": ["G6Pter", "G6PPer", "GLCter"],
           "why": {
-            "zh": "只有肝和肾有葡萄糖-6-磷酸酶：糖原分解和糖异生得到的葡萄糖-6-磷酸在内质网里水解成葡萄糖，送入血液。",
-            "en": "Only liver and kidney have glucose 6-phosphatase: glucose 6-phosphate from glycogen breakdown and gluconeogenesis is hydrolyzed in the ER and the glucose is exported to the blood."
+            "zh": "仅肝脏与肾脏含有葡萄糖-6-磷酸酶：糖原分解与糖异生生成的葡萄糖-6-磷酸在内质网中水解为游离葡萄糖，随后释放入血。",
+            "en": "Only the liver and kidney express glucose 6-phosphatase: glucose 6-phosphate from glycogen breakdown and gluconeogenesis is hydrolyzed in the ER and exported as free glucose into the blood."
           },
           "ref": ["Fig. 23-12", "Fig. 15-30", "p. 626"]
         },
@@ -29,18 +29,18 @@
           "title": {"zh": "糖异生", "en": "Gluconeogenesis"},
           "pathways": ["gluconeogenesis"],
           "why": {
-            "zh": "糖异生主要在肝进行（其次是肾皮质和小肠上皮），原料有乳酸、丙氨酸和甘油等。",
-            "en": "Gluconeogenesis takes place mainly in the liver (to a lesser extent in renal cortex and intestinal epithelium), from lactate, alanine, glycerol and other precursors."
+            "zh": "糖异生主要在肝脏进行（其次为肾皮质与小肠上皮），以乳酸、丙氨酸及甘油等为前体。",
+            "en": "Gluconeogenesis occurs mainly in the liver—and to a lesser extent in the renal cortex and intestinal epithelium—using lactate, alanine, glycerol, and other precursors."
           },
           "ref": ["p. 568", "Fig. 23-13"]
         },
         {
           "state": "on",
-          "title": {"zh": "储存和动用糖原", "en": "Stores and mobilizes glycogen"},
+          "title": {"zh": "储存与动员糖原", "en": "Stores and mobilizes glycogen"},
           "pathways": ["glycogen"],
           "why": {
-            "zh": "肝糖原主要用于维持血糖稳定：血糖下降时分解，经葡萄糖-6-磷酸酶水解后最大限度释放游离葡萄糖入血。",
-            "en": "Liver glycogen buffers blood glucose: when blood glucose falls, it is mobilized and hydrolyzed by glucose 6-phosphatase to release free glucose into the circulation."
+            "zh": "肝糖原主要用于维持血糖稳定：血糖下降时动员分解，经葡萄糖-6-磷酸酶水解后释放游离葡萄糖入血。",
+            "en": "Liver glycogen buffers blood glucose: when blood glucose falls, glycogen is mobilized to glucose 6-phosphate, which glucose 6-phosphatase hydrolyzes to release free glucose into the circulation."
           },
           "ref": ["Fig. 23-12", "p. 626"]
         },
@@ -49,8 +49,8 @@
           "title": {"zh": "果糖经果糖-1-磷酸进入糖酵解", "en": "Fructose enters glycolysis as fructose 1-phosphate"},
           "reactions": ["KHK", "FBA2", "TRIOK"],
           "why": {
-            "zh": "肝的果糖激酶把果糖在 C-1 磷酸化，果糖-1-磷酸醛缩酶把它裂解成磷酸二羟丙酮和甘油醛，甘油醛再由丙糖激酶磷酸化，两者都在 PFK-1 之后进入糖酵解。肌肉和肾则主要由己糖激酶把果糖磷酸化成果糖-6-磷酸。",
-            "en": "The liver's fructokinase phosphorylates fructose at C-1; fructose 1-phosphate aldolase splits it into dihydroxyacetone phosphate and glyceraldehyde, which triose kinase phosphorylates, so both enter glycolysis after PFK-1. In muscle and kidney fructose is mainly phosphorylated by hexokinase to fructose 6-phosphate."
+            "zh": "肝脏的果糖激酶在 C-1 位磷酸化果糖，果糖-1-磷酸醛缩酶将其裂解为磷酸二羟丙酮与甘油醛，后者再经丙糖激酶磷酸化，两者均在 PFK-1 之后进入糖酵解；而肌肉与肾脏主要由己糖激酶将果糖磷酸化为果糖-6-磷酸。",
+            "en": "Hepatic fructokinase phosphorylates fructose at C-1; fructose 1-phosphate aldolase cleaves it into dihydroxyacetone phosphate and glyceraldehyde, and triose kinase phosphorylates the glyceraldehyde so both trioses enter glycolysis downstream of PFK-1. In muscle and kidney, hexokinase mainly phosphorylates fructose to fructose 6-phosphate."
           },
           "ref": ["Fig. 14-11", "p. 561"]
         },
@@ -59,8 +59,8 @@
           "title": {"zh": "尿素循环", "en": "Urea cycle"},
           "reactions": ["CBPSam", "OCBTm", "CITRtm", "ARGSS", "ARGSL", "ARGN", "ORNt3m"],
           "why": {
-            "zh": "氨基酸脱下的氨在肝细胞线粒体里进入尿素循环，以尿素排出。",
-            "en": "Ammonia from amino acid breakdown enters the urea cycle in hepatocyte mitochondria and leaves as urea."
+            "zh": "氨基酸分解产生的氨在肝细胞线粒体中进入尿素循环，最终转化为尿素排出体外。",
+            "en": "Ammonia from amino acid catabolism enters the urea cycle in hepatocyte mitochondria and is converted to urea for excretion."
           },
           "ref": ["Fig. 23-13", "p. 704"]
         },
@@ -69,28 +69,28 @@
           "title": {"zh": "合成脂肪酸和胆固醇", "en": "Makes fatty acids and cholesterol"},
           "pathways": ["lipid_synthesis", "ppp"],
           "why": {
-            "zh": "乙酰辅酶 A 在肝里合成脂肪酸和胆固醇，磷酸戊糖途径提供 NADPH；合成的脂类经血浆脂蛋白运往其他组织。",
-            "en": "Acetyl-CoA is made into fatty acids and cholesterol, with NADPH from the pentose phosphate pathway; the lipids leave in plasma lipoproteins."
+            "zh": "肝脏以乙酰辅酶 A 为原料合成脂肪酸与胆固醇，由磷酸戊糖途径提供 NADPH；合成的脂类经血浆脂蛋白运往其他组织。",
+            "en": "The liver uses acetyl-CoA to synthesize fatty acids and cholesterol, drawing NADPH from the pentose phosphate pathway, and exports these lipids in plasma lipoproteins."
           },
           "ref": ["Fig. 23-12", "Fig. 23-14", "p. 575"]
         },
         {
           "state": "on",
-          "title": {"zh": "氧化脂肪酸供能", "en": "Burns fatty acids for ATP"},
+          "title": {"zh": "氧化脂肪酸供能", "en": "Oxidizes fatty acids for ATP"},
           "pathways": ["beta_oxidation"],
           "except": ["HSL", "GLYK"],
           "why": {
-            "zh": "肝细胞产 ATP 通常首选脂肪酸作燃料。",
+            "zh": "肝细胞产生 ATP 时通常首选脂肪酸作为燃料。",
             "en": "Fatty acids are normally the preferred fuel for ATP production in hepatocytes."
           },
           "ref": ["p. 941", "Fig. 23-14"]
         },
         {
           "state": "on",
-          "title": {"zh": "利用脂肪组织送来的甘油", "en": "Phosphorylates glycerol from adipose tissue"},
+          "title": {"zh": "利用来自脂肪组织的甘油", "en": "Phosphorylates glycerol from adipose tissue"},
           "reactions": ["GLYK"],
           "why": {
-            "zh": "脂肪组织脂解释放的甘油经血液运到肝，由肝甘油激酶磷酸化为甘油-3-磷酸，主要用于糖异生（也可合成三酰甘油）。",
+            "zh": "脂肪组织脂解释放的甘油经血液运至肝脏，由肝脏甘油激酶磷酸化为甘油-3-磷酸，主要用于糖异生（也可用于合成三酰甘油）。",
             "en": "Glycerol freed by lipolysis in adipose tissue travels to the liver, where glycerol kinase converts it to glycerol 3-phosphate, primarily for gluconeogenesis."
           },
           "ref": ["Fig. 17-4", "Fig. 21-22", "p. 851"]
@@ -100,8 +100,8 @@
           "title": {"zh": "生成并输出酮体", "en": "Makes and exports ketone bodies"},
           "reactions": ["ACACT1m", "HMGCOASim", "HMGLm", "BDHm", "ADCim", "BHBtm", "BHBt"],
           "why": {
-            "zh": "饥饿或未治疗的糖尿病时，草酰乙酸被糖异生抽走，乙酰辅酶 A 进不了三羧酸循环，肝就把它转成乙酰乙酸和 β-羟丁酸送进血液；这样还放出辅酶 A，让 β-氧化继续进行。",
-            "en": "In starvation or untreated diabetes, gluconeogenesis draws off oxaloacetate, so acetyl-CoA cannot enter the citric acid cycle; the liver turns it into acetoacetate and β-hydroxybutyrate for the blood, which also frees coenzyme A so β oxidation can continue."
+            "zh": "在饥饿或未治疗的糖尿病状态下，草酰乙酸大量用于糖异生，导致过剩的乙酰辅酶 A 无法进入三羧酸循环；肝脏将其转化为乙酰乙酸和 β-羟丁酸释放入血，同时再生游离辅酶 A 以维持 β-氧化继续进行。",
+            "en": "In starvation or untreated diabetes, gluconeogenesis draws off oxaloacetate so surplus acetyl-CoA cannot enter the citric acid cycle; the liver converts it into acetoacetate and β-hydroxybutyrate for export into the blood, also freeing coenzyme A so β-oxidation can continue."
           },
           "ref": ["Fig. 17-19", "Fig. 17-21", "p. 688"]
         },
@@ -110,7 +110,7 @@
           "title": {"zh": "不利用酮体", "en": "Cannot use ketone bodies"},
           "reactions": ["OCOAT1m"],
           "why": {
-            "zh": "肝缺少硫转移酶（β-酮脂酰辅酶 A 转移酶），不能把乙酰乙酸活化成乙酰乙酰辅酶 A，所以肝只生成、不消耗酮体。",
+            "zh": "肝脏缺乏硫转移酶（β-酮脂酰辅酶 A 转移酶），无法将乙酰乙酸活化为乙酰乙酰辅酶 A，因此只生成而不消耗酮体。",
             "en": "The liver lacks thiophorase (β-ketoacyl-CoA transferase), so it cannot activate acetoacetate to acetoacetyl-CoA: it produces ketone bodies but does not consume them."
           },
           "ref": ["Fig. 17-20", "p. 687"]
@@ -141,11 +141,11 @@
         },
         {
           "state": "on",
-          "title": {"zh": "剧烈运动：磷酸肌酸快速补 ATP", "en": "Bursts: phosphocreatine restores ATP"},
+          "title": {"zh": "剧烈运动：磷酸肌酸快速再生 ATP", "en": "Bursts: phosphocreatine restores ATP"},
           "reactions": ["CKc"],
           "why": {
-            "zh": "骨骼肌含 10–30 mM 磷酸肌酸。剧烈运动时，肌酸激酶把磷酸肌酸的磷酰基交给 ADP，迅速补回 ATP；运动之后反应反向，ATP 和磷酸肌酸的储备重新补满。",
-            "en": "Skeletal muscle holds 10–30 mM phosphocreatine. In bursts of heavy activity creatine kinase passes its phosphoryl group to ADP and quickly restores ATP; afterwards the reaction runs the other way and the ATP and phosphocreatine pools are refilled."
+            "zh": "骨骼肌富含 10–30 mM 磷酸肌酸。剧烈运动时，肌酸激酶将磷酸肌酸的磷酰基转移给 ADP 以迅速再生 ATP；运动结束后反应逆向进行，重新补充 ATP 与磷酸肌酸储备。",
+            "en": "Skeletal muscle contains 10–30 mM phosphocreatine. During intense bursts, creatine kinase transfers the phosphoryl group of phosphocreatine to ADP to rapidly regenerate ATP; afterward, the reaction reverses to replenish the ATP and phosphocreatine pools."
           },
           "ref": ["Fig. 23-17", "p. 945-946"]
         },
@@ -155,14 +155,14 @@
           "pathways": ["beta_oxidation", "pdh_tca", "oxphos"],
           "except": ["HSL", "GLYK", "CATp"],
           "why": {
-            "zh": "静息肌肉的主要燃料是脂肪组织来的游离脂肪酸和肝来的酮体，经三羧酸循环和氧化磷酸化彻底氧化。",
+            "zh": "静息骨骼肌的主要燃料是来自脂肪组织的游离脂肪酸和来自肝脏的酮体，二者经三羧酸循环与氧化磷酸化彻底氧化。",
             "en": "In resting muscle the main fuels are free fatty acids from adipose tissue and ketone bodies from the liver, oxidized through the citric acid cycle and oxidative phosphorylation."
           },
           "ref": ["Fig. 23-17", "p. 945"]
         },
         {
           "state": "on",
-          "title": {"zh": "利用肝来的酮体", "en": "Uses ketone bodies from the liver"},
+          "title": {"zh": "利用来自肝脏的酮体", "en": "Uses ketone bodies from the liver"},
           "reactions": ["BHBt", "BHBtm", "BDHm", "OCOAT1m", "ACACT1m"],
           "why": {
             "zh": "静息骨骼肌将 β-羟丁酸氧化为乙酰乙酸，由硫转移酶从琥珀酰辅酶 A 转移辅酶 A 将其活化，再经硫解酶裂解为两分子乙酰辅酶 A 进入三羧酸循环。图中箭头按肝脏酮体生成方向绘制，因此 β-羟丁酸脱氢酶、硫解酶及两步转运在肌肉中逆向进行。",
@@ -175,27 +175,27 @@
           "title": {"zh": "不生成酮体", "en": "Does not make ketone bodies"},
           "reactions": ["HMGCOASim", "HMGLm", "ADCim"],
           "why": {
-            "zh": "酮体（乙酰乙酸、β-羟丁酸、丙酮）在肝细胞线粒体里生成；其他组织只消耗酮体。",
+            "zh": "酮体（乙酰乙酸、β-羟丁酸与丙酮）仅在肝细胞线粒体中生成，肝外组织只利用而不合成酮体。",
             "en": "Ketone bodies (acetoacetate, β-hydroxybutyrate, acetone) are formed in liver mitochondria; other tissues only consume them."
           },
           "ref": ["Fig. 17-19", "p. 687", "p. 688"]
         },
         {
           "state": "on",
-          "title": {"zh": "以丙氨酸把氨送到肝", "en": "Sends nitrogen to the liver as alanine"},
+          "title": {"zh": "经丙氨酸向肝脏转运氨", "en": "Sends nitrogen to the liver as alanine"},
           "reactions": ["ALATA_L"],
           "why": {
-            "zh": "肌肉把氨基交给丙酮酸生成丙氨酸，经血液送到肝（葡萄糖-丙氨酸循环）。",
-            "en": "Muscle hands amino groups to pyruvate as alanine, which travels in the blood to the liver (glucose-alanine cycle)."
+            "zh": "肌肉将氨基转移给丙酮酸生成丙氨酸，经血液运往肝脏处理（葡萄糖–丙氨酸循环）。",
+            "en": "Muscle transfers amino groups to pyruvate to form alanine, which travels through the blood to the liver (glucose–alanine cycle)."
           },
           "ref": ["Fig. 18-9"]
         },
         {
           "state": "off",
-          "title": {"zh": "不向血液放葡萄糖", "en": "Does not release glucose"},
+          "title": {"zh": "不向血液释放葡萄糖", "en": "Does not release glucose"},
           "reactions": ["G6PPer"],
           "why": {
-            "zh": "肌肉缺葡萄糖-6-磷酸酶，糖原分解得到的葡萄糖-6-磷酸只能进入自己的糖酵解。",
+            "zh": "骨骼肌缺乏葡萄糖-6-磷酸酶，糖原分解产生的葡萄糖-6-磷酸只能进入肌细胞自身的糖酵解途径。",
             "en": "Muscle lacks glucose 6-phosphatase, so glucose 6-phosphate from its glycogen can only enter its own glycolysis."
           },
           "ref": ["p. 615", "p. 626"]
@@ -205,8 +205,8 @@
           "title": {"zh": "不合成尿素", "en": "Does not make urea"},
           "reactions": ["CBPSam", "OCBTm", "CITRtm", "ARGSS", "ARGSL", "ARGN", "ORNt3m"],
           "why": {
-            "zh": "肌肉的氨以丙氨酸等形式送到肝，尿素在肝细胞线粒体里合成。",
-            "en": "Muscle sends its nitrogen to the liver (as alanine, for example); urea is made in hepatocyte mitochondria."
+            "zh": "肌肉产生的氨以丙氨酸等形式运往肝脏，经肝细胞中的尿素循环合成尿素。",
+            "en": "Muscle exports its excess nitrogen to the liver (as alanine, for example), where hepatocytes convert it to urea via the urea cycle."
           },
           "ref": ["Fig. 18-9", "p. 704"]
         }
@@ -217,8 +217,8 @@
       "title": {"zh": "白色脂肪组织", "en": "White adipose tissue"},
       "role": {"zh": "三酰甘油的储存与动员", "en": "Stores and mobilizes triacylglycerols"},
       "summary": {
-        "zh": "脂肪细胞以三酰甘油储存燃料：高糖饮食时可以把葡萄糖变成脂肪酸；需要燃料时，脂肪酶水解三酰甘油，放出脂肪酸供肌肉和心脏使用。",
-        "en": "Adipocytes store fuel as triacylglycerols: after high carbohydrate intake they can turn glucose into fatty acids, and when fuel is needed lipases release fatty acids for skeletal muscle and the heart."
+        "zh": "脂肪细胞以三酰甘油形式储存燃料：高糖饮食时可将葡萄糖转化为脂肪酸；需要供能时，脂肪酶水解三酰甘油，释放游离脂肪酸供骨骼肌与心肌利用。",
+        "en": "Adipocytes store fuel as triacylglycerols: after high carbohydrate intake they can convert glucose into fatty acids, and when energy is needed lipases release fatty acids for skeletal muscle and the heart."
       },
       "ref": ["Fig. 23-15", "p. 943"],
       "groups": [
@@ -227,8 +227,8 @@
           "title": {"zh": "葡萄糖 → 脂肪酸", "en": "Glucose → fatty acids"},
           "reactions": ["ACITL", "ACCOAC", "KAS8", "G6PDH2r", "PGL", "GND"],
           "why": {
-            "zh": "高糖饮食时，脂肪组织把葡萄糖经丙酮酸和乙酰辅酶 A 合成脂肪酸，存成三酰甘油（人体内更多的脂肪酸合成在肝里）；所需 NADPH 来自磷酸戊糖途径。",
-            "en": "After high carbohydrate intake adipose tissue converts glucose via pyruvate and acetyl-CoA to fatty acids and stores them as TAGs (in humans more of this happens in hepatocytes); the NADPH comes from the pentose phosphate pathway."
+            "zh": "高糖饮食时，脂肪组织可将葡萄糖经丙酮酸与乙酰辅酶 A 转化为脂肪酸，并以三酰甘油形式储存（人体内大部分脂肪酸合成主要在肝脏进行）；所需 NADPH 来自磷酸戊糖途径。",
+            "en": "After high carbohydrate intake, adipose tissue converts glucose via pyruvate and acetyl-CoA into fatty acids and stores them as triacylglycerols (although in humans most fatty acid synthesis occurs in hepatocytes), using NADPH from the pentose phosphate pathway."
           },
           "ref": ["p. 943", "p. 575"]
         },
@@ -237,7 +237,7 @@
           "title": {"zh": "甘油新生", "en": "Glyceroneogenesis"},
           "reactions": ["PCm", "PEPCK", "G3PD1"],
           "why": {
-            "zh": "脂肪细胞缺甘油激酶，脂解放出的甘油不能再用；合成三酰甘油所需的甘油-3-磷酸由丙酮酸经胞质 PEP 羧激酶生成（甘油新生）。",
+            "zh": "脂肪细胞缺乏甘油激酶，无法重新利用脂解释放的甘油；合成三酰甘油所需的甘油-3-磷酸由丙酮酸经胞质 PEP 羧激酶生成（甘油新生）。",
             "en": "Adipocytes lack glycerol kinase, so glycerol from lipolysis cannot be reused; the glycerol 3-phosphate for TAG synthesis is made from pyruvate via cytosolic PEP carboxykinase (glyceroneogenesis)."
           },
           "ref": ["p. 944", "Fig. 21-22"]
@@ -257,17 +257,17 @@
           "title": {"zh": "缺乏甘油激酶", "en": "Lacks glycerol kinase"},
           "reactions": ["GLYK"],
           "why": {
-            "zh": "脂肪细胞缺乏甘油激酶，脂解放出的甘油不能直接重新磷酸化，只能送往肝利用。",
-            "en": "Adipocytes lack glycerol kinase, so glycerol liberated by lipolysis cannot be phosphorylated directly and leaves for the liver."
+            "zh": "脂肪细胞缺乏甘油激酶，脂解释放的甘油无法直接重新磷酸化，只能经血液运往肝脏利用。",
+            "en": "Adipocytes lack glycerol kinase, so glycerol liberated by lipolysis cannot be phosphorylated directly and is transported to the liver."
           },
           "ref": ["p. 944"]
         },
         {
           "state": "off",
-          "title": {"zh": "不向血液放葡萄糖", "en": "Does not release glucose"},
+          "title": {"zh": "不向血液释放葡萄糖", "en": "Does not release glucose"},
           "reactions": ["G6PPer"],
           "why": {
-            "zh": "脂肪组织和肌肉一样缺葡萄糖-6-磷酸酶，不为血糖供应葡萄糖。",
+            "zh": "与骨骼肌一样，脂肪组织缺乏葡萄糖-6-磷酸酶，无法向血液释放葡萄糖。",
             "en": "Like muscle, adipose tissue lacks glucose 6-phosphatase and contributes no glucose to the blood."
           },
           "ref": ["p. 615"]
@@ -291,18 +291,18 @@
           "reactions": ["GLCt1", "PYRt2m"],
           "except": ["KHK", "FBA2", "TRIOK", "DPGM", "DPGase", "GALKr", "UGLT", "UDPG4E"],
           "why": {
-            "zh": "成年脑的神经元通常只用葡萄糖作燃料，经糖酵解、三羧酸循环和呼吸链彻底氧化。",
+            "zh": "成年大脑的神经元通常仅以葡萄糖为燃料，经糖酵解、三羧酸循环与呼吸链彻底氧化供能。",
             "en": "Neurons of the adult brain normally use only glucose as fuel, oxidized through glycolysis, the citric acid cycle and the respiratory chain."
           },
           "ref": ["Fig. 23-21", "p. 949"]
         },
         {
           "state": "off",
-          "title": {"zh": "不用脂肪酸", "en": "Does not use fatty acids"},
+          "title": {"zh": "不利用脂肪酸", "en": "Does not use fatty acids"},
           "pathways": ["beta_oxidation"],
           "except": ["HSL", "GLYK", "CATp"],
           "why": {
-            "zh": "神经元不能直接用血中的游离脂肪酸：脂肪酸过不了血脑屏障（星形胶质细胞能氧化脂肪酸）。",
+            "zh": "游离脂肪酸无法穿过血脑屏障，因此神经元不能直接利用血液中的脂肪酸（但星形胶质细胞可氧化脂肪酸）。",
             "en": "Neurons cannot use free fatty acids from the blood: fatty acids do not cross the blood-brain barrier (astrocytes can oxidize fatty acids)."
           },
           "ref": ["p. 949", "p. 558"]
@@ -322,7 +322,7 @@
           "title": {"zh": "不生成酮体", "en": "Does not make ketone bodies"},
           "reactions": ["HMGCOASim", "HMGLm", "ADCim"],
           "why": {
-            "zh": "酮体（乙酰乙酸、β-羟丁酸、丙酮）在肝细胞线粒体里生成；其他组织只消耗酮体。",
+            "zh": "酮体（乙酰乙酸、β-羟丁酸与丙酮）仅在肝细胞线粒体中生成，肝外组织只利用而不合成酮体。",
             "en": "Ketone bodies (acetoacetate, β-hydroxybutyrate, acetone) are formed in liver mitochondria; other tissues only consume them."
           },
           "ref": ["Fig. 17-19", "p. 687", "p. 688"]
@@ -332,17 +332,17 @@
           "title": {"zh": "几乎没有糖原", "en": "Very little glycogen"},
           "pathways": ["glycogen"],
           "why": {
-            "zh": "脑的糖原很少，血糖哪怕短时间低于临界值，脑功能也会受到严重损害。",
-            "en": "The brain contains very little glycogen; even a short fall of blood glucose below a critical level can severely damage brain function."
+            "zh": "脑内糖原储备极少，即使血糖短时间低于临界值，脑功能也会受到严重损害。",
+            "en": "The brain contains very little glycogen; even a brief drop in blood glucose below a critical level can severely impair brain function."
           },
           "ref": ["p. 949"]
         },
         {
           "state": "off",
-          "title": {"zh": "不向血液放葡萄糖", "en": "Does not release glucose"},
+          "title": {"zh": "不向血液释放葡萄糖", "en": "Does not release glucose"},
           "reactions": ["G6PPer"],
           "why": {
-            "zh": "肝和肾以外的组织缺葡萄糖-6-磷酸酶。",
+            "zh": "除肝脏与肾脏外，其他组织均缺乏葡萄糖-6-磷酸酶。",
             "en": "Tissues other than liver and kidney lack glucose 6-phosphatase."
           },
           "ref": ["p. 626"]
@@ -354,8 +354,8 @@
       "title": {"zh": "红细胞", "en": "Erythrocyte"},
       "role": {"zh": "完全依赖糖酵解供能", "en": "Relies exclusively on glycolysis"},
       "summary": {
-        "zh": "成熟红细胞在分化时失去细胞核和线粒体，ATP 全靠糖酵解；产生的乳酸回到肝，经糖异生重新变成葡萄糖。",
-        "en": "The erythrocyte loses its nucleus and mitochondria during differentiation and relies on glycolysis alone for ATP; its lactate returns to the liver and becomes glucose again by gluconeogenesis."
+        "zh": "成熟红细胞在分化过程中失去细胞核与线粒体，完全依赖糖酵解产生 ATP；生成的乳酸经血液回流至肝脏，通过糖异生重新合成葡萄糖。",
+        "en": "Mature erythrocytes lose their nucleus and mitochondria during differentiation and rely exclusively on glycolysis for ATP; the lactate they produce returns to the liver to be reconverted to glucose via gluconeogenesis."
       },
       "ref": ["p. 950"],
       "groups": [
@@ -366,8 +366,8 @@
           "reactions": ["GLCt1", "L_LACt2r", "EX_lac__L_e"],
           "except": ["KHK", "FBA2", "TRIOK", "DPGM", "DPGase", "PYRDC", "ALCD2x", "GALKr", "UGLT", "UDPG4E"],
           "why": {
-            "zh": "即使有氧，红细胞也把葡萄糖变成乳酸，因为没有线粒体来氧化丙酮酸。",
-            "en": "Even with oxygen present, erythrocytes turn glucose into lactate, because they have no mitochondria to oxidize pyruvate."
+            "zh": "由于缺乏线粒体以氧化丙酮酸，红细胞即使在有氧条件下也只能将葡萄糖酵解为乳酸。",
+            "en": "Even in the presence of oxygen, erythrocytes ferment glucose to lactate because they lack mitochondria to oxidize pyruvate."
           },
           "ref": ["p. 563", "p. 950"]
         },
@@ -383,11 +383,11 @@
         },
         {
           "state": "on",
-          "title": {"zh": "磷酸戊糖途径产 NADPH", "en": "NADPH from the pentose phosphate pathway"},
+          "title": {"zh": "磷酸戊糖途径提供 NADPH", "en": "NADPH from the pentose phosphate pathway"},
           "reactions": ["G6PDH2r", "PGL", "GND"],
           "why": {
-            "zh": "NADPH 维持还原型谷胱甘肽，防止氧化损伤；葡萄糖-6-磷酸脱氢酶有遗传缺陷时会发生溶血。",
-            "en": "NADPH keeps glutathione reduced against oxidative damage; a genetic defect in glucose 6-phosphate dehydrogenase can cause hemolysis."
+            "zh": "NADPH 用于维持谷胱甘肽的还原态，防止细胞发生氧化损伤；葡萄糖-6-磷酸脱氢酶遗传缺陷会导致溶血。",
+            "en": "NADPH keeps glutathione in its reduced form to protect against oxidative damage; genetic deficiency of glucose 6-phosphate dehydrogenase can cause hemolysis."
           },
           "ref": ["p. 575", "Box 14-4"]
         },
@@ -396,8 +396,8 @@
           "title": {"zh": "没有线粒体", "en": "No mitochondria"},
           "compartments": ["m"],
           "why": {
-            "zh": "没有线粒体，所以丙酮酸脱氢酶、三羧酸循环、呼吸链、β-氧化和尿素循环都无法进行。",
-            "en": "Without mitochondria there is no pyruvate dehydrogenase, citric acid cycle, respiratory chain, β-oxidation or urea cycle."
+            "zh": "因缺乏线粒体，丙酮酸脱氢酶反应、三羧酸循环、呼吸链、β-氧化与尿素循环均无法进行。",
+            "en": "Without mitochondria, erythrocytes lack pyruvate dehydrogenase, the citric acid cycle, the respiratory chain, β-oxidation, and the urea cycle."
           },
           "ref": ["p. 950", "p. 563"]
         }

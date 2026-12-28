@@ -39,7 +39,7 @@
     "mode": "sequestration",
     "note": {
      "en": "Hexokinase IV (glucokinase) is not inhibited by G6P; a nuclear regulatory protein sequesters it when fructose 6-phosphate is high.",
-     "zh": "己糖激酶 IV（葡萄糖激酶）不受 G6P 抑制；F6P 高时被调节蛋白扣留在细胞核。"
+     "zh": "己糖激酶 IV（葡萄糖激酶）不受 G6P 抑制；F6P 浓度升高时被调节蛋白滞留于细胞核内。"
     }
    }
   ],
@@ -111,7 +111,7 @@
     "mode": "allosteric",
     "note": {
      "en": "Accumulates when ATP consumption outpaces synthesis and relieves ATP inhibition of PFK-1 (Fig. 15-16, p. 604).",
-     "zh": "当 ATP 消耗快于合成时堆积，解除 ATP 对 PFK-1 的变构抑制（Fig. 15-16，p. 604）。"
+     "zh": "当 ATP 消耗快于合成时积累，解除 ATP 对 PFK-1 的变构抑制（Fig. 15-16，p. 604）。"
     }
    },
    {
@@ -257,7 +257,7 @@
     "effect": "inhibit",
     "mode": "allosteric",
     "note": {
-     "en": "Signs of abundant energy supply; allosterically inhibits all pyruvate kinase isozymes (Fig. 15-21, p. 607).",
+     "en": "Signal abundant energy supply and allosterically inhibit all pyruvate kinase isozymes (Fig. 15-21, p. 607).",
      "zh": "能量供应充足的信号，变构抑制所有丙酮酸激酶同工酶（Fig. 15-21，p. 607）。"
     }
    },
@@ -519,7 +519,7 @@
     "mode": "allosteric",
     "note": {
      "en": "High [ATP]/[ADP] strongly inhibits the PDH complex both directly and by stimulating PDH kinase (Fig. 16-19, p. 654).",
-     "zh": "高 [ATP]/[ADP] 比值直接抑制并激活 PDH 激酶磷酸化失活 PDH 复合体（Fig. 16-19，p. 654）。"
+     "zh": "高 [ATP]/[ADP] 比值既直接抑制 PDH 复合体，又激活 PDH 激酶使其磷酸化失活（Fig. 16-19，p. 654）。"
     }
    },
    {
@@ -555,7 +555,7 @@
     "mode": "allosteric",
     "note": {
      "en": "Accumulates when too little acetate flows into the citric acid cycle and allosterically activates the PDH complex (Fig. 16-19, p. 654).",
-     "zh": "当进入三羧酸循环的乙酰基不足时堆积，变构激活 PDH 复合体（Fig. 16-19，p. 654）。"
+     "zh": "当进入三羧酸循环的乙酰基不足时积累，变构激活 PDH 复合体（Fig. 16-19，p. 654）。"
     }
    },
    {
@@ -632,7 +632,7 @@
     "mode": "allosteric",
     "note": {
      "en": "Feedback inhibitor of citrate synthase when citric acid cycle intermediates accumulate (Fig. 16-19, p. 655).",
-     "zh": "三羧酸循环下游中间产物堆积时，负反馈抑制柠檬酸合酶（Fig. 16-19，p. 655）。"
+     "zh": "三羧酸循环下游中间产物积累时，负反馈抑制柠檬酸合酶（Fig. 16-19，p. 655）。"
     }
    },
    {
@@ -911,7 +911,7 @@
   "flip": true,
   "note": {
    "en": "Works both ways. In the malate-aspartate shuttle cytosolic NADH reduces oxaloacetate to malate, which crosses the inner membrane. In gluconeogenesis malate exported from mitochondria is reoxidized here, supplying the cytosolic NADH that gluconeogenesis needs (p. 571, Fig. 14-20).",
-   "zh": "双向工作。在苹果酸-天冬氨酸穿梭中，胞质 NADH 把草酰乙酸还原为苹果酸，苹果酸穿过内膜；在糖异生中，从线粒体运出的苹果酸在这里重新氧化为草酰乙酸，提供糖异生所需的胞质 NADH（p. 571，Fig. 14-20）。"
+   "zh": "可双向催化。在苹果酸-天冬氨酸穿梭中，胞质 NADH 将草酰乙酸还原为苹果酸，后者穿过线粒体内膜；在糖异生中，从线粒体运出的苹果酸在胞质重新氧化为草酰乙酸，提供糖异生所需的胞质 NADH（p. 571，Fig. 14-20）。"
   },
   "ref": [
    "Fig. 19-31",

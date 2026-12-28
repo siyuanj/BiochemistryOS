@@ -31,7 +31,7 @@
   "regulation": [],
   "flip": true,
   "note": {
-   "en": "Turns UDP-galactose back into UDP-glucose by oxidizing C-4 with bound NAD⁺ and reducing it again, which inverts C-4. The UDP-glucose goes round again, so the cycle as a whole converts galactose 1-phosphate to glucose 1-phosphate with no net use of UDP-sugars (p. 562, Fig. 14-13).",
+   "en": "Converts UDP-galactose back to UDP-glucose by oxidizing C-4 with bound NAD⁺ and re-reducing it, inverting the C-4 configuration. The regenerated UDP-glucose re-enters the cycle, so the net reaction converts galactose 1-phosphate to glucose 1-phosphate with no net consumption of UDP-sugars (p. 562, Fig. 14-13).",
    "zh": "先用结合的 NAD⁺ 氧化 C-4，再还原，使 C-4 构型翻转，把 UDP-半乳糖变回 UDP-葡萄糖。UDP-葡萄糖再进入下一轮，因此整个循环的净结果是半乳糖-1-磷酸变成葡萄糖-1-磷酸，不净消耗 UDP-糖（p. 562，Fig. 14-13）。"
   },
   "ref": [

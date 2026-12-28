@@ -21,7 +21,7 @@
   ],
   "note": {
    "en": "Step 4: CoA splits off acetyl-CoA; the remaining acyl-CoA is two carbons shorter (myristoyl-CoA, C14) and starts the next round.",
-   "zh": "第 4 步：辅酶 A 切下一个乙酰辅酶 A，剩下的脂酰辅酶 A 少两个碳（肉豆蔻酰辅酶 A，C14），进入下一轮。"
+   "zh": "第 4 步：游离辅酶 A 参与硫解，脱去一分子乙酰辅酶 A，缩短两个碳的脂酰辅酶 A（肉豆蔻酰辅酶 A，C14）进入下一轮循环。"
   },
   "ref": [
    "Fig. 17-8",
@@ -64,7 +64,7 @@
     "mode": "allosteric",
     "note": {
      "en": "Malonyl-CoA, the first intermediate of fatty acid synthesis, keeps fatty acids out of the mitochondria while the liver is making fat, so synthesis and oxidation do not run at the same time (p. 679, Fig. 17-13).",
-     "zh": "丙二酸单酰辅酶 A 是脂肪酸合成的第一个中间物。肝脏在合成脂肪时，它把脂肪酸挡在线粒体外，避免合成与氧化同时进行（p. 679，Fig. 17-13）。"
+     "zh": "丙二酸单酰辅酶 A 是脂肪酸合成的第一个中间体。肝脏合成脂肪时，它阻止脂肪酸进入线粒体，避免合成与氧化同时进行（p. 679，Fig. 17-13）。"
     }
    }
   ],
@@ -89,7 +89,7 @@
   "stage": 5,
   "note": {
    "en": "On the inner face of the inner membrane: the fatty acyl group goes back onto matrix CoA, and free carnitine returns to the intermembrane space through the acyl-carnitine/carnitine transporter. The cytosolic and matrix pools of CoA are kept separate.",
-   "zh": "在线粒体内膜内侧：脂酰基转回基质中的辅酶 A，游离肉碱经脂酰肉碱/肉碱转运蛋白回到膜间隙。胞质与基质的辅酶 A 库因此保持分开。"
+   "zh": "在线粒体内膜内侧：脂酰基转回基质中的辅酶 A，游离肉碱经脂酰肉碱/肉碱转运蛋白返回膜间隙。胞质与基质的辅酶 A 库由此保持相互独立。"
   },
   "ref": [
    "Fig. 17-6",
@@ -146,7 +146,7 @@
   "stage": 5,
   "note": {
    "en": "Electrons from the FADH2 of acyl-CoA dehydrogenase pass to ETF and then through ETF:ubiquinone oxidoreductase to Q, entering the respiratory chain at the same level as succinate. Drawn as one step; EC number is that of ETF:ubiquinone oxidoreductase.",
-   "zh": "脂酰辅酶 A 脱氢酶上 FADH₂ 的电子先交给 ETF，再经 ETF:泛醌氧化还原酶交给 Q，与琥珀酸在同一位置进入呼吸链。这里画成一步，EC 编号为 ETF:泛醌氧化还原酶的。"
+   "zh": "脂酰辅酶 A 脱氢酶上 FADH₂ 的电子先传给 ETF，再经 ETF:泛醌氧化还原酶传给 Q，与琥珀酸在同一位置进入呼吸链。本图将这两步合并表示，所列 EC 编号对应 ETF:泛醌氧化还原酶。"
   },
   "ref": [
    "Fig. 19-8",
@@ -184,8 +184,8 @@
   "stage": 5,
   "kind": "lumped",
   "note": {
-   "en": "Model reaction that lumps the remaining six rounds: myristoyl-CoA → 7 acetyl-CoA + 6 FADH2 + 6 NADH. With the first round, palmitoyl-CoA gives 8 acetyl-CoA, 7 FADH2 and 7 NADH in all (p. 674).",
-   "zh": "模型里把剩下的 6 轮合成一步：肉豆蔻酰辅酶 A → 7 乙酰辅酶 A + 6 FADH₂ + 6 NADH。加上第一轮，一分子软脂酰辅酶 A 共得 8 乙酰辅酶 A、7 FADH₂、7 NADH（p. 674）。"
+   "en": "Combined step summarizing the remaining six rounds of β-oxidation: myristoyl-CoA → 7 acetyl-CoA + 6 FADH2 + 6 NADH. Including the first round, one palmitoyl-CoA yields 8 acetyl-CoA, 7 FADH2, and 7 NADH in total (p. 674).",
+   "zh": "此处将剩余 6 轮 β-氧化合并为一步表示：肉豆蔻酰辅酶 A → 7 乙酰辅酶 A + 6 FADH₂ + 6 NADH。连同第一轮，一分子软脂酰辅酶 A 共生成 8 乙酰辅酶 A、7 FADH₂ 和 7 NADH（p. 674）。"
   },
   "ref": [
    "Fig. 17-8",
@@ -215,7 +215,7 @@
   ],
   "note": {
    "en": "Step 3: oxidizes the hydroxyl group to a keto group; NAD+ accepts the electrons. EC number given for the long-chain enzyme of TFP.",
-   "zh": "第 3 步：把羟基氧化为酮基，NAD⁺ 接受电子。EC 编号按三功能蛋白中的长链酶填写。"
+   "zh": "第 3 步：将羟基氧化为酮基，NAD⁺ 接受电子。所列 EC 编号对应三功能蛋白中的长链酶组分。"
   },
   "ref": [
    "Fig. 17-8",

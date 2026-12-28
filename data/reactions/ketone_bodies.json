@@ -11,7 +11,7 @@
   "regulation": [],
   "note": {
    "en": "Liver: two acetyl-CoA condense to acetoacetyl-CoA, the reverse of the last step of β oxidation. Extrahepatic tissues run it the other way, splitting acetoacetyl-CoA into two acetyl-CoA for the citric acid cycle (Fig. 17-20).",
-   "zh": "肝：两分子乙酰辅酶 A 缩合成乙酰乙酰辅酶 A，即 β-氧化最后一步的逆反应。肝外组织反方向进行，把乙酰乙酰辅酶 A 切成两分子乙酰辅酶 A 进入三羧酸循环（Fig. 17-20）。"
+   "zh": "肝：两分子乙酰辅酶 A 缩合为乙酰乙酰辅酶 A，即 β-氧化最后一步的逆反应。肝外组织沿逆方向催化，将乙酰乙酰辅酶 A 裂解为两分子乙酰辅酶 A 进入三羧酸循环（Fig. 17-20）。"
   },
   "ref": [
    "Fig. 17-19",
@@ -31,7 +31,7 @@
   "regulation": [],
   "note": {
    "en": "Acetoacetate loses CO₂ easily, spontaneously or by this enzyme. Acetone is not metabolized further and is exhaled; in untreated diabetes there is enough of it to smell on the breath.",
-   "zh": "乙酰乙酸容易脱羧，可自发进行，也可由此酶催化。丙酮不再代谢，经呼气排出；未治疗的糖尿病患者丙酮多到呼气里能闻出来。"
+   "zh": "乙酰乙酸易脱羧，既可自发发生，也可由该酶催化。丙酮不再进一步代谢而随呼气排出；未治疗的糖尿病患者体内丙酮大量蓄积，呼气中可闻及明显丙酮气味。"
   },
   "ref": [
    "Fig. 17-19",
@@ -73,7 +73,7 @@
   "flip": true,
   "note": {
    "en": "Drawn as export from the liver; the blood carries it to heart, skeletal muscle, kidney and brain, which take it up.",
-   "zh": "图中画的是肝向外输出；血液把它运到心脏、骨骼肌、肾和脑，由这些组织摄取。"
+   "zh": "图中按肝脏输出方向表示；经血液运往心脏、骨骼肌、肾和脑供摄取利用。"
   },
   "ref": [
    "Fig. 17-21"
@@ -106,7 +106,7 @@
   "regulation": [],
   "note": {
    "en": "Acetoacetyl-CoA takes up a third acetyl-CoA. This mitochondrial isozyme is distinct from the cytosolic one that makes HMG-CoA for cholesterol (p. 860).",
-   "zh": "乙酰乙酰辅酶 A 再接上第三个乙酰辅酶 A。这是线粒体同工酶，与合成胆固醇用的胞质 HMG-CoA 合酶不同（p. 860）。"
+   "zh": "乙酰乙酰辅酶 A 与第三分子乙酰辅酶 A 缩合。该酶为线粒体同工酶，不同于参与胆固醇合成的胞质 HMG-CoA 合酶（p. 860）。"
   },
   "ref": [
    "Fig. 17-19",
