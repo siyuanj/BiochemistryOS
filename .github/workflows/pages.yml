@@ -29,6 +29,9 @@ jobs:
       # Same gate as for commits: nothing incomplete or unbalanced is published.
       - name: Validate and build
         run: python3 tools/build.py --require-complete all --single --quiet
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Assemble site
         run: |
           mkdir _site
@@ -37,8 +40,14 @@ jobs:
           cp dist/metabolic-network.html _site/
           # Standalone pages, copied into dist/ by build.py after they passed validation.
           if [ -d dist/extras ]; then cp -R dist/extras _site/extras; fi
+          # Minify JS and CSS for faster mobile download and parse; verify JS syntax afterwards.
+          npx --yes esbuild@0.25.2 _site/app.js --minify --allow-overwrite --outfile=_site/app.js
+          npx --yes esbuild@0.25.2 _site/links.js --minify --allow-overwrite --outfile=_site/links.js
+          npx --yes esbuild@0.25.2 _site/style.css --minify --allow-overwrite --outfile=_site/style.css
+          node --check _site/app.js && node --check _site/links.js
           # Pages caches every file for 10 minutes on its own; a content-hash ?v= on each css/js
-          # reference keeps a new page from loading an old app.js or style.css.
+          # reference keeps a new page from loading an old app.js or style.css, and sw.js caches
+          # hashed assets for instant repeat visits on mobile.
           python3 tools/stamp_assets.py _site
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -926,3 +926,15 @@
 - AI 自己判断的部分：保留所有生化事实、教材出处与“推断”标注，仅改善流畅度与学术自然度；将第 12 步无新增反应的提示改为引导查看调控、组织与检验视图；同步补全“快速上手”中遗漏的“细胞”应用。
 - AI 自己核对过的：`node --check` 语法检查、`python3 tools/build.py --check --require-complete all`（末行 `OK`）、通过 `tools/headless_chrome.mjs` 用 Chrome for Testing 打开 8 个视图确认 0 报错并检查截图。
 - 还需要人工核对的：用户打开线上页面审读润色后的中文与英文措辞是否符合预期。
+
+## 2026-12-28 任务：优化移动端性能与部署基础设施
+
+- 工具：Antigravity；Chrome for Testing（`tools/headless_chrome.mjs`、`tools/perf.mjs`）做性能基线与回归测试。
+- 我的提示词（原话）：“然后 手机运行的时候 感觉有点卡 优化一下infra等”
+- AI 做了什么：
+  - 针对移动端触控、缩放与抽屉拖动做了渲染与交互优化：将 900px 以下底部面板改为覆盖在全屏 `#stage` 上的 GPU `translate3d` 合成层，避免拖动时重排 SVG；双指缩放/动画期间跳过中间帧标签重算并在结束后 60ms 补绘；移动端与触控屏关闭 `backdrop-filter` 毛玻璃和 SVG 位移折射滤镜；优化 `placeLabels()`、`update()`、`buildScene()` 与 `buildCell()`（整数键、位掩码差异更新、`DocumentFragment` 与细胞图缓存）。
+  - 针对加载与部署基础设施做了改造：首屏移除同步阻塞的 `smiles-drawer.min.js`，改为首次需要绘制结构式时按需懒加载与每帧 10ms 分片绘制；在 `.github/workflows/pages.yml` 中增加 `esbuild` 压缩 JS/CSS；在 `tools/stamp_assets.py` 中将线上 `_site/data.js` 转为 `JSON.parse('...')` 加速解析并生成版本化 Service Worker（`_site/sw.js`）缓存带内容指纹的静态资源；保留离线单文件版 `dist/metabolic-network.html` 的完整内联。
+  - 自己发现并改正的问题：重构懒加载时漏改两处旧标识符 `canDraw`（已改为 `!smilesFailed`）；最初用双引号包裹 `JSON.parse` 导致 `_site/data.js` 转义膨胀约 150 KB（改用单引号字面量避免转义）；修正 `minify_css` 正则避免误删后代伪类选择器前空格；补全 `sheetSnapTimer` 清理。
+- AI 自己判断的部分：移动端停用毛玻璃改为高不透明度纯净表面以换取 60fps；仅在部署产物 `_site/data.js` 启用 `JSON.parse` 包装而不改仓库 `web/data.js` 以保持 `tools/report.py` 兼容；Service Worker 仅在 `https:` 注册。
+- AI 自己核对过的：`python3 tools/build.py --check --require-complete all` 末行 `OK`；在 Chrome for Testing 4× CPU 节流下完成移动端（390×844 DPR 3）前后实测（双指缩放与抽屉拖动均降至 0 掉帧、max 16.8 ms，抽屉拖动 layout 90.4 ms → 0 ms，点选耗时减半，细胞视图二次切换提速约 5×）；桌面端 `tools/perf.mjs --throttle 4 --runs 2` 无回退；验证了 `dist/metabolic-network.html` 离线结构式绘制与 4 张移动端截图。
+- 还需要人工核对的：推送后在 GitHub Actions 确认 `pages.yml` 部署成功，并用真机（iOS Safari / Android Chrome）实测流畅度与二次打开缓存。

@@ -700,10 +700,11 @@ def write_single_file(data_js):
     app = (WEB / 'app.js').read_text(encoding='utf-8')
     drawer = (WEB / 'vendor' / 'smiles-drawer.min.js').read_text(encoding='utf-8')
     replacements = {
+        '<link rel="preload" href="data.js" as="script">\n': '',
         '<link rel="stylesheet" href="style.css">': f'<style>\n{css}\n</style>',
         '<script src="data.js"></script>': f'<script>\n{data_js}\n</script>',
-        '<script src="vendor/smiles-drawer.min.js"></script>': f'<script>\n{drawer}\n</script>',
-        '<script src="app.js"></script>': f'<script>\n{app}\n</script>',
+        '<script src="app.js" data-smiles="vendor/smiles-drawer.min.js"></script>':
+            f'<script>\n{drawer}\n</script>\n<script>\n{app}\n</script>',
     }
     for needle, replacement in replacements.items():
         if needle not in html:

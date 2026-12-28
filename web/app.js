@@ -10,6 +10,7 @@
   'use strict';
 
   const D = window.NETWORK_DATA;
+  const SMILES_SRC = (document.currentScript && document.currentScript.getAttribute('data-smiles')) || 'vendor/smiles-drawer.min.js';
   if (!D) {
     document.body.innerHTML = '<p style="padding:2rem;font-family:sans-serif">web/data.js is missing. Run <code>python3 tools/build.py</code> first.</p>';
     return;
@@ -913,12 +914,18 @@
   }
 
   function buildScene() {
+    // Build into detached DocumentFragments and append once per layer to avoid live-DOM mutation overhead.
+    const frReg = document.createDocumentFragment();
+    const frTit = document.createDocumentFragment();
+    const frRxn = document.createDocumentFragment();
+    const frNod = document.createDocumentFragment();
+    const frLbl = document.createDocumentFragment();
     // Shaded compartments: discs around their metabolites plus thick strokes along the reactions
     // inside them. All outlines are drawn first and all fills on top, so the union reads as one shape.
     const blobLayers = model.blobLayers;
     Object.keys(shaded).forEach((comp) => {
-      const outline = svgEl('g', { class: 'blob outline' }, layers.regions);
-      const fill = svgEl('g', { class: 'blob fill' }, layers.regions);
+      const outline = svgEl('g', { class: 'blob outline' }, frReg);
+      const fill = svgEl('g', { class: 'blob fill' }, frReg);
       blobLayers[comp] = { outline, fill };
     });
     const blobShape = (comp, name, attrs, extra) => {
@@ -940,7 +947,7 @@
       const cx = (a.x + b.x) / 2 - (b.y - a.y) * bow;
       const cy = (a.y + b.y) / 2 + (b.x - a.x) * bow;
       const d = `M${fmt(a.x)},${fmt(a.y)} Q${fmt(cx)},${fmt(cy)} ${fmt(b.x)},${fmt(b.y)}`;
-      link.el = svgEl('g', { class: 'xlink', 'data-met': a.uid }, layers.regions);
+      link.el = svgEl('g', { class: 'xlink', 'data-met': a.uid }, frReg);
       svgEl('path', { class: 'line', d }, link.el);
       svgEl('path', { class: 'hit', d }, link.el);
     });
@@ -948,7 +955,7 @@
     model.reactions.forEach((rx) => {
       const pw = pathways[rx.ann.pathway];
       rx.color = pw ? pw.color : '#8a8f98';
-      const g = svgEl('g', { class: 'rxn' + (['transport', 'lumped', 'spontaneous'].includes(rx.ann.kind) ? ' ' + rx.ann.kind : ''), 'data-rxn': rx.id }, layers.reactions);
+      const g = svgEl('g', { class: 'rxn' + (['transport', 'lumped', 'spontaneous'].includes(rx.ann.kind) ? ' ' + rx.ann.kind : ''), 'data-rxn': rx.id }, frRxn);
       rx.el = g;
       rx.cofEls = [];
       rx.line = [];
@@ -1034,16 +1041,16 @@
       }
       const label = svgEl('text', {
         class: 'rlabel' + (rx.ann.key ? ' key' : ''), x: fmt(rx.lx), y: fmt(rx.ly), 'data-rxn': rx.id,
-      }, layers.labels);
+      }, frLbl);
       rx.labelEl = label;
-      rx.regEl = svgEl('text', { class: 'rreg', x: fmt(rx.lx), y: fmt(rx.ly), 'data-rxn': rx.id }, layers.labels);
+      rx.regEl = svgEl('text', { class: 'rreg', x: fmt(rx.lx), y: fmt(rx.ly), 'data-rxn': rx.id }, frLbl);
     });
 
     model.nodes.forEach((node) => {
       const g = svgEl('g', {
         class: 'node' + (node.primary ? '' : ' secondary'),
         transform: `translate(${fmt(node.x)},${fmt(node.y)})`, 'data-met': node.uid, 'data-bigg': node.bigg,
-      }, layers.nodes);
+      }, frNod);
       if (node.primary) svgEl('circle', { class: 'halo' }, g);
       svgEl('circle', {}, g);
       const text = svgEl('text', {}, g);
@@ -1063,9 +1070,14 @@
       box.n += 1; box.rxs.push(rx);
     });
     model.titles = Object.values(boxes).filter((box) => box.n >= 3).map(({ id, rxs }) => {
-      const el = svgEl('text', { class: 'ptitle' }, layers.titles);
+      const el = svgEl('text', { class: 'ptitle' }, frTit);
       return { id, el, rxs };
     });
+    layers.regions.appendChild(frReg);
+    layers.titles.appendChild(frTit);
+    layers.reactions.appendChild(frRxn);
+    layers.nodes.appendChild(frNod);
+    layers.labels.appendChild(frLbl);
     paintScene();
   }
   // Colours that depend on the appearance: pathway lines and labels, compartment bands, and the
@@ -1249,6 +1261,15 @@
   }
 
   let placedK = 0;
+  function setLod(el, hide) {
+    if (el._lod === hide) return;
+    el._lod = hide;
+    el.classList.toggle('lod-hide', hide);
+  }
+  function setXY(el, x, y) {
+    if (el._x !== x) { el._x = x; el.setAttribute('x', x); }
+    if (el._y !== y) { el._y = y; el.setAttribute('y', y); }
+  }
   function placeLabels() {
     const k = view.k;
     placedK = k;
@@ -1256,46 +1277,80 @@
     const far = k < FAR_ZOOM;
     const debug = window.__network && window.__network.debugLabels;
 
-    // Spatial hash of occupied boxes.
-    const cell = fs.met * 8;
+    // Spatial hash of occupied boxes using integer keys (avoids per-cell string allocation).
+    const invCell = 1 / (fs.met * 8);
     const grid = new Map();
-    const cells = (b, fn) => {
-      for (let cx = Math.floor(b.x1 / cell); cx <= Math.floor(b.x2 / cell); cx += 1) {
-        for (let cy = Math.floor(b.y1 / cell); cy <= Math.floor(b.y2 / cell); cy += 1) {
-          if (fn(cx + ':' + cy)) return true;
+    let blocker = null;
+    const collides = (b) => {
+      const x1 = Math.floor(b.x1 * invCell);
+      const x2 = Math.floor(b.x2 * invCell);
+      const y1 = Math.floor(b.y1 * invCell);
+      const y2 = Math.floor(b.y2 * invCell);
+      for (let cx = x1; cx <= x2; cx += 1) {
+        const base = (cx + 32768) * 65536;
+        for (let cy = y1; cy <= y2; cy += 1) {
+          const arr = grid.get(base + cy + 32768);
+          if (!arr) continue;
+          for (let i = 0; i < arr.length; i += 1) {
+            const o = arr[i];
+            if (b.x1 < o.x2 && b.x2 > o.x1 && b.y1 < o.y2 && b.y2 > o.y1) {
+              blocker = o;
+              return true;
+            }
+          }
         }
       }
       return false;
     };
-    let blocker = null;
-    const collides = (b) => cells(b, (key) => (grid.get(key) || []).some((o) => {
-      const hit = b.x1 < o.x2 && b.x2 > o.x1 && b.y1 < o.y2 && b.y2 > o.y1;
-      if (hit) blocker = o;
-      return hit;
-    }));
-    const occupy = (b) => { cells(b, (key) => { if (!grid.has(key)) grid.set(key, []); grid.get(key).push(b); return false; }); };
-    const firstFree = (boxes, force) => boxes.find((b) => !collides(b)) || (force ? boxes[0] : null);
+    const occupy = (b) => {
+      const x1 = Math.floor(b.x1 * invCell);
+      const x2 = Math.floor(b.x2 * invCell);
+      const y1 = Math.floor(b.y1 * invCell);
+      const y2 = Math.floor(b.y2 * invCell);
+      for (let cx = x1; cx <= x2; cx += 1) {
+        const base = (cx + 32768) * 65536;
+        for (let cy = y1; cy <= y2; cy += 1) {
+          const key = base + cy + 32768;
+          let arr = grid.get(key);
+          if (!arr) { arr = []; grid.set(key, arr); }
+          arr.push(b);
+        }
+      }
+    };
+    const firstFree = (boxes, force) => {
+      for (let i = 0; i < boxes.length; i += 1) {
+        if (!collides(boxes[i])) return boxes[i];
+      }
+      return force ? boxes[0] : null;
+    };
 
     // Obstacles: metabolite discs and the main reaction lines.
-    model.nodes.forEach((node) => {
-      if (node.el.classList.contains('hidden')) return;
+    for (let i = 0; i < model.nodes.length; i += 1) {
+      const node = model.nodes[i];
+      if (node.vis === false) continue;
       const r = node.primary ? fs.rPrimary : fs.rSecondary;
-      occupy({ x1: node.x - r, y1: node.y - r, x2: node.x + r, y2: node.y + r, tag: node.bigg });
-    });
+      occupy(debug
+        ? { x1: node.x - r, y1: node.y - r, x2: node.x + r, y2: node.y + r, tag: node.bigg }
+        : { x1: node.x - r, y1: node.y - r, x2: node.x + r, y2: node.y + r });
+    }
     const stride = Math.max(1, Math.round(fs.sw * 1.5 / LINE_STEP));
     const lineHalf = Math.max(fs.sw * 0.6, stride * LINE_STEP / 2);
-    model.reactions.forEach((rx) => {
-      if (rx.el.classList.contains('hidden')) return;
-      for (let i = 0; i < rx.line.length; i += stride) {
-        const [x, y] = rx.line[i];
-        occupy({ x1: x - lineHalf, y1: y - lineHalf, x2: x + lineHalf, y2: y + lineHalf, tag: 'line ' + rx.id });
+    for (let r = 0; r < model.reactions.length; r += 1) {
+      const rx = model.reactions[r];
+      if (!rx.vis) continue;
+      const line = rx.line;
+      for (let i = 0; i < line.length; i += stride) {
+        const pt = line[i];
+        occupy(debug
+          ? { x1: pt[0] - lineHalf, y1: pt[1] - lineHalf, x2: pt[0] + lineHalf, y2: pt[1] + lineHalf, tag: 'line ' + rx.id }
+          : { x1: pt[0] - lineHalf, y1: pt[1] - lineHalf, x2: pt[0] + lineHalf, y2: pt[1] + lineHalf });
       }
-    });
+    }
 
     const items = [];
     // Pathway titles go above or below the visible part of their pathway.
     model.titles.forEach((title) => {
-      if (title.el.classList.contains('hidden')) return;
+      if (title.vis === false) return;
       const bb = boxOf(title.rxs.filter((rx) => rx.vis), []);
       if (!bb) return;
       const w = (title.w + 2 * PAD_EM) * fs.title;
@@ -1308,83 +1363,87 @@
         [bb.x2 + gap, bb.y1], [bb.x1 - gap - w, bb.y1],
       ].map(([x, y]) => ({ x1: x, y1: y, x2: x + w, y2: y + h }));
       // Titles rank after main metabolites and key enzymes, before everything else.
-      items.push({ prio: title.el.classList.contains('dim') ? 13.2 : 3.2, title, boxes });
+      items.push({ prio: title.dim ? 13.2 : 3.2, title, boxes });
     });
     model.nodes.forEach((node) => {
-      const cl = node.el.classList;
-      if (cl.contains('hidden')) return;
-      if (!node.primary && far) { node.textEl.classList.add('lod-hide'); return; }
+      if (node.vis === false) return;
+      if (!node.primary && far) { setLod(node.textEl, true); return; }
+      const m = node._mask || 0;
       let prio;
-      if (cl.contains('sel')) prio = 0;
-      else if (cl.contains('hub') || cl.contains('m-up') || cl.contains('m-down') || cl.contains('t-lab')) prio = 1;
+      if (m & 512) prio = 0; // sel
+      else if (m & (1024 | 2048 | 4096 | 16)) prio = 1; // hub | m-up | m-down | t-lab
       else if (node.primary) prio = 3 - Math.min(0.9, node.reactions.length / 20);
       else prio = 6;
-      if (cl.contains('dim')) prio += 10;
+      if (m & 256) prio += 10; // dim
       items.push({ prio, node, force: prio === 0 });
     });
     model.reactions.forEach((rx) => {
-      const cl = rx.labelEl.classList;
       rx.nameBox = null;
-      if (cl.contains('hidden')) return;
+      if (!rx.vis) return;
+      const m = rx._mask || 0;
       let prio;
-      if (cl.contains('sel')) prio = 0;
-      else if (cl.contains('c-up') || cl.contains('c-down') || cl.contains('c-block') || cl.contains('t-now')) prio = 1.5;
+      if (m & 32) prio = 0; // sel
+      else if (m & (64 | 128 | 256 | 1024)) prio = 1.5; // c-up | c-down | c-block | t-now
       else if (rx.ann.key) prio = 2;
       else prio = 5;
-      if (cl.contains('dim')) prio += 10;
+      if (m & 4) prio += 10; // dim
       items.push({ prio, rx, force: prio === 0 });
       // Regulation lines rank below main metabolites and above cofactor labels.
       if (state.regulation && rx.regW.length) items.push({ prio: prio + (rx.ann.key ? 1.5 : 0.5), regOf: rx, force: prio === 0 });
-      else rx.regEl.classList.add('lod-hide');
+      else setLod(rx.regEl, true);
     });
     items.sort((a, b) => a.prio - b.prio);
 
-    items.forEach((item) => {
+    for (let i = 0; i < items.length; i += 1) {
+      const item = items[i];
       blocker = null;
       if (item.title) {
         const box = firstFree(item.boxes, false);
-        item.title.el.classList.toggle('lod-hide', !box);
-        if (!box) return;
-        item.title.el.setAttribute('x', fmt(box.x1 + PAD_EM * fs.title));
-        item.title.el.setAttribute('y', fmt(box.y1 + ASC_EM * fs.title));
-        box.tag = 'title ' + item.title.id;
+        setLod(item.title.el, !box);
+        if (!box) continue;
+        setXY(item.title.el, fmt(box.x1 + PAD_EM * fs.title), fmt(box.y1 + ASC_EM * fs.title));
+        if (debug) box.tag = 'title ' + item.title.id;
         occupy(box);
       } else if (item.node) {
         const node = item.node;
         const size = node.primary ? fs.met : fs.sec;
         const box = firstFree(nodeCandidates(node, fs), item.force);
-        node.textEl.classList.toggle('lod-hide', !box);
+        setLod(node.textEl, !box);
         if (debug) node.textEl.setAttribute('data-blocked', box ? '' : (blocker && blocker.tag) || '');
-        if (!box) return;
+        if (!box) continue;
         // The text element lives inside the node group, so its position is relative to the node.
-        node.textEl.setAttribute('x', fmt(box.x1 + PAD_EM * size - node.x));
-        node.textEl.setAttribute('y', fmt(box.y1 + ASC_EM * size - node.y));
-        box.tag = 'label ' + node.bigg;
+        setXY(node.textEl, fmt(box.x1 + PAD_EM * size - node.x), fmt(box.y1 + ASC_EM * size - node.y));
+        if (debug) box.tag = 'label ' + node.bigg;
         occupy(box);
       } else if (item.rx) {
         const rx = item.rx;
         const box = firstFree(rxCandidates(rx, fs, lineHalf), item.force);
-        rx.labelEl.classList.toggle('lod-hide', !box);
+        setLod(rx.labelEl, !box);
         if (debug) rx.labelEl.setAttribute('data-blocked', box ? '' : (blocker && blocker.tag) || '');
-        if (!box) return;
-        rx.labelEl.setAttribute('x', fmt(box.x1 + PAD_EM * fs.rxn));
-        rx.labelEl.setAttribute('y', fmt(box.y1 + ASC_EM * fs.rxn));
-        box.tag = 'name ' + rx.id;
+        if (!box) continue;
+        setXY(rx.labelEl, fmt(box.x1 + PAD_EM * fs.rxn), fmt(box.y1 + ASC_EM * fs.rxn));
+        if (debug) box.tag = 'name ' + rx.id;
         rx.nameBox = box;
         occupy(box);
       } else {
         const rx = item.regOf;
         const size = fs.rxn * REG_EM;
         const box = rx.nameBox ? firstFree(regCandidates(rx, rx.nameBox, fs), item.force) : null;
-        rx.regEl.classList.toggle('lod-hide', !box);
-        if (!box) return;
+        setLod(rx.regEl, !box);
+        if (!box) continue;
         // Every tspan has dy = 1.2em, so the text element starts one line above the first baseline.
-        rx.regEl.setAttribute('y', fmt(box.y1 + ASC_EM * size - 1.2 * size));
-        Array.from(rx.regEl.children).forEach((ts) => ts.setAttribute('x', fmt(box.x1 + PAD_EM * size)));
-        box.tag = 'reg ' + rx.id;
+        const ry = fmt(box.y1 + ASC_EM * size - 1.2 * size);
+        const rxStr = fmt(box.x1 + PAD_EM * size);
+        if (rx.regEl._y !== ry) { rx.regEl._y = ry; rx.regEl.setAttribute('y', ry); }
+        if (rx.regEl._x !== rxStr) {
+          rx.regEl._x = rxStr;
+          const ch = rx.regEl.children;
+          for (let c = 0; c < ch.length; c += 1) ch[c].setAttribute('x', rxStr);
+        }
+        if (debug) box.tag = 'reg ' + rx.id;
         occupy(box);
       }
-    });
+    }
   }
 
   // ------------------------------------------------------------------ view (pan / zoom)
@@ -1399,12 +1458,14 @@
   const stageEl = $('#stage');
   let svgRect = null;
   const svgBox = () => {
-    if (narrow()) return stageEl.getBoundingClientRect();
     if (!svgRect) svgRect = stageEl.getBoundingClientRect();
     return svgRect;
   };
-  window.addEventListener('resize', () => { svgRect = null; });
-  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { svgRect = null; }).observe(stageEl);
+  window.addEventListener('resize', () => { svgRect = null; deskRect = null; });
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(() => { svgRect = null; }).observe(stageEl);
+    new ResizeObserver(() => { deskRect = null; }).observe($('#desk'));
+  }
 
   // The map moves by a CSS transform on #viewport: unlike the transform attribute, changing it does not
   // lay out the whole SVG again. (Making #viewport a compositor layer while dragging, with will-change,
@@ -1413,12 +1474,11 @@
   // restyling the whole SVG, and Chrome lays out every SVG label again whenever the scale inside the
   // SVG changes. So during a zoom #viewport keeps the scale the labels were last styled for, and the
   // rest of the zoom is a CSS transform on the <svg> element itself, which leaves the labels as laid
-  // out (they simply scale with the map). The labels are restyled, and the scale moved back into
-  // #viewport, once they are off by more than ZOOM_DRIFT (25 % in size) and ZOOM_STYLE_MS have passed
-  // since the last time, and ZOOM_SETTLE_MS after the zoom stops.
-  const ZOOM_STYLE_MS = 150;
+  // out (they simply scale with the map). During an active pinch/gesture or fly-to animation we stay on
+  // the GPU <svg> transform and restyle once it settles, eliminating mid-gesture freezes on mobile.
+  const ZOOM_STYLE_MS = 200;
   const ZOOM_SETTLE_MS = 140;
-  const ZOOM_DRIFT = Math.log(1.25);
+  const ZOOM_DRIFT = Math.log(1.45);
   let styledK = null;
   let styledAt = -Infinity;
   let zoomTimer = null;
@@ -1454,9 +1514,10 @@
     if (view.k !== styledK) {
       clearTimeout(zoomTimer);
       zoomTimer = null;
+      const busy = !!(pinch || gesture || anim);
       const drift = styledK ? Math.abs(Math.log(view.k / styledK)) : Infinity;
-      if (now || !sceneReady || !based || (drift > ZOOM_DRIFT && performance.now() - styledAt > ZOOM_STYLE_MS)) applyZoomStyle();
-      else zoomTimer = setTimeout(() => applyView(true), ZOOM_SETTLE_MS);
+      if (now || !sceneReady || !based || (!busy && drift > ZOOM_DRIFT && performance.now() - styledAt > ZOOM_STYLE_MS)) applyZoomStyle();
+      else if (!busy) zoomTimer = setTimeout(() => applyView(true), ZOOM_SETTLE_MS);
     }
     if (view.k === styledK) {
       viewport.style.transform = `translate(${fmt(view.x)}px,${fmt(view.y)}px) scale(${view.k.toFixed(4)})`;
@@ -1514,11 +1575,12 @@
     const tight = free.right - free.left < 560;
     // The cell view has no stepper and no labels sticking out: it may fill more of the screen and come closer.
     const cellMode = state.mode === 'cell';
-    // A phone's map is small: margins only for the stepper (when shown), the legend and the zoom buttons.
+    // A phone's map stays full-size behind the overlay bottom sheet; reserve room for the sheet too.
     const phoneTop = $('#stepper').hidden ? 16 : 84;
+    const sheetH = sheetReserve(true);
     const inset = cellMode
-      ? { left: free.left + 16, right: rect.width - free.right + 16, top: 20, bottom: 52 + dockReserve() }
-      : narrow() ? { left: 12, right: 64, top: phoneTop, bottom: 52 }
+      ? { left: free.left + 16, right: rect.width - free.right + 16, top: 20, bottom: 52 + dockReserve() + sheetH }
+      : narrow() ? { left: 12, right: 64, top: phoneTop, bottom: 52 + sheetH }
         : { left: free.left + (tight ? 40 : 70), right: rect.width - free.right + (tight ? 90 : 140), top: 96, bottom: 96 + dockReserve() };
     const bw = Math.max(box.x2 - box.x1, 200);
     const bh = Math.max(box.y2 - box.y1, 200);
@@ -1581,9 +1643,9 @@
       : (model.nodesByMet.get(sel.id) || []).filter((n) => !n.el.classList.contains('hidden'));
     if (!points.length) return;
     const rect = svgBox();
-    // Room for the label beside it, and at the bottom for the legend.
+    // Room for the label beside it, and at the bottom for the sheet and legend.
     const m = 48;
-    const bottom = rect.height - 96;
+    const bottom = Math.max(m + 20, rect.height - sheetReserve(false) - 72);
     const cx = rect.width / 2;
     const cy = Math.max(m, bottom / 2);
     const ref = tapAt && performance.now() - tapAt.t < 3000 ? tapAt : { x: cx, y: cy };
@@ -1667,7 +1729,7 @@
       view.y = m.my - (pinch.my - pinch.y) * (k / pinch.k);
       view.k = k;
       if (anim) { cancelAnimationFrame(anim); anim = null; }
-      svg.classList.add('dragging');
+      if (!svg.classList.contains('dragging')) svg.classList.add('dragging');
       requestView();
       return;
     }
@@ -1675,9 +1737,11 @@
     const dx = ev.clientX - drag.x;
     const dy = ev.clientY - drag.y;
     if (!drag.moved && Math.hypot(dx, dy) < (drag.touch ? 8 : 5)) return;
-    drag.moved = true;
+    if (!drag.moved) {
+      drag.moved = true;
+      svg.classList.add('dragging');
+    }
     if (drag.tap2 && Math.hypot(dx, dy) > 12) drag.tap2 = null;
-    svg.classList.add('dragging');
     if (anim) { cancelAnimationFrame(anim); anim = null; }
     view.x = drag.vx + dx; view.y = drag.vy + dy;
     requestView();
@@ -1688,6 +1752,10 @@
     if (pinch) {
       if (pts.size >= 2) { startPinch(); return; }
       pinch = null;
+      if (view.k !== styledK) {
+        clearTimeout(zoomTimer);
+        zoomTimer = setTimeout(() => applyView(true), 60);
+      }
       if (pts.size === 1) {
         // One finger stays down: it pans on from where it is, without a jump. If both fingers were a
         // tap, the second one lifting finishes it.
@@ -1757,7 +1825,11 @@
     if (anim) { cancelAnimationFrame(anim); anim = null; }
     requestView();
   });
-  svg.addEventListener('gestureend', (ev) => { ev.preventDefault(); gesture = null; });
+  svg.addEventListener('gestureend', (ev) => {
+    ev.preventDefault();
+    gesture = null;
+    if (view.k !== styledK) { clearTimeout(zoomTimer); zoomTimer = setTimeout(() => applyView(true), 60); }
+  });
   svg.addEventListener('wheel', (ev) => {
     ev.preventDefault();
     if (gesture) return;
@@ -1799,7 +1871,10 @@
       });
     }
   }
-  function hideTip() { tip.hidden = true; tipKey = null; setHover(null); }
+  function hideTip() {
+    if (tip.hidden && !hoverEls.length && tipKey === null) return;
+    tip.hidden = true; tipKey = null; setHover(null);
+  }
   function tipHtml(hit) {
     if (hit.hasAttribute('data-rxn')) {
       const rx = (model.rxById.get(hit.getAttribute('data-rxn')) || [])[0];
@@ -1917,6 +1992,19 @@
     const cellMode = state.mode === 'cell';
     svg.classList.toggle('cell-mode', cellMode);
 
+    const RX_CLS = ['unfocus', 'hidden', 'dim', 'fresh', 'old', 'sel', 'c-up', 'c-down', 'c-block', 't-on', 't-now', 'x-on', 'x-off', 'reg-act', 'reg-inh', 'p-on'];
+    const ND_CLS = ['unfocus', 'p-on', 'p-start', 'p-end', 't-lab', 't-n', 't-new', 't-exit', 'dim', 'sel', 'hub', 'm-up', 'm-down', 'hidden', 'old'];
+    const LK_CLS = ['hidden', 'dim', 'unfocus', 'sel'];
+    const TT_CLS = ['hidden', 'dim'];
+    const applyMask = (el, names, prev, next) => {
+      let diff = prev ^ next;
+      if (!diff) return;
+      const cl = el.classList;
+      for (let i = 0; diff; i += 1, diff >>>= 1) {
+        if (diff & 1) cl.toggle(names[i], Boolean((next >>> i) & 1));
+      }
+    };
+
     model.reactions.forEach((rx) => {
       const vis = rxVisible(rx);
       const effect = effects ? effects.reactions[rx.id] : null;
@@ -1936,28 +2024,40 @@
       rx.vis = vis;
       const isSel = rx.id === selRx || focusRx.has(rx.id);
       const unfocus = !!focusIds && vis && !focusIds.has(rx.id);
-      [rx.el, rx.labelEl, rx.regEl].forEach((el) => {
-        const cl = el.classList;
-        cl.toggle('unfocus', unfocus);
-        cl.toggle('hidden', !vis);
-        cl.toggle('dim', dim);
-        cl.toggle('fresh', state.mode === 'build' && rx.ann.stage === state.stage);
-        cl.toggle('old', state.mode === 'build' && rx.ann.stage < state.stage);
-        cl.toggle('sel', isSel);
-        cl.toggle('c-up', effect === 'up');
-        cl.toggle('c-down', effect === 'down');
-        cl.toggle('c-block', effect === 'block');
-        cl.toggle('t-on', !!tres && vis && !dim);
-        cl.toggle('t-now', !!tres && tstep > 0 && tres.rxStep.get(rx.id) === tstep);
-        const mark = marks && !querying && vis ? marks.get(rx.id) : null;
-        cl.toggle('x-on', !!mark && mark.state === 'on');
-        cl.toggle('x-off', !!mark && mark.state === 'off');
-        cl.toggle('reg-act', !!sig && !querying && vis && sigAct.has(rx.id));
-        cl.toggle('reg-inh', !!sig && !querying && vis && sigInh.has(rx.id));
-        cl.toggle('p-on', !!pathRxs && !querying && vis && pathRxs.has(rx.id));
-      });
-      rx.cofEls.forEach((el) => el.classList.toggle('hidden', !state.cofactors));
-      rx.blobEls.forEach((el) => el.classList.toggle('hidden', !vis));
+      const mark = marks && !querying && vis ? marks.get(rx.id) : null;
+      const mask = (unfocus ? 1 : 0)
+        | (!vis ? 2 : 0)
+        | (dim ? 4 : 0)
+        | (state.mode === 'build' && rx.ann.stage === state.stage ? 8 : 0)
+        | (state.mode === 'build' && rx.ann.stage < state.stage ? 16 : 0)
+        | (isSel ? 32 : 0)
+        | (effect === 'up' ? 64 : 0)
+        | (effect === 'down' ? 128 : 0)
+        | (effect === 'block' ? 256 : 0)
+        | (!!tres && vis && !dim ? 512 : 0)
+        | (!!tres && tstep > 0 && tres.rxStep.get(rx.id) === tstep ? 1024 : 0)
+        | (!!mark && mark.state === 'on' ? 2048 : 0)
+        | (!!mark && mark.state === 'off' ? 4096 : 0)
+        | (!!sig && !querying && vis && sigAct.has(rx.id) ? 8192 : 0)
+        | (!!sig && !querying && vis && sigInh.has(rx.id) ? 16384 : 0)
+        | (!!pathRxs && !querying && vis && pathRxs.has(rx.id) ? 32768 : 0);
+      const prev = rx._mask || 0;
+      if (mask !== prev) {
+        rx._mask = mask;
+        applyMask(rx.el, RX_CLS, prev, mask);
+        applyMask(rx.labelEl, RX_CLS, prev, mask);
+        applyMask(rx.regEl, RX_CLS, prev, mask);
+      }
+      const cofH = !state.cofactors;
+      if (rx._cofH !== cofH) {
+        rx._cofH = cofH;
+        rx.cofEls.forEach((el) => el.classList.toggle('hidden', cofH));
+      }
+      const blobH = !vis;
+      if (rx._blobH !== blobH) {
+        rx._blobH = blobH;
+        rx.blobEls.forEach((el) => el.classList.toggle('hidden', blobH));
+      }
     });
 
     model.nodes.forEach((node) => {
@@ -1977,38 +2077,61 @@
       const dim = vis && (tres ? !(tLab || tExit)
         : pathNodes && !querying ? !pOn
         : !effect && live.every((rx) => rx.dim) && !(querying && metMatches(node.uid)) && !rootMet.has(node.uid));
-      const cl = node.el.classList;
-      cl.toggle('unfocus', !!focusIds && vis && node.uid !== selMet && !live.some((rx) => focusIds.has(rx.id)));
-      cl.toggle('p-on', pOn);
-      cl.toggle('p-start', !!(pres && !querying && node.bigg === pres.startBigg));
-      cl.toggle('p-end', !!(pres && !querying && node.bigg === pres.endBigg));
-      cl.toggle('t-lab', tLab);
-      cl.toggle('t-n', tLab && atoms.every((a) => atomElement(node.bigg, a) === 'N'));
-      cl.toggle('t-new', !!(fresh && fresh.length));
-      cl.toggle('t-exit', tExit && !tLab);
+      const unfocus = !!focusIds && vis && node.uid !== selMet && !live.some((rx) => focusIds.has(rx.id));
+      node.vis = vis;
+      node.dim = dim;
+      node.unfocus = unfocus;
       setNodeText(node, tLab ? atoms : null, fresh);
-      cl.toggle('hidden', !vis);
-      cl.toggle('dim', dim);
-      cl.toggle('old', state.mode === 'build' && live.length > 0 && live.every((rx) => rx.ann.stage < state.stage) && !hubs.has(node.uid));
-      cl.toggle('sel', node.uid === selMet);
-      cl.toggle('hub', node.primary && hubs.has(node.uid));
-      cl.toggle('m-up', effect === 'up');
-      cl.toggle('m-down', effect === 'down');
-      node.blobEls.forEach((el) => el.classList.toggle('hidden', !vis));
+      const mask = (unfocus ? 1 : 0)
+        | (pOn ? 2 : 0)
+        | (!!(pres && !querying && node.bigg === pres.startBigg) ? 4 : 0)
+        | (!!(pres && !querying && node.bigg === pres.endBigg) ? 8 : 0)
+        | (tLab ? 16 : 0)
+        | (tLab && atoms.every((a) => atomElement(node.bigg, a) === 'N') ? 32 : 0)
+        | (!!(fresh && fresh.length) ? 64 : 0)
+        | (tExit && !tLab ? 128 : 0)
+        | (dim ? 256 : 0)
+        | (node.uid === selMet ? 512 : 0)
+        | (node.primary && hubs.has(node.uid) ? 1024 : 0)
+        | (effect === 'up' ? 2048 : 0)
+        | (effect === 'down' ? 4096 : 0)
+        | (!vis ? 8192 : 0)
+        | (state.mode === 'build' && live.length > 0 && live.every((rx) => rx.ann.stage < state.stage) && !hubs.has(node.uid) ? 16384 : 0);
+      const prev = node._mask || 0;
+      if (mask !== prev) {
+        node._mask = mask;
+        applyMask(node.el, ND_CLS, prev, mask);
+      }
+      const blobH = !vis;
+      if (node._blobH !== blobH) {
+        node._blobH = blobH;
+        node.blobEls.forEach((el) => el.classList.toggle('hidden', blobH));
+      }
     });
     model.links.forEach((link) => {
-      const cl = link.el.classList;
-      const ends = [link.a.el.classList, link.b.el.classList];
-      cl.toggle('hidden', ends.some((c) => c.contains('hidden')));
-      cl.toggle('dim', ends.every((c) => c.contains('dim')));
-      cl.toggle('unfocus', ends.every((c) => c.contains('unfocus')));
-      cl.toggle('sel', link.a.uid === selMet);
+      const mask = ((!link.a.vis || !link.b.vis) ? 1 : 0)
+        | ((link.a.dim && link.b.dim) ? 2 : 0)
+        | ((link.a.unfocus && link.b.unfocus) ? 4 : 0)
+        | (link.a.uid === selMet ? 8 : 0);
+      const prev = link._mask || 0;
+      if (mask !== prev) {
+        link._mask = mask;
+        applyMask(link.el, LK_CLS, prev, mask);
+      }
     });
 
     model.titles.forEach((title) => {
       const live = title.rxs.filter((rx) => rx.vis);
-      title.el.classList.toggle('hidden', live.length === 0);
-      title.el.classList.toggle('dim', live.length > 0 && live.every((rx) => rx.dim));
+      const vis = live.length > 0;
+      const dim = vis && live.every((rx) => rx.dim);
+      title.vis = vis;
+      title.dim = dim;
+      const mask = (!vis ? 1 : 0) | (dim ? 2 : 0);
+      const prev = title._mask || 0;
+      if (mask !== prev) {
+        title._mask = mask;
+        applyMask(title.el, TT_CLS, prev, mask);
+      }
     });
 
     // Overlay: badges for the active case and rings for the focused step.
@@ -2082,8 +2205,13 @@
     renderIntro();
     renderLegend();
     writeHash();
+    const deferLabels = !cellMode && !!options.fit && options.animate === false;
     if (cellMode) renderCell();
-    else { placeLabels(); nbPins(); }
+    else {
+      if (deferLabels) placedK = 0;
+      else placeLabels();
+      nbPins();
+    }
     nbSyncLink();
 
     if (options.fit) {
@@ -2119,6 +2247,7 @@
         }
       }
       fitTo(box || visibleBox(), options.animate !== false);
+      if (deferLabels && placedK === 0) placeLabels();
     }
   }
 
@@ -2258,6 +2387,7 @@
   let fullBox = null;
   let zoomShown = '';
   function renderZoom() {
+    if (narrow()) return;
     const z = document.getElementById('st-zoom');
     if (!z || !sceneReady || !model.nodes.length) return;
     if (!fullBox) {
@@ -2392,40 +2522,46 @@
 
   // The legend is one row of symbols. Line colours (pathways) and shaded areas (compartments) are named
   // on the map already, so they wait behind a button and unfold upwards; the choice is remembered.
+  let lastLegendHtml = '';
+  function setLegendHtml(html) {
+    if (html === lastLegendHtml) return;
+    lastLegendHtml = html;
+    $('#legend').innerHTML = html;
+  }
   function renderLegend() {
     if (state.mode === 'cell') {
       const cell = curCell();
       const tz = cell && cell.tissue ? tissueById.get(cell.tissue) : null;
-      $('#legend').innerHTML = '<div class="lg-row">'
+      setLegendHtml('<div class="lg-row">'
         + `<span class="key"><svg class="ckey" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5H18"/><path class="h" d="M17 1.8L23 5L17 8.2Z"/></svg>${esc(t('cellChip'))}</span>`
         + `<span class="key"><span class="ckey badge"></span>${esc(t('cellBadge'))}</span>`
         + (PROTEINS.some((pr) => !(pr.skip_cells || []).includes(cell.id)) && !(D.proteins.skip_cells || []).includes(cell.id) ? `<span class="key">${proteinIcon()}${esc(t('cellProtein'))}</span>` : '')
         + (tz ? `<span class="key"><b style="color:var(--good)">✓</b> ${esc(t('tissueOn'))}</span>`
           + `<span class="key"><b style="color:var(--bad)">✕</b> ${esc(t('tissueOff'))}</span>` : '')
-        + '</div>';
+        + '</div>');
       return;
     }
     if (state.mode === 'trace' && state.trace.result) {
-      $('#legend').innerHTML = '<div class="lg-row">'
+      setLegendHtml('<div class="lg-row">'
         + `<span class="key"><span class="tline"></span>${esc(t('traceLegend'))}</span>`
         + `<span class="key"><span class="tline now"></span>${esc(t('traceNow'))}</span>`
         + `<span class="key"><span class="dot tc"></span>${esc(t('traceC'))}</span>`
         + `<span class="key"><span class="dot tn"></span>${esc(t('traceN'))}</span>`
-        + `<span class="key"><span class="dot faint"></span>${esc(t('traceDim'))}</span></div>`;
+        + `<span class="key"><span class="dot faint"></span>${esc(t('traceDim'))}</span></div>`);
       return;
     }
     if (state.mode === 'atlas' && state.signal && regSignalById.has(state.signal)) {
-      $('#legend').innerHTML = '<div class="lg-row">'
+      setLegendHtml('<div class="lg-row">'
         + `<span class="key"><b style="color:var(--up)">━ ⊕</b> ${esc(t('regLegendAct'))}</span>`
         + `<span class="key"><b style="color:var(--bad)">┅ ⊖</b> ${esc(t('regLegendInh'))}</span>`
-        + `<span class="key"><span class="dot faint"></span>${esc(t('traceDim'))}</span></div>`;
+        + `<span class="key"><span class="dot faint"></span>${esc(t('traceDim'))}</span></div>`);
       return;
     }
     if (state.mode === 'atlas' && state.path.res) {
-      $('#legend').innerHTML = '<div class="lg-row">'
+      setLegendHtml('<div class="lg-row">'
         + `<span class="key"><span class="dot path-s"></span>${esc(t('pathFrom'))}</span>`
         + `<span class="key"><span class="dot path-e"></span>${esc(t('pathTo'))}</span>`
-        + `<span class="key"><span class="tline path-l"></span>${esc(t('pathSteps', { n: state.path.res.steps.length }))}</span></div>`;
+        + `<span class="key"><span class="tline path-l"></span>${esc(t('pathSteps', { n: state.path.res.steps.length }))}</span></div>`);
       return;
     }
     const present = new Set();
@@ -2433,7 +2569,7 @@
     const chip = (p) => `<span class="chip${state.pathway === p.id ? ' on' : ''}" data-pathway="${esc(p.id)}"><span class="swatch" style="background:${esc(lineColor(p.color))}"></span>${esc(T(p))}</span>`;
     const extra = [];
     Object.keys(shaded).forEach((comp) => {
-      if (!model.nodes.some((n) => n.comp === comp && !n.el.classList.contains('hidden'))) return;
+      if (!model.nodes.some((n) => n.comp === comp && n.vis !== false)) return;
       const c = shaded[comp];
       extra.push(`<span class="key"><span class="area" style="background:${esc(areaFill(c))};border-color:${esc(areaStroke(c))}"></span>${esc(T(c))}</span>`);
     });
@@ -2451,7 +2587,7 @@
       + (extra.length ? `<button type="button" class="lg-more" data-legend-more aria-expanded="${open}" title="${esc(t('legendMoreHint'))}">`
         + `${esc(t('legendMore'))}<b>${shown.length || ''}</b><span class="chev" aria-hidden="true"></span></button>` : '')
       + '</div>';
-    $('#legend').innerHTML = html;
+    setLegendHtml(html);
   }
 
   // ------------------------------------------------------------------ panel
@@ -2512,10 +2648,30 @@
 
   // ------------------------------------------------------------------ structural formulas
   // SMILES come from ChEBI (data/metabolites.json, chosen to match the charged formula);
-  // web/vendor/smiles-drawer.min.js draws them. Markup only holds <div data-struct="uid">
-  // slots, and drawStructures() fills them once the HTML is in the page.
-  const SD = window.SmilesDrawer;
-  const canDraw = !!(SD && SD.SvgDrawer && SD.parse);
+  // web/vendor/smiles-drawer.min.js draws them. On the hosted site SmilesDrawer is loaded lazily
+  // on first structure draw so its 246 KB does not block mobile startup; in the single-file build
+  // window.SmilesDrawer is already inlined.
+  const hasSmiles = () => !!(window.SmilesDrawer && window.SmilesDrawer.SvgDrawer && window.SmilesDrawer.parse);
+  let smilesLoading = false;
+  let smilesFailed = false;
+  const smilesQueue = [];
+  function ensureSmiles(cb) {
+    if (hasSmiles()) { cb(); return; }
+    if (smilesFailed) return;
+    smilesQueue.push(cb);
+    if (smilesLoading) return;
+    smilesLoading = true;
+    const sc = document.createElement('script');
+    sc.src = SMILES_SRC;
+    sc.async = true;
+    sc.onload = () => {
+      smilesLoading = false;
+      const list = smilesQueue.splice(0);
+      if (hasSmiles()) list.forEach((fn) => fn());
+    };
+    sc.onerror = () => { smilesLoading = false; smilesFailed = true; smilesQueue.length = 0; };
+    document.head.appendChild(sc);
+  }
   const STRUCT_THEME = {
     C: '#24292f', O: '#c4323d', N: '#2d5fb4', P: '#c0640f', S: '#9a7d00', F: '#2f8a4c', CL: '#2f8a4c',
     BR: '#9b4a12', I: '#6b3fa0', B: '#c0640f', SI: '#c0640f', H: '#4b5563', BACKGROUND: '#ffffff',
@@ -2526,7 +2682,7 @@
   // short: draw an acyl-CoA as R-CO-S-CoA (smiles_short, made by tools/build.py) where one exists.
   const shownSmiles = (uid, short) => (short && metInfo(uid).smiles_short) || metInfo(uid).smiles;
   function structSlot(uid, scale, cls, short, marked) {
-    if (!canDraw || !metInfo(uid).smiles) return '';
+    if (smilesFailed || !metInfo(uid).smiles) return '';
     const name = metInfo(uid).en || uid;
     // A <span> so the slot may sit inside the clickable <button> of the structural equation.
     return `<span class="struct${cls ? ' ' + cls : ''}" data-struct="${esc(uid)}" data-scale="${scale}"${short ? ' data-short="1"' : ''}`
@@ -2536,8 +2692,72 @@
   // same molecules again and again; SmilesDrawer's layout is the costly part, a copy is cheap.
   const structCache = new Map();
   const STRUCT_CACHE_MAX = 150;
+  function drawOneStructure(slot) {
+    if (!slot.isConnected || slot.firstChild) return;
+    const SD = window.SmilesDrawer;
+    if (!SD || !SD.SvgDrawer || !SD.parse) return;
+    const uid = slot.getAttribute('data-struct');
+    const scale = parseFloat(slot.getAttribute('data-scale')) || 1;
+    const marked = slot.getAttribute('data-marked');
+    const smiles = marked || shownSmiles(uid, slot.hasAttribute('data-short'));
+    const key = scale + '|' + (marked ? 'm' : '') + '|' + smiles;
+    const done = structCache.get(key);
+    if (done) {
+      structCache.delete(key);
+      structCache.set(key, done);
+      slot.innerHTML = done;
+      return;
+    }
+    const el = document.createElementNS(SVG_NS, 'svg');
+    slot.appendChild(el);
+    SD.parse(smiles, (tree) => {
+      try {
+        const drawer = new SD.SvgDrawer({
+          scale: 1, bondThickness: 1.1, bondLength: 30, padding: 4, compactDrawing: false,
+          fontSizeLarge: 11, fontSizeSmall: 9, themes: { light: STRUCT_THEME },
+        });
+        drawer.draw(tree, el, 'light', null, false, marked ? [[1, MARK_COLOR]] : []);
+        const vb = (el.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+        // The placeholder atom of a shortened acyl-CoA stands for the rest of coenzyme A.
+        // SmilesDrawer sized the drawing for "*", so widen it on the side the label grows to.
+        el.querySelectorAll('text').forEach((txt) => {
+          if (txt.textContent.trim() !== '*' || vb.length !== 4) return;
+          txt.textContent = 'CoA';
+          txt.setAttribute('class', (txt.getAttribute('class') || '') + ' coa');
+          txt.setAttribute('fill', STRUCT_THEME.C);
+          const dir = txt.getAttribute('data-direction');
+          const extra = 22;
+          if (dir === 'left') { vb[0] -= extra; vb[2] += extra; } else if (dir === 'right') vb[2] += extra;
+          else { vb[0] -= extra / 2; vb[2] += extra; }
+          el.setAttribute('viewBox', vb.join(' '));
+        });
+        el.removeAttribute('style');
+        if (vb.length === 4 && vb[2] > 0) {
+          el.setAttribute('width', String(Math.round(vb[2] * scale)));
+          el.setAttribute('height', String(Math.round(vb[3] * scale)));
+        }
+        structCache.set(key, el.outerHTML);
+        if (structCache.size > STRUCT_CACHE_MAX) structCache.delete(structCache.keys().next().value);
+      } catch (err) {
+        slot.remove();
+      }
+    }, () => slot.remove());
+  }
+  const structWork = [];
+  let structRaf = 0;
+  function flushStructures() {
+    structRaf = 0;
+    const t0 = performance.now();
+    while (structWork.length) {
+      const slot = structWork.shift();
+      drawOneStructure(slot);
+      if (performance.now() - t0 >= 10) break;
+    }
+    if (structWork.length) structRaf = requestAnimationFrame(flushStructures);
+  }
   function drawStructures(root) {
-    if (!canDraw || !root) return;
+    if (!root || smilesFailed) return;
+    const pending = [];
     root.querySelectorAll('[data-struct]').forEach((slot) => {
       if (slot.firstChild) return;
       const uid = slot.getAttribute('data-struct');
@@ -2550,42 +2770,13 @@
         structCache.delete(key);
         structCache.set(key, done);
         slot.innerHTML = done;
-        return;
-      }
-      const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      slot.appendChild(el);
-      SD.parse(smiles, (tree) => {
-        try {
-          const drawer = new SD.SvgDrawer({
-            scale: 1, bondThickness: 1.1, bondLength: 30, padding: 4, compactDrawing: false,
-            fontSizeLarge: 11, fontSizeSmall: 9, themes: { light: STRUCT_THEME },
-          });
-          drawer.draw(tree, el, 'light', null, false, marked ? [[1, MARK_COLOR]] : []);
-          const vb = (el.getAttribute('viewBox') || '').split(/\s+/).map(Number);
-          // The placeholder atom of a shortened acyl-CoA stands for the rest of coenzyme A.
-          // SmilesDrawer sized the drawing for "*", so widen it on the side the label grows to.
-          el.querySelectorAll('text').forEach((txt) => {
-            if (txt.textContent.trim() !== '*' || vb.length !== 4) return;
-            txt.textContent = 'CoA';
-            txt.setAttribute('class', (txt.getAttribute('class') || '') + ' coa');
-            txt.setAttribute('fill', STRUCT_THEME.C);
-            const dir = txt.getAttribute('data-direction');
-            const extra = 22;
-            if (dir === 'left') { vb[0] -= extra; vb[2] += extra; } else if (dir === 'right') vb[2] += extra;
-            else { vb[0] -= extra / 2; vb[2] += extra; }
-            el.setAttribute('viewBox', vb.join(' '));
-          });
-          el.removeAttribute('style');
-          if (vb.length === 4 && vb[2] > 0) {
-            el.setAttribute('width', String(Math.round(vb[2] * scale)));
-            el.setAttribute('height', String(Math.round(vb[3] * scale)));
-          }
-          structCache.set(key, el.outerHTML);
-          if (structCache.size > STRUCT_CACHE_MAX) structCache.delete(structCache.keys().next().value);
-        } catch (err) {
-          slot.remove();
-        }
-      }, () => slot.remove());
+      } else pending.push(slot);
+    });
+    if (!pending.length) return;
+    ensureSmiles(() => {
+      if (root === tip && pending.length === 1) { drawOneStructure(pending[0]); return; }
+      structWork.push(...pending);
+      if (!structRaf) structRaf = requestAnimationFrame(flushStructures);
     });
   }
   // The protein that carries out a reaction, outlined from its PDB structure: drawn at 1 px per Å
@@ -2631,7 +2822,7 @@
   }
   // The reaction drawn with structures; cofactors (ATP, NAD⁺, H⁺, H₂O …) are written on the arrow.
   function structEqHtml(rx) {
-    if (!canDraw || ['transport', 'exchange'].includes(rx.ann.kind)) return '';
+    if (smilesFailed || ['transport', 'exchange'].includes(rx.ann.kind)) return '';
     const uidOf = (m) => splitId(m.b).uid;
     const minor = (uid) => uid === 'h' || uid === 'h2o';
     let isMain = (m) => !metInfo(uidOf(m)).currency;
@@ -4061,18 +4252,20 @@
     });
   }
 
+  const cellCache = new Map();
+  const CELL_CACHE_MAX = 4;
   function buildCell(cell) {
-    cellLayer.textContent = '';
+    const root = svgEl('g', { class: 'cell-root' });
     cellEls = [];
     cellMets = [];
     cellBoxes = {};
     const [W, H] = CELL_FRAME;
-    const clip = svgEl('clipPath', { id: 'cell-clip' }, cellLayer);
+    const clip = svgEl('clipPath', { id: 'cell-clip' }, root);
     svgEl('rect', { width: W, height: H, rx: 26 }, clip);
-    svgEl('rect', { class: 'cell-card', width: W, height: H, rx: 26 }, cellLayer);
+    svgEl('rect', { class: 'cell-card', width: W, height: H, rx: 26 }, root);
     // The drawing goes under the text but is drawn last: the cristae and grana fit round the text.
-    const artLayer = svgEl('g', { class: 'cell-art', 'clip-path': 'url(#cell-clip)' }, cellLayer);
-    const regLayer = svgEl('g', { class: 'cell-regions' }, cellLayer);
+    const artLayer = svgEl('g', { class: 'cell-art', 'clip-path': 'url(#cell-clip)' }, root);
+    const regLayer = svgEl('g', { class: 'cell-regions' }, root);
     const register = (el, rx, box, f, gone) => cellEls.push({ el, rx, box, f, gone: !!gone });
     const textBoxes = [];
     const foldsOf = new Map();
@@ -4174,6 +4367,7 @@
       });
     });
     drawArt(cell, artLayer, cellEls.map((e) => e.box).concat(textBoxes), foldsOf);
+    return { root, els: cellEls, mets: cellMets, boxes: cellBoxes };
   }
   function markCell() {
     const cell = curCell();
@@ -4201,7 +4395,23 @@
     const cell = curCell();
     if (!cell) return;
     const key = [cell.id, state.lang, dark].join('|');
-    if (key !== cellBuilt) { buildCell(cell); cellBuilt = key; }
+    if (key !== cellBuilt) {
+      let cached = cellCache.get(key);
+      if (cached) {
+        cellCache.delete(key);
+        cellCache.set(key, cached);
+        cellEls = cached.els;
+        cellMets = cached.mets;
+        cellBoxes = cached.boxes;
+      } else {
+        cached = buildCell(cell);
+        cellCache.set(key, cached);
+        if (cellCache.size > CELL_CACHE_MAX) cellCache.delete(cellCache.keys().next().value);
+      }
+      cellLayer.textContent = '';
+      cellLayer.appendChild(cached.root);
+      cellBuilt = key;
+    }
     markCell();
   }
   const cellFrameBox = () => ({ x1: -24, y1: -24, x2: CELL_FRAME[0] + 24, y2: CELL_FRAME[1] + 24 });
@@ -4545,7 +4755,7 @@
     pws.forEach((p) => { html += `<span class="tag" style="border-color:${esc(lineColor(p.color))}">${esc(T(p))}</span>`; });
     comps.forEach((c) => { html += `<span class="tag">${esc(t('comp_' + c))}</span>`; });
     html += '</p>';
-    if (info.smiles && canDraw) {
+    if (info.smiles && !smilesFailed) {
       const pic = structSlot(uid, 0.9, 'big');
       if (info.currency) html += `<details class="structwrap"><summary>${esc(t('showStructure'))}</summary>${pic}</details>`;
       else if (info.smiles_short) {
@@ -5587,6 +5797,8 @@
     dark = prefs.theme === 'dark' || (prefs.theme === 'auto' && darkMq.matches);
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', dark ? '#262628' : '#f7f7f8');
     if (sceneReady) { paintScene(); update(); }
   }
   const applyCalm = () => document.documentElement.classList.toggle('calm', prefs.calm);
@@ -5702,31 +5914,98 @@
   // window; the others keep running in the Dock. The library and the inspector float beside it.
   const narrowMq = window.matchMedia('(max-width: 900px)');
   const narrow = () => narrowMq.matches;
-  // On a phone the window in front is a sheet under the map with three heights, as in a phone's maps
-  // app: its title bar only ('peek'), about half of the space ('half'), or nearly all of it ('full').
-  // Drag the title bar to change it, or tap the bar to switch between peek and half.
+  // On a phone the window in front is an overlay sheet at the bottom of the map with three heights:
+  // title bar only ('peek'), about half ('half'), or nearly all ('full'). Dragging and snapping move
+  // the sheet via GPU transform (--sheet-dy) so #stage and the SVG never resize or re-layout.
   let sheet = 'half';
   let sheetDrag = null;
+  let sheetSnapTimer = 0;
+  let sheetDragFrame = 0;
+  function deskHeight() {
+    const vkey = innerWidth + 'x' + innerHeight;
+    if (!deskRect || deskRect[0] !== vkey) deskRect = [vkey, $('#desk').getBoundingClientRect()];
+    return deskRect[1].height;
+  }
   function sheetHeights(deskH) {
-    const h = deskH != null ? deskH : $('#desk').getBoundingClientRect().height;
+    const h = deskH != null ? deskH : deskHeight();
     const half = Math.round(h * 0.48);
     return { peek: 40, half, full: Math.max(half, Math.round(h - 76)) };
   }
+  function sheetReserve(forFit) {
+    if (!narrow() || !topWin()) return 0;
+    const hs = sheetHeights();
+    if (forFit && sheet === 'full') return hs.half;
+    return hs[sheet];
+  }
+  let sheetVisShown = '';
+  function setSheetVis(px) {
+    const val = Math.round(px) + 'px';
+    if (val === sheetVisShown) return;
+    sheetVisShown = val;
+    stageEl.style.setProperty('--sheet-vis', val);
+  }
   function applySheet(px, deskH) {
     const box = $('#windows');
-    if (!narrow()) { box.style.removeProperty('--sheet-h'); delete box.dataset.sheet; return; }
-    const h = px != null ? px : sheetHeights(deskH)[sheet];
+    if (!narrow()) {
+      clearTimeout(sheetSnapTimer);
+      sheetSnapTimer = 0;
+      box.style.removeProperty('--sheet-h');
+      box.style.removeProperty('--sheet-dy');
+      delete box.dataset.sheet;
+      setSheetVis(0);
+      return;
+    }
+    const hs = sheetHeights(deskH);
+    const hasWin = !!topWin();
+    const h = px != null ? px : hs[sheet];
     box.style.setProperty('--sheet-h', Math.round(h) + 'px');
+    box.style.setProperty('--sheet-dy', '0px');
     box.dataset.sheet = px != null ? 'drag' : sheet;
+    setSheetVis(hasWin ? (sheet === 'full' ? 0 : h) : 0);
   }
   let sheetRevealTimer = 0;
-  function setSheet(name) {
+  function setSheet(name, fromDy) {
+    const prev = sheet;
     sheet = name;
-    applySheet();
-    // The map is now taller or shorter: once the sheet has settled, keep what is selected in view, as a
-    // maps app keeps its pin above the sheet.
+    clearTimeout(sheetSnapTimer);
+    sheetSnapTimer = 0;
+    if (!narrow()) { applySheet(); return; }
+    const box = $('#windows');
+    const hs = sheetHeights();
+    const targetH = hs[name];
+    const hasWin = !!topWin();
+    setSheetVis(hasWin ? (name === 'full' ? 0 : targetH) : 0);
+    if (!sceneReady || calm() || (fromDy == null && prev === name)) {
+      box.classList.add('sheet-drag');
+      box.style.setProperty('--sheet-h', targetH + 'px');
+      box.style.setProperty('--sheet-dy', '0px');
+      box.dataset.sheet = name;
+      void box.offsetHeight;
+      box.classList.remove('sheet-drag');
+    } else {
+      // Animate cleanly with GPU transform from the current visual position to targetH, then commit --sheet-h.
+      const startDy = fromDy != null ? fromDy : Math.max(0, hs.full - hs[prev]);
+      const endDy = Math.max(0, hs.full - targetH);
+      box.classList.add('sheet-drag');
+      box.style.setProperty('--sheet-h', hs.full + 'px');
+      box.style.setProperty('--sheet-dy', Math.round(startDy) + 'px');
+      box.dataset.sheet = 'drag';
+      void box.offsetHeight;
+      box.classList.remove('sheet-drag');
+      box.style.setProperty('--sheet-dy', Math.round(endDy) + 'px');
+      sheetSnapTimer = setTimeout(() => {
+        sheetSnapTimer = 0;
+        box.classList.add('sheet-drag');
+        box.style.setProperty('--sheet-h', targetH + 'px');
+        box.style.setProperty('--sheet-dy', '0px');
+        box.dataset.sheet = name;
+        void box.offsetHeight;
+        box.classList.remove('sheet-drag');
+      }, 260);
+    }
+    // Keep the selected item visible above the settled sheet.
     clearTimeout(sheetRevealTimer);
-    sheetRevealTimer = setTimeout(() => { if (state.sel && narrow()) keepInView(state.sel); }, calm() ? 30 : 420);
+    sheetRevealTimer = setTimeout(() => { if (state.sel && narrow()) keepInView(state.sel); }, calm() ? 30 : 320);
   }
   // Something to look at has just come to the front: a sheet showing only its title bar opens to half.
   function sheetUp() { if (narrow() && sheet === 'peek') setSheet('half'); }
@@ -5843,15 +6122,14 @@
   let freeShown = '';
   function layoutWins(keepSizes) {
     if (!keepSizes) adoptSizes();
-    // The part of the desktop above the Dock. The desktop fills the window under the menu bar, so its
-    // size is read again only when the window size changes (dragging a window calls this on every move).
+    // The part of the desktop above the Dock. Cached until the desktop actually resizes.
     const vkey = innerWidth + 'x' + innerHeight;
-    if (!deskRect || deskRect[0] !== vkey || narrow()) deskRect = [vkey, $('#desk').getBoundingClientRect()];
+    if (!deskRect || deskRect[0] !== vkey) deskRect = [vkey, $('#desk').getBoundingClientRect()];
     const rect = deskRect[1];
     const box = { width: rect.width, height: rect.height - dockReserve() };
     const small = narrow();
     const front = topWin();
-    applySheet(null, rect.height);
+    if (!sheetDrag && !sheetSnapTimer) applySheet(null, rect.height);
     APPS.forEach((id) => {
       const w = wins[id];
       const el = w.el;
@@ -6077,7 +6355,13 @@
     const id = el.dataset.app;
     if (topWin() !== id) { raise(id); layoutWins(); renderDock(); }
     if (narrow() && ev.button === 0 && ev.target.closest('.win-bar') && !ev.target.closest('button')) {
-      sheetDrag = { pid: ev.pointerId, y0: ev.clientY, h0: el.getBoundingClientRect().height, moved: false, trail: [[performance.now(), ev.clientY]] };
+      clearTimeout(sheetSnapTimer);
+      sheetSnapTimer = 0;
+      const hs = sheetHeights();
+      sheetDrag = {
+        pid: ev.pointerId, y0: ev.clientY, h0: el.getBoundingClientRect().height, h: hs[sheet], hs,
+        moved: false, trail: [[performance.now(), ev.clientY]],
+      };
       return;
     }
     if (ev.button !== 0 || narrow() || wins[id].max || !wins[id].g) return;
@@ -6093,9 +6377,21 @@
     if (sheetDrag && ev.pointerId === sheetDrag.pid) {
       const dy = ev.clientY - sheetDrag.y0;
       if (!sheetDrag.moved && Math.abs(dy) < 6) return;
-      if (!sheetDrag.moved) { sheetDrag.moved = true; $('#windows').classList.add('sheet-drag'); }
-      const hs = sheetHeights();
-      applySheet(Math.min(hs.full, Math.max(hs.peek, sheetDrag.h0 - dy)));
+      const box = $('#windows');
+      const hs = sheetDrag.hs;
+      if (!sheetDrag.moved) {
+        sheetDrag.moved = true;
+        box.classList.add('sheet-drag');
+        box.style.setProperty('--sheet-h', hs.full + 'px');
+        box.dataset.sheet = 'drag';
+      }
+      sheetDrag.h = Math.min(hs.full, Math.max(hs.peek, sheetDrag.h0 - dy));
+      if (!sheetDragFrame) {
+        sheetDragFrame = requestAnimationFrame(() => {
+          sheetDragFrame = 0;
+          if (sheetDrag) box.style.setProperty('--sheet-dy', Math.round(sheetDrag.hs.full - sheetDrag.h) + 'px');
+        });
+      }
       sheetDrag.trail.push([performance.now(), ev.clientY]);
       if (sheetDrag.trail.length > 5) sheetDrag.trail.shift();
       return;
@@ -6113,13 +6409,13 @@
   });
   const endWinDrag = (ev) => {
     if (sheetDrag && ev.pointerId === sheetDrag.pid) {
+      if (sheetDragFrame) { cancelAnimationFrame(sheetDragFrame); sheetDragFrame = 0; }
       const d = sheetDrag;
       sheetDrag = null;
-      $('#windows').classList.remove('sheet-drag');
       if (!d.moved) { if (ev.type === 'pointerup') setSheet(sheet === 'peek' ? 'half' : 'peek'); return; }
       // The nearest height, unless the bar was flicked: then the next height in that direction.
-      const hs = sheetHeights();
-      const h = parseFloat($('#windows').style.getPropertyValue('--sheet-h')) || hs[sheet];
+      const hs = d.hs;
+      const h = d.h;
       const [t1, y1] = d.trail[0];
       const [t2, y2] = d.trail[d.trail.length - 1];
       const v = t2 > t1 ? (y2 - y1) / (t2 - t1) : 0;
@@ -6127,7 +6423,7 @@
       let pick = order.reduce((a, b) => (Math.abs(hs[b] - h) < Math.abs(hs[a] - h) ? b : a));
       if (v < -0.45) pick = order.find((k) => hs[k] > h + 1) || 'full';
       else if (v > 0.45) pick = order.slice().reverse().find((k) => hs[k] < h - 1) || 'peek';
-      setSheet(pick);
+      setSheet(pick, hs.full - h);
       return;
     }
     if (winDrag && ev.pointerId === winDrag.pid) {
@@ -7336,8 +7632,10 @@
   // ---- markers on the map: a small sticky note beside each pinned metabolite or enzyme
   const nbLayer = svgEl('g', { id: 'layer-notes' }, viewport);
   function nbPins() {
-    nbLayer.textContent = '';
-    if (!nb.ready) return;
+    if (!nb.ready) {
+      if (nbLayer.childNodes.length) nbLayer.textContent = '';
+      return;
+    }
     const groups = new Map();
     nb.list.forEach((n) => {
       if (!n.link) return;
@@ -7345,6 +7643,8 @@
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(n);
     });
+    if (!groups.size && !nbLayer.childNodes.length) return;
+    nbLayer.textContent = '';
     groups.forEach((list) => {
       const { type, id } = list[0].link;
       const pts = type === 'rxn'
@@ -7697,7 +7997,7 @@
     }
   }
   function refreshLens() {
-    const on = lensOk && !solid();
+    const on = lensOk && !solid() && !narrow() && !COARSE.matches;
     if (on && !lensDefs) {
       lensDefs = document.createElementNS(SVG_NS, 'svg');
       lensDefs.setAttribute('aria-hidden', 'true');
@@ -7750,8 +8050,20 @@
   if (state.mode === 'atlas' && state.path.res && !state.sel) startFit = 'path';
   update({ fit: startFit, animate: false });
   if (state.sel) reveal(state.sel);
+  onMq(narrowMq, () => { refreshLens(); layoutWins(true); });
   setInterval(renderClock, 20000);
   boot();
+  // On desktop, warm-load SmilesDrawer during idle time so hover tooltips show structures immediately;
+  // on mobile or Save-Data, keep it strictly on-demand when details are opened.
+  if (!hasSmiles() && !narrow() && !COARSE.matches && !(navigator.connection && navigator.connection.saveData)) {
+    const warm = () => ensureSmiles(() => {});
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(warm, { timeout: 3000 });
+    else setTimeout(warm, 1800);
+  }
+  // Cache immutable hashed assets via Service Worker on HTTPS deployments for instant repeat visits.
+  if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+  }
   // Once per browser session, after the boot screen: where to find help.
   let welcomed = true;
   try { welcomed = sessionStorage.getItem('mn-welcomed') === '1'; sessionStorage.setItem('mn-welcomed', '1'); } catch (e) { welcomed = true; }

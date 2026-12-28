@@ -1,5 +1,41 @@
 # STATUS
 
+## 2026-12-28 09:48 EST · 优化移动端渲染流畅度与前端部署基础设施（Antigravity）
+
+### 1. 这次做了什么
+- 用户反馈：“然后 手机运行的时候 感觉有点卡 优化一下infra等”。
+- **移动端交互与 SVG 渲染优化（`web/style.css`、`web/app.js`）**：
+  - **覆盖层底部抽屉（Zero-Reflow Bottom Sheet）**：将 900px 以下的 `#windows` 改为覆盖在固定全屏 `#stage` 之上的 GPU 合成层（`translate3d(0, var(--sheet-dy), 0)`），拖动与吸附不再改变 SVG 视口尺寸，消除抽屉拖动触发整图重排；`#legend` 和 `#map-ctl` 通过 `--sheet-vis` 跟随可见高度，`fitTo()` / `keepInView()` 自动避开抽屉遮挡。
+  - **手势零重排**：双指缩放（pinch/gesture）和镜头动画期间跳过中间帧的 `applyZoomStyle()` / `placeLabels()` 重算，手势结束后 60ms 统一补绘清晰标签；提高缩放样式节流阈值（`ZOOM_STYLE_MS = 200`）；`svgBox()` 在移动端同样复用 `ResizeObserver` 缓存；`pointermove` 中去除重复 DOM 写入。
+  - **关闭移动端高开销特效**：在窄屏与触控设备（`@media (max-width: 900px), (pointer: coarse)`）上禁用覆盖 SVG 地图的 `backdrop-filter` 毛玻璃模糊（亮/暗主题均换用高不透明度纯净面板），并在 `refreshLens()` 中跳过 SVG 位移折射滤镜；给 `#stage` 和 `.panel` 增加 CSS `contain` 隔离。
+  - **热路径数据结构与缓存优化**：`placeLabels()` 网格哈希改为整数键并缓存显隐/位置状态避免冗余 SVG 属性写入；`update()` 改用整数位掩码差异更新 DOM class、`renderLegend()` 与 `nbPins()` 增设无变化早退；`buildScene()` 改用 `DocumentFragment` 批量挂载；`buildCell()` 缓存最近 4 个已渲染细胞图（`cell.id|lang|dark`）。
+- **加载与部署基础设施优化（`web/index.html`、`web/app.js`、`tools/build.py`、`tools/stamp_assets.py`、`.github/workflows/pages.yml`）**：
+  - **按需懒加载 + 分帧绘制 SmilesDrawer**：`web/index.html` 移除首屏阻塞的 `vendor/smiles-drawer.min.js`（246 KB），改为首次展开结构式时按 `data-smiles` 异步加载（桌面端空闲预热，移动端首屏零下载解析），并将未缓存结构式按每帧 10ms 预算分片绘制；`tools/build.py` 的 `--single` 仍保留离线内联以保证单文件版完全可用。
+  - **构建压缩与更快的 JSON 解析**：GitHub Pages 工作流（`.github/workflows/pages.yml`）加入 Node 22 + `esbuild@0.25.2` 压缩部署产物（`app.js` 455 KB → 294 KB，`links.js` 7.6 KB → 6.6 KB，`style.css` 99 KB → 79 KB）；`tools/stamp_assets.py` 将部署版 `_site/data.js` 改写为 `window.NETWORK_DATA=JSON.parse('...');`（保持 890 KB 体积并利用引擎原生 JSON 解析，仓库内 `web/data.js` 保持原样以兼容 `tools/report.py`），并同步覆盖 `data-smiles` 指纹校验。
+  - **版本化 Service Worker 离线缓存**：`tools/stamp_assets.py` 自动生成 `_site/sw.js`（带 `?v=<hash>` 的静态资源与数据包走 cache-first，HTML 走 network-first 失败回退缓存，激活时自动清理旧版本缓存），`app.js` 仅在 `https:` 下注册；同步补充 `viewport-fit=cover` 与动态 `<meta name="theme-color">`。
+
+### 2. 现在真实状态
+- 门禁 `python3 tools/build.py --check --require-complete all` 末行 `OK`；`node --check web/app.js` 与 `tools/report.py` 数据加载均通过。
+- 离线单文件版 `dist/metabolic-network.html` 在 Chrome for Testing 下打开 0 报错，`SmilesDrawer` 内联生效并正确绘制 PFK 结构式。
+- 模拟线上 `_site`（esbuild 压缩 + `stamp_assets.py` 指纹与 `sw.js` 生成）在 Chrome for Testing 移动端配置（390×844、DPR 3、4× CPU 节流）下的前后实测对比：
+  - **首屏冷启动**：`taskMs` 805.1 ms → **667.9 ms**，`loadWallMs` 653 ms → **580 ms**，首屏不再加载 `SmilesDrawer` 和折射滤镜。
+  - **双指缩放（Pinch）**：`p95` 33.3 ms / `max` 50.1 ms / 8 帧掉帧 / layout 99.8 ms → **`p95` 16.7 ms / `max` 16.8 ms / 0 掉帧 / layout 2.2 ms**。
+  - **底部抽屉拖动**：`max` 366.6 ms / 3 帧掉帧 / layout 90.4 ms → **`max` 16.8 ms / 0 掉帧 / layout 0 ms**。
+  - **触控平移（Pan）**：`max` 33.3 ms / 1 帧掉帧 → **`max` 16.8 ms / 0 掉帧**。
+  - **点选代谢物 ×10**：`p50` 31.2 ms / `max` 119.3 ms / 总计 415.5 ms → **`p50` 19.0 ms / `max` 43.7 ms / 总计 207.7 ms**。
+  - **细胞视图二次切换**：首次 203.1 ms → 命中缓存 **39.7 ms**（约 5× 提速）。
+- 桌面端回归测试（`node tools/perf.mjs --throttle 4 --runs 2`）：平移与窗口下平移均 0 掉帧（`max` 16.8 ms），滚轮缩放 `p95` 16.8 ms，点选 `p50` 14.1 ms，无性能回退。
+- 已目视核对 4 张移动端截图（全图半屏、PFK 详情、细胞亮色、生长深色），布局、控件定位与深浅色主题均正常。
+
+### 3. 卡在哪
+- 无。
+
+### 4. 还没验证的
+- 真实手机（iOS Safari / Android Chrome）真机触控手感、Service Worker 二次访问离线缓存，以及推送后 GitHub Actions `pages.yml` 实际跑通情况。
+
+### 5. 要用户定的
+- 推送后可在手机上实测一次（建议刷新两次以触发新版 Service Worker 生效），如仍有特定页面或操作卡顿可继续定位优化。
+
 ## 2026-12-28 09:32 EST · 润色网站中英文文案，去掉 AI 腔并推送（Antigravity）
 
 ### 1. 这次做了什么
