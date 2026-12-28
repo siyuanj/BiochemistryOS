@@ -143,7 +143,7 @@
   "regulation": [],
   "note": {
    "en": "Extrahepatic tissues activate acetoacetate by taking CoA from succinyl-CoA. The liver lacks this enzyme, so it makes ketone bodies but cannot use them.",
-   "zh": "肝外组织从琥珀酰辅酶 A 拿来辅酶 A，把乙酰乙酸活化成乙酰乙酰辅酶 A。肝缺少这个酶，所以肝只生成酮体、不利用酮体。"
+   "zh": "肝外组织从琥珀酰辅酶 A 转移辅酶 A，将乙酰乙酸活化为乙酰乙酰辅酶 A。肝脏缺乏此酶，因此只生成酮体而不消耗酮体。"
   },
   "ref": [
    "Fig. 17-20",

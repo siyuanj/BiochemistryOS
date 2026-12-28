@@ -30,8 +30,8 @@
    }
   ],
   "note": {
-   "en": "Second bypass step: hydrolysis instead of reversing PFK-1. PFK-1 and FBPase-1 together form a substrate cycle that is kept from idling by reciprocal regulation.",
-   "zh": "第二个绕行步骤：用水解代替 PFK-1 的逆反应。PFK-1 和 FBPase-1 构成底物循环，靠相反方向的调节避免空转。"
+   "en": "Second bypass step: hydrolysis replaces the reversal of PFK-1. PFK-1 and FBPase-1 form a substrate cycle kept from futile cycling by reciprocal regulation.",
+   "zh": "第二个旁路步骤：以水解反应绕过 PFK-1。PFK-1 与 FBPase-1 构成底物循环，依靠互逆调控避免无效循环。"
   },
   "ref": [
    "Fig. 14-17",

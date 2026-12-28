@@ -1,7 +1,7 @@
 {
  "about": {
-  "zh": "每条路线只列出反应和允许进出的物质；各反应的系数由脚本求解，使所有中间物恰好抵消，再把方程相加得到总反应式，与教材的总式对照。ATP 当量按教材的 P/O 比：线粒体 NADH 2.5，FADH₂ 或 QH₂ 1.5，胞质 NADH 经穿梭 1.5 或 2.5；GTP、UTP 记作 1 ATP，ATP → AMP 记作 2 ATP。比较时不计 H⁺ 和 H₂O（质子数取决于电荷写法），HCO₃⁻ 与 CO₂ 视为同一物质。",
-  "en": "Each route lists only its reactions and the species allowed in or out. The script solves for the coefficient of every reaction so that all intermediates cancel exactly, adds the equations, and compares the result with the textbook overall equation. ATP equivalents use the textbook P/O ratios: 2.5 per mitochondrial NADH, 1.5 per FADH₂ or QH₂, 1.5 or 2.5 per cytosolic NADH depending on the shuttle; GTP and UTP count as 1 ATP and ATP → AMP as 2. H⁺ and H₂O are not compared (proton counts depend on the charge convention), and HCO₃⁻ counts as CO₂."
+  "zh": "每条路线只需指定包含的反应与允许进出的边界物质，程序会自动求解各反应系数，使中间产物恰好消去，再相加得出总反应式并与教材对照。ATP 当量采用教材的 P/O 比：线粒体 NADH 为 2.5，FADH₂ 或 QH₂ 为 1.5，胞质 NADH 视穿梭途径为 1.5 或 2.5；GTP 与 UTP 计为 1 ATP，ATP → AMP 计为 2 ATP。核对时不计 H⁺ 与 H₂O（受质子化写法影响），HCO₃⁻ 视同 CO₂。",
+  "en": "Each route specifies its reactions and boundary species. The solver finds reaction coefficients so that all intermediates cancel, sums the equations into a net reaction, and checks it against the textbook. ATP equivalents follow Lehninger P/O ratios: 2.5 per mitochondrial NADH, 1.5 per FADH₂ or QH₂, and 1.5 or 2.5 per cytosolic NADH depending on the shuttle; GTP and UTP count as 1 ATP, and ATP → AMP as 2. H⁺ and H₂O are omitted from the comparison (as proton counts depend on ionization state), and HCO₃⁻ is counted with CO₂."
  },
  "routes": [
   {
@@ -62,8 +62,8 @@
     "en": "Oxidative pentose phosphate pathway: glucose 6-phosphate → ribose 5-phosphate"
    },
    "summary": {
-    "zh": "不产生 ATP，产物是合成代谢用的 2 NADPH 和造核苷酸用的核糖-5-磷酸。",
-    "en": "No ATP is made; the products are 2 NADPH for biosynthesis and ribose 5-phosphate for nucleotides."
+    "zh": "不生成 ATP，主要产出供生物合成使用的 2 分子 NADPH 及用于核苷酸合成的核糖-5-磷酸。",
+    "en": "Produces no ATP; yields 2 NADPH for biosynthesis and ribose 5-phosphate for nucleotide synthesis."
    },
    "reactions": [
     "G6PDH2r",
@@ -332,8 +332,8 @@
     "en": "Gluconeogenesis: 2 pyruvate → glucose"
    },
    "summary": {
-    "zh": "4 个绕行步骤加上反向的可逆步骤，耗 4 ATP、2 GTP 和 2 NADH；比糖酵解净产的 2 ATP 多花得多，所以两者必须相反调控。",
-    "en": "Four bypasses plus the reversible steps run backwards cost 4 ATP, 2 GTP and 2 NADH, far more than the 2 ATP glycolysis yields, which is why the two must be regulated in opposite directions."
+    "zh": "通过 4 个旁路反应与反向进行的可逆步骤，共消耗 4 ATP、2 GTP 和 2 NADH；能耗远高于糖酵解净产的 2 ATP，因此两条通路必须实施互逆调控。",
+    "en": "Four bypass reactions plus the reversed glycolytic steps consume 4 ATP, 2 GTP, and 2 NADH—far more than the 2 ATP gained in glycolysis—so the two pathways must be reciprocally regulated."
    },
    "reactions": [
     "PYRt2m",
@@ -498,8 +498,8 @@
     "en": "Substrate cycle: PFK-1 and FBPase-1"
    },
    "summary": {
-    "zh": "两个酶同时开着，每转一圈只是净水解 1 个 ATP、放出热。所以果糖-2,6-二磷酸和 AMP 激活 PFK-1 的同时抑制 FBPase-1。",
-    "en": "With both enzymes on, each turn just hydrolyzes one ATP and releases heat. That is why fructose 2,6-bisphosphate and AMP activate PFK-1 while inhibiting FBPase-1."
+    "zh": "若两个酶同时活跃，每循环一圈仅净水解 1 分子 ATP 并释放热量；因此果糖-2,6-二磷酸与 AMP 在激活 PFK-1 的同时抑制 FBPase-1。",
+    "en": "If both enzymes are active simultaneously, each turn merely hydrolyzes one ATP as heat; accordingly, fructose 2,6-bisphosphate and AMP activate PFK-1 while inhibiting FBPase-1."
    },
    "reactions": [
     "PFK",
@@ -533,8 +533,8 @@
     "en": "Substrate cycle: hexokinase and glucose 6-phosphatase"
    },
    "summary": {
-    "zh": "葡萄糖磷酸化后又在内质网里被水解回去，净结果同样是水解 1 个 ATP。肝细胞靠相反调控（以及葡萄糖激酶的高 Km）避免空转。",
-    "en": "Glucose is phosphorylated and then hydrolyzed back in the ER; the net result is again one ATP hydrolyzed. The liver avoids idling by opposite regulation (and the high Km of glucokinase)."
+    "zh": "葡萄糖在胞质磷酸化后又在内质网中被水解回游离葡萄糖，净结果同样是水解 1 分子 ATP。肝细胞依靠互逆调控及葡萄糖激酶的高 Km 特性避免形成无效循环。",
+    "en": "Glucose is phosphorylated and then hydrolyzed back in the ER, again consuming one ATP with no net chemical change. Hepatocytes prevent a futile cycle through reciprocal control and the high Km of glucokinase."
    },
    "reactions": [
     "HEX1",

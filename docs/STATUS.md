@@ -1,5 +1,31 @@
 # STATUS
 
+## 2026-12-28 09:32 EST · 润色网站中英文文案，去掉 AI 腔并推送（Antigravity）
+
+### 1. 这次做了什么
+- 用户要求：“我发现我们有些文字太AI了 网站修改一下 比如什么先立规矩 这非常AI 把文字改的再流畅一些”“直接改网站就行 然后自动push”。
+- 改动范围仅限网站数据与界面文案，未改动任何化学计量、酶编号、调控关系、教材引用、报告或 PPT：
+  - `data/stages.json`：重写 13 步“生长”的全部中英文标题与五段正文，去掉“先立规矩”“把丙酮酸烧尽”“蛋白质也能烧，但氮有毒”“饿了要造糖”“存糖与取糖”“存得更密”“不打架”“空转”等口语化/模板化表达，改为流畅自然的生化表述。
+  - `data/meta.json`：副标题由“代谢网络：长出来 · 看全貌 · 去检验”改为“代谢反应网络：构建 · 全图 · 检验”（EN：`Metabolic Network: Build · Explore · Verify`）。
+  - `data/peers.json`：去掉“各展所长”“AI 协同的新一代网络”“涌现出”“早期开源先驱”等宣传腔。
+  - `data/tracing.json`、`data/proteins.json`、`data/roots.json`、`data/cells.json`、`data/tissues.json`、`data/ledgers.json`、`data/cases.json` 及 4 条反应注释（`gluconeogenesis.json`、`nucleotide.json`、`ketone_bodies.json`、`glyoxylate.json`）：将面向开发者的字段说明、生硬翻译与口语化表达改写为清晰自然的读者说明，同时完整保留教材页码与“推断 vs 教材原文”的区分。
+  - `web/app.js`、`web/links.js`：润色中英文 UI 文案（分幕标题由“第一幕 取能 / 第二幕 建造”改为“第一部分 · 分解产能 / 第二部分 · 生物合成”等；修正“快速上手”遗漏“细胞”应用及第 12 步空反应提示）。
+- 重新运行 `tools/build.py` 生成 `web/data.js` 与 `dist/metabolic-network.html`。
+
+### 2. 现在真实状态
+- `node --check web/app.js && node --check web/links.js` 通过。
+- 门禁 `python3 tools/build.py --check --require-complete all` 末行 `OK`，0 错误 0 警告。
+- 用 `tools/headless_chrome.mjs` 启动 Chrome for Testing 访问 8 个视图（生长第 0/12 步、英文版、全图、示踪、细胞、友链弹窗、独立友链页），均 0 运行时异常，目视核对了关键视图截图。
+
+### 3. 卡在哪
+- 无。
+
+### 4. 还没验证的
+- GitHub Pages 线上构建部署结果（推送后自动触发 `pages.yml` 与 `check.yml`）；润色后的文案尚未经用户逐条审读。
+
+### 5. 要用户定的
+- 如需进一步微调某几处措辞或同步更新 README / 报告里的对应标题，可再告知。
+
 ## 2026-12-22 10:53 EST · 清理集群信息，公开汇报 PPT，推送（Claude）
 
 ### 1. 这次做了什么

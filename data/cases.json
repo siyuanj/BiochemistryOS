@@ -221,8 +221,8 @@
    },
    {
     "text": {
-     "zh": "非氧化阶段的反应是可逆的，因此核糖-5-磷酸仍可由 F6P 和甘油醛-3-磷酸生成：缺的是 NADPH，不是核糖。（由反应可逆性推出，非教材原文。）",
-     "en": "The nonoxidative reactions are reversible, so ribose 5-phosphate can still be formed from F6P and glyceraldehyde 3-phosphate: what is missing is NADPH, not ribose. (Inferred from reversibility, not a statement in the textbook.)"
+     "zh": "非氧化阶段的反应均可逆，因此核糖-5-磷酸仍可由果糖-6-磷酸和甘油醛-3-磷酸生成；换言之，受限的主要是 NADPH 而非核糖（据反应可逆性推知，教材未单独指出）。",
+     "en": "Because the nonoxidative reactions are reversible, ribose 5-phosphate can still be generated from fructose 6-phosphate and glyceraldehyde 3-phosphate; the limiting deficit is NADPH rather than ribose (inferred from reaction reversibility, not stated explicitly in the textbook)."
     },
     "focus": {
      "reactions": [
@@ -574,8 +574,8 @@
    },
    {
     "text": {
-     "zh": "没有胰岛素的约束，肝像长期饥饿时一样工作（教材用同一张图说明两者）：糖异生是血糖的主要来源。胰岛素原本激活的糖原合成和肝糖酵解随之减弱（由 Table 23-3 反推）。肌肉和脂肪不吸收葡萄糖，血糖因此持续偏高。",
-     "en": "Without insulin to restrain it, the liver behaves as in prolonged fasting (the textbook uses one figure for both): gluconeogenesis is the main source of blood glucose. Glycogen synthesis and liver glycolysis, which insulin would activate, slow down (inferred from Table 23-3). Since muscle and fat do not take the glucose up, blood glucose stays high."
+     "zh": "失去胰岛素信号后，肝脏的代谢状态与长期饥饿极为相似（教材用同一示意图说明两者）：糖异生持续输出葡萄糖，而原本受胰岛素激活的糖原合成与肝糖酵解随之减弱（据 Table 23-3 推知）。由于肌肉和脂肪组织无法有效摄取葡萄糖，血糖持续升高。",
+     "en": "Without insulin signaling, hepatic metabolism closely mirrors prolonged fasting (illustrated by the same textbook figure): gluconeogenesis continues exporting glucose while insulin-stimulated glycogen synthesis and glycolysis diminish (inferred from Table 23-3). Because muscle and adipose tissue fail to clear glucose, hyperglycemia persists."
     },
     "focus": {
      "reactions": [
@@ -775,7 +775,7 @@
    },
    {
     "text": {
-     "zh": "他汀的发现史：日本三共公司的远藤章（Akira Endo）受抗生素筛选启发，自 1971 年起筛选了 6,000 余株真菌培养物，于 1976 年报道从橘青霉（Penicillium citrinum）分离出第一个他汀——紧凑霉素（compactin），并与 Michael Brown 和 Joseph Goldstein 合作证实其降胆固醇作用；随后 Merck 公司的 Alfred Alberts 与 P. Roy Vagelos 团队从土曲霉（Aspergillus terreus）发现洛伐他汀（lovastatin）。经长期安全性研究排除早期致癌疑虑后，洛伐他汀于 1987 年获批上市。",
+     "zh": "他汀的发现史：受抗生素筛选启发，日本三共公司的远藤章（Akira Endo）自 1971 年起筛选了 6,000 余株真菌培养物，于 1976 年报道从橘青霉（Penicillium citrinum）中分离出首个他汀类化合物紧凑霉素（compactin），随后与 Michael Brown 和 Joseph Goldstein 合作证实其降胆固醇作用；Merck 公司的 Alfred Alberts 与 P. Roy Vagelos 团队接着从土曲霉（Aspergillus terreus）中发现了洛伐他汀（lovastatin）。经长期安全性研究排除早期致癌疑虑后，洛伐他汀于 1987 年获批上市。",
      "en": "Discovery of statins: inspired by fungal antibiotic screening, Akira Endo at Sankyo screened over 6,000 fungal cultures starting in 1971 and reported the first statin, compactin (isolated from Penicillium citrinum), in 1976; collaboration with Michael Brown and Joseph Goldstein confirmed its cholesterol-lowering effect. A Merck team led by Alfred Alberts and P. Roy Vagelos then isolated lovastatin (from Aspergillus terreus), and after rigorous testing dispelled early carcinogenicity concerns, lovastatin became the first approved statin in 1987."
     },
     "focus": {
@@ -794,8 +794,8 @@
    },
    {
     "text": {
-     "zh": "多效获益与不良反应：除显著降低冠心病风险外，他汀还能改善血流、稳定动脉粥样硬化斑块、减少血小板聚集并减轻血管炎症——其中部分效应在血浆胆固醇下降前即出现，可能与他汀次级抑制异戊二烯类物质合成有关。少数患者（多见于与其他降脂药联用时）会出现肌肉疼痛或无力。",
-     "en": "Pleiotropic benefits and side effects: besides dramatically lowering coronary heart disease risk, statins improve blood flow, stabilize atherosclerotic plaques, reduce platelet aggregation and lower vascular inflammation—some of these effects precede the drop in serum cholesterol and may stem from secondary inhibition of isoprenoid synthesis. A few patients (usually when combining statins with other lipid-lowering drugs) experience muscle pain or weakness."
+     "zh": "多效获益与不良反应：除显著降低冠心病风险外，他汀还能改善血流、稳定动脉粥样硬化斑块、减少血小板聚集并减轻血管炎症；其中部分效应在血浆胆固醇下降前即已出现，可能与他汀次级抑制异戊二烯类物质合成有关。少数患者（多见于与其他降脂药联用时）会出现肌肉疼痛或无力。",
+     "en": "Pleiotropic benefits and side effects: besides substantially lowering coronary heart disease risk, statins improve blood flow, stabilize atherosclerotic plaques, reduce platelet aggregation, and dampen vascular inflammation. Several of these effects appear before serum cholesterol drops and may reflect secondary inhibition of isoprenoid synthesis. A small proportion of patients (especially on combination lipid-lowering therapy) experience muscle pain or weakness."
     },
     "focus": {
      "reactions": [
@@ -875,8 +875,8 @@
    },
    {
     "text": {
-     "zh": "脂类：AMPK 磷酸化并抑制乙酰辅酶 A 羧化酶，丙二酸单酰辅酶 A 减少，脂肪酸合成停下来；同时解除丙二酸单酰辅酶 A 对肉碱酰基转移酶 I 的抑制，β-氧化加快。AMPK 还抑制脂肪酸合酶和酰基转移酶（三酰甘油合成），并磷酸化抑制 HMG-CoA 还原酶，减少胆固醇合成。",
-     "en": "Lipids: AMPK phosphorylates and inactivates acetyl-CoA carboxylase, so malonyl-CoA falls and fatty acid synthesis stops, while the inhibition of carnitine acyltransferase I by malonyl-CoA is relieved and β oxidation speeds up. AMPK also inhibits fatty acid synthase and acyl transferase (triacylglycerol synthesis) and phosphorylates and inactivates HMG-CoA reductase, reducing cholesterol synthesis."
+     "zh": "脂类：AMPK 磷酸化并抑制乙酰辅酶 A 羧化酶，使丙二酸单酰辅酶 A 下降、脂肪酸合成受抑；同时解除丙二酸单酰辅酶 A 对肉碱酰基转移酶 I 的抑制，加速脂肪酸 β-氧化。AMPK 还抑制脂肪酸合酶、酰基转移酶（三酰甘油合成）及 HMG-CoA 还原酶，从而减少胆固醇合成。",
+     "en": "Lipids: AMPK phosphorylates and inactivates acetyl-CoA carboxylase, lowering malonyl-CoA so fatty acid synthesis halts while inhibition of carnitine acyltransferase I is relieved and β-oxidation accelerates. AMPK also inhibits fatty acid synthase, acyltransferase (triacylglycerol synthesis), and HMG-CoA reductase, reducing cholesterol synthesis."
     },
     "focus": {
      "reactions": [
@@ -1127,8 +1127,8 @@
    },
    {
     "text": {
-     "zh": "ATP/ADP 转位酶抑制剂（苍术苷）：苍术苷（来自一种蓟的毒性糖苷）专一抑制腺嘌呤核苷酸转位酶，阻断胞质 ADP 进入和基质 ATP 输出。胞质 ATP 无法从 ADP 再生，基质内也因缺少 ADP（受体控制）而使氧化磷酸化停摆，这解释了苍术苷的毒性（p. 757）。",
-     "en": "ATP/ADP translocase inhibitor (atractyloside): atractyloside (a toxic glycoside from a thistle species) specifically inhibits adenine nucleotide translocase, blocking cytosolic ADP import and matrix ATP export. Cytosolic ATP cannot be regenerated from ADP and matrix ADP depletion halts oxidative phosphorylation, explaining its toxicity (p. 757)."
+     "zh": "ATP/ADP 转位酶抑制剂（苍术苷）：苍术苷（源自蓟属植物的有毒糖苷）专一抑制腺嘌呤核苷酸转位酶，阻断胞质 ADP 进入与基质 ATP 输出。胞质 ATP 无法再生，线粒体基质亦因缺少 ADP（受体控制）而使氧化磷酸化停滞，这是其剧毒的生化基础（p. 757）。",
+     "en": "ATP/ADP translocase inhibitor (atractyloside): atractyloside (a toxic glycoside from a thistle species) specifically inhibits adenine nucleotide translocase, blocking cytosolic ADP import and matrix ATP export. Cytosolic ATP cannot be regenerated, and matrix ADP depletion halts oxidative phosphorylation via acceptor control, accounting for its toxicity (p. 757)."
     },
     "effects": {
      "reactions": {
@@ -1399,8 +1399,8 @@
   "status": "ready",
   "kind": "enzyme_deficiency",
   "title": {
-   "zh": "遗传病一组：单个酶缺陷",
-   "en": "Inborn errors: single enzyme defects"
+   "zh": "单酶遗传缺陷：氨基酸分解与尿素循环",
+   "en": "Inborn errors: single-enzyme defects in amino acid catabolism"
   },
   "summary": {
    "zh": "氨基酸分解与尿素循环中单个酶的遗传缺陷会使上游底物或有毒副产物堆积，引起神经发育障碍、酸中毒或高氨血症。本案例涵盖苯丙酮尿症、尿黑酸尿症、I 型酪氨酸血症、甲基丙二酸血症、同型胱氨酸尿症与尿素循环障碍；分步查看时每步会高亮对应缺陷酶（全案总览按苯丙酮尿症标注）。",
@@ -1695,8 +1695,8 @@
    },
    {
     "text": {
-     "zh": "氟尿嘧啶（fluorouracil）自杀性抑制胸苷酸合酶：氟尿嘧啶本身不是抑制剂，细胞内的补救途径把它转成 FdUMP。FdUMP 是胸苷酸合酶的经典基于机制的（自杀性）灭活剂：反应前两步正常进行，但 C-5 位氟原子不能像质子那样脱去，阻断了第 4 步 1,3-氢负离子转移，把酶、FdUMP 和四氢叶酸锁死在共价死端复合物里，导致 dUMP 堆积、dTMP 合成受阻。",
-     "en": "Suicide inhibition of thymidylate synthase by fluorouracil: fluorouracil itself is not the inhibitor; cellular salvage pathways convert it to FdUMP. FdUMP is a classic mechanism-based (suicide) inactivator of thymidylate synthase: the first two steps proceed normally, but the fluorine at C-5 cannot depart as H⁺, blocking the step 4 1,3-hydride shift and trapping the enzyme in a dead-end covalent complex with FdUMP and tetrahydrofolate, so dUMP accumulates and dTMP synthesis stops."
+     "zh": "氟尿嘧啶（fluorouracil）自杀性抑制胸苷酸合酶：氟尿嘧啶本身并无抑制活性，需先经胞内补救途径转化为 FdUMP。FdUMP 是胸苷酸合酶经典的基于机制的（自杀性）灭活剂：反应前两步正常进行，但 C-5 位氟原子无法像质子一样离去，阻断了第 4 步 1,3-氢负离子转移，使酶、FdUMP 与四氢叶酸捕获在稳定的共价死端复合物中，导致 dUMP 堆积、dTMP 合成受阻。",
+     "en": "Suicide inhibition of thymidylate synthase by fluorouracil: fluorouracil itself is inactive until cellular salvage pathways convert it to FdUMP. FdUMP is a classic mechanism-based (suicide) inactivator of thymidylate synthase: the first two steps proceed normally, but the C-5 fluorine cannot depart as H⁺, blocking the step 4 1,3-hydride shift and trapping the enzyme, FdUMP, and tetrahydrofolate in a dead-end covalent complex so dUMP accumulates and dTMP synthesis ceases."
     },
     "focus": {
      "reactions": [
@@ -1716,8 +1716,8 @@
    },
    {
     "text": {
-     "zh": "甲氨蝶呤（methotrexate）竞争性抑制二氢叶酸还原酶：甲氨蝶呤及结构相近的叶酸类似物氨基蝶呤是二氢叶酸的结构类似物，对 DHFR 的亲和力约为二氢叶酸的 100 倍，竞争性抑制 DHFR。DHFR 受阻使四氢叶酸无法再生，N⁵,N¹⁰-亚甲基四氢叶酸耗竭，从而间接卡住胸苷酸合酶及其他依赖四氢叶酸的一碳转移反应。另一类似物甲氧苄啶对细菌 DHFR 的亲和力比哺乳动物高近 100,000 倍，用作抗菌药（p. 925）。",
-     "en": "Competitive inhibition of dihydrofolate reductase by methotrexate: methotrexate (and the related folate analog aminopterin) is a structural analog of dihydrofolate that binds DHFR with about 100-fold higher affinity, competitively inhibiting the enzyme. Blocking DHFR prevents THF regeneration and depletes N⁵,N¹⁰-methylenetetrahydrofolate, indirectly halting thymidylate synthase and other folate-dependent one-carbon transfers. The related compound trimethoprim binds bacterial DHFR nearly 100,000 times more tightly than mammalian DHFR and is used as an antibiotic (p. 925)."
+     "zh": "甲氨蝶呤（methotrexate）竞争性抑制二氢叶酸还原酶：甲氨蝶呤及结构相近的氨基蝶呤均为二氢叶酸类似物，对 DHFR 的亲和力约为底物的 100 倍，可强效竞争性抑制该酶。DHFR 受阻导致四氢叶酸无法再生、N⁵,N¹⁰-亚甲基四氢叶酸耗竭，从而间接阻断胸苷酸合酶及其他依赖四氢叶酸的一碳转移反应。另一类似物甲氧苄啶对细菌 DHFR 的亲和力较哺乳动物高近 100,000 倍，临床用作抗菌药（p. 925）。",
+     "en": "Competitive inhibition of dihydrofolate reductase by methotrexate: methotrexate and the related folate analog aminopterin resemble dihydrofolate and bind DHFR roughly 100-fold more tightly, acting as potent competitive inhibitors. Blocking DHFR prevents THF regeneration and depletes N⁵,N¹⁰-methylenetetrahydrofolate, indirectly halting thymidylate synthase and other folate-dependent one-carbon transfers. Trimethoprim binds bacterial DHFR nearly 100,000-fold more tightly than mammalian DHFR and is used as an antibiotic (p. 925)."
     },
     "effects": {
      "reactions": {
@@ -2600,8 +2600,8 @@
    "en": "The herbicide DCMU: blocking photosynthetic electron flow"
   },
   "summary": {
-   "zh": "DCMU（敌草隆）是一种强效除草剂，在 Table 19-4 中列为电子传递抑制剂。它阻断光系统 II 与第一个 ATP 生成位点之间的电子传递，叶绿体的 O₂ 释放和光合磷酸化随之停止（p. 796，答案 p. 1221）。线性电子流不再供应 NADPH 和 ATP，卡尔文循环也跟着停下来（推断）。这是唯一的植物病例，看植物细胞或全图里的光合模块。分步查看时每步高亮相应反应（全案总览标注光系统 II 之后的阻断）。",
-   "en": "DCMU (diuron) is a potent herbicide listed in Table 19-4 as an inhibitor of electron transfer. It blocks electron transfer between photosystem II and the first site of ATP production, so O₂ evolution and photophosphorylation in chloroplasts stop (p. 796; answer on p. 1221). Linear electron flow no longer supplies NADPH and ATP, and the Calvin cycle stops as well (inferred). This is the only plant case; view it in the plant cell or the photosynthesis module of the full map. Stepping through the case highlights the reactions involved (the overview marks the block after photosystem II)."
+   "zh": "DCMU（敌草隆）是强效除草剂，Table 19-4 将其列为电子传递抑制剂。它阻断光系统 II 与首个 ATP 生成位点之间的电子传递，导致叶绿体的 O₂ 释放与光合磷酸化随之停止（p. 796，答案 p. 1221）；线性电子流中断后不再供应 NADPH 与 ATP，Calvin 循环亦随之停滞（据通路关联推知）。本案为植物案例，可结合植物细胞视图或全图中的光合模块查看，分步浏览会依次高亮受影响的反应（总览标注光系统 II 下游阻断）。",
+   "en": "DCMU (diuron) is a potent herbicide listed in Table 19-4 as an electron-transfer inhibitor. It blocks electron flow between photosystem II and the first ATP-forming site, halting chloroplast O₂ evolution and photophosphorylation (p. 796; answer on p. 1221); without linear electron flow supplying NADPH and ATP, the Calvin cycle also stalls (inferred). As the sole plant case, it is best viewed in the plant cell or the photosynthesis module; stepping through highlights each affected reaction (the overview marks the block downstream of PSII)."
   },
   "effects": {
    "reactions": {

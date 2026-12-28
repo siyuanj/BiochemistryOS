@@ -1,16 +1,16 @@
 {
   "about": {
-    "zh": "组织切换只标出教材明确写到的两类反应：这个组织的主要工作（✓），和教材说它缺少或几乎没有的（✕）。没有标注的反应保持淡色，不代表这个组织没有它。",
-    "en": "The tissue switch marks only what the textbook states: a tissue's main jobs (✓) and what the textbook says it lacks or has very little of (✕). Unmarked reactions stay faint; that is not a claim the tissue lacks them."
+    "zh": "组织视图仅标注教材明确提及的两类反应：该组织承担的主要代谢功能（✓），以及缺乏或活性极低的步骤（✕）。其余淡色显示的反应仅表示未作专门标注，并不代表该组织中不存在。",
+    "en": "The tissue view highlights only what the textbook explicitly notes: a tissue's principal metabolic functions (✓) and steps it lacks or expresses minimally (✕). Unmarked reactions stay faint without implying they are absent."
   },
   "tissues": [
     {
       "id": "liver",
       "title": {"zh": "肝脏", "en": "Liver"},
-      "role": {"zh": "全身的营养分配中心", "en": "The body's distribution center"},
+      "role": {"zh": "全身营养物质的加工与分配中心", "en": "The body's nutrient processing and distribution hub"},
       "summary": {
-        "zh": "肝处理从肠道来的营养物，合成并向其他组织输送葡萄糖、脂类和酮体，把多余的氮变成尿素。",
-        "en": "The liver processes nutrients arriving from the intestine, makes glucose, lipids and ketone bodies for other tissues, and converts excess nitrogen to urea."
+        "zh": "肝脏接收并加工来自肠道的营养物质，向其他组织输送葡萄糖、脂类与酮体，并将多余的氮转化为尿素排出。",
+        "en": "Processes nutrients arriving from the intestine, exports glucose, lipids, and ketone bodies to other tissues, and converts surplus nitrogen to urea."
       },
       "ref": ["Fig. 23-11", "Table 23-2"],
       "groups": [
@@ -39,8 +39,8 @@
           "title": {"zh": "储存和动用糖原", "en": "Stores and mobilizes glycogen"},
           "pathways": ["glycogen"],
           "why": {
-            "zh": "肝糖原用来维持血糖：血糖低时分解，经葡萄糖-6-磷酸酶尽量多地放出葡萄糖。",
-            "en": "Liver glycogen serves blood glucose: when glucose is low it is broken down and as much glucose as possible is released."
+            "zh": "肝糖原主要用于维持血糖稳定：血糖下降时分解，经葡萄糖-6-磷酸酶水解后最大限度释放游离葡萄糖入血。",
+            "en": "Liver glycogen buffers blood glucose: when blood glucose falls, it is mobilized and hydrolyzed by glucose 6-phosphatase to release free glucose into the circulation."
           },
           "ref": ["Fig. 23-12", "p. 626"]
         },
@@ -120,10 +120,10 @@
     {
       "id": "muscle",
       "title": {"zh": "骨骼肌", "en": "Skeletal muscle"},
-      "role": {"zh": "把 ATP 变成运动", "en": "Turns ATP into motion"},
+      "role": {"zh": "消耗 ATP 驱动机械收缩", "en": "Converts ATP into mechanical contraction"},
       "summary": {
-        "zh": "肌肉按活动强度换燃料：静息时氧化脂肪酸和酮体，剧烈运动时把肌糖原酵解成乳酸。肌糖原只给肌肉自己用。",
-        "en": "Muscle switches fuel with its workload: at rest it oxidizes fatty acids and ketone bodies; in bursts it ferments its own glycogen to lactate. Muscle glycogen serves muscle only."
+        "zh": "骨骼肌根据活动强度切换燃料：静息时主要氧化脂肪酸与酮体，剧烈运动时将肌糖原酵解为乳酸供能；肌糖原仅留作肌肉自身使用。",
+        "en": "Switches fuel with workload: oxidizes fatty acids and ketone bodies at rest, and ferments its own glycogen to lactate during intense bursts. Muscle glycogen serves muscle exclusively."
       },
       "ref": ["Fig. 23-17", "Fig. 15-44"],
       "groups": [
@@ -134,8 +134,8 @@
           "reactions": ["L_LACt2r", "EX_lac__L_e"],
           "except": ["KHK", "FBA2", "TRIOK", "DPGM", "DPGase", "PYRDC", "ALCD2x", "GALKr", "UGLT", "UDPG4E"],
           "why": {
-            "zh": "剧烈运动时供氧跟不上，肌糖原经糖酵解变成乳酸来供 ATP；乳酸进入血液，在肝里重新变成葡萄糖（Cori 循环）。",
-            "en": "In bursts of heavy activity oxygen supply cannot keep up, so muscle glycogen is fermented to lactate for ATP; the lactate is carried to the liver and made into glucose again (Cori cycle)."
+            "zh": "剧烈运动时供氧不足，肌糖原经无氧糖酵解生成乳酸以快速提供 ATP；乳酸随血液回流至肝脏，经糖异生重新合成葡萄糖（Cori 循环）。",
+            "en": "During intense activity oxygen delivery lags behind demand, so muscle glycogen is fermented to lactate for rapid ATP; lactate returns via the blood to the liver to regenerate glucose (Cori cycle)."
           },
           "ref": ["Fig. 23-17", "Fig. 23-19"]
         },
@@ -165,8 +165,8 @@
           "title": {"zh": "利用肝来的酮体", "en": "Uses ketone bodies from the liver"},
           "reactions": ["BHBt", "BHBtm", "BDHm", "OCOAT1m", "ACACT1m"],
           "why": {
-            "zh": "静息的骨骼肌把 β-羟丁酸氧化成乙酰乙酸，由硫转移酶从琥珀酰辅酶 A 接上辅酶 A，再被硫解酶切成两分子乙酰辅酶 A 进入三羧酸循环。β-羟丁酸脱氢酶、硫解酶和两步转运在这里逆着图上画的（肝的）方向进行。",
-            "en": "Resting skeletal muscle oxidizes β-hydroxybutyrate to acetoacetate, which thiophorase activates with CoA from succinyl-CoA; thiolase then splits it into two acetyl-CoA for the citric acid cycle. β-hydroxybutyrate dehydrogenase, thiolase and the two transport steps run against the arrows, which are drawn in the liver's direction."
+            "zh": "静息骨骼肌将 β-羟丁酸氧化为乙酰乙酸，由硫转移酶从琥珀酰辅酶 A 转移辅酶 A 将其活化，再经硫解酶裂解为两分子乙酰辅酶 A 进入三羧酸循环。图中箭头按肝脏酮体生成方向绘制，因此 β-羟丁酸脱氢酶、硫解酶及两步转运在肌肉中逆向进行。",
+            "en": "Resting skeletal muscle oxidizes β-hydroxybutyrate to acetoacetate, activates it with CoA from succinyl-CoA via thiophorase, and splits it into two acetyl-CoA via thiolase for the citric acid cycle. Because the map arrows follow hepatic ketogenesis, β-hydroxybutyrate dehydrogenase, thiolase, and both transport steps run in reverse here."
           },
           "ref": ["Fig. 17-20", "Fig. 23-17", "p. 945"]
         },
@@ -215,7 +215,7 @@
     {
       "id": "adipose",
       "title": {"zh": "白色脂肪组织", "en": "White adipose tissue"},
-      "role": {"zh": "储存和分配脂肪", "en": "Stores and hands out fat"},
+      "role": {"zh": "三酰甘油的储存与动员", "en": "Stores and mobilizes triacylglycerols"},
       "summary": {
         "zh": "脂肪细胞以三酰甘油储存燃料：高糖饮食时可以把葡萄糖变成脂肪酸；需要燃料时，脂肪酶水解三酰甘油，放出脂肪酸供肌肉和心脏使用。",
         "en": "Adipocytes store fuel as triacylglycerols: after high carbohydrate intake they can turn glucose into fatty acids, and when fuel is needed lipases release fatty acids for skeletal muscle and the heart."
@@ -277,10 +277,10 @@
     {
       "id": "brain",
       "title": {"zh": "脑（神经元）", "en": "Brain (neurons)"},
-      "role": {"zh": "靠血糖不间断供能", "en": "Runs on a steady supply of blood glucose"},
+      "role": {"zh": "高度依赖血糖持续供能", "en": "Depends on a continuous blood glucose supply"},
       "summary": {
-        "zh": "神经元要不停地泵离子来维持膜电位，脑的耗氧约占静息时全身的 20%。脑几乎没有糖原，持续依赖血糖；长期饥饿时可以改用肝来的 β-羟丁酸。",
-        "en": "Neurons pump ions continuously to hold their membrane potential, and the brain uses almost 20% of the body's O₂ at rest. With very little glycogen it depends on blood glucose; in prolonged fasting it can use β-hydroxybutyrate from the liver."
+        "zh": "神经元需要持续泵送离子以维持膜电位，静息状态下脑耗氧量约占全身的 20%。脑内糖原储备极少，平时持续依赖血糖供能，长期饥饿时可改用肝脏输出的 β-羟丁酸。",
+        "en": "Neurons continuously pump ions to maintain membrane potential, accounting for nearly 20% of resting O₂ consumption. With minimal glycogen reserves, the brain relies steadily on blood glucose, shifting partially to liver-derived β-hydroxybutyrate during prolonged fasting."
       },
       "ref": ["Fig. 23-21", "Fig. 23-22", "p. 949"],
       "groups": [
@@ -312,8 +312,8 @@
           "title": {"zh": "长期饥饿：改用 β-羟丁酸", "en": "Prolonged fasting: switches to β-hydroxybutyrate"},
           "reactions": ["BHBt", "BHBtm", "BDHm", "OCOAT1m", "ACACT1m"],
           "why": {
-            "zh": "酮体能通过血脑屏障。肝糖原耗尽后，脑把 β-羟丁酸经乙酰辅酶 A 氧化，长期饥饿时可占脑能量的 60%～70%，从而节省肌肉蛋白。β-羟丁酸脱氢酶、硫解酶和两步转运在这里逆着图上画的（肝的）方向进行。",
-            "en": "Ketone bodies cross the blood-brain barrier. Once liver glycogen is gone, the brain oxidizes β-hydroxybutyrate via acetyl-CoA, up to 60% to 70% of its energy in prolonged fasting, which spares muscle protein. β-hydroxybutyrate dehydrogenase, thiolase and the two transport steps run against the arrows, which are drawn in the liver's direction."
+            "zh": "酮体可通过血脑屏障。肝糖原耗尽后，脑将 β-羟丁酸经乙酰辅酶 A 氧化供能，长期饥饿时可满足脑 60%～70% 的能量需求，从而减少肌肉蛋白分解。图中箭头按肝脏酮体生成方向绘制，因此 β-羟丁酸脱氢酶、硫解酶及两步转运在此逆向进行。",
+            "en": "Ketone bodies cross the blood-brain barrier. Once liver glycogen is depleted, the brain oxidizes β-hydroxybutyrate via acetyl-CoA for 60%–70% of its energy needs in prolonged fasting, sparing muscle protein. Because the map arrows follow hepatic ketogenesis, β-hydroxybutyrate dehydrogenase, thiolase, and both transport steps run in reverse here."
           },
           "ref": ["Fig. 23-21", "Fig. 17-20", "p. 942", "p. 949"]
         },
@@ -352,7 +352,7 @@
     {
       "id": "erythrocyte",
       "title": {"zh": "红细胞", "en": "Erythrocyte"},
-      "role": {"zh": "只靠糖酵解", "en": "Glycolysis only"},
+      "role": {"zh": "完全依赖糖酵解供能", "en": "Relies exclusively on glycolysis"},
       "summary": {
         "zh": "成熟红细胞在分化时失去细胞核和线粒体，ATP 全靠糖酵解；产生的乳酸回到肝，经糖异生重新变成葡萄糖。",
         "en": "The erythrocyte loses its nucleus and mitochondria during differentiation and relies on glycolysis alone for ATP; its lactate returns to the liver and becomes glucose again by gluconeogenesis."

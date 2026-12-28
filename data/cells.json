@@ -1,7 +1,7 @@
 {
   "about": {
-    "zh": "细胞视图把每个反应写在它所在的区室里：反应的代谢物都在哪个区室，它就写在哪里；跨膜的转运蛋白和呼吸链复合体写在相应的膜上。区室取自代谢模型（RECON1 等）的标注，模型边界上的交换反应不画。图是示意图：为了放下文字，每种细胞器只画一个，而且画得比实际大得多。选了某种组织的细胞时，反应的明暗和组织切换一样：✓ 是教材写明的主要工作，✕ 是教材说缺少或很少的，其余淡色不代表没有。细胞和细胞器是程序绕着文字画的示意图形，配色参照教材图 1-7。反应写成反应式：箭头上是酶，箭头下的小字是其余的底物（+）和产物（→），双箭头是可逆反应。",
-    "en": "The cell view writes each reaction in the compartment it takes place in: where all of a reaction's metabolites are, there it is written; transporters and the respiratory complexes sit on the membrane they cross. Compartments come from the metabolic models (RECON1 and others); the exchange reactions at the model's boundary are left out. The drawing is a schematic: each organelle is drawn once, and far larger than it is, to make room for the text. For the cell of a tissue, reactions are shown as in the tissue switch: ✓ is a main job the textbook names, ✕ what the textbook says the tissue lacks or has little of; the rest stay faint, which is not a claim either way. The cells and organelles are schematic shapes the program draws round the text, coloured after Fig. 1-7. Reactions are written as equations: the enzyme over the arrow, the other substrates (+) and products (→) in small print under it, and a double arrow for a reversible step."
+    "zh": "细胞视图按亚细胞定位排布各条反应：所有代谢物位于同一区室的反应直接标在该区室内，跨膜转运蛋白与呼吸链复合体则排布在对应的膜上。区室定位依据代谢模型（RECON1 等）的标注，不包含模型边界上的交换反应。本图为功能示意图，为清晰呈现反应式，各类细胞器均仅绘制单个且作了放大处理，配色参照教材图 1-7。切换具体组织的细胞时，高亮规则与组织视图一致：✓ 表示教材明确提及的主要代谢功能，✕ 表示该组织缺乏或活性极低的步骤，其余浅色反应为未作专门标注的常规通路。每条反应以反应式呈现：箭头上方为酶名，下方小字列出其余底物（+）与产物（→），双向箭头表示可逆反应。",
+    "en": "The cell view places each reaction in its subcellular compartment, with transporters and respiratory complexes positioned on the membranes they span. Compartments follow the source metabolic models (RECON1 and others), excluding boundary exchange reactions. Each cell is drawn as a schematic (colored after Fig. 1-7) with single enlarged organelles to keep reaction equations legible. For tissue-specific cells, highlighting matches the tissue view: ✓ marks principal functions noted in the textbook, ✕ marks absent or minimal steps, and faint reactions are unmarked. Each equation shows the enzyme above the arrow, additional substrates (+) and products (→) below, and a double arrow for reversible steps."
   },
   "frame": [1536, 1024],
   "cells": [
@@ -16,8 +16,8 @@
         "en": "A representative eukaryotic animal cell"
       },
       "summary": {
-        "zh": "细胞核、粗面内质网、高尔基体、过氧化物酶体、溶酶体和线粒体，按教材图 1-7 的配色画。网络里的反应分布在胞质、线粒体基质和内膜、内质网和质膜上。",
-        "en": "Nucleus, rough ER, Golgi complex, peroxisome, lysosome and mitochondrion, coloured as in Fig. 1-7. The network's reactions are spread over the cytosol, the mitochondrial matrix and inner membrane, the ER and the plasma membrane."
+        "zh": "参照教材图 1-7 的配色绘制细胞核、粗面内质网、高尔基体、过氧化物酶体、溶酶体与线粒体，网络反应按定位分布于胞质、线粒体基质与内膜、内质网及质膜。",
+        "en": "Shows the nucleus, rough ER, Golgi complex, peroxisome, lysosome, and mitochondrion colored after Fig. 1-7, with network reactions distributed across the cytosol, mitochondrial matrix and inner membrane, ER, and plasma membrane."
       },
       "ref": ["Fig. 1-7"],
       "tissue": null,
@@ -94,16 +94,16 @@
         {
           "reactions": ["NIT", "GLUSy"],
           "why": {
-            "zh": "固氮酶只在某些细菌和古菌中，动物也没有谷氨酸合酶；网络画它们是为了说明还原态氮怎样进入生物圈。",
-            "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
+            "zh": "固氮酶仅见于部分细菌和古菌，动物也缺乏谷氨酸合酶；总图中包含它们以说明还原态氮如何进入生物圈。",
+            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; they are included in the full network to illustrate how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
         },
         {
           "reactions": ["PYRDC"],
           "why": {
-            "zh": "丙酮酸脱羧酶见于酵母和一些植物，脊椎动物组织中没有，所以乙醇发酵的第一步不写进动物细胞。",
-            "en": "Pyruvate decarboxylase is present in yeast and some plants but absent in vertebrate tissues, so the first step of ethanol fermentation is left out of animal cells."
+            "zh": "丙酮酸脱羧酶存在于酵母和部分植物中，脊椎动物组织缺乏该酶，因此动物细胞视图未纳入乙醇发酵的第一步。",
+            "en": "Pyruvate decarboxylase occurs in yeast and some plants but is absent from vertebrate tissues, so the first step of ethanol fermentation is omitted from animal cells."
           },
           "ref": ["p. 565"]
         }
@@ -170,12 +170,12 @@
         "en": "Hepatocyte"
       },
       "role": {
-        "zh": "全身的营养分配中心",
-        "en": "The body's distribution center"
+        "zh": "全身营养物质的加工与分配中心",
+        "en": "The body's nutrient processing and distribution hub"
       },
       "summary": {
-        "zh": "肝细胞把肠道来的营养物加工后分给其他组织：合成并放出葡萄糖、脂类和酮体，把多余的氮变成尿素。左下角的颗粒是糖原。教材图 23-14 也是这样把肝细胞里的通路写在胞质和线粒体里。",
-        "en": "The hepatocyte processes nutrients from the intestine and hands them on: it makes and releases glucose, lipids and ketone bodies, and turns excess nitrogen into urea. The granules at the lower left are glycogen. Fig. 23-14 writes the liver's pathways into its cytosol and mitochondrion in the same way."
+        "zh": "肝细胞加工来自肠道的营养物质并分配给其他组织：合成与输出葡萄糖、脂类和酮体，并将多余的氮转化为尿素。左下角颗粒示意糖原储存；教材图 23-14 亦以类似方式将肝脏通路排布于胞质与线粒体中。",
+        "en": "Processes intestinal nutrients for other tissues by synthesizing and exporting glucose, lipids, and ketone bodies while converting excess nitrogen to urea. Granules at the lower left indicate glycogen stores, mirroring the cytosolic–mitochondrial layout of Fig. 23-14."
       },
       "ref": ["Fig. 23-14", "Fig. 23-11"],
       "tissue": "liver",
@@ -252,16 +252,16 @@
         {
           "reactions": ["NIT", "GLUSy"],
           "why": {
-            "zh": "固氮酶只在某些细菌和古菌中，动物也没有谷氨酸合酶；网络画它们是为了说明还原态氮怎样进入生物圈。",
-            "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
+            "zh": "固氮酶仅见于部分细菌和古菌，动物也缺乏谷氨酸合酶；总图中包含它们以说明还原态氮如何进入生物圈。",
+            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; they are included in the full network to illustrate how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
         },
         {
           "reactions": ["PYRDC"],
           "why": {
-            "zh": "丙酮酸脱羧酶见于酵母和一些植物，脊椎动物组织中没有，所以乙醇发酵的第一步不写进动物细胞。",
-            "en": "Pyruvate decarboxylase is present in yeast and some plants but absent in vertebrate tissues, so the first step of ethanol fermentation is left out of animal cells."
+            "zh": "丙酮酸脱羧酶存在于酵母和部分植物中，脊椎动物组织缺乏该酶，因此动物细胞视图未纳入乙醇发酵的第一步。",
+            "en": "Pyruvate decarboxylase occurs in yeast and some plants but is absent from vertebrate tissues, so the first step of ethanol fermentation is omitted from animal cells."
           },
           "ref": ["p. 565"]
         }
@@ -329,12 +329,12 @@
         "en": "Skeletal muscle fiber"
       },
       "role": {
-        "zh": "把 ATP 变成运动",
-        "en": "Turns ATP into movement"
+        "zh": "消耗 ATP 驱动机械收缩",
+        "en": "Converts ATP into mechanical contraction"
       },
       "summary": {
-        "zh": "骨骼肌纤维是由许多前体细胞融合成的长条形多核细胞；细胞核贴在肌膜下，肌原纤维（左下，明暗相间的 A 带和 I 带）占了大部分空间，每根肌原纤维外面包着肌浆网；左上的颗粒是糖原。图里只画了肌纤维的一段。",
-        "en": "A skeletal muscle fiber is a single elongated cell with many nuclei, formed by the fusion of many precursor cells; the nuclei lie under the sarcolemma, myofibrils (lower left, with alternating A and I bands) fill most of it, and the sarcoplasmic reticulum surrounds each myofibril; the granules at the upper left are glycogen. Only a segment of the fiber is drawn."
+        "zh": "骨骼肌纤维由众多肌原前体细胞融合而成，呈长条形多核结构：细胞核位于肌膜下方，明暗相间的肌原纤维（左下，A 带与 I 带）占据主体空间，外包肌浆网；左上颗粒代表肌糖原。图中截取肌纤维的一段示意。",
+        "en": "A skeletal muscle fiber is an elongated multinucleated cell formed by fusion of precursor cells: nuclei sit beneath the sarcolemma, striated myofibrils (lower left, alternating A and I bands) fill most of the volume surrounded by sarcoplasmic reticulum, and granules at upper left represent glycogen. Only a segment is shown."
       },
       "ref": ["Fig. 5-29", "Fig. 23-17"],
       "tissue": "muscle",
@@ -434,32 +434,32 @@
         {
           "reactions": ["NIT", "GLUSy"],
           "why": {
-            "zh": "固氮酶只在某些细菌和古菌中，动物也没有谷氨酸合酶；网络画它们是为了说明还原态氮怎样进入生物圈。",
-            "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
+            "zh": "固氮酶仅见于部分细菌和古菌，动物也缺乏谷氨酸合酶；总图中包含它们以说明还原态氮如何进入生物圈。",
+            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; they are included in the full network to illustrate how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
         },
         {
           "reactions": ["KHK", "FBA2", "TRIOK"],
           "why": {
-            "zh": "教材只在肝里讲果糖激酶、果糖-1-磷酸醛缩酶和丙糖激酶这条路；肌肉和肾主要由己糖激酶把果糖磷酸化成果糖-6-磷酸。",
-            "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate with hexokinase."
+            "zh": "教材仅在肝脏中介绍果糖激酶、果糖-1-磷酸醛缩酶与丙糖激酶途径；骨骼肌与肾脏主要由己糖激酶将果糖磷酸化为果糖-6-磷酸。",
+            "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase, and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate via hexokinase."
           },
           "ref": ["Fig. 14-11", "p. 561"]
         },
         {
           "reactions": ["PYRDC"],
           "why": {
-            "zh": "丙酮酸脱羧酶见于酵母和一些植物，脊椎动物组织中没有，所以乙醇发酵的第一步不写进动物细胞。",
-            "en": "Pyruvate decarboxylase is present in yeast and some plants but absent in vertebrate tissues, so the first step of ethanol fermentation is left out of animal cells."
+            "zh": "丙酮酸脱羧酶存在于酵母和部分植物中，脊椎动物组织缺乏该酶，因此动物细胞视图未纳入乙醇发酵的第一步。",
+            "en": "Pyruvate decarboxylase occurs in yeast and some plants but is absent from vertebrate tissues, so the first step of ethanol fermentation is omitted from animal cells."
           },
           "ref": ["p. 565"]
         },
         {
           "reactions": ["GALKr", "UGLT", "UDPG4E"],
           "why": {
-            "zh": "教材讲的是半乳糖经血液到肝，在肝内磷酸化并转变为葡萄糖-1-磷酸；其他组织里不写这条路。",
-            "en": "The textbook describes galactose passing in the blood to the liver, where it is phosphorylated and converted to glucose 1-phosphate; the route is left out of other tissues."
+            "zh": "教材指出半乳糖经血液进入肝脏，在肝内磷酸化并转化为葡萄糖-1-磷酸，因此其他组织细胞中未列出该通路。",
+            "en": "The textbook describes galactose traveling in the blood to the liver for phosphorylation and conversion to glucose 1-phosphate, so this route is omitted from other tissues."
           },
           "ref": ["p. 562", "Fig. 14-13"]
         }
@@ -526,12 +526,12 @@
         "en": "White adipocyte"
       },
       "role": {
-        "zh": "储存和分配脂肪",
-        "en": "Stores and supplies fat"
+        "zh": "三酰甘油的储存与动员",
+        "en": "Stores and mobilizes triacylglycerols"
       },
       "summary": {
-        "zh": "白色脂肪细胞里一个大脂滴（三酰甘油）约占细胞质量的 65%，把细胞核和线粒体挤到质膜下的薄层里。图里为了写下反应，把胞质画大了。",
-        "en": "In a white adipocyte one large droplet of triacylglycerol makes up about 65% of the cell's mass and squeezes the nucleus and mitochondria into a thin layer under the plasma membrane. The cytosol is drawn larger here to make room for the reactions."
+        "zh": "白色脂肪细胞中巨大的三酰甘油脂滴约占细胞质量的 65%，将细胞核与线粒体挤压至质膜下方的薄层中。为便于清晰展示反应，示意图中适当放大了胞质区域。",
+        "en": "A single large triacylglycerol droplet makes up roughly 65% of a white adipocyte's mass, compressing the nucleus and mitochondria into a thin rim beneath the plasma membrane. The cytosol is enlarged here to keep reactions legible."
       },
       "ref": ["Fig. 23-15", "p. 943"],
       "tissue": "adipose",
@@ -599,32 +599,32 @@
         {
           "reactions": ["NIT", "GLUSy"],
           "why": {
-            "zh": "固氮酶只在某些细菌和古菌中，动物也没有谷氨酸合酶；网络画它们是为了说明还原态氮怎样进入生物圈。",
-            "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
+            "zh": "固氮酶仅见于部分细菌和古菌，动物也缺乏谷氨酸合酶；总图中包含它们以说明还原态氮如何进入生物圈。",
+            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; they are included in the full network to illustrate how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
         },
         {
           "reactions": ["KHK", "FBA2", "TRIOK"],
           "why": {
-            "zh": "教材只在肝里讲果糖激酶、果糖-1-磷酸醛缩酶和丙糖激酶这条路；肌肉和肾主要由己糖激酶把果糖磷酸化成果糖-6-磷酸。",
-            "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate with hexokinase."
+            "zh": "教材仅在肝脏中介绍果糖激酶、果糖-1-磷酸醛缩酶与丙糖激酶途径；骨骼肌与肾脏主要由己糖激酶将果糖磷酸化为果糖-6-磷酸。",
+            "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase, and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate via hexokinase."
           },
           "ref": ["Fig. 14-11", "p. 561"]
         },
         {
           "reactions": ["PYRDC"],
           "why": {
-            "zh": "丙酮酸脱羧酶见于酵母和一些植物，脊椎动物组织中没有，所以乙醇发酵的第一步不写进动物细胞。",
-            "en": "Pyruvate decarboxylase is present in yeast and some plants but absent in vertebrate tissues, so the first step of ethanol fermentation is left out of animal cells."
+            "zh": "丙酮酸脱羧酶存在于酵母和部分植物中，脊椎动物组织缺乏该酶，因此动物细胞视图未纳入乙醇发酵的第一步。",
+            "en": "Pyruvate decarboxylase occurs in yeast and some plants but is absent from vertebrate tissues, so the first step of ethanol fermentation is omitted from animal cells."
           },
           "ref": ["p. 565"]
         },
         {
           "reactions": ["GALKr", "UGLT", "UDPG4E"],
           "why": {
-            "zh": "教材讲的是半乳糖经血液到肝，在肝内磷酸化并转变为葡萄糖-1-磷酸；其他组织里不写这条路。",
-            "en": "The textbook describes galactose passing in the blood to the liver, where it is phosphorylated and converted to glucose 1-phosphate; the route is left out of other tissues."
+            "zh": "教材指出半乳糖经血液进入肝脏，在肝内磷酸化并转化为葡萄糖-1-磷酸，因此其他组织细胞中未列出该通路。",
+            "en": "The textbook describes galactose traveling in the blood to the liver for phosphorylation and conversion to glucose 1-phosphate, so this route is omitted from other tissues."
           },
           "ref": ["p. 562", "Fig. 14-13"]
         }
@@ -691,12 +691,12 @@
         "en": "Neuron"
       },
       "role": {
-        "zh": "靠血糖不间断供能",
-        "en": "Runs on blood glucose, without pause"
+        "zh": "高度依赖血糖持续供能",
+        "en": "Depends on a continuous blood glucose supply"
       },
       "summary": {
-        "zh": "神经元的胞体里有细胞核、粗面内质网和线粒体，树突和轴突伸出画面。脑几乎只靠葡萄糖彻底氧化供能，长期饥饿时改用 β-羟丁酸。",
-        "en": "The cell body of a neuron holds the nucleus, rough ER and mitochondria; dendrites and the axon run out of the picture. The brain runs almost only on the complete oxidation of glucose, and on β-hydroxybutyrate in long fasting."
+        "zh": "神经元胞体包含细胞核、粗面内质网（尼氏体）和线粒体，树突与轴突向四周延伸。大脑通常几乎完全依赖葡萄糖彻底氧化供能，长期饥饿时可部分改用 β-羟丁酸。",
+        "en": "The neuronal cell body contains the nucleus, rough ER (Nissl bodies), and mitochondria, with dendrites and an axon extending outward. The brain relies almost exclusively on complete glucose oxidation, shifting partially to β-hydroxybutyrate during prolonged fasting."
       },
       "ref": ["Fig. 23-21"],
       "tissue": "brain",
@@ -792,32 +792,32 @@
         {
           "reactions": ["NIT", "GLUSy"],
           "why": {
-            "zh": "固氮酶只在某些细菌和古菌中，动物也没有谷氨酸合酶；网络画它们是为了说明还原态氮怎样进入生物圈。",
-            "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
+            "zh": "固氮酶仅见于部分细菌和古菌，动物也缺乏谷氨酸合酶；总图中包含它们以说明还原态氮如何进入生物圈。",
+            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; they are included in the full network to illustrate how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
         },
         {
           "reactions": ["KHK", "FBA2", "TRIOK"],
           "why": {
-            "zh": "教材只在肝里讲果糖激酶、果糖-1-磷酸醛缩酶和丙糖激酶这条路；肌肉和肾主要由己糖激酶把果糖磷酸化成果糖-6-磷酸。",
-            "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate with hexokinase."
+            "zh": "教材仅在肝脏中介绍果糖激酶、果糖-1-磷酸醛缩酶与丙糖激酶途径；骨骼肌与肾脏主要由己糖激酶将果糖磷酸化为果糖-6-磷酸。",
+            "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase, and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate via hexokinase."
           },
           "ref": ["Fig. 14-11", "p. 561"]
         },
         {
           "reactions": ["PYRDC"],
           "why": {
-            "zh": "丙酮酸脱羧酶见于酵母和一些植物，脊椎动物组织中没有，所以乙醇发酵的第一步不写进动物细胞。",
-            "en": "Pyruvate decarboxylase is present in yeast and some plants but absent in vertebrate tissues, so the first step of ethanol fermentation is left out of animal cells."
+            "zh": "丙酮酸脱羧酶存在于酵母和部分植物中，脊椎动物组织缺乏该酶，因此动物细胞视图未纳入乙醇发酵的第一步。",
+            "en": "Pyruvate decarboxylase occurs in yeast and some plants but is absent from vertebrate tissues, so the first step of ethanol fermentation is omitted from animal cells."
           },
           "ref": ["p. 565"]
         },
         {
           "reactions": ["GALKr", "UGLT", "UDPG4E"],
           "why": {
-            "zh": "教材讲的是半乳糖经血液到肝，在肝内磷酸化并转变为葡萄糖-1-磷酸；其他组织里不写这条路。",
-            "en": "The textbook describes galactose passing in the blood to the liver, where it is phosphorylated and converted to glucose 1-phosphate; the route is left out of other tissues."
+            "zh": "教材指出半乳糖经血液进入肝脏，在肝内磷酸化并转化为葡萄糖-1-磷酸，因此其他组织细胞中未列出该通路。",
+            "en": "The textbook describes galactose traveling in the blood to the liver for phosphorylation and conversion to glucose 1-phosphate, so this route is omitted from other tissues."
           },
           "ref": ["p. 562", "Fig. 14-13"]
         }
@@ -884,12 +884,12 @@
         "en": "Erythrocyte"
       },
       "role": {
-        "zh": "只靠糖酵解",
-        "en": "Glycolysis only"
+        "zh": "完全依赖糖酵解供能",
+        "en": "Relies exclusively on glycolysis"
       },
       "summary": {
-        "zh": "成熟红细胞在分化中失去了细胞核、线粒体和内质网，质膜是它唯一的膜。所以它把葡萄糖变成乳酸来取得 ATP，磷酸戊糖途径提供 NADPH。线粒体和内质网的反应画在细胞外面，在红细胞里都不发生。",
-        "en": "A mature erythrocyte has lost its nucleus, mitochondria and endoplasmic reticulum; its plasma membrane is the only membrane it has. It makes its ATP by turning glucose into lactate, and its NADPH by the pentose phosphate pathway. The reactions of mitochondria and ER are drawn outside the cell: none of them takes place in an erythrocyte."
+        "zh": "成熟红细胞在分化过程中失去细胞核、线粒体和内质网，仅保留质膜，因此完全依靠糖酵解生成乳酸来获得 ATP，并由磷酸戊糖途径提供 NADPH。右侧框内标出红细胞缺乏的线粒体与内质网相关反应。",
+        "en": "Mature erythrocytes lose their nucleus, mitochondria, and ER during differentiation, retaining only the plasma membrane; they rely entirely on glycolysis to lactate for ATP and on the pentose phosphate pathway for NADPH. Mitochondrial and ER reactions are shown outside the cell as absent."
       },
       "ref": ["p. 163", "p. 390", "p. 563"],
       "tissue": "erythrocyte",
@@ -912,40 +912,40 @@
         {
           "reactions": ["NIT", "GLUSy"],
           "why": {
-            "zh": "固氮酶只在某些细菌和古菌中，动物也没有谷氨酸合酶；网络画它们是为了说明还原态氮怎样进入生物圈。",
-            "en": "Nitrogenase is found only in certain bacteria and archaea, and animals have no glutamate synthase; the network draws them to show how reduced nitrogen enters the biosphere."
+            "zh": "固氮酶仅见于部分细菌和古菌，动物也缺乏谷氨酸合酶；总图中包含它们以说明还原态氮如何进入生物圈。",
+            "en": "Nitrogenase occurs only in certain bacteria and archaea, and animals lack glutamate synthase; they are included in the full network to illustrate how reduced nitrogen enters the biosphere."
           },
           "ref": ["p. 882", "p. 888"]
         },
         {
           "reactions": ["KHK", "FBA2", "TRIOK"],
           "why": {
-            "zh": "教材只在肝里讲果糖激酶、果糖-1-磷酸醛缩酶和丙糖激酶这条路；肌肉和肾主要由己糖激酶把果糖磷酸化成果糖-6-磷酸。",
-            "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate with hexokinase."
+            "zh": "教材仅在肝脏中介绍果糖激酶、果糖-1-磷酸醛缩酶与丙糖激酶途径；骨骼肌与肾脏主要由己糖激酶将果糖磷酸化为果糖-6-磷酸。",
+            "en": "The textbook describes the fructokinase, fructose 1-phosphate aldolase, and triose kinase route only in the liver; muscle and kidney mainly phosphorylate fructose to fructose 6-phosphate via hexokinase."
           },
           "ref": ["Fig. 14-11", "p. 561"]
         },
         {
           "reactions": ["PYRDC"],
           "why": {
-            "zh": "丙酮酸脱羧酶见于酵母和一些植物，脊椎动物组织中没有，所以乙醇发酵的第一步不写进动物细胞。",
-            "en": "Pyruvate decarboxylase is present in yeast and some plants but absent in vertebrate tissues, so the first step of ethanol fermentation is left out of animal cells."
+            "zh": "丙酮酸脱羧酶存在于酵母和部分植物中，脊椎动物组织缺乏该酶，因此动物细胞视图未纳入乙醇发酵的第一步。",
+            "en": "Pyruvate decarboxylase occurs in yeast and some plants but is absent from vertebrate tissues, so the first step of ethanol fermentation is omitted from animal cells."
           },
           "ref": ["p. 565"]
         },
         {
           "reactions": ["GALKr", "UGLT", "UDPG4E"],
           "why": {
-            "zh": "教材讲的是半乳糖经血液到肝，在肝内磷酸化并转变为葡萄糖-1-磷酸；其他组织里不写这条路。",
-            "en": "The textbook describes galactose passing in the blood to the liver, where it is phosphorylated and converted to glucose 1-phosphate; the route is left out of other tissues."
+            "zh": "教材指出半乳糖经血液进入肝脏，在肝内磷酸化并转化为葡萄糖-1-磷酸，因此其他组织细胞中未列出该通路。",
+            "en": "The textbook describes galactose traveling in the blood to the liver for phosphorylation and conversion to glucose 1-phosphate, so this route is omitted from other tissues."
           },
           "ref": ["p. 562", "Fig. 14-13"]
         },
         {
           "reactions": ["CATp"],
           "why": {
-            "zh": "成熟红细胞在成熟过程中失去了细胞器（p. 163），图上画的过氧化物酶体过氧化氢酶不写进红细胞；红细胞仍用过氧化氢酶分解 H₂O₂（Box 14-4）。",
-            "en": "Erythrocytes lose their intracellular organelles as they mature (p. 163), so the peroxisomal catalase drawn on the map is left out; erythrocytes still break down H₂O₂ with catalase (Box 14-4)."
+            "zh": "成熟红细胞在分化时失去了细胞器（p. 163），因此未在此列出过氧化物酶体定位的过氧化氢酶；但红细胞仍含胞质过氧化氢酶以分解 H₂O₂（Box 14-4）。",
+            "en": "Mature erythrocytes lose intracellular organelles (p. 163), so peroxisomal catalase is omitted here, although erythrocytes still rely on cytosolic catalase to clear H₂O₂ (Box 14-4)."
           },
           "ref": ["p. 163", "Box 14-4"]
         }
@@ -1002,12 +1002,12 @@
         "en": "Plant cell (leaf mesophyll)"
       },
       "role": {
-        "zh": "用光合成糖",
-        "en": "Makes sugar with light"
+        "zh": "利用光能固定碳并合成糖类",
+        "en": "Fixes carbon and synthesizes sugars using light"
       },
       "summary": {
-        "zh": "植物细胞外有细胞壁，中央是大液泡，叶绿体捕获光能、合成 ATP 和糖，线粒体氧化燃料。叶的过氧化物酶体参与光呼吸；乙醛酸循环在萌发种子的乙醛酸循环体里，不在叶肉细胞中。",
-        "en": "A plant cell has a cell wall and a large central vacuole; chloroplasts harvest light and make ATP and sugar, and mitochondria oxidize fuels. The peroxisomes of leaves take part in photorespiration; the glyoxylate cycle is in the glyoxysomes of germinating seeds, not in leaf cells."
+        "zh": "植物叶肉细胞外具细胞壁、中央为大液泡；叶绿体捕获光能并固定碳合成糖类，线粒体负责氧化供能，叶片过氧化物酶体参与光呼吸。乙醛酸循环主要发生在萌发种子的乙醛酸循环体中，不在叶肉细胞内。",
+        "en": "A plant mesophyll cell features a cell wall and large central vacuole; chloroplasts capture light to synthesize ATP and sugars, mitochondria oxidize fuels, and leaf peroxisomes participate in photorespiration. The glyoxylate cycle operates in glyoxysomes of germinating seeds rather than leaf cells."
       },
       "ref": ["Fig. 1-7", "Fig. 16-23", "p. 683"],
       "tissue": null,
@@ -1063,24 +1063,24 @@
         {
           "reactions": ["KHK", "FBA2", "TRIOK"],
           "why": {
-            "zh": "果糖小模块是肝的果糖-1-磷酸途径，按人体模型画出，植物细胞里不写。",
-            "en": "The fructose module is the liver's fructose 1-phosphate route, drawn from the human model; it is left out of the plant cell."
+            "zh": "果糖模块对应肝脏的果糖-1-磷酸途径（取自人体模型），故未纳入植物细胞视图。",
+            "en": "The fructose module represents the hepatic fructose 1-phosphate route from the human model and is omitted from the plant cell."
           },
           "ref": ["Fig. 14-11", "p. 561"]
         },
         {
           "reactions": ["DPGM", "DPGase", "HSL"],
           "why": {
-            "zh": "2,3-BPG 支路（红细胞血红蛋白调节）和脂肪细胞激素敏感性脂肪酶（HSL）属于动物组织特有过程，植物细胞里不写。",
-            "en": "The erythrocyte 2,3-BPG shunt (hemoglobin regulation) and adipocyte hormone-sensitive lipase are animal-specific processes and are left out of the plant cell."
+            "zh": "2,3-BPG 支路（调节血红蛋白氧亲和力）与脂肪细胞激素敏感性脂肪酶（HSL）属于动物特有过程，故未纳入植物细胞视图。",
+            "en": "The erythrocyte 2,3-BPG shunt (hemoglobin regulation) and adipocyte hormone-sensitive lipase are animal-specific processes omitted from the plant cell."
           },
           "ref": ["Fig. 5-17", "Fig. 17-3"]
         },
         {
           "reactions": ["GALKr", "UGLT", "UDPG4E"],
           "why": {
-            "zh": "半乳糖小模块按教材讲的肝内途径画出（人体模型），植物细胞里不写。",
-            "en": "The galactose module follows the textbook’s route in the liver, drawn from the human model; it is left out of the plant cell."
+            "zh": "半乳糖模块对应教材中的肝脏途径（取自人体模型），故未纳入植物细胞视图。",
+            "en": "The galactose module follows the hepatic route from the human model and is omitted from the plant cell."
           },
           "ref": ["p. 562", "Fig. 14-13"]
         }
@@ -1089,8 +1089,8 @@
         "pathways": ["glycolysis", "pdh_tca", "oxphos", "photosynthesis"],
         "reactions": ["CO2t", "CO2tm", "PYRt2m", "ATPtm", "PIt2m", "FBP", "PGMT", "GALUi", "CATp"],
         "why": {
-          "zh": "植物细胞里只写教材讲到的植物也有的通路：糖酵解、三羧酸循环、氧化磷酸化和光合作用。网络的其余通路按人体模型（RECON1）画出，这里不写。另外写上胞质里把运出的磷酸丙糖变成果糖-6-磷酸和 UDP-葡萄糖、供合成蔗糖的几步（果糖-1,6-二磷酸酶、磷酸葡萄糖变位酶、UDP-葡萄糖焦磷酸化酶，Fig. 20-24）；以及过氧化物酶体中的过氧化氢酶（Fig. 21-8）。",
-          "en": "Only the pathways the textbook describes in plants as well are written in the plant cell: glycolysis, the citric acid cycle, oxidative phosphorylation and photosynthesis. The network's other pathways were drawn from the human model (RECON1) and are left out here. The cytosolic steps that turn exported triose phosphate into fructose 6-phosphate and UDP-glucose for sucrose are written as well (fructose 1,6-bisphosphatase, phosphoglucomutase, UDP-glucose pyrophosphorylase; Fig. 20-24); so is catalase in the peroxisome (Fig. 21-8)."
+          "zh": "植物叶肉细胞视图仅纳入教材中明确涉及植物的通路：糖酵解、三羧酸循环、氧化磷酸化与光合作用（其余按人体 RECON1 模型绘制的通路不在此显示）；同时保留胞质中将运出的磷酸丙糖转化为果糖-6-磷酸与 UDP-葡萄糖以合成蔗糖的几步反应（果糖-1,6-二磷酸酶、磷酸葡萄糖变位酶、UDP-葡萄糖焦磷酸化酶，Fig. 20-24），以及过氧化物酶体中的过氧化氢酶（Fig. 21-8）。",
+          "en": "The plant mesophyll view includes only pathways the textbook covers in plants—glycolysis, the citric acid cycle, oxidative phosphorylation, and photosynthesis (excluding pathways drawn solely from the human RECON1 model)—plus the cytosolic steps converting exported triose phosphates to fructose 6-phosphate and UDP-glucose for sucrose synthesis (FBPase, phosphoglucomutase, UDP-glucose pyrophosphorylase; Fig. 20-24) and peroxisomal catalase (Fig. 21-8)."
         },
         "ref": ["Fig. 1-7", "Fig. 20-24", "Fig. 21-8"]
       },

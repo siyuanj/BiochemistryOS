@@ -1,7 +1,7 @@
 {
  "about": {
-  "en": "Outlines of membrane proteins seen from the side, traced from their structures in the Protein Data Bank (PDB entries are CC0). tools/protein_shapes.py finds the membrane from the transmembrane segments RCSB annotates (OPM, PDBTM), turns each protein so its matrix, stromal or cytosolic side faces in, and traces the outline of its atoms. The sizes are to scale with one another.",
-  "zh": "膜蛋白的侧面轮廓，按蛋白质数据库（PDB，CC0 许可）中的实测结构描出。tools/protein_shapes.py 用 RCSB 标注的跨膜片段（来自 OPM、PDBTM）定出膜的位置，把每个蛋白转到基质侧（线粒体基质、叶绿体基质）或胞质侧朝里，再描出原子的外轮廓。各蛋白之间大小按真实比例。"
+  "en": "Side-view outlines of membrane proteins traced from experimental structures in the Protein Data Bank (PDB, CC0). Membrane orientation follows RCSB transmembrane annotations (OPM/PDBTM), aligning each protein with its matrix, stromal, or cytosolic side facing inward, drawn to a common scale.",
+  "zh": "膜蛋白侧面轮廓依据蛋白质数据库（PDB，CC0 许可）中的实验结构描出，结合 RCSB 跨膜注释（OPM、PDBTM）确定膜平面，统一使线粒体基质侧、叶绿体基质侧或胞质侧朝向膜内侧，各蛋白之间按真实尺寸等比例绘制。"
  },
  "skip_cells": {},
  "proteins": [

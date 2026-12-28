@@ -1,7 +1,7 @@
 {
  "about": {
-  "en": "Atom maps for isotope tracing. 'atoms' names the traced C and N atoms of each metabolite (base id, all compartments). 'maps' gives, for each reaction, which atom goes where, written in either direction of the equation: each metabolite is followed by one letter per traced atom, carbons first, then ':' and nitrogens. A metabolite that appears twice in the equation is written twice. Metabolites without an atom definition (ATP, CoA, THF ...) may appear in a map only as a place where traced atoms leave the network. 'partial' marks carriers whose untraced part (CoA, carnitine, THF) is ignored; 'sym' lists atoms that a symmetric molecule makes indistinguishable. Presets reproduce textbook labeling experiments; 'off' switches reactions off to match the problem's assumptions; 'expect' is checked by tools/build.py.",
-  "zh": "同位素示踪的原子映射。atoms 给每个代谢物（不分区室）要追踪的 C、N 原子命名；maps 写出每个反应中原子的去向（方向可与模型方程相同或相反）：代谢物后括号内每个字母代表一个被追踪的原子，先碳后氮，用冒号隔开；方程里系数为 2 的代谢物写两次。没有原子定义的代谢物（ATP、CoA、THF 等）只能作为标记离开网络的出口出现。partial 表示载体分子只追踪酰基或一碳单位；sym 列出对称分子中无法区分的原子。presets 复现教材的标记实验，off 关闭与题目假设不符的反应，expect 由 tools/build.py 自动核对。"
+  "en": "Each traced metabolite carries numbered carbon and nitrogen atoms, and each mapped reaction specifies where every atom moves (bidirectional for reversible steps). Symmetric molecules such as succinate and fumarate randomize labels across equivalent positions; carrier molecules (CoA, carnitine, THF) track only the transferred acyl or one-carbon group. Metabolites without atom numbering (such as ATP or CoA) act as exits where a label leaves the traced network. Textbook presets disable unrelated branches where needed to match the original problem conditions, and every expected outcome is verified automatically.",
+  "zh": "同位素示踪基于各代谢物的碳、氮原子编号与逐反应的原子映射：每步沿反应方向传递标记（可逆反应双向传递）。琥珀酸、延胡索酸等对称分子会将标记均分至等价位置；辅酶 A、肉碱、四氢叶酸等载体分子仅追踪其携带的酰基或一碳单位；未编号的辅因子（如 ATP、CoA）仅作为标记离开追踪网络的出口。各教材预设会按题目设定关闭无关支路，所有预期结论均经脚本自动校验。"
  },
  "atoms": {
   "glc__D": {
@@ -1381,8 +1381,8 @@
   "CEPTC160": "dag160_c(abcdefghijklmnopqrstuvwxyzABCDEFGHI) + cdpchol_c(QRSTU:V) -> pc160_c(abcdefghijklmnopqrstuvwxyzABCDEFGHIQRSTU:V)"
  },
  "skipped": {
-  "en": "Not mapped: exchange reactions, electron transport and ATP synthesis (no C or N moves into a traced metabolite), nucleoside diphosphate kinase NDPK1m, the phenylalanine/tyrosine degradation steps (ring rearrangements not drawn atom by atom here), ribonucleotide reductase on ADP (RNDR1) and dihydrofolate reductase (carrier only).",
-  "zh": "未映射：交换反应、电子传递与 ATP 合成（不把 C、N 带入被追踪的代谢物）、NDPK1m、苯丙氨酸/酪氨酸降解各步（环重排未逐原子描绘）、ADP 的核糖核苷酸还原（RNDR1）和二氢叶酸还原酶（只涉及载体）。"
+  "en": "Unmapped reactions: boundary exchange reactions, electron transport and ATP synthesis (no C/N transfer into traced metabolites), NDPK1m, phenylalanine/tyrosine ring-cleavage steps, ADP reduction by ribonucleotide reductase (RNDR1), and dihydrofolate reductase (carrier regeneration only).",
+  "zh": "以下反应未建立原子映射：边界交换反应、电子传递与 ATP 合成（不涉及被追踪代谢物的碳氮转移）、NDPK1m、苯丙氨酸与酪氨酸的开环降解步骤、ADP 的核糖核苷酸还原（RNDR1）以及二氢叶酸还原酶（仅涉及辅酶载体再生）。"
  },
  "presets": [
   {
@@ -2558,7 +2558,7 @@
     "14C"
    ],
    "title": {
-    "zh": "[2-¹⁴C]乙酰辅酶 A 经乙醛酸循环净造四碳化合物",
+    "zh": "[2-¹⁴C]乙酰辅酶 A 经乙醛酸循环净合成四碳化合物",
     "en": "[2-¹⁴C]Acetyl-CoA in the glyoxylate cycle: net C₄ synthesis"
    },
    "source": {
@@ -2580,8 +2580,8 @@
     "HMGCOASi"
    ],
    "summary": {
-    "zh": "与动物只能把乙酰辅酶 A 的两个碳在三羧酸循环中以 CO₂ 放出不同，植物、某些无脊椎动物和部分微生物（包括大肠杆菌和酵母）用异柠檬酸裂合酶（ICL）和苹果酸合酶（MALS）绕过两次脱羧，把两分子乙酰辅酶 A 净转化为琥珀酸，进而经草酰乙酸与 PEP 进入糖异生。关闭脂肪酸与胆固醇合成支路以专注乙醛酸循环流向。",
-    "en": "Unlike animals—which lose two carbons as CO₂ in the citric acid cycle—plants, certain invertebrates and some microorganisms (including E. coli and yeast) use isocitrate lyase and malate synthase to bypass both decarboxylations, converting two acetyl-CoA into net succinate and onwards via oxaloacetate to glucose. Fatty acid and cholesterol synthesis branches are switched off to isolate the glyoxylate cycle."
+    "zh": "动物只能将乙酰辅酶 A 的两个碳在三羧酸循环中以 CO₂ 释放，而植物、某些无脊椎动物和部分微生物（包括大肠杆菌和酵母）可借异柠檬酸裂合酶（ICL）与苹果酸合酶（MALS）绕过两次脱羧，将两分子乙酰辅酶 A 净转化为琥珀酸，再经草酰乙酸与 PEP 进入糖异生。本预设关闭了脂肪酸与胆固醇合成支路，以突出乙醛酸循环的碳流向。",
+    "en": "Unlike animals, which lose two carbons as CO₂ in the citric acid cycle, plants, certain invertebrates, and some microorganisms (including E. coli and yeast) use isocitrate lyase and malate synthase to bypass both decarboxylations, converting two acetyl-CoA into net succinate and onward via oxaloacetate to glucose. Fatty acid and cholesterol synthesis branches are switched off to isolate the glyoxylate cycle."
    },
    "facts": [
     {

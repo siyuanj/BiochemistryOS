@@ -917,3 +917,12 @@
 - AI 做了什么：把两份文档里的集群账号和目录换成占位符；把未推送的本地提交合并成一个；把汇报 PPT 放进仓库并推送。
 - 由我决定的部分：公开 PPT（含成员英文姓名）。
 - AI 自己核对过的：PPT 里没有学号、邮箱和本机路径；待推送内容里没有集群账号和目录。
+
+## 2026-12-28 任务：润色网站文案，去除 AI 腔并推送
+
+- 工具：Antigravity。
+- 我的提示词（原话）：“我发现我们有些文字太AI了 网站修改一下 比如什么先立规矩 这非常AI 把文字改的再流畅一些”“直接改网站就行 然后自动push”
+- AI 做了什么：全面排查 `data/` 与 `web/` 中展示给用户的中英文文案，重点重写 `data/stages.json` 全部 13 步标题与说明、`data/meta.json` 副标题、`data/peers.json` 时间线与简介、`data/tracing.json` / `data/cells.json` / `data/tissues.json` / `data/ledgers.json` / `data/cases.json` / `data/roots.json` / `data/proteins.json` 及 `web/app.js`、`web/links.js` 的界面文案；重新生成 `web/data.js` 并提交推送。
+- AI 自己判断的部分：保留所有生化事实、教材出处与“推断”标注，仅改善流畅度与学术自然度；将第 12 步无新增反应的提示改为引导查看调控、组织与检验视图；同步补全“快速上手”中遗漏的“细胞”应用。
+- AI 自己核对过的：`node --check` 语法检查、`python3 tools/build.py --check --require-complete all`（末行 `OK`）、通过 `tools/headless_chrome.mjs` 用 Chrome for Testing 打开 8 个视图确认 0 报错并检查截图。
+- 还需要人工核对的：用户打开线上页面审读润色后的中文与英文措辞是否符合预期。
